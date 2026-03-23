@@ -278,6 +278,11 @@ class NetGameHandler {
     this.debugLog("Processing auth response");
     // ws.send(JSON.stringify(response));
 
+    // Capture server's reported balance from AuthResponse
+    const serverBalance = response.data.accountData.balance;
+    this.getOrCreateServerBalanceState(user.id, serverBalance);
+    this.debugLog(`Server balance initialized: ${serverBalance}`);
+
     // Restart session via gameSessionService (creates new session in cacheManager)
     // await gameSessionService.restartGameSession(
     //   user.id,
@@ -563,7 +568,6 @@ class NetGameHandler {
     ) {
       backendSocket.close();
     }
-    void this.getOrCreateServerBalanceState("" as string, 0);
   }
 }
 
