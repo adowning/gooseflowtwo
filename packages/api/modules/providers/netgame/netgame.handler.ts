@@ -614,6 +614,8 @@ class NetGameHandler {
     ) {
       backendSocket.close();
     }
+    this.pendingBets.delete(ws.data.userId);
+    this.serverBalanceStates.delete(ws.data.userId);
   }
 }
 
