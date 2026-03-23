@@ -67,11 +67,29 @@ class NetGameHandler {
   }
 
   /**
+   * Calculate client balance using delta tracking
+   */
+  private calculateClientBalance(ws: ServerWebSocket<WebSocketData>, serverBalance: number): number {
+    const state = this.serverBalanceStates.get(ws.data.userId);
+    if (!state) {
+      return ws.data.activeWallet.creditBalance;
+    }
+    const delta = serverBalance - state.initialServerBalance;
+    return ws.data.activeWallet.creditBalance + delta;
+  }
+
+  /**
    * Modify auth response with correct balance
    */
-  modifyAuthResponse(response: AuthResponse, balance: number): AuthResponse {
-    response.data.accountData.balance = balance;
-    response.data.accountData.credits = Math.round(balance * 100);
+  modifyAuthResponse(
+    response: AuthResponse,
+    _balance: number,
+    serverBalance: number,
+    ws: ServerWebSocket<WebSocketData>,
+  ): AuthResponse {
+    const clientBalance = this.calculateClientBalance(ws, serverBalance);
+    response.data.accountData.balance = clientBalance;
+    response.data.accountData.credits = Math.round(clientBalance * 100);
 
     return response;
   }
@@ -79,9 +97,15 @@ class NetGameHandler {
   /**
    * Modify balance response with correct balance
    */
-  modifyBalanceResponse(response: BalanceResponse, balance: number): BalanceResponse {
-    response.data.balance = balance;
-    response.data.credits = Math.round(balance * 100);
+  modifyBalanceResponse(
+    response: BalanceResponse,
+    _balance: number,
+    serverBalance: number,
+    ws: ServerWebSocket<WebSocketData>,
+  ): BalanceResponse {
+    const clientBalance = this.calculateClientBalance(ws, serverBalance);
+    response.data.balance = clientBalance;
+    response.data.credits = Math.round(clientBalance * 100);
 
     return response;
   }
@@ -175,11 +199,20 @@ class NetGameHandler {
   ): Promise<void> {
     this.debugLog("Processing Player Info response");
     const playersInfo = response.data?.players_info;
+    const serverBalance = response.data?.balance;
+    if (serverBalance !== undefined) {
+      const state = this.serverBalanceStates.get(ws.data.userId);
+      if (state) {
+        state.lastServerBalance = serverBalance;
+      }
+    }
     if (playersInfo && playersInfo.length > 0) {
-      const balance = ws.data.activeWallet.creditBalance;
+      const clientBalance = serverBalance !== undefined
+        ? this.calculateClientBalance(ws, serverBalance)
+        : ws.data.activeWallet.creditBalance;
       const player = playersInfo[0]!;
-      player.balance = balance.toFixed(2);
-      player.credits = Math.round(balance * 100);
+      player.balance = clientBalance.toFixed(2);
+      player.credits = Math.round(clientBalance * 100);
     }
 
     ws.send(JSON.stringify(response));
@@ -214,12 +247,20 @@ class NetGameHandler {
     const betAmount = this.pendingBets.get(ws.data.userId) || 0;
     const winAmount = Number(response.data?.winAmount || 0);
 
+    const serverBalance = response.data?.balance;
+    if (serverBalance !== undefined) {
+      const state = this.serverBalanceStates.get(ws.data.userId);
+      if (state) {
+        state.lastServerBalance = serverBalance;
+      }
+    }
+
     if (winAmount > 0 || betAmount > 0) {
       const gameName = ws.data.gameName;
       if (gameName) {
         loggingService.saveNetGameAction(
           ws.data.userId,
-          gameName, // Using gameName as gameId since it's the identifier
+          gameName,
           gameName,
           "FishGameHit",
           response,
@@ -229,7 +270,6 @@ class NetGameHandler {
         );
         this.debugLog(`Logged NetGame spin: bet=${betAmount}, win=${winAmount}`);
       }
-      // Clear pending bet after logging
       this.pendingBets.delete(ws.data.userId);
     }
 
@@ -241,11 +281,20 @@ class NetGameHandler {
   ): Promise<void> {
     this.debugLog("Processing Join Table response");
     const playersInfo = response.data?.players_info;
+    const serverBalance = response.data?.balance;
+    if (serverBalance !== undefined) {
+      const state = this.serverBalanceStates.get(ws.data.userId);
+      if (state) {
+        state.lastServerBalance = serverBalance;
+      }
+    }
     if (playersInfo && playersInfo.length > 0) {
-      const balance = ws.data.activeWallet.creditBalance;
+      const clientBalance = serverBalance !== undefined
+        ? this.calculateClientBalance(ws, serverBalance)
+        : ws.data.activeWallet.creditBalance;
       const player = playersInfo[0]!;
-      player.balance = balance.toFixed(2);
-      player.credits = Math.round(balance * 100);
+      player.balance = clientBalance.toFixed(2);
+      player.credits = Math.round(clientBalance * 100);
     }
 
     ws.send(JSON.stringify(response));
@@ -276,27 +325,16 @@ class NetGameHandler {
     }
 
     this.debugLog("Processing auth response");
-    // ws.send(JSON.stringify(response));
 
-    // Capture server's reported balance from AuthResponse
     const serverBalance = response.data.accountData.balance;
-    this.getOrCreateServerBalanceState(user.id, serverBalance);
+    const state = this.getOrCreateServerBalanceState(user.id, serverBalance);
+    state.lastServerBalance = serverBalance;
     this.debugLog(`Server balance initialized: ${serverBalance}`);
 
-    // Restart session via gameSessionService (creates new session in cacheManager)
-    // await gameSessionService.restartGameSession(
-    //   user.id,
-    //   ws.data.gameSessionId,
-    //   gameName,
-    // );
-
-    // Get balance from session
     const balance = ws.data.activeWallet.creditBalance;
     console.log("Balance:", balance);
-    // Modify response with correct balance
-    const modified = this.modifyAuthResponse(response, balance);
+    const modified = this.modifyAuthResponse(response, balance, serverBalance, ws);
     console.log("Modified:", modified);
-    // Check for zero balance
     if (balance === 0) {
       this.debugLog("Zero balance detected");
       this.sendError(ws, "ZERO_BALANCE", "Your balance is zero");
@@ -304,7 +342,6 @@ class NetGameHandler {
 
     this.debugLog(`Auth response balance: ${modified.data.accountData.balance}`);
 
-    // Send to client
     ws.send(JSON.stringify(modified));
   }
 
@@ -321,8 +358,17 @@ class NetGameHandler {
       return;
     }
 
-    const balance = ws.data.activeWallet.creditBalance;
-    const modified = this.modifyBalanceResponse(response, balance);
+    const serverBalance = response.data.balance;
+    const state = this.serverBalanceStates.get(ws.data.userId);
+    if (state) {
+      state.lastServerBalance = serverBalance;
+    }
+    const modified = this.modifyBalanceResponse(
+      response,
+      ws.data.activeWallet.creditBalance,
+      serverBalance,
+      ws,
+    );
     ws.send(JSON.stringify(modified));
   }
 
