@@ -14,7 +14,7 @@ const getDatabaseUrl = (): string => {
 
 export default defineConfig({
   schema: "./db/schema.ts",
-  out: "./migrations2",
+  out: "./db/migrations",
   dialect: "postgresql",
   dbCredentials: {
     url: getDatabaseUrl(),

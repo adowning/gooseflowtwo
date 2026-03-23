@@ -1,5 +1,5 @@
 import { integer, pgTable, text, timestamp } from "drizzle-orm/pg-core";
-import { createId } from "../utils";
+import { createId } from "@paralleldrive/cuid2";
 import { users } from "./users";
 
 /**

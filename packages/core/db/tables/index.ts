@@ -26,7 +26,6 @@ export * from "./types";
 export * from "./users/agent_profiles";
 export * from "./users/auth";
 export * from "./users/users";
-export { createId } from "./utils";
 export * from "./vip-affiliate/affiliate_withdrawals";
 export * from "./vip-affiliate/agent_tree";
 export * from "./vip-affiliate/lucky_reels";

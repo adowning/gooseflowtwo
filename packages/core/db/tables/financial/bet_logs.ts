@@ -4,7 +4,7 @@ import { gameSessions } from "../gameplay/game_sessions";
 import { games } from "../gameplay/games";
 import { operators } from "../operators/operators";
 import { users } from "../users/users";
-import { createId } from "../utils";
+import { createId } from "@paralleldrive/cuid2";
 import { wallets } from "./wallets";
 
 export const betLogs = pgTable("bet_logs", {

@@ -1,7 +1,9 @@
 import { boolean, integer, jsonb, pgTable, text, timestamp } from "drizzle-orm/pg-core";
 import { operators } from "../operators/operators";
 import { users } from "../users/users";
-import { createId } from "../utils";
+import { createId } from "@paralleldrive/cuid2";
+
+
 
 // =============================================================================
 // TABLE: operator_daily_bonus_configs

@@ -1,7 +1,7 @@
 import type { InferSelectModel } from "drizzle-orm";
 import { boolean, integer, jsonb, pgTable, text, timestamp } from "drizzle-orm/pg-core";
 import type * as entities from "../base-types";
-import { createId } from "../utils";
+import { createId } from "@paralleldrive/cuid2";
 
 // Moved to types.ts
 

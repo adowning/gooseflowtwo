@@ -1,6 +1,6 @@
 import { integer, pgTable, text, timestamp } from "drizzle-orm/pg-core";
 import type * as entities from "../base-types";
-import { createId } from "../utils";
+import { createId } from "@paralleldrive/cuid2";
 
 export const wallets = pgTable("wallets", {
   id: text("id")

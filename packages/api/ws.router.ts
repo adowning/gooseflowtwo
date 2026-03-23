@@ -13,7 +13,7 @@ import { WalletCache } from "./modules/arcade/services/WalletCache";
 import type { CreateSessionOptions } from "./modules/gameSession";
 import type { GameSessionService } from "./modules/gameSession/gameSession.service";
 import { gameSessionService } from "./modules/gameSession/gameSession.service";
-import { netgameHandler, nolimitService } from "./modules/providers";
+import { netgameHandler, netgameLocalHandler, nolimitService } from "./modules/providers";
 import { type Logger, logger } from "./utils/logger";
 
 export interface WebSocketData {
@@ -307,8 +307,8 @@ export class WebSocketRouter {
           player.start();
         } else {
           if (gameName.endsWith("NG")) {
-            netgameHandler.open(ws as any);
-            //netgameLocalHandler.open(ws as any)
+            netgameHandler.open(ws);
+            netgameLocalHandler.open(ws)j
             svc.attachWs(gameSessionId, ws);
           }
           if (gameName.endsWith("NLC")) {

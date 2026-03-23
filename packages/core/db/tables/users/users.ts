@@ -4,7 +4,7 @@ import { boolean, integer, jsonb, pgTable, text, timestamp } from "drizzle-orm/p
 import type * as entities from "../base-types";
 import { wallets } from "../financial/wallets";
 import { operators } from "../operators/operators";
-import { createId } from "../utils";
+import { createId } from "@paralleldrive/cuid2";
 
 export type User = InferSelectModel<typeof users>;
 export type UserDraft = InferInsertModel<typeof users>;

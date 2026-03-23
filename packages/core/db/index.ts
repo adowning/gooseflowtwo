@@ -17,7 +17,7 @@ export {
   sum,
 } from "drizzle-orm";
 export { createConnection, type Database } from "./connection";
-export * from "./repositories";
+export * from "./cache";
 export * from "./tables";
 
 // HOUSE_ID is set in server environment, default for client-side

@@ -1,6 +1,6 @@
 import { boolean, integer, jsonb, pgTable, text, timestamp } from "drizzle-orm/pg-core";
 import { users } from "../users/users";
-import { createId } from "../utils";
+import { createId } from "@paralleldrive/cuid2";
 
 export const vipRewardLogs = pgTable("vip_reward_logs", {
   id: text("id")

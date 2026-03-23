@@ -1,6 +1,6 @@
 import { integer, pgTable, text, timestamp } from "drizzle-orm/pg-core";
 import { users } from "../users/users";
-import { createId } from "../utils";
+import { createId } from "@paralleldrive/cuid2";
 
 export const affiliateWithdrawals = pgTable("affiliate_withdrawals", {
   id: text("id")

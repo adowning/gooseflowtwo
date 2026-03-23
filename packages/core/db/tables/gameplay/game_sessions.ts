@@ -4,7 +4,7 @@ import { wallets } from "../financial/wallets";
 import { operators } from "../operators/operators";
 import type { GameSessionStatus } from "../types";
 import { users } from "../users/users";
-import { createId } from "../utils";
+import { createId } from "@paralleldrive/cuid2";
 import { games } from "./games";
 
 export const gameSessions = pgTable("game_sessions", {

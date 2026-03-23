@@ -1,5 +1,5 @@
 import { boolean, integer, numeric, pgTable, text, timestamp } from "drizzle-orm/pg-core";
-import { createId } from "../utils";
+import { createId } from "@paralleldrive/cuid2";
 
 export const operators = pgTable("operators", {
   id: text("id")

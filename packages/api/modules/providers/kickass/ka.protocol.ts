@@ -1,10 +1,11 @@
-//@ts-nocheck
 /** biome-ignore-all lint/complexity/noStaticOnlyClass: fuck that shit */
 // Porting the Utils.js logic required for packet decoding
 // to ensure type safety and separation of concerns.
 
+import type { NormalizedAuth, NormalizedFire, NormalizedInbound, NormalizedJoinRoom, NormalizedLeaveRoom, NormalizedPing } from "../../arcade/engine/types";
+
 export class PacketUtils {
-  private constructor() {}
+  private constructor() { }
 
   static EncodeMessage(str: string): ArrayBuffer {
     const buf = new ArrayBuffer(str.length * 1);
@@ -13,6 +14,19 @@ export class PacketUtils {
       bufView[i] = str.charCodeAt(i);
     }
     return buf;
+  }
+  static EncodePackage(type: number, body: Uint8Array): Uint8Array {
+    const length = body.length;
+    // allocUnsafe is faster for temporary buffers we immediately overwrite
+    const result = Buffer.allocUnsafe(4 + length);
+
+    result[0] = type & 0xff;
+    result[1] = (length >> 16) & 0xff;
+    result[2] = (length >> 8) & 0xff;
+    result[3] = length & 0xff;
+
+    result.set(body, 4);
+    return result;
   }
 
   static DecodeMessage(arrayBuffer: ArrayBuffer): string {
@@ -194,4 +208,222 @@ export class ProtocolBuilder {
     stream.setPosition(stream.getPosition() + len);
     return str;
   }
+}
+export const checkHeartBeat = (messageView: any, msgStr: string, ws: any): boolean => {
+
+  // KA protocol expects raw ArrayBuffer mostly
+
+
+  // console.log('---[KAPlayer:MSG_IN]---');
+  // console.log(`[KAPlayer] Content: ${msgStr.substring(0, 100)}${msgStr.length > 100 ? '...' : ''}`);
+  // console.log('-----------------------');
+
+  // Heartbeat / Handshake check (Legacy Logic)
+  if (
+    msgStr.length === 4 &&
+    messageView[1] === 0 &&
+    messageView[2] === 0 &&
+    messageView[3] === 0
+  ) {
+    const response = new ArrayBuffer(4);
+    const bufView = new Int8Array(response);
+    bufView[0] = 3;
+    bufView[1] = 0;
+    bufView[2] = 0;
+    bufView[3] = 0;
+    ws.send(response);
+    // return { 'heartbeat': null }
+  }
+
+  // Check for specific JSON handshake (AirCombat/KingOctopus style)
+  if (msgStr.includes('"sys"')) {
+    try {
+      const data = responseHandler(msgStr);
+      if (data.sys) {
+        if (data.sys) {
+          console.log("[KAPlayer] Handling SYS Handshake");
+          const jsonStr = JSON.stringify({
+            code: 200,
+            sys: {
+              type: "js-websocket",
+              version: "0.0.1",
+              rsa: {},
+            },
+          });
+          // Encode string to bytes first (using TextEncoder for proper UTF-8)
+          const body = new TextEncoder().encode(jsonStr);
+          // TYPE_HANDSHAKE = 1
+          const response = packetUtils.EncodePackage(1, body);
+          // this.ws.send(response);
+          // this.MessageId++;
+          ws.send(response);
+          return false
+          // return { 'handshake': null }
+        }
+      }
+    } catch { return true }
+  }
+  return true
+}
+export const handleHandshake = (ws: any, gameName: string): boolean => {
+
+
+  // Initial Handshake response
+  // KingOctopusKA uses plain JSON, so we skip the binary handshake
+  if (gameName === "KingOctopusKA") {
+    // Do nothing here, let it fall through to JSON parsing
+    return true
+  } else {
+    console.log("sending heartbeat");
+    const response = PacketUtils.EncodeMessage('...#{"code":200,"sys":{"heartbeat":30}}');
+    const responseView = new Int8Array(response);
+    responseView[0] = 1;
+    responseView[1] = 0;
+    responseView[2] = 0;
+    ws.send(response);
+
+    return false
+  }
+}
+
+export function decodeKA(raw: string): NormalizedInbound | null {
+  let data;
+  try {
+    data = JSON.parse(raw);
+  } catch {
+    return null;
+  }
+  switch (data.action) {
+    case "heart":
+      return {
+        type: "ping",
+        userId: "",
+        clientTime: Number((data as any)?.client_time ?? Date.now()),
+      } satisfies NormalizedPing;
+      break;
+    case "connector.accountHandler.twLogin":
+      return {
+        type: "auth",
+        userId: String((data as any)?.accessCode ?? ""),
+        gameId: String((data as any)?.gameId ?? ""),
+      } satisfies NormalizedAuth;
+      break;
+    case "playerControl.tableHandler.searchTableAndJoin":
+      const boardId = (data as any)?.board_id ?? 0;
+      return {
+        type: "join",
+        userId: "", // Handler fills from session
+        roomType: boardId,
+        pos: (data as any)?.seat,
+      } satisfies NormalizedJoinRoom;
+      break;
+    case "connector.accountHandler.onPingBalance":
+      return {
+        type: "balance",
+        userId: "", // Handler fills this in from session
+      };
+      break;
+    case "fishHunter.areaHandler.onFire":
+      const bullet = (data as any)?.bullet;
+      if (!bullet) return null;
+      return {
+        type: "fire",
+        userId: "",
+        bulletId: bullet.bullet_id ?? 0,
+        bet: Number(bullet.bet ?? 0),
+        angle: Number(bullet.x ?? 0), // NetGame sends angle as x coord
+        lockFishId: bullet.target_serial ?? undefined,
+      } satisfies NormalizedFire;
+      break;
+    case "playerControl.areaHandler.onCollider":
+      const targets = (data as any)?.request?.targets;
+      const fishSerials: string[] = [];
+      if (Array.isArray(targets)) {
+        for (const t of targets) {
+          fishSerials.push(String(t.serial));
+        }
+      }
+      return {
+        type: "hit",
+        userId: "",
+        bulletId: (data as any)?.request?.bullet_id ?? 0,
+        fishSerials,
+      } satisfies NormalizedHit;
+      break;
+    case "areaFishControl.fishHandler.fetchFishInfo":
+      await Info(data);
+      break;
+    case "fishHunter.areaHandler.onUpdateCannon":
+      await ChangeBet(data);
+      break;
+    case "playerControl.tableHandler.leaveTable":
+      return {
+        type: "leave",
+        userId: "",
+      } satisfies NormalizedLeaveRoom;
+      break;
+    default:
+      break;
+  }
+}
+// let incomingMess: Record<string, unknown>;
+// let incomingCookie: Record<string, string>;
+
+// try {
+//   incomingMess = this.responseHandler(msgStr);
+//   console.log(incomingMess.action);
+//   incomingCookie = PacketUtils.CookieParse(incomingMess.cookie as string);
+//   incomingMess.fullRequest = message;
+//   this.gameName = incomingMess.gameName as string;
+//   this.session = incomingCookie["laravel_session"] || null;
+//   // wsLogger.logIncoming(message, { parsed: msgStr, action: incomingMess.action }, incomingMess.action);
+// } catch {
+//   this.emitter.emit("Error", "MessageParseError");
+//   return;
+// }
+
+// if (this.modSystem && !this.modSystem.userId && this.firstRequest.length > 0) {
+//   console.log("modsystem not read pushing to que");
+//   this.firstRequest.push(incomingMess);
+//   return;
+// }
+
+// if (this.modSystem && !this.modSystem.userId) {
+//   if (!incomingCookie || !incomingCookie["laravel_session"]) {
+//     this.emitter.emit("Error", "InvalidSession");
+//   } else {
+//     if (!incomingMess.gameName) {
+//       incomingMess.gameName = "FishHunterKA";
+//     }
+//     console.log("modsystem not read pushing to que");
+
+//     this.firstRequest.push(incomingMess);
+
+//     const gameUrl =
+//       ServerConfig.prefix +
+//       ServerConfig.host +
+//       "/game/" +
+//       (incomingMess.gameName as string) +
+//       "/server?sessionId=" +
+//       (incomingMess.sessionId as string);
+//     this.modSystem.gameName = incomingMess.gameName as string;
+//     this.emitter.emit("GetAuth", incomingMess.cookie, gameUrl, incomingMess.sessionId);
+//   }
+// } else if (this.modSystem && !this.modSystem.gameName) {
+//   this.emitter.emit("Error", "InvalidGame");
+// } else {
+//   incomingMess.messageView = messageView;
+//   this.emitter.emit("IncomingMessage", incomingMess);
+// }
+
+
+// }
+
+const responseHandler = (msg: string): Record<string, unknown> => {
+  let cMsg = "";
+  const wf = msg.indexOf('{"');
+  if (wf !== -1) {
+    cMsg = msg.substring(wf, msg.length);
+  }
+  return JSON.parse(cMsg);
 }

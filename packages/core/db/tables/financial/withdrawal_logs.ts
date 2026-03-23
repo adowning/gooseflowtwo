@@ -2,7 +2,7 @@ import { integer, pgTable, text, timestamp } from "drizzle-orm/pg-core";
 import type * as entities from "../base-types";
 import { operators } from "../operators/operators";
 import { users } from "../users/users";
-import { createId } from "../utils";
+import { createId } from "@paralleldrive/cuid2";
 import { wallets } from "./wallets";
 
 export type WithdrawalStatus =

@@ -1,4 +1,3 @@
-//@ts-nocheck
 /**
  * NetGame Fish Handler (Self-Hosted)
  *
@@ -20,7 +19,7 @@ import type { ServerWebSocket } from "bun";
 import type { WebSocketData } from "../../..";
 import { loggingService } from "../../../utils/logging";
 import type { NormalizedInbound, NormalizedOutbound } from "../../arcade/engine/types";
-import { packetUtils } from "./ka.protocol";
+import { checkHeartBeat, PacketUtils, handleHandshake } from "./ka.protocol";
 
 // ============================================================
 // SESSION STATE
@@ -42,8 +41,46 @@ interface PlayerSession {
 class KAGameHandler {
   private sessions = new Map<string, PlayerSession>();
   private pendingBets = new Map<string, number>();
-
+  private messageCount = 0
   // --- WebSocket Lifecycle ---
+
+  protected async handleMessage(data: KAMessage) {
+    this.gameCommand = data.action;
+
+    switch (this.gameCommand) {
+      case "heart":
+        await this.Ping(data);
+        break;
+      case "connector.accountHandler.twLogin":
+        await this.Login(data);
+        break;
+      case "playerControl.tableHandler.searchTableAndJoin":
+        this.PingRequest = data;
+        await this.EnterRoom(data);
+        break;
+      case "connector.accountHandler.onPingBalance":
+        this.PingRequest = data;
+        await this.Ping(data);
+        break;
+      case "fishHunter.areaHandler.onFire":
+        await this.Fire(data);
+        break;
+      case "playerControl.areaHandler.onCollider":
+        await this.Hit(data);
+        break;
+      case "areaFishControl.fishHandler.fetchFishInfo":
+        await this.Info(data);
+        break;
+      case "fishHunter.areaHandler.onUpdateCannon":
+        await this.ChangeBet(data);
+        break;
+      case "playerControl.tableHandler.leaveTable":
+        await this.ExitRoom(data);
+        break;
+      default:
+        break;
+    }
+  }
 
   open(ws: ServerWebSocket<WebSocketData>): void {
     const { user } = ws.data;
@@ -62,18 +99,32 @@ class KAGameHandler {
     console.log(`[NetGameFish] Player connected: ${user.id}`);
   }
 
-  message(ws: ServerWebSocket<WebSocketData>, raw: ArrayBuffer): void {
+  message(ws: ServerWebSocket<WebSocketData>, raw: ArrayBuffer | string): void {
     // const msgStr = typeof raw === "string" ? raw : raw.toString()
-    const { user } = ws.data;
+    this.messageCount = this.messageCount + 1
 
-    // System-level messages (not forwarded to engine)
-    // const parsed = JSON.parse(msgStr)
-    // const action = parsed.action
-    const msg = packetUtils.DecodeMessage(raw);
-    console.log(msg);
-    const message = JSON.parse(msg);
-    console.log(message);
-    const action = message.action;
+    const { user } = ws.data;
+    let messageView: Int8Array;
+    let msgStr: string;
+
+    if (typeof raw === "string") {
+      // Should not happen in Bun websocket binary mode usually, but safety check
+      msgStr = raw;
+      messageView = new Int8Array(PacketUtils.EncodeMessage(raw));
+    } else {
+      messageView = new Int8Array(raw);
+      msgStr = PacketUtils.DecodeMessage(raw);
+    }
+    let carryOn = true
+    if (this.messageCount === 1) {
+      carryOn = handleHandshake(ws, ws.data.gameName)
+    }
+    carryOn = checkHeartBeat(messageView, msgStr, ws)
+
+    if (!carryOn) {
+      return
+    }
+
 
     switch (action) {
       case "APIVersionRequest":

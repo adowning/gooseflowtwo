@@ -25,7 +25,7 @@ import { executeSessionHooks } from "./hooks";
 export { executeSessionHooks };
 
 import { createAuthMiddleware } from "better-auth/api";
-import { repositories } from "../db/repositories";
+import { repositories } from "../db/cache";
 import { eventBus } from "../events";
 
 export type { Session } from "better-auth";

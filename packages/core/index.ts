@@ -19,7 +19,7 @@ export {
 export * from "./auth";
 export * from "./config";
 export * from "./db";
-export { initRepositories, repositories } from "./db/repositories";
+export { initRepositories, repositories } from "./db/cache";
 export * from "./db/schema";
 export * as schema from "./db/schema";
 export * from "./errors";

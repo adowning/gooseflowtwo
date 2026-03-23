@@ -2,7 +2,7 @@ import { index, integer, jsonb, pgTable, text, timestamp } from "drizzle-orm/pg-
 import type * as entities from "../base-types";
 import { operators } from "../operators/operators";
 import { users } from "../users/users";
-import { createId } from "../utils";
+import { createId } from "@paralleldrive/cuid2";
 import { luckyReelsClaims } from "../vip-affiliate/lucky_reels";
 import { wallets } from "./wallets";
 

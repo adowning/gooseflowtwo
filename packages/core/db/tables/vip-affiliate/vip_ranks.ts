@@ -1,7 +1,7 @@
 import { integer, jsonb, pgTable, text, timestamp } from "drizzle-orm/pg-core";
 import { operators } from "../operators/operators";
 import type { VipLevel } from "../types";
-import { createId } from "../utils";
+import { createId } from "@paralleldrive/cuid2";
 
 export const vipRanks = pgTable("vip_ranks", {
   id: text("id")

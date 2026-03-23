@@ -1,6 +1,6 @@
 import { integer, jsonb, numeric, pgTable, text, timestamp } from "drizzle-orm/pg-core";
 import { users } from "../users/users";
-import { createId } from "../utils";
+import { createId } from "@paralleldrive/cuid2";
 import { blackjackGames } from "./blackjack_games";
 
 export const blackjackBets = pgTable("blackjack_bets", {
