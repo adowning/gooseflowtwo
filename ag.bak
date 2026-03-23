@@ -1,0 +1,12 @@
+# Gooseflow — AI Agent Guide
+
+> **Root workspace-level rules. Package-specific AGENTS.md files extend these.**
+
+## Code Safety Rules
+
+### Before Recommending Removal
+
+- ALWAYS grep for usage before suggesting deletion/removal of any export, function, type, or module
+- NEVER trust "can be removed" or "deprecated" comments without verifying no callers exist
+- Report the count and file locations of all usages before recommending removal
+- If usage exists, present options (migrate callers, deprecate with warning, leave as-is) with effort estimates

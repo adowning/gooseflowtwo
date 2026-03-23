@@ -1,0 +1,19 @@
+backgrounds.jpg
+size: 2048, 2048
+format: RGB888
+filter: Linear,Linear
+repeat: none
+bg
+  rotate: false
+  xy: 1, 1
+  size: 1814, 1021
+  orig: 1814, 1021
+  offset: 0, 0
+  index: -1
+fs_bg
+  rotate: false
+  xy: 1, 1024
+  size: 1814, 1021
+  orig: 1814, 1021
+  offset: 0, 0
+  index: -1

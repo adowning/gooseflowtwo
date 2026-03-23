@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cashflow Code Indexer</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+        background: #1a1a2e;
+        color: #eee;
+        min-height: 100vh;
+      }
+      nav {
+        display: flex; gap: 20px; padding: 10px 20px;
+        background: #0f0f1a; border-bottom: 1px solid #0f3460;
+      }
+      nav a { color: #888; text-decoration: none; font-weight: 500; }
+      nav a.active { color: #00d4ff; font-weight: 600; }
+      .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
+      h1 { text-align: center; margin-bottom: 24px; color: #00d4ff; font-size: 1.6rem; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 24px; }
+      .card {
+        background: #16213e; border: 1px solid #0f3460; border-radius: 12px;
+        padding: 20px; transition: border-color 0.2s;
+      }
+      .card:hover { border-color: #00d4ff; }
+      .card-label { font-size: 0.8rem; color: #888; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+      .card-value { font-size: 2rem; font-weight: bold; color: #00d4ff; }
+      .card-sub { font-size: 0.85rem; color: #666; margin-top: 4px; }
+      .health-dot {
+        display: inline-block; width: 12px; height: 12px; border-radius: 50%;
+        margin-right: 8px; vertical-align: middle;
+      }
+      .health-dot.ok { background: #27ae60; box-shadow: 0 0 8px #27ae60; }
+      .health-dot.err { background: #e74c3c; box-shadow: 0 0 8px #e74c3c; }
+      .health-dot.loading { background: #f39c12; animation: pulse 1s infinite; }
+      @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.4; } }
+      .search-bar {
+        display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap;
+      }
+      .search-bar input[type="text"] {
+        flex: 1; min-width: 200px; padding: 12px 16px;
+        border: 1px solid #0f3460; border-radius: 8px;
+        background: #16213e; color: #eee; font-size: 14px;
+      }
+      .search-bar input:focus, .search-bar select:focus { outline: none; border-color: #00d4ff; }
+      .search-bar select {
+        padding: 12px; border: 1px solid #0f3460; border-radius: 8px;
+        background: #16213e; color: #eee; font-size: 14px; min-width: 140px;
+      }
+      .search-bar input[type="url"] {
+        width: 200px; padding: 12px; border: 1px solid #0f3460; border-radius: 8px;
+        background: #16213e; color: #00d4ff; font-size: 13px;
+      }
+      button {
+        padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer;
+        font-size: 14px; font-weight: 500; transition: all 0.2s;
+      }
+      .btn-primary { background: #00d4ff; color: #1a1a2e; }
+      .btn-primary:hover { background: #00b8e6; }
+      .btn-primary:disabled { background: #555; cursor: not-allowed; }
+      .btn-secondary { background: #0f3460; color: #eee; }
+      .btn-secondary:hover { background: #1a4a7a; }
+      .results { display: flex; flex-direction: column; gap: 12px; }
+      .result-card {
+        background: #16213e; border: 1px solid #0f3460; border-radius: 10px;
+        padding: 16px 20px; transition: all 0.2s; cursor: default;
+      }
+      .result-card:hover { border-color: #00d4ff; transform: translateY(-1px); }
+      .result-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+      .result-symbol { font-size: 1.1rem; font-weight: 600; color: #fff; }
+      .result-kind {
+        font-size: 0.75rem; padding: 3px 10px; border-radius: 12px;
+        font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;
+      }
+      .kind-function { background: #1a3a5c; color: #5dade2; }
+      .kind-class { background: #3a1a5c; color: #a569bd; }
+      .kind-interface { background: #1a5c3a; color: #58d68d; }
+      .kind-type { background: #5c4a1a; color: #f0b429; }
+      .kind-const { background: #5c1a3a; color: #ec7063; }
+      .kind-schema { background: #1a5c5c; color: #48c9b0; }
+      .kind-route { background: #5c3a1a; color: #eb984e; }
+      .kind-store { background: #3a5c1a; color: #82e0aa; }
+      .kind-component { background: #1a2a5c; color: #85c1e9; }
+      .kind-default { background: #333; color: #aaa; }
+      .result-file { font-size: 0.85rem; color: #888; margin-bottom: 6px; font-family: "Monaco", "Menlo", monospace; }
+      .result-file span { color: #00d4ff; }
+      .result-sig {
+        font-size: 0.9rem; color: #bbb; margin-bottom: 8px;
+        font-family: "Monaco", "Menlo", monospace; background: #0f0f1a;
+        padding: 8px 12px; border-radius: 6px; overflow-x: auto; white-space: pre;
+      }
+      .result-content {
+        font-size: 0.8rem; color: #666; font-family: "Monaco", "Menlo", monospace;
+        background: #0f0f1a; padding: 8px 12px; border-radius: 6px;
+        max-height: 120px; overflow-y: auto; white-space: pre-wrap; line-height: 1.5;
+      }
+      .result-scores { display: flex; gap: 16px; margin-top: 10px; }
+      .score-pill {
+        font-size: 0.75rem; padding: 2px 8px; border-radius: 4px;
+        background: #0f0f1a; color: #888;
+      }
+      .score-pill span { color: #00d4ff; font-weight: 600; }
+      .status-bar {
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 10px 16px; background: #16213e; border-radius: 8px;
+        margin-bottom: 16px; border: 1px solid #0f3460; font-size: 0.9rem;
+      }
+      .loading { text-align: center; padding: 40px; color: #666; }
+      .error { text-align: center; padding: 20px; color: #e74c3c; background: #2c1810; border-radius: 8px; margin-bottom: 16px; }
+      .empty { text-align: center; padding: 40px; color: #555; font-size: 1.1rem; }
+      .workspaces { display: flex; gap: 8px; flex-wrap: wrap; }
+      .workspace-tag {
+        font-size: 0.8rem; padding: 4px 12px; border-radius: 6px;
+        background: #0f0f1a; color: #00d4ff; border: 1px solid #0f3460;
+      }
+      .auto-refresh { display: flex; align-items: center; gap: 8px; }
+      .toggle {
+        position: relative; width: 40px; height: 22px; background: #333;
+        border-radius: 11px; cursor: pointer; transition: background 0.2s;
+      }
+      .toggle.on { background: #27ae60; }
+      .toggle::after {
+        content: ''; position: absolute; top: 2px; left: 2px;
+        width: 18px; height: 18px; background: #fff; border-radius: 50%;
+        transition: transform 0.2s;
+      }
+      .toggle.on::after { transform: translateX(18px); }
+      .fade-in { animation: fadeIn 0.3s ease; }
+      @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="index.html">📡 SSE Test Client</a>
+      <a href="cashflowindexer.html" class="active">🔍 Code Indexer</a>
+    </nav>
+    <div class="container">
+      <h1>🔍 Cashflow Code Indexer</h1>
+
+      <div class="status-bar">
+        <div>
+          <span class="health-dot loading" id="healthDot"></span>
+          <span id="healthText">Checking...</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px">
+          <label style="font-size:0.8rem;color:#888">API URL:</label>
+          <input type="url" id="apiUrl" value="http://localhost:3089" />
+          <div class="auto-refresh">
+            <span style="font-size:0.8rem;color:#888">Auto-refresh:</span>
+            <div class="toggle" id="autoRefreshToggle" onclick="toggleAutoRefresh()"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="errorBanner" class="error" style="display:none"></div>
+
+      <div class="grid" id="statsGrid">
+        <div class="card">
+          <div class="card-label">Total Chunks</div>
+          <div class="card-value" id="totalChunks">—</div>
+          <div class="card-sub">Indexed code segments</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Total Files</div>
+          <div class="card-value" id="totalFiles">—</div>
+          <div class="card-sub">Source files scanned</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Workspaces</div>
+          <div class="card-value" id="workspaceCount">—</div>
+          <div class="card-sub" id="workspaceList"><div class="workspaces"></div></div>
+        </div>
+        <div class="card">
+          <div class="card-label">Last Indexed</div>
+          <div class="card-value" id="lastIndexed" style="font-size:1.2rem">—</div>
+          <div class="card-sub" id="uptimeInfo"></div>
+        </div>
+      </div>
+
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search code... (e.g., 'wallet balance', 'WalletRepository', 'updateBalance')" onkeydown="if(event.key==='Enter')doSearch()" />
+        <select id="kindFilter">
+          <option value="">All Kinds</option>
+          <option value="function">Function</option>
+          <option value="class">Class</option>
+          <option value="interface">Interface</option>
+          <option value="type">Type</option>
+          <option value="const">Const</option>
+          <option value="enum">Enum</option>
+          <option value="route">Route</option>
+          <option value="schema">Schema</option>
+          <option value="store">Store</option>
+          <option value="component">Component</option>
+        </select>
+        <select id="limitFilter">
+          <option value="5">5 results</option>
+          <option value="10" selected>10 results</option>
+          <option value="20">20 results</option>
+          <option value="50">50 results</option>
+        </select>
+        <button class="btn-primary" id="searchBtn" onclick="doSearch()">Search</button>
+      </div>
+
+      <div class="status-bar" id="resultsStatus" style="display:none">
+        <span id="resultsCount"></span>
+        <span id="resultsTime" style="color:#666"></span>
+      </div>
+
+      <div class="results" id="resultsContainer">
+        <div class="empty">Enter a query above to search the codebase</div>
+      </div>
+    </div>
+
+    <script>
+      let autoRefresh = false;
+      let refreshTimer = null;
+
+      function api() { return document.getElementById("apiUrl").value.replace(/\/$/, ""); }
+
+      function kindClass(kind) {
+        const k = kind || "default";
+        return "kind-" + (["function","class","interface","type","const","schema","route","store","component"].includes(k) ? k : "default");
+      }
+
+      function showError(msg) {
+        const el = document.getElementById("errorBanner");
+        el.textContent = msg;
+        el.style.display = "block";
+        setTimeout(() => el.style.display = "none", 5000);
+      }
+
+      async function checkHealth() {
+        const dot = document.getElementById("healthDot");
+        const text = document.getElementById("healthText");
+        try {
+          const res = await fetch(api() + "/health");
+          const data = await res.json();
+          if (data.ok) {
+            dot.className = "health-dot ok";
+            text.textContent = "Healthy — " + Math.round(data.data.uptime) + "s uptime";
+          } else {
+            dot.className = "health-dot err";
+            text.textContent = "Unhealthy";
+          }
+        } catch {
+          dot.className = "health-dot err";
+          text.textContent = "API unreachable";
+        }
+      }
+
+      async function loadStats() {
+        try {
+          const res = await fetch(api() + "/stats");
+          const data = await res.json();
+          if (!data.ok) throw new Error(data.error);
+          const s = data.data;
+          document.getElementById("totalChunks").textContent = s.totalChunks.toLocaleString();
+          document.getElementById("totalFiles").textContent = s.totalFiles || "—";
+          const ws = s.workspaces || [];
+          document.getElementById("workspaceCount").textContent = ws.length || "—";
+          const listEl = document.getElementById("workspaceList");
+          if (ws.length > 0) {
+            listEl.innerHTML = '<div class="workspaces">' + ws.map(w => '<span class="workspace-tag">' + w + '</span>').join("") + "</div>";
+          }
+          if (s.lastIndexed) {
+            document.getElementById("lastIndexed").textContent = new Date(s.lastIndexed).toLocaleString();
+          }
+        } catch (e) {
+          showError("Failed to load stats: " + e.message);
+        }
+      }
+
+      async function doSearch() {
+        const query = document.getElementById("searchInput").value.trim();
+        if (!query) return;
+
+        const kind = document.getElementById("kindFilter").value;
+        const limit = document.getElementById("limitFilter").value;
+        const container = document.getElementById("resultsContainer");
+        const statusEl = document.getElementById("resultsStatus");
+        const countEl = document.getElementById("resultsCount");
+        const timeEl = document.getElementById("resultsTime");
+
+        container.innerHTML = '<div class="loading">Searching...</div>';
+        statusEl.style.display = "flex";
+        countEl.textContent = "Searching...";
+        timeEl.textContent = "";
+
+        const start = performance.now();
+        try {
+          let url = api() + "/search?query=" + encodeURIComponent(query) + "&limit=" + limit;
+          if (kind) url += "&kind=" + kind;
+          const res = await fetch(url);
+          const data = await res.json();
+          const elapsed = (performance.now() - start).toFixed(0);
+
+          if (!data.ok) throw new Error(data.error);
+          const results = data.data || [];
+
+          countEl.textContent = results.length + " result" + (results.length !== 1 ? "s" : "");
+          timeEl.textContent = elapsed + "ms";
+
+          if (results.length === 0) {
+            container.innerHTML = '<div class="empty">No results found for "' + escapeHtml(query) + '"</div>';
+            return;
+          }
+
+          container.innerHTML = results.map((r, i) => `
+            <div class="result-card fade-in" style="animation-delay:${i * 50}ms">
+              <div class="result-header">
+                <span class="result-symbol">${escapeHtml(r.symbol)}</span>
+                <span class="result-kind ${kindClass(r.kind)}">${escapeHtml(r.kind)}</span>
+              </div>
+              <div class="result-file">
+                📁 ${escapeHtml(r.file)}:${r.lines[0]}-${r.lines[1]}
+                <span>(${escapeHtml(r.workspace)})</span>
+              </div>
+              ${r.signature ? '<div class="result-sig">' + escapeHtml(r.signature) + '</div>' : ''}
+              ${r.docstring ? '<div style="font-size:0.85rem;color:#888;margin-bottom:8px">' + escapeHtml(r.docstring) + '</div>' : ''}
+              ${r.content ? '<div class="result-content">' + escapeHtml(r.content.slice(0, 300)) + (r.content.length > 300 ? '\n...' : '') + '</div>' : ''}
+              <div class="result-scores">
+                <div class="score-pill">Total: <span>${(r.score || 0).toFixed(3)}</span></div>
+                <div class="score-pill">Vector: <span>${(r.vectorScore || 0).toFixed(3)}</span></div>
+                <div class="score-pill">BM25: <span>${(r.bm25Score || 0).toFixed(3)}</span></div>
+              </div>
+            </div>
+          `).join("");
+        } catch (e) {
+          container.innerHTML = "";
+          showError("Search failed: " + e.message);
+          countEl.textContent = "Error";
+          timeEl.textContent = "";
+        }
+      }
+
+      function escapeHtml(text) {
+        const d = document.createElement("div");
+        d.textContent = text || "";
+        return d.innerHTML;
+      }
+
+      function toggleAutoRefresh() {
+        autoRefresh = !autoRefresh;
+        document.getElementById("autoRefreshToggle").classList.toggle("on", autoRefresh);
+        if (autoRefresh) {
+          refreshTimer = setInterval(() => { checkHealth(); loadStats(); }, 5000);
+        } else if (refreshTimer) {
+          clearInterval(refreshTimer);
+          refreshTimer = null;
+        }
+      }
+
+      // Initial load
+      checkHealth();
+      loadStats();
+    </script>
+  </body>
+</html>

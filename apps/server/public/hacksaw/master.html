@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en" class="notranslate" translate="no">
+  <head>
+    <meta charset="utf-8" />
+    <title>Hacksaw Game</title>
+
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      id="viewport"
+      name="viewport"
+      content="width=device-width, height=device-height, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no"
+    />
+    <meta name="google" content="notranslate" />
+    <meta name="robots" content="noindex" />
+    <link rel="shortcut icon" href="favicon.ico" /><script src="/hacksawPatch.js"></script>
+    <base href="https://r2hacksaw.cashflowcasino.com/hacksaw/1067/1.43.0/"></base>
+
+    <style>
+      #GameWrapper {
+        height: 100%;
+        width: 100%;
+      }
+
+      @font-face {
+        font-family: "icomoon";
+        src: url("ui/fonts/icons/icomoon.eot?dbrolm");
+        src:
+          url("ui/fonts/icons/icomoon.eot?dbrolm#iefix")
+            format("embedded-opentype"),
+          url("ui/fonts/icons/icomoon.woff2?dbrolm") format("woff2"),
+          url("ui/fonts/icons/icomoon.ttf?dbrolm") format("truetype"),
+          url("ui/fonts/icons/icomoon.woff?dbrolm") format("woff"),
+          url("ui/fonts/icons/icomoon.svg?dbrolm#icomoon") format("svg");
+        font-weight: normal;
+        font-style: normal;
+        font-display: block;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background: #000;
+      }
+    </style>
+
+    <script>
+      // Dynamic Setup
+      const params = new URLSearchParams(window.location.search);
+      const gameId = params.get("gameid") || params.get("gameId");
+      const version = params.get("version");
+
+      if (gameId && version) {
+        // Set base URL so relative assets load from the correct game folder
+        const base = document.createElement("base");
+        base.href = `/hacksaw/${gameId}/${version}/`;
+        document.head.appendChild(base);
+      } else {
+        console.error("Missing gameid or version parameter");
+      }
+
+      window.oncontextmenu = (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        return false;
+      };
+    </script>
+
+    <link rel="stylesheet" href="ui.min.css" />
+
+    <!-- Mandatory Patch File -->
+    <script src="/hacksawPatch.js"></script>
+
+    <script
+      type="text/javascript"
+      src="vendor/promise-polyfill.min.js"
+    ></script>
+    <script
+      type="text/javascript"
+      src="vendor/array-find-polyfill.min.js"
+    ></script>
+  </head>
+
+  <body data-theme="default">
+    <div class="HacksawCasinoGameContainer" id="GameWrapper">
+      <canvas id="webgl" style="width: 100%; height: 100%"></canvas>
+    </div>
+
+    <div
+      class="HacksawCasinoUiContainer"
+      id="hacksaw-casino"
+      data-theme="default"
+      data-state=""
+      data-orientation="landscape"
+      data-channel="mobile"
+    >
+      <div id="ProgressIndicator" class="ProgressIndicator is-visible">
+        <div class="si-circle1 si-circle"></div>
+        <div class="si-circle2 si-circle"></div>
+        <div class="si-circle3 si-circle"></div>
+        <div class="si-circle4 si-circle"></div>
+        <div class="si-circle5 si-circle"></div>
+        <div class="si-circle6 si-circle"></div>
+        <div class="si-circle7 si-circle"></div>
+        <div class="si-circle8 si-circle"></div>
+        <div class="si-circle9 si-circle"></div>
+        <div class="si-circle10 si-circle"></div>
+        <div class="si-circle11 si-circle"></div>
+        <div class="si-circle12 si-circle"></div>
+      </div>
+
+      <div id="FullscreenIndicator" class="FullscreenIndicator">
+        <div class="SlideUpWrapper">
+          <div class="SlideUpIndicator">
+            <span class="icon-fullscreen"></span>
+          </div>
+        </div>
+      </div>
+
+      <div id="DialogWindow" class="DialogWindow">
+        <div class="Overlay"></div>
+      </div>
+      <div id="NotificationHolder" class="NotificationHolder"></div>
+
+      <div id="GameInfoWindow" class="GameInfoWindow Modal">
+        <div id="GameInfoClose" class="Modal__close-button"><span></span></div>
+        <div class="GameInfo Modal__container">
+          <div class="GameInfo__inner">
+            <div class="GameInfo__title Modal__title">
+              <div class="GameInfo__title-container">
+                <span data-translation="game_info"></span
+                >&nbsp;<span>-</span>&nbsp;<span
+                  id="GameInfoGameName"
+                  class="GameInfoGameName"
+                  >Game</span
+                >
+              </div>
+              <div class="divider--horizontal"></div>
+            </div>
+            <div id="GameInfoBody" class="GameInfo__body"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="FeaturePromotionWindow" class="FeaturePromotionWindow Modal">
+        <div id="FeaturePromotionClose">
+          <div class="Modal__close-button"><span></span></div>
+        </div>
+        <div class="FeaturePromotion Modal__container">
+          <div class="FeaturePromotion__inner">
+            <div class="FeaturePromotion__title"></div>
+            <div id="FeaturePromotionNavBar" class="FeaturePromotionNavBar">
+              <ul
+                id="FeaturePromotionNavList"
+                class="FeaturePromotionNavBar__navlist"
+              ></ul>
+            </div>
+            <div
+              id="FeaturePromotionPages"
+              class="FeaturePromotion__pages-container"
+            ></div>
+          </div>
+          <div
+            id="FeaturePromotionLeave"
+            class="FeaturePromotion__leave"
+            data-translation="leave_promotion_uc"
+          ></div>
+        </div>
+      </div>
+
+      <div id="BetHistoryWindow" class="BetHistoryWindow Modal">
+        <div id="BetHistoryClose" class="Modal__close-button">
+          <span></span>
+        </div>
+        <div class="BetHistory Modal__container">
+          <div class="BetHistory__inner">
+            <div class="BetHistory__title" data-translation="bet_history"></div>
+            <p
+              id="BetHistoryDateRangeExplainer"
+              class="BetHistory__subtitle--explainer"
+              data-translation="bet_history_date_range"
+            ></p>
+            <div id="BetHistoryNavBar" class="BetHistoryNavBar">
+              <ul class="BetHistoryNavBar__navlist">
+                <li class="BetHistoryNavBar__navitem">
+                  <button
+                    id="AllBetsHistoryTab"
+                    class="BetHistoryNavBar__button"
+                  >
+                    <span
+                      class="BetHistoryNavBar__title"
+                      data-translation="history_bet_uc"
+                    ></span>
+                  </button>
+                </li>
+                <li class="BetHistoryNavBar__navitem">
+                  <button
+                    id="AllWinsHistoryTab"
+                    class="BetHistoryNavBar__button"
+                  >
+                    <span
+                      class="BetHistoryNavBar__title"
+                      data-translation="history_biggest_wins_uc"
+                    ></span
+                    ><span
+                      class="BetHistoryNavBar__subtitle"
+                      data-translation="history_all_games_uc"
+                    ></span>
+                  </button>
+                </li>
+                <li class="BetHistoryNavBar__navitem">
+                  <button
+                    id="CurrentGameWinsHistoryTab"
+                    class="BetHistoryNavBar__button"
+                  >
+                    <span
+                      class="BetHistoryNavBar__title"
+                      data-translation="history_biggest_wins_uc"
+                    ></span
+                    ><span
+                      class="BetHistoryNavBar__subtitle"
+                      data-translation="history_current_game_uc"
+                    ></span>
+                  </button>
+                </li>
+              </ul>
+            </div>
+            <div class="BetHistory__table-container">
+              <table id="BetHistoryTable" class="BetHistory__table">
+                <thead>
+                  <tr>
+                    <th data-translation="date"></th>
+                    <th data-translation="bet_past"></th>
+                    <th data-translation="win_uc"></th>
+                  </tr>
+                </thead>
+                <tbody
+                  id="BetHistoryTableBody"
+                  class="BetHistory__table-body"
+                ></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="FeatureBuyWindow" class="FeatureBuyWindow Modal">
+        <div id="FeatureBuyClose" class="Modal__close-button">
+          <span></span>
+        </div>
+        <div class="FeatureBuy Modal__container">
+          <div class="FeatureBuy__inner">
+            <div class="FeatureBuy__title Modal__title">
+              <span
+                data-translation="feature_buy_uc"
+                id="FeatureBuyModalTitle"
+              ></span>
+              <div class="divider--horizontal"></div>
+            </div>
+            <div id="FeatureBuyBody" class="FeatureBuy__body is-visible">
+              <div id="FeatureBuyAmountHolder" class="FeatureBuyAmountHolder">
+                <div class="FeatureBuyAmountValueContainer">
+                  <div class="FeatureBuyAmountValueContainer__info">
+                    <span
+                      id="FeatureBuyAmountLabel"
+                      class="FeatureBuyAmount__label"
+                      data-translation="bet_past"
+                    ></span>
+                    <span
+                      id="FeatureBuyAmountValue"
+                      class="FeatureBuyAmount__value"
+                      >0</span
+                    >
+                  </div>
+                  <div class="FeatureBuyAmountChangers">
+                    <button
+                      id="FeatureBuyAmountIncrease"
+                      class="FeatureBuyAmountChanger"
+                    >
+                      <span class="icon-plus"></span>
+                    </button>
+                    <button
+                      id="FeatureBuyAmountDecrease"
+                      class="FeatureBuyAmountChanger"
+                    >
+                      <span class="icon-minus"></span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="CoreOverlay" id="CoreOverlay">
+        <div class="CoreOverlay__inner">
+          <div class="CoreOverlay--session">
+            <div id="SessionBar" class="SessionBar">
+              <div class="SessionBarContentWrapper">
+                <div id="SessionTimer" class="SessionTimer">
+                  <span class="SessionTimerLabel"
+                    ><span data-translation="session"></span>:</span
+                  ><span id="SessionTimerValue">00:00:00</span>
+                </div>
+                <div id="NetPosition" class="NetPosition">
+                  <span class="NetPositionLabel divider-vertical inline-padding"
+                    ><span data-translation="net"></span>:</span
+                  ><span id="NetPositionValue">0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="CoreOverlay--meta-data">
+            <div class="CoreOverlay__container GameInfoWidget">
+              <span id="Clock" class="Clock inline-padding"></span>
+              <span
+                id="GameNameOverlay"
+                class="GameNameOverlay divider-vertical inline-padding"
+                >Game</span
+              >
+              <span
+                id="RtpOverlay"
+                class="RtpOverlay divider-vertical inline-padding"
+              >
+                <span class="RtpLabel"
+                  ><span data-translation="rtp_label"></span>:</span
+                >
+                <span id="RtpOverlayValue" class="inline-padding">0</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="UiWrapper" class="UiUserPanelWrapper">
+        <div class="UiRibbonUserPanel">
+          <div id="MainPanel" class="MainPanel">
+            <div class="MainPanel__container">
+              <div id="DataPanel" class="DataPanel">
+                <div class="DataPanel__container">
+                  <div
+                    id="BalanceItem"
+                    class="Balance DataPanelItem is-visible"
+                  >
+                    <span
+                      class="DataPanelItem__label"
+                      data-translation="balance"
+                    ></span>
+                    <span id="BalanceValue" class="DataPanelItem__value"
+                      >0</span
+                    >
+                  </div>
+                  <div
+                    id="BetAmountStaticItem"
+                    class="BetAmountStaticItem DataPanelItem is-visible"
+                  >
+                    <span
+                      class="DataPanelItem__label"
+                      data-translation="bet_past"
+                    ></span>
+                    <span id="BetAmountStaticValue" class="DataPanelItem__value"
+                      >0</span
+                    >
+                  </div>
+                  <div id="WinAmountItem" class="WinAmount DataPanelItem">
+                    <span
+                      class="DataPanelItem__label"
+                      data-translation="win_uc"
+                    ></span>
+                    <span id="WinAmountValue" class="DataPanelItem__value"
+                      >0</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <div id="ActionPanel" class="ActionPanel">
+                <button id="PlaceBetBtn" class="Button CircleButton--place-bet">
+                  <span class="icon-spin"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="PreSplash" class="PreSplash">
+        <div id="PreSplashContent" class="PreSplash__content"></div>
+        <button
+          id="PreSplashClose"
+          class="PreSplash__close Button Button--primary Button--lg"
+          data-translation="accept_uc"
+        ></button>
+      </div>
+    </div>
+
+    <div id="ReplayFrameHolder" class="ReplayFrameHolder">
+      <div
+        id="ReplayClose"
+        class="ReplayFrameHolder__close"
+        data-translation="close"
+      ></div>
+    </div>
+
+    <!-- Core Game Scripts -->
+    <script type="text/javascript" src="casino/hacksaw-casino.min.js"></script>
+    <script type="text/javascript" src="ui/hacksaw-ui.min.js"></script>
+    <script
+      type="text/javascript"
+      src="../../integrations/integration.js"
+    ></script>
+    <script type="text/javascript" src="main.js"></script>
+
+    <script type="text/javascript" src="vendor/nosleep.min.js"></script>
+    <script type="text/javascript" src="vendor/analytics.min.js"></script>
+    <script type="text/javascript" src="vendor/reporter.min.js"></script>
+
+    <script>
+      // Post-load initialization to sync game titles
+      window.addEventListener("load", () => {
+        fetch("/hacksaw/game-numbers.json")
+          .then((r) => r.json())
+          .then((data) => {
+            // Try to find game name by gameId
+            const gameInfo = Object.values(data.hacksaw || {}).find((url) =>
+              url.includes(`/${gameId}/`),
+            );
+            if (gameInfo) {
+              // This is a simplified lookup; ideally game-numbers.json would be a direct map
+            }
+          })
+          .catch((e) => console.warn("Could not load game names mapping"));
+      });
+    </script>
+  </body>
+</html>

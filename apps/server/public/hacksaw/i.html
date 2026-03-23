@@ -1,0 +1,159 @@
+<!doctype html>
+<html>
+  <head>
+    <meta http-equiv="Content-type" content="text/html; charset=utf-8" />
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,height=device-height,minimum-scale=1,maximum-scale=1,user-scalable=no,minimal-ui"
+    />
+    <title>Casino Game</title>
+    <!-- <script src="/bridge.js"></script> -->
+
+    <script
+      defer
+      src="https://cloud.umami.is/script.js"
+      data-website-id="7922b41f-6eed-484d-baa3-7b24b95bfeb9"
+    ></script>
+
+    <script>
+      const loadScript = (src) => {
+        return new Promise((resolve, reject) => {
+          const script = document.createElement("script");
+          script.src = src;
+          script.onload = resolve;
+          script.onerror = reject;
+          document.head.appendChild(script);
+        });
+      };
+
+      document.addEventListener("DOMContentLoaded", async () => {
+        // Explicitly grab token and save to localStorage
+        const params = new URLSearchParams(window.location.search);
+        const token = params.get("token");
+        if (token) {
+          localStorage.setItem("token", token);
+          console.log("Token saved to localStorage:", token);
+        } else {
+          console.warn("No token found in URL parameters!");
+        }
+
+        // // Get gameid from URL parameters
+        // const urlParams = new URLSearchParams(window.location.search);
+        // const gameid = urlParams.get('gameid');
+
+        // if (gameid) {
+        //   // Redirect to the game's index.html
+        //   window.location.href = `/casino/games-mt/${gameid}/index.html${window.location.search}`;
+        // } else {
+        //   console.error('No gameid parameter found in URL');
+        // }
+        console.log("Current Location:", window.location.href);
+        console.log("Current Search Params:", window.location.search);
+
+        try {
+          const urlParams = new URLSearchParams(window.location.search);
+          const gameName = urlParams.get("gameName");
+
+          // Fallback: Check for 'gameid' if 'gameName' is missing, just in case
+          if (!gameName) {
+            console.warn(
+              "gameName not found in params. Checking for 'gameid'...",
+            );
+            // gameName = urlParams.get('gameid'); // Optional: enable if desired
+          }
+
+          console.log("Parsed gameName:", gameName);
+
+          if (gameName) {
+            console.log("Fetching game-numbers.json...");
+            fetch("/hacksaw/game-numbers.json")
+              .then((response) => {
+                if (!response.ok)
+                  throw new Error(`HTTP error! status: ${response.status}`);
+                return response.json();
+              })
+              .then(async (gameMapping) => {
+                console.log("Game mapping loaded.");
+                const gameInfo = gameMapping[gameName];
+
+                await loadScript(
+                  `/hacksawPatch.js?token=${token}&gameName=${gameName}&gameVersion=${gameInfo.version}`,
+                );
+                if (gameInfo && gameInfo.id && gameInfo.version) {
+                  // const gameFolder = `https://r2hacksaw.cashflowcasino.com/hacksaw/${gameInfo.id}/${gameInfo.version}/`;
+                  const gameFolder = `${window.location.origin}/hacksaw/${gameInfo.id}/${gameInfo.version}/`;
+                  console.log("Game Folder:", gameFolder);
+                  console.log("Game Info:", gameInfo.id);
+                  // Use params from JSON, fallback to current window params if missing (or merge?)
+                  // The params from JSON start with '?', so we can just append them.
+                  // If we want to keep `gameName` in the URL for debugging, we can, but the game might not care.
+                  // Let's prefer the params from the JSON as they contain the required auth tokens/config.
+                  const params = gameInfo.params || window.location.search;
+
+                  const lobbyUrl = encodeURIComponent(
+                    window.location.origin + "/",
+                  );
+                  // const targetUrl = `${gameFolder}index.html?language=en&channel=desktop&gameid=${gameInfo.id}&gameId=${gameInfo.id}&mode=2&token=${token || "123131"}&lobbyurl=${lobbyUrl}&currency=USD&partner=demo&env=https://rgs-demo.hacksawgaming.com/api-reference&realmoneyenv=https://rgs-demo.hacksawgaming.com/api`;
+                  const targetUrl = `https://r2hacksaw.cashflowcasino.com/hacksaw/${gameInfo.id}/${gameInfo.version}/index.html?language=en&channel=desktop&gameid=${gameInfo.id}&gameId=${gameInfo.id}&mode=2&token=${token || "123131"}&lobbyurl=${lobbyUrl}&currency=USD&partner=demo&env=https://api.cashflowcasino.com/api-reference&realmoneyenv=https://rgs-demo.hacksawgaming.com/api`;
+                  console.log("Target Game URL:", targetUrl);
+                  fetch(targetUrl)
+                    .then((response) => {
+                      if (!response.ok)
+                        throw new Error(
+                          `Failed to fetch game HTML: ${response.status}`,
+                        );
+                      return response.text();
+                    })
+                    .then((gameHtml) => {
+                      // console.log("Game HTML fetched. Injecting patches...");
+                      // 1. Inject the patch script immediately after <head>
+                      // 2. Inject a <base> tag so the game's relative assets (images/css) load from the correct folder
+                      // const modifiedHtml = gameHtml
+                      //   .replace("<head>", `<head><base href="${gameFolder}">`)
+                      //   .replace(
+                      //     "<head>",
+                      //     `<head><script src="/hacksawPatch.js"><\/script>`,
+                      //   );
+                      // 3. Overwrite the current page with the patched game
+                      // document.open();
+                      // document.write(modifiedHtml);
+                      // document.close();
+                    })
+                    .catch((err) => {
+                      console.error("Failed to load game HTML:", err);
+                      umami.track("Failed to load game HTML");
+                      document.body.innerHTML = `<h1>Error loading game: ${err.message}</h1>`;
+                    });
+                } else {
+                  console.error(
+                    `Game ID or Version not found for gameName: ${gameName}`,
+                  );
+                  umami.track("Game ID or Version not found for gameName");
+                  document.body.innerHTML = `<h1>Error: Game "${gameName}" not found in mapping.</h1><p>Available games: ${Object.keys(gameMapping).join(", ")}</p>`;
+                }
+              })
+              .catch((err) => {
+                console.error("Failed to load game mapping:", err);
+                umami.track("Failed to load game mapping");
+                document.body.innerHTML = `<h1>Error loading game mapping: ${err.message}</h1>`;
+              });
+          } else {
+            console.error("No gameName parameter found");
+            umami.track("No gameName parameter found");
+            document.body.innerHTML = `<h1>Error: No gameName parameter provided in URL.</h1><p>Current URL: ${window.location.href}</p>`;
+          }
+        } catch (e) {
+          console.error("Critical error in inline script:", e);
+          umami.track("Critical error in inline script");
+          document.body.innerHTML = `<h1>Critical Error: ${e.message}</h1>`;
+        }
+      });
+    </script>
+    <!-- <script src="/hacksawPatch.js"></script> -->
+  </head>
+
+  <body>
+    <div id="pixi-box"></div>
+  </body>
+</html>

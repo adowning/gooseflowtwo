@@ -1,0 +1,17 @@
+epic_bonus.png
+size:2048,2048
+filter:Linear,Linear
+assets/clover_sparkles
+bounds:1729,1785,175,180
+assets/sparkles
+bounds:1729,1680,236,103
+epic_bonus/arcoiris_sobre_las_piramides
+bounds:992,1771,735,194
+epic_bonus/frame
+bounds:2,1146,988,819
+epic_bonus/frame_wings
+bounds:992,1132,517,222
+epic_bonus/rainbow
+bounds:992,1536,553,233
+epic_bonus/rainbow over the pyramids
+bounds:992,1356,706,178

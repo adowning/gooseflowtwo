@@ -1,0 +1,24 @@
+{
+  "name": "@cashflow/simulator",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "historical": "bun run src/index.ts historical",
+    "live": "bun run scripts/run-live.ts",
+    "seed:fast": "bun run src/index.ts historical --fast",
+    "seed:full": "bun run src/index.ts historical --full",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@cashflow/api": "workspace:*",
+    "@cashflow/core": "workspace:*",
+    "@faker-js/faker": "^10.2.0",
+    "@orpc/client": "catalog:",
+    "@paralleldrive/cuid2": "catalog:"
+  },
+  "devDependencies": {
+    "bun-types": "catalog:",
+    "concurrently": "^9.1.2",
+    "typescript": "catalog:"
+  }
+}

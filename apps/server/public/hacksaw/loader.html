@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en" class="notranslate" translate="no">
+<head>
+    <meta charset="utf-8" />
+    <title>Hacksaw Game Loader</title>
+
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta id="viewport" name="viewport"
+        content="width=device-width, height=device-height, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no">
+    <meta name="google" content="notranslate" />
+    <meta name="robots" content="noindex" />
+    <link rel="shortcut icon" href="favicon.ico">
+
+    <style>
+        #GameWrapper {
+            height: 100%;
+            width: 100%;
+        }
+
+        @font-face {
+            font-family: 'icomoon';
+            src: url('ui/fonts/icons/icomoon.eot?dbrolm');
+            src: url('ui/fonts/icons/icomoon.eot?dbrolm#iefix') format('embedded-opentype'),
+                url('ui/fonts/icons/icomoon.woff2?dbrolm') format('woff2'),
+                url('ui/fonts/icons/icomoon.ttf?dbrolm') format('truetype'),
+                url('ui/fonts/icons/icomoon.woff?dbrolm') format('woff'),
+                url('ui/fonts/icons/icomoon.svg?dbrolm#icomoon') format('svg');
+            font-weight: normal;
+            font-style: normal;
+            font-display: block;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: #000;
+        }
+
+        #GameWrapper canvas {
+            display: block;
+        width: 100%;
+            height: 100%;
+        }
+
+        /* Loading indicator */
+        #TemplateLoadingIndicator {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #fff;
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            z-index: 9999;
+        }
+    </style>
+
+    <script>
+        // ==========================================
+        // TEMPLATE DETECTION SYSTEM
+        // ==========================================
+
+        const TemplateDetector = {
+            VERSION_A: 'A',
+            VERSION_B: 'B',
+
+            detect() {
+                // Check for Version B markers (migrated games have UiUserPanelWrapper + new elements)
+                const hasUserPanel = document.querySelector('.UiUserPanelWrapper');
+                const hasFeaturePromotion = document.querySelector('#FeaturePromotionWindow');
+                const hasMaxWinWidget = document.getElementById('MaxWinOverlayContainer');
+
+                if (hasUserPanel || hasFeaturePromotion || hasMaxWinWidget) {
+                    return this.VERSION_B;
+                }
+
+                // Check for Version A markers (old template with UiPanelWrapper)
+                const hasSimplePanel = document.querySelector('.UiPanelWrapper');
+                const hasCoreOverlaySimple = document.querySelector('#CoreOverlay:not(.CoreOverlay__inner)');
+
+                if (hasSimplePanel || hasCoreOverlaySimple) {
+                    return this.VERSION_A;
+                }
+
+                // Default to B for safety
+                console.warn('Template version not detected, defaulting to Version B');
+                return this.VERSION_B;
+            },
+
+            getVersion() {
+                const version = this.detect();
+                console.log(`Hacksaw Template Version: ${version}`);
+                return version;
+            }
+        };
+
+        // ==========================================
+        // UI COMPATIBILITY LAYER
+        // // ==========================================
+
+        const UICompatibility = {
+            version: null,
+
+            init(version) {
+                this.version = version;
+
+                // Inject missing Version B elements if needed
+                if (version === TemplateDetector.VERSION_A) {
+                    this.injectVersionBElements();
+                }
+            },
+
+            injectVersionBElements() {
+                // Add missing wrapper classes
+                const gameWrapper = document.getElementById('GameWrapper');
+                if (gameWrapper && !gameWrapper.classList.contains('HacksawCasinoGameContainer')) {
+                    gameWrapper.classList.add('HacksawCasinoGameContainer');
+                }
+
+                const hacksawCasino = document.getElementById('hacksaw-casino');
+                if (hacksawCasino && !hacksawCasino.classList.contains('HacksawCasinoUiContainer')) {
+                    hacksawCasino.classList.add('HacksawCasinoUiContainer');
+                }
+
+                // Add MaxWinWidget if missing
+                const coreOverlayx = document.getElementById('CoreOverlay');
+                if (coreOverlayx && !document.getElementById('MaxWinOverlayContainer')) {
+                    const maxWinWidget = document.createElement('div');
+                    maxWinWidget.id = 'MaxWinOverlayContainer';
+                    maxWinWidget.className = 'CoreOverlay__container MaxWinWidget';
+                    maxWinWidget.innerHTML = `
+                        <span id="MaxWinOverlay">
+                            <span class="MaxWinLabel inline-padding" class="inline-padding"><span data-translation="maxwin_header_uc"></span><span>:&nbsp;</span></span>
+                            <span id="MaxWinMultiplierOverlayValue"></span>
+                        </span>
+                        <span class="inline-padding" id="MaxWinOddsOverlay">
+                            <span class="MaxWinOddsLabel divider-vertical inline-padding"><span data-translation="odds_uc"></span><span>:&nbsp;</span></span>
+                            <span id="MaxWinOddsOverlayValue"></span>
+                        </span>
+                    `;
+                    coreOverlayx.appendChild(maxWinWidget);
+                }
+
+                // Add FeaturePromotionWindow if missing
+                const fullscreenIndicator = document.getElementById('FullscreenIndicator');
+                if (fullscreenIndicator && !document.getElementById('FeaturePromotionWindow')) {
+                    const featurePromotion = document.createElement('div');
+                    featurePromotion.id = 'FeaturePromotionWindow';
+                    featurePromotion.className = 'FeaturePromotionWindow Modal';
+                    featurePromotion.innerHTML = `
+                        <div id="FeaturePromotionClose">
+                            <div class="Modal__close-button"><span></span></div>
+                        </div>
+                        <div class="FeaturePromotion Modal__container">
+                            <div class="FeaturePromotion__inner">
+                                <div class="FeaturePromotion__title"></div>
+                                <div id="FeaturePromotionNavBar" class="FeaturePromotionNavBar">
+                                    <ul id="FeaturePromotionNavList" class="FeaturePromotionNavBar__navlist"></ul>
+                                </div>
+                                <div id="FeaturePromotionPages" class="FeaturePromotion__pages-container"></div>
+                            </div>
+                            <div id="FeaturePromotionLeave" class="FeaturePromotion__leave" data-translation="leave_promotion_uc"></div>
+                        </div>
+                    `;
+                    fullscreenIndicator.insertAdjacentElement('afterend', featurePromotion);
+                }
+
+                // Add InternalReplayOverlay if missing
+                const replayFrameHolder = document.getElementById('ReplayFrameHolder');
+                if (replayFrameHolder && !document.getElementById('InternalReplayOverlay')) {
+                    const internalReplay = document.createElement('div');
+                    internalReplay.id = 'InternalReplayOverlay';
+                    internalReplay.className = 'InternalReplayOverlay';
+                    internalReplay.innerHTML = '<div class="InternalReplayWatermark"></div>';
+                    replayFrameHolder.insertAdjacentElement('afterbegin', internalReplay);
+                }
+
+                // Add PreSplash if missing
+                const body = document.body;
+                if (body && !document.getElementById('PreSplash')) {
+                    const preSplash = document.createElement('div');
+                    preSplash.id = 'PreSplash';
+                    preSplash.className = 'PreSplash';
+                    preSplash.innerHTML = `
+                        <div id="PreSplashContent" class="PreSplash__content"></div>
+                        <button id="PreSplashClose" class="PreSplash__close Button Button--primary Button--lg" data-translation="accept_uc"></button>
+                    `;
+                    body.appendChild(preSplash);
+                }
+
+                // Restructure SessionBar for Version A to match Version B structure
+                const sessionBar = document.getElementById('SessionBar');
+                const coreOverlay = document.getElementById('CoreOverlay');
+                if (sessionBar && coreOverlay && !document.querySelector('.CoreOverlay--session')) {
+                    // Check if CoreOverlay needs wrapper
+                    const needsRestructure = !coreOverlay.querySelector('.CoreOverlay__inner');
+
+                    if (needsRestructure) {
+                        // Move SessionBar into CoreOverlay
+                        const coreOverlayInner = document.createElement('div');
+                        coreOverlayInner.className = 'CoreOverlay__inner';
+                        const coreOverlaySession = document.createElement('div');
+                        coreOverlaySession.className = 'CoreOverlay--session';
+
+                        // Clone SessionBar
+                        const sessionBarClone = sessionBar.cloneNode(true);
+                        sessionBar.remove();
+
+                        coreOverlaySession.appendChild(sessionBarClone);
+                        coreOverlayInner.appendChild(coreOverlaySession);
+                        coreOverlay.appendChild(coreOverlayInner);
+                    }
+                }
+            },
+
+            // Get game-specific data from URL or defaults
+            getGameData() {
+                const params = new URLSearchParams(window.location.search);
+
+                // Extract game info from URL path
+                const pathParts = window.location.pathname.split('/');
+                const gameIndex = pathParts.indexOf('hacksaw');
+                const gameId = pathParts[gameIndex + 1] || '';
+                const version = pathParts[gameIndex + 2] || '';
+
+                // Try to find game name from title or map
+                const gameTitle = document.title || '';
+
+                return {
+                    gameId,
+                    version,
+                    partner: params.get('partner'),
+                    language: params.get('language') || 'en',
+                    gameTitle,
+                    aggregator: params.get('aggregator') || null,
+                    jurisdiction: params.get('jurisdiction') || null
+                };
+            }
+        };
+
+        // ==========================================
+        // DYNAMIC SCRIPT LOADER
+        // ==========================================
+
+        const ScriptLoader = {
+            loadScript(src, callback) {
+                const script = document.createElement('script');
+                script.src = src;
+                script.async = true;
+
+                script.onload = () => {
+                    console.log(`Loaded: ${src}`);
+                    if (callback) callback();
+                };
+
+                script.onerror = () => {
+                    console.error(`Failed to load: ${src}`);
+                };
+
+                document.head.appendChild(script);
+            },
+
+            loadCriticalScripts(callback) {
+                const criticalScripts = [
+                    'vendor/promise-polyfill.min.js',
+                    'vendor/array-find-polyfill.min.js',
+                    'ui.min.js'
+                ];
+
+                let loaded = 0;
+                const total = criticalScripts.length;
+
+                criticalScripts.forEach(src => {
+                    this.loadScript(src, () => {
+                        loaded++;
+                        if (loaded === total) {
+                            console.log('All critical scripts loaded');
+                            if (callback) callback();
+                        }
+                    });
+                });
+            },
+
+            loadGameScripts(callback) {
+                // 1. Load Core
+                this.loadScript('casino/hacksaw-casino.min.js', () => {
+                    // 2. Load Dependents
+                    const others = [
+                        'ui/hacksaw-ui.min.js',
+                        '../../integrations/integration.js',
+                        'main.js',
+                        'vendor/nosleep.min.js',
+                        'vendor/analytics.min.js',
+                        'vendor/reporter.min.js'
+                    ];
+
+                    let loaded = 0;
+                    const total = others.length;
+
+                    others.forEach(src => {
+                        this.loadScript(src, () => {
+                            loaded++;
+                            if (loaded === total) {
+                                console.log('All game scripts loaded');
+                                if (callback) callback();
+                            }
+                        });
+                    });
+                });
+            },
+
+            loadCloudflareAnalytics() {
+                const existingScript = document.querySelector('script[src*="cloudflareinsights"]');
+                if (existingScript) return; // Already loaded
+
+                const script = document.createElement('script');
+                script.defer = true;
+                script.src = 'https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015';
+                script.integrity = 'sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==';
+                script.setAttribute('data-cf-beacon', JSON.stringify({
+                    "rayId": Math.random().toString(36).substring(2, 15),
+                    "version": "2025.9.1",
+                    "serverTiming": {
+                        "name": { "cfExtPri": true, "cfEdge": true, "cfOrigin": true, "cfL4": true, "cfSpeedBrain": true, "cfCacheStatus": true }
+                    },
+                    "token": "d865eee81e824a7e8a4e93adea2d9843",
+                    "b": 1
+                }));
+                script.crossOrigin = 'anonymous';
+
+                document.head.appendChild(script);
+            }
+        };
+
+        // ==========================================
+        // MAIN LOADER INITIALIZATION
+        // ==========================================
+
+        (function initLoader() {
+            console.log('Hacksaw Master Loader initializing...');
+
+            // 1. Detect template version
+            const version = TemplateDetector.getVersion();
+
+            // 2. Initialize UI compatibility layer
+            const gameData = UICompatibility.getGameData();
+            console.log('Game data:', gameData);
+
+            UICompatibility.init(version);
+
+            // 3. Load critical scripts first
+            ScriptLoader.loadCriticalScripts(() => {
+                // 4. Then load game-specific scripts
+                ScriptLoader.loadGameScripts(() => {
+                    // 5. Load analytics
+                    ScriptLoader.loadCloudflareAnalytics();
+
+                    // 6. Setup context menu prevention
+                    window.oncontextmenu = (e) => {
+                        e.stopPropagation();
+                        e.preventDefault();
+                        return false;
+                    };
+
+                    // 7. Signal ready
+                    console.log('Hacksaw Master Loader ready');
+                    window.dispatchEvent(new CustomEvent('hacksawLoaderReady', {
+                        detail: {
+                            version: version,
+                            gameData: gameData
+                        }
+                    }));
+                });
+            });
+
+            // 8. Remove loading indicator when game loads
+            const loadingIndicator = document.getElementById('TemplateLoadingIndicator');
+            if (loadingIndicator) {
+                // Give some time for game to initialize
+                setTimeout(() => {
+                    loadingIndicator.style.display = 'none';
+                }, 3000);
+            }
+
+        })();
+    </script>
+</head>
+
+<body data-theme="default">
+    <!-- Game container will be injected by the game-specific HTML -->
+    <div id="TemplateLoadingIndicator">Loading game...</div>
+    <div id="GameWrapper">
+        <canvas id="webgl" style="width:100%;height:100%"></canvas>
+    </div>
+
+    <!-- Game-specific content will be injected here by the actual game HTML file -->
+</body>
+</html>

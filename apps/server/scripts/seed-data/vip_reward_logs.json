@@ -1,0 +1,532 @@
+[
+  {
+    "id": "kIZlQsU1i3kq4U1io1XUN",
+    "user_id": "bsRWe8XvPaJH2AGNiUiglMrXOlWXdecb",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze V\",\"oldLevel\":0,\"newLevel\":4}",
+    "created_at": "2026-01-15T19:50:06.838735"
+  },
+  {
+    "id": "ctjlKQpBsrzFFDE3KVXkN",
+    "user_id": "bsRWe8XvPaJH2AGNiUiglMrXOlWXdecb",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze II\",\"oldLevel\":0,\"newLevel\":1}",
+    "created_at": "2026-01-15T19:50:07.701375"
+  },
+  {
+    "id": "UxkXVvRw23y9EFw3lcW7K",
+    "user_id": "bsRWe8XvPaJH2AGNiUiglMrXOlWXdecb",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze III\",\"oldLevel\":1,\"newLevel\":2}",
+    "created_at": "2026-01-15T19:50:07.833721"
+  },
+  {
+    "id": "ToD3VJOm9BBZczTarlyXX",
+    "user_id": "bsRWe8XvPaJH2AGNiUiglMrXOlWXdecb",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze IV\",\"oldLevel\":2,\"newLevel\":3}",
+    "created_at": "2026-01-15T19:50:08.063564"
+  },
+  {
+    "id": "LZ7NA0FpoFXyiMT0DFivG",
+    "user_id": "bsRWe8XvPaJH2AGNiUiglMrXOlWXdecb",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze III\",\"oldLevel\":1,\"newLevel\":2}",
+    "created_at": "2026-01-15T19:50:08.429614"
+  },
+  {
+    "id": "r7Pn1k5UDtAf09jP1oKUe",
+    "user_id": "bsRWe8XvPaJH2AGNiUiglMrXOlWXdecb",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze IV\",\"oldLevel\":2,\"newLevel\":3}",
+    "created_at": "2026-01-15T19:50:08.613793"
+  },
+  {
+    "id": "yvqDHUjHjKBYvrVWGL3uH",
+    "user_id": "bsRWe8XvPaJH2AGNiUiglMrXOlWXdecb",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze V\",\"oldLevel\":3,\"newLevel\":4}",
+    "created_at": "2026-01-15T19:50:08.658519"
+  },
+  {
+    "id": "7Y6fBqyKuzUhOI4KUCRK4",
+    "user_id": "I99cWBMagjhfCdkFf8E9Fex7NjGxyUGi",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze V\",\"oldLevel\":0,\"newLevel\":4}",
+    "created_at": "2026-01-15T19:50:09.727121"
+  },
+  {
+    "id": "L03Wd4Fz6oNY3inRD5gsd",
+    "user_id": "I99cWBMagjhfCdkFf8E9Fex7NjGxyUGi",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze II\",\"oldLevel\":0,\"newLevel\":1}",
+    "created_at": "2026-01-15T19:50:10.581362"
+  },
+  {
+    "id": "Vnyj17jiCy0Aji8Vc5ZaL",
+    "user_id": "I99cWBMagjhfCdkFf8E9Fex7NjGxyUGi",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze III\",\"oldLevel\":1,\"newLevel\":2}",
+    "created_at": "2026-01-15T19:50:10.673738"
+  },
+  {
+    "id": "qkRUD3C6GBVR5Ub90GJ3Z",
+    "user_id": "I99cWBMagjhfCdkFf8E9Fex7NjGxyUGi",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze IV\",\"oldLevel\":2,\"newLevel\":3}",
+    "created_at": "2026-01-15T19:50:10.84582"
+  },
+  {
+    "id": "K7uyFJ7BCqMlXhJC3fObx",
+    "user_id": "I99cWBMagjhfCdkFf8E9Fex7NjGxyUGi",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze IV\",\"oldLevel\":2,\"newLevel\":3}",
+    "created_at": "2026-01-15T19:50:11.155398"
+  },
+  {
+    "id": "RLBoRGMxcuaNjGDLlNt7R",
+    "user_id": "I99cWBMagjhfCdkFf8E9Fex7NjGxyUGi",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze V\",\"oldLevel\":3,\"newLevel\":4}",
+    "created_at": "2026-01-15T19:50:11.196678"
+  },
+  {
+    "id": "gFIWBnwzMQ57nFGAjvqE4",
+    "user_id": "bsRWe8XvPaJH2AGNiUiglMrXOlWXdecb",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze VII\",\"oldLevel\":4,\"newLevel\":6}",
+    "created_at": "2026-01-15T19:50:13.430279"
+  },
+  {
+    "id": "WvrkbwRqGKj38oSRp4IMj",
+    "user_id": "bsRWe8XvPaJH2AGNiUiglMrXOlWXdecb",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze VI\",\"oldLevel\":4,\"newLevel\":5}",
+    "created_at": "2026-01-15T19:50:13.842739"
+  },
+  {
+    "id": "AV76PSqlDGqebTCrQHUlM",
+    "user_id": "I99cWBMagjhfCdkFf8E9Fex7NjGxyUGi",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze VII\",\"oldLevel\":4,\"newLevel\":6}",
+    "created_at": "2026-01-15T19:50:15.120188"
+  },
+  {
+    "id": "iCpBg4R3ALQwGZkqfG8zu",
+    "user_id": "I99cWBMagjhfCdkFf8E9Fex7NjGxyUGi",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze VI\",\"oldLevel\":4,\"newLevel\":5}",
+    "created_at": "2026-01-15T19:50:15.741089"
+  },
+  {
+    "id": "WkSswsxjWypJXrabhSnPd",
+    "user_id": "I99cWBMagjhfCdkFf8E9Fex7NjGxyUGi",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze VII\",\"oldLevel\":5,\"newLevel\":6}",
+    "created_at": "2026-01-15T19:50:16.534028"
+  },
+  {
+    "id": "7kow2pql0HDVChE9rMJKq",
+    "user_id": "I99cWBMagjhfCdkFf8E9Fex7NjGxyUGi",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze VIII\",\"oldLevel\":6,\"newLevel\":7}",
+    "created_at": "2026-01-15T19:50:16.759978"
+  },
+  {
+    "id": "o1lPdcIXhj17GhWPltRSr",
+    "user_id": "bsRWe8XvPaJH2AGNiUiglMrXOlWXdecb",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze VII\",\"oldLevel\":5,\"newLevel\":6}",
+    "created_at": "2026-01-15T19:50:17.302732"
+  },
+  {
+    "id": "28DAQ7SduxoZgSf4a1ihU",
+    "user_id": "bsRWe8XvPaJH2AGNiUiglMrXOlWXdecb",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze VIII\",\"oldLevel\":6,\"newLevel\":7}",
+    "created_at": "2026-01-15T19:50:17.937515"
+  },
+  {
+    "id": "KJB3JlAKnY6Sk078iQoNd",
+    "user_id": "bsRWe8XvPaJH2AGNiUiglMrXOlWXdecb",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze IX\",\"oldLevel\":7,\"newLevel\":8}",
+    "created_at": "2026-01-15T19:50:18.20786"
+  },
+  {
+    "id": "ycpaGsy5sF41MAOrSm8Sk",
+    "user_id": "I99cWBMagjhfCdkFf8E9Fex7NjGxyUGi",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze IX\",\"oldLevel\":7,\"newLevel\":8}",
+    "created_at": "2026-01-15T19:50:18.645468"
+  },
+  {
+    "id": "ZkVNnQFTJTlBcxPQD4jHv",
+    "user_id": "I99cWBMagjhfCdkFf8E9Fex7NjGxyUGi",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze X\",\"oldLevel\":8,\"newLevel\":9}",
+    "created_at": "2026-01-15T19:50:19.427185"
+  },
+  {
+    "id": "vCBqiiZbXaNPvG9rCQ8My",
+    "user_id": "bsRWe8XvPaJH2AGNiUiglMrXOlWXdecb",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze X\",\"oldLevel\":8,\"newLevel\":9}",
+    "created_at": "2026-01-15T19:50:21.316905"
+  },
+  {
+    "id": "GFuFXLhEXTI3IT62qECah",
+    "user_id": "zBEHVLhfXhzRpekrDkb94WQeI3o5kQdB",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze II\",\"oldLevel\":0,\"newLevel\":1}",
+    "created_at": "2026-01-15T20:04:16.881604"
+  },
+  {
+    "id": "0KjdifTUSBUUkqsmQGoLM",
+    "user_id": "Gcx4xJPtf1Kh4CIhhAiSWL7unpeWbm2a",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze II\",\"oldLevel\":0,\"newLevel\":1}",
+    "created_at": "2026-01-16T09:40:46.186324"
+  },
+  {
+    "id": "5H3GDmQcqaiHfW50Tm51N",
+    "user_id": "TS3xVFIlLfXxDx6QImATaRhWjtpnk73j",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze X\",\"oldLevel\":0,\"newLevel\":9}",
+    "created_at": "2026-01-16T09:41:01.157484"
+  },
+  {
+    "id": "N7xjgVNwXbwFIAncgjaAo",
+    "user_id": "81uipLSaapZwl24eAsgSNEhbK6Tws8jr",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze II\",\"oldLevel\":0,\"newLevel\":1}",
+    "created_at": "2026-01-16T09:41:31.151233"
+  },
+  {
+    "id": "1OCKo3j3PdaMs2qjZRtCB",
+    "user_id": "SCloDBTkLRJ8JPpjNAzWtECOsVC2VJHB",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze V\",\"oldLevel\":0,\"newLevel\":4}",
+    "created_at": "2026-01-16T09:41:36.20228"
+  },
+  {
+    "id": "MxCUCixHqUzhRKRijkKRY",
+    "user_id": "godnXGJiqjqV26SgSjmCcEnTEIKwjlho",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze V\",\"oldLevel\":0,\"newLevel\":4}",
+    "created_at": "2026-01-16T09:41:56.21407"
+  },
+  {
+    "id": "BMzyuKnONuXlcbOMVaaV9",
+    "user_id": "ZMzdss48PN1TQNOSi3REjhxKh7GQgjMb",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze II\",\"oldLevel\":0,\"newLevel\":1}",
+    "created_at": "2026-01-16T11:23:15.624281"
+  },
+  {
+    "id": "KlQRQXOebHQ8fAMeFRlRY",
+    "user_id": "ZMzdss48PN1TQNOSi3REjhxKh7GQgjMb",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze II\",\"oldLevel\":0,\"newLevel\":1}",
+    "created_at": "2026-01-16T11:23:16.439093"
+  },
+  {
+    "id": "a5kz2x0pj3nMWLgjZITiK",
+    "user_id": "ZMzdss48PN1TQNOSi3REjhxKh7GQgjMb",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze III\",\"oldLevel\":1,\"newLevel\":2}",
+    "created_at": "2026-01-16T11:23:17.475529"
+  },
+  {
+    "id": "mivGkAtauG2I2c72DuAjy",
+    "user_id": "ZMzdss48PN1TQNOSi3REjhxKh7GQgjMb",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze III\",\"oldLevel\":1,\"newLevel\":2}",
+    "created_at": "2026-01-16T11:23:19.097338"
+  },
+  {
+    "id": "NJBqNtoaYuU0S1dylUT6Q",
+    "user_id": "ZMzdss48PN1TQNOSi3REjhxKh7GQgjMb",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze III\",\"oldLevel\":1,\"newLevel\":2}",
+    "created_at": "2026-01-16T11:23:20.737955"
+  },
+  {
+    "id": "NEnRVcDhpVxKaPE898Z3P",
+    "user_id": "XZcJTNpUMi4LQWPUFKdCfFyEmH4r2Q4C",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze II\",\"oldLevel\":0,\"newLevel\":1}",
+    "created_at": "2026-01-16T11:23:22.163486"
+  },
+  {
+    "id": "GB8HbZWs6wWkteY06XCnD",
+    "user_id": "XZcJTNpUMi4LQWPUFKdCfFyEmH4r2Q4C",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze II\",\"oldLevel\":0,\"newLevel\":1}",
+    "created_at": "2026-01-16T11:23:22.902256"
+  },
+  {
+    "id": "CSKDgffwYisXOeZ6Fm0BM",
+    "user_id": "XZcJTNpUMi4LQWPUFKdCfFyEmH4r2Q4C",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze II\",\"oldLevel\":0,\"newLevel\":1}",
+    "created_at": "2026-01-16T11:23:23.32794"
+  },
+  {
+    "id": "Li0eeADH3nvyx8eXI7WdS",
+    "user_id": "ZMzdss48PN1TQNOSi3REjhxKh7GQgjMb",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze III\",\"oldLevel\":1,\"newLevel\":2}",
+    "created_at": "2026-01-16T11:23:24.112203"
+  },
+  {
+    "id": "Ausg7Hrt6RMkUBHuJHbWC",
+    "user_id": "ZMzdss48PN1TQNOSi3REjhxKh7GQgjMb",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze III\",\"oldLevel\":1,\"newLevel\":2}",
+    "created_at": "2026-01-16T11:23:24.484466"
+  },
+  {
+    "id": "r2MXaeJf6v76SunpvON9p",
+    "user_id": "ZMzdss48PN1TQNOSi3REjhxKh7GQgjMb",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze V\",\"oldLevel\":2,\"newLevel\":4}",
+    "created_at": "2026-01-16T11:23:26.478854"
+  },
+  {
+    "id": "8JCSEoKIsXC5OmLpLmYtk",
+    "user_id": "2ENy2Ruu4lKzDVQchYxv506Cmn6Dowps",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze X\",\"oldLevel\":0,\"newLevel\":9}",
+    "created_at": "2026-01-18T15:24:20.642838"
+  },
+  {
+    "id": "GD2hOIwbkKcD3jS0rAcSa",
+    "user_id": "2ENy2Ruu4lKzDVQchYxv506Cmn6Dowps",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze II\",\"oldLevel\":0,\"newLevel\":1}",
+    "created_at": "2026-01-18T15:26:16.042233"
+  },
+  {
+    "id": "64PXLoAbIiRCOmiDT2gHJ",
+    "user_id": "2ENy2Ruu4lKzDVQchYxv506Cmn6Dowps",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze III\",\"oldLevel\":1,\"newLevel\":2}",
+    "created_at": "2026-01-18T15:26:23.264908"
+  },
+  {
+    "id": "XSUk0Ed3ZffZ9FisG2Z9d",
+    "user_id": "2ENy2Ruu4lKzDVQchYxv506Cmn6Dowps",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze V\",\"oldLevel\":2,\"newLevel\":4}",
+    "created_at": "2026-01-18T15:26:41.03658"
+  },
+  {
+    "id": "uhw8G3Ji3OP60ehwBInrW",
+    "user_id": "2ENy2Ruu4lKzDVQchYxv506Cmn6Dowps",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze V\",\"oldLevel\":2,\"newLevel\":4}",
+    "created_at": "2026-01-18T15:31:16.438968"
+  },
+  {
+    "id": "MsRw59SOGh0KIreRLR6wD",
+    "user_id": "2ENy2Ruu4lKzDVQchYxv506Cmn6Dowps",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze VI\",\"oldLevel\":4,\"newLevel\":5}",
+    "created_at": "2026-01-18T15:36:49.990705"
+  },
+  {
+    "id": "t2QO1GcXtCJSpv1Qxueki",
+    "user_id": "2ENy2Ruu4lKzDVQchYxv506Cmn6Dowps",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze VII\",\"oldLevel\":5,\"newLevel\":6}",
+    "created_at": "2026-01-18T16:13:35.752208"
+  },
+  {
+    "id": "efzsbRGHxdRZt7RlkNC4l",
+    "user_id": "2ENy2Ruu4lKzDVQchYxv506Cmn6Dowps",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze VIII\",\"oldLevel\":6,\"newLevel\":7}",
+    "created_at": "2026-01-18T16:13:42.57261"
+  },
+  {
+    "id": "nsAQdAI3cEbQUktIejzJY",
+    "user_id": "2ENy2Ruu4lKzDVQchYxv506Cmn6Dowps",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze IX\",\"oldLevel\":7,\"newLevel\":8}",
+    "created_at": "2026-01-18T16:13:47.555626"
+  },
+  {
+    "id": "fwzPnJsE40H5BBoqgD7Xu",
+    "user_id": "2ENy2Ruu4lKzDVQchYxv506Cmn6Dowps",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Bronze\",\"levelName\":\"Bronze X\",\"oldLevel\":8,\"newLevel\":9}",
+    "created_at": "2026-01-18T16:13:59.574213"
+  },
+  {
+    "id": "DhEBar6YESLnNkZh5XBdw",
+    "user_id": "2ENy2Ruu4lKzDVQchYxv506Cmn6Dowps",
+    "type": "level_up",
+    "amount": 0,
+    "currency": "USD",
+    "claimed": false,
+    "metadata": "{\"rankName\":\"Silver\",\"levelName\":\"Silver I\",\"oldLevel\":9,\"newLevel\":10}",
+    "created_at": "2026-01-18T16:14:15.907364"
+  }
+]

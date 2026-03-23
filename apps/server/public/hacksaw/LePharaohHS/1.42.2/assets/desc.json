@@ -1,0 +1,3279 @@
+{
+	"path": "assets",
+	"name": "assets",
+	"children": [
+		{
+			"path": "assets/default",
+			"name": "default",
+			"children": [
+				{
+					"path": "assets/default/common",
+					"name": "common",
+					"children": [
+						{
+							"path": "assets/default/common/atlas",
+							"name": "atlas",
+							"children": [
+								{
+									"path": "assets/default/common/atlas/backgrounds.atlas",
+									"name": "backgrounds.atlas",
+									"size": 298,
+									"type": "file",
+									"extension": ".atlas"
+								},
+								{
+									"path": "assets/default/common/atlas/backgrounds.jpg",
+									"name": "backgrounds.jpg",
+									"size": 245409,
+									"type": "file",
+									"extension": ".jpg"
+								},
+								{
+									"path": "assets/default/common/atlas/bonus_backgrounds.atlas",
+									"name": "bonus_backgrounds.atlas",
+									"size": 309,
+									"type": "file",
+									"extension": ".atlas"
+								},
+								{
+									"path": "assets/default/common/atlas/bonus_backgrounds.jpg",
+									"name": "bonus_backgrounds.jpg",
+									"size": 280997,
+									"type": "file",
+									"extension": ".jpg"
+								},
+								{
+									"path": "assets/default/common/atlas/coin_animations.atlas",
+									"name": "coin_animations.atlas",
+									"size": 718,
+									"type": "file",
+									"extension": ".atlas"
+								},
+								{
+									"path": "assets/default/common/atlas/coin_animations.ktx2",
+									"name": "coin_animations.ktx2",
+									"size": 52820,
+									"type": "file",
+									"extension": ".ktx2"
+								},
+								{
+									"path": "assets/default/common/atlas/digits.atlas",
+									"name": "digits.atlas",
+									"size": 1349,
+									"type": "file",
+									"extension": ".atlas"
+								},
+								{
+									"path": "assets/default/common/atlas/digits.ktx2",
+									"name": "digits.ktx2",
+									"size": 31861,
+									"type": "file",
+									"extension": ".ktx2"
+								},
+								{
+									"path": "assets/default/common/atlas/digits_bronze.atlas",
+									"name": "digits_bronze.atlas",
+									"size": 1331,
+									"type": "file",
+									"extension": ".atlas"
+								},
+								{
+									"path": "assets/default/common/atlas/digits_bronze.ktx2",
+									"name": "digits_bronze.ktx2",
+									"size": 21472,
+									"type": "file",
+									"extension": ".ktx2"
+								},
+								{
+									"path": "assets/default/common/atlas/digits_clover.atlas",
+									"name": "digits_clover.atlas",
+									"size": 1329,
+									"type": "file",
+									"extension": ".atlas"
+								},
+								{
+									"path": "assets/default/common/atlas/digits_clover.ktx2",
+									"name": "digits_clover.ktx2",
+									"size": 28415,
+									"type": "file",
+									"extension": ".ktx2"
+								},
+								{
+									"path": "assets/default/common/atlas/digits_countup.atlas",
+									"name": "digits_countup.atlas",
+									"size": 1311,
+									"type": "file",
+									"extension": ".atlas"
+								},
+								{
+									"path": "assets/default/common/atlas/digits_countup.ktx2",
+									"name": "digits_countup.ktx2",
+									"size": 87713,
+									"type": "file",
+									"extension": ".ktx2"
+								},
+								{
+									"path": "assets/default/common/atlas/digits_gold.atlas",
+									"name": "digits_gold.atlas",
+									"size": 1329,
+									"type": "file",
+									"extension": ".atlas"
+								},
+								{
+									"path": "assets/default/common/atlas/digits_gold.ktx2",
+									"name": "digits_gold.ktx2",
+									"size": 21371,
+									"type": "file",
+									"extension": ".ktx2"
+								},
+								{
+									"path": "assets/default/common/atlas/digits_silver.atlas",
+									"name": "digits_silver.atlas",
+									"size": 1331,
+									"type": "file",
+									"extension": ".atlas"
+								},
+								{
+									"path": "assets/default/common/atlas/digits_silver.ktx2",
+									"name": "digits_silver.ktx2",
+									"size": 22697,
+									"type": "file",
+									"extension": ".ktx2"
+								},
+								{
+									"path": "assets/default/common/atlas/localized",
+									"name": "localized",
+									"children": [
+										{
+											"path": "assets/default/common/atlas/localized/es-es",
+											"name": "es-es",
+											"children": [
+												{
+													"path": "assets/default/common/atlas/localized/es-es/misc.atlas",
+													"name": "misc.atlas",
+													"size": 936,
+													"type": "file",
+													"extension": ".atlas"
+												},
+												{
+													"path": "assets/default/common/atlas/localized/es-es/misc.ktx2",
+													"name": "misc.ktx2",
+													"size": 684514,
+													"type": "file",
+													"extension": ".ktx2"
+												}
+											],
+											"size": 685450,
+											"type": "directory"
+										}
+									],
+									"size": 685450,
+									"type": "directory"
+								},
+								{
+									"path": "assets/default/common/atlas/misc.atlas",
+									"name": "misc.atlas",
+									"size": 936,
+									"type": "file",
+									"extension": ".atlas"
+								},
+								{
+									"path": "assets/default/common/atlas/misc.ktx2",
+									"name": "misc.ktx2",
+									"size": 735210,
+									"type": "file",
+									"extension": ".ktx2"
+								},
+								{
+									"path": "assets/default/common/atlas/misc_two.atlas",
+									"name": "misc_two.atlas",
+									"size": 857,
+									"type": "file",
+									"extension": ".atlas"
+								},
+								{
+									"path": "assets/default/common/atlas/misc_two.ktx2",
+									"name": "misc_two.ktx2",
+									"size": 628345,
+									"type": "file",
+									"extension": ".ktx2"
+								},
+								{
+									"path": "assets/default/common/atlas/splash.atlas",
+									"name": "splash.atlas",
+									"size": 605,
+									"type": "file",
+									"extension": ".atlas"
+								},
+								{
+									"path": "assets/default/common/atlas/splash.ktx2",
+									"name": "splash.ktx2",
+									"size": 965181,
+									"type": "file",
+									"extension": ".ktx2"
+								},
+								{
+									"path": "assets/default/common/atlas/symbols.atlas",
+									"name": "symbols.atlas",
+									"size": 1681,
+									"type": "file",
+									"extension": ".atlas"
+								},
+								{
+									"path": "assets/default/common/atlas/symbols.ktx2",
+									"name": "symbols.ktx2",
+									"size": 170157,
+									"type": "file",
+									"extension": ".ktx2"
+								}
+							],
+							"size": 3990482,
+							"type": "directory"
+						},
+						{
+							"path": "assets/default/common/font",
+							"name": "font",
+							"children": [
+								{
+									"path": "assets/default/common/font/localized",
+									"name": "localized",
+									"children": [
+										{
+											"path": "assets/default/common/font/localized/bg-bg",
+											"name": "bg-bg",
+											"children": [
+												{
+													"path": "assets/default/common/font/localized/bg-bg/alphakind.fnt",
+													"name": "alphakind.fnt",
+													"size": 46630,
+													"type": "file",
+													"extension": ".fnt"
+												},
+												{
+													"path": "assets/default/common/font/localized/bg-bg/alphakind.png",
+													"name": "alphakind.png",
+													"size": 81772,
+													"type": "file",
+													"extension": ".png"
+												}
+											],
+											"size": 128402,
+											"type": "directory"
+										},
+										{
+											"path": "assets/default/common/font/localized/da-dk",
+											"name": "da-dk",
+											"children": [
+												{
+													"path": "assets/default/common/font/localized/da-dk/alphakind.fnt",
+													"name": "alphakind.fnt",
+													"size": 49706,
+													"type": "file",
+													"extension": ".fnt"
+												},
+												{
+													"path": "assets/default/common/font/localized/da-dk/alphakind.png",
+													"name": "alphakind.png",
+													"size": 62024,
+													"type": "file",
+													"extension": ".png"
+												}
+											],
+											"size": 111730,
+											"type": "directory"
+										},
+										{
+											"path": "assets/default/common/font/localized/de-de",
+											"name": "de-de",
+											"children": [
+												{
+													"path": "assets/default/common/font/localized/de-de/alphakind.fnt",
+													"name": "alphakind.fnt",
+													"size": 52454,
+													"type": "file",
+													"extension": ".fnt"
+												},
+												{
+													"path": "assets/default/common/font/localized/de-de/alphakind.png",
+													"name": "alphakind.png",
+													"size": 64467,
+													"type": "file",
+													"extension": ".png"
+												}
+											],
+											"size": 116921,
+											"type": "directory"
+										},
+										{
+											"path": "assets/default/common/font/localized/el-gr",
+											"name": "el-gr",
+											"children": [
+												{
+													"path": "assets/default/common/font/localized/el-gr/alphakind.fnt",
+													"name": "alphakind.fnt",
+													"size": 15925,
+													"type": "file",
+													"extension": ".fnt"
+												},
+												{
+													"path": "assets/default/common/font/localized/el-gr/alphakind.png",
+													"name": "alphakind.png",
+													"size": 96111,
+													"type": "file",
+													"extension": ".png"
+												}
+											],
+											"size": 112036,
+											"type": "directory"
+										},
+										{
+											"path": "assets/default/common/font/localized/en-us",
+											"name": "en-us",
+											"children": [
+												{
+													"path": "assets/default/common/font/localized/en-us/alphakind.fnt",
+													"name": "alphakind.fnt",
+													"size": 44640,
+													"type": "file",
+													"extension": ".fnt"
+												},
+												{
+													"path": "assets/default/common/font/localized/en-us/alphakind.png",
+													"name": "alphakind.png",
+													"size": 57172,
+													"type": "file",
+													"extension": ".png"
+												}
+											],
+											"size": 101812,
+											"type": "directory"
+										},
+										{
+											"path": "assets/default/common/font/localized/es-es",
+											"name": "es-es",
+											"children": [
+												{
+													"path": "assets/default/common/font/localized/es-es/alphakind.fnt",
+													"name": "alphakind.fnt",
+													"size": 50351,
+													"type": "file",
+													"extension": ".fnt"
+												},
+												{
+													"path": "assets/default/common/font/localized/es-es/alphakind.png",
+													"name": "alphakind.png",
+													"size": 62335,
+													"type": "file",
+													"extension": ".png"
+												}
+											],
+											"size": 112686,
+											"type": "directory"
+										},
+										{
+											"path": "assets/default/common/font/localized/fi-fi",
+											"name": "fi-fi",
+											"children": [
+												{
+													"path": "assets/default/common/font/localized/fi-fi/alphakind.fnt",
+													"name": "alphakind.fnt",
+													"size": 44256,
+													"type": "file",
+													"extension": ".fnt"
+												},
+												{
+													"path": "assets/default/common/font/localized/fi-fi/alphakind.png",
+													"name": "alphakind.png",
+													"size": 55631,
+													"type": "file",
+													"extension": ".png"
+												}
+											],
+											"size": 99887,
+											"type": "directory"
+										},
+										{
+											"path": "assets/default/common/font/localized/fr-fr",
+											"name": "fr-fr",
+											"children": [
+												{
+													"path": "assets/default/common/font/localized/fr-fr/alphakind.fnt",
+													"name": "alphakind.fnt",
+													"size": 60853,
+													"type": "file",
+													"extension": ".fnt"
+												},
+												{
+													"path": "assets/default/common/font/localized/fr-fr/alphakind.png",
+													"name": "alphakind.png",
+													"size": 64626,
+													"type": "file",
+													"extension": ".png"
+												}
+											],
+											"size": 125479,
+											"type": "directory"
+										},
+										{
+											"path": "assets/default/common/font/localized/hr-hr",
+											"name": "hr-hr",
+											"children": [
+												{
+													"path": "assets/default/common/font/localized/hr-hr/alphakind.fnt",
+													"name": "alphakind.fnt",
+													"size": 55046,
+													"type": "file",
+													"extension": ".fnt"
+												},
+												{
+													"path": "assets/default/common/font/localized/hr-hr/alphakind.png",
+													"name": "alphakind.png",
+													"size": 62163,
+													"type": "file",
+													"extension": ".png"
+												}
+											],
+											"size": 117209,
+											"type": "directory"
+										},
+										{
+											"path": "assets/default/common/font/localized/hu-hu",
+											"name": "hu-hu",
+											"children": [
+												{
+													"path": "assets/default/common/font/localized/hu-hu/alphakind.fnt",
+													"name": "alphakind.fnt",
+													"size": 66916,
+													"type": "file",
+													"extension": ".fnt"
+												},
+												{
+													"path": "assets/default/common/font/localized/hu-hu/alphakind.png",
+													"name": "alphakind.png",
+													"size": 67881,
+													"type": "file",
+													"extension": ".png"
+												}
+											],
+											"size": 134797,
+											"type": "directory"
+										},
+										{
+											"path": "assets/default/common/font/localized/id-id",
+											"name": "id-id",
+											"children": [
+												{
+													"path": "assets/default/common/font/localized/id-id/alphakind.fnt",
+													"name": "alphakind.fnt",
+													"size": 43403,
+													"type": "file",
+													"extension": ".fnt"
+												},
+												{
+													"path": "assets/default/common/font/localized/id-id/alphakind.png",
+													"name": "alphakind.png",
+													"size": 56754,
+													"type": "file",
+													"extension": ".png"
+												}
+											],
+											"size": 100157,
+											"type": "directory"
+										},
+										{
+											"path": "assets/default/common/font/localized/it-it",
+											"name": "it-it",
+											"children": [
+												{
+													"path": "assets/default/common/font/localized/it-it/alphakind.fnt",
+													"name": "alphakind.fnt",
+													"size": 51895,
+													"type": "file",
+													"extension": ".fnt"
+												},
+												{
+													"path": "assets/default/common/font/localized/it-it/alphakind.png",
+													"name": "alphakind.png",
+													"size": 60842,
+													"type": "file",
+													"extension": ".png"
+												}
+											],
+											"size": 112737,
+											"type": "directory"
+										},
+										{
+											"path": "assets/default/common/font/localized/ja-jp",
+											"name": "ja-jp",
+											"children": [
+												{
+													"path": "assets/default/common/font/localized/ja-jp/alphakind.fnt",
+													"name": "alphakind.fnt",
+													"size": 27775,
+													"type": "file",
+													"extension": ".fnt"
+												},
+												{
+													"path": "assets/default/common/font/localized/ja-jp/alphakind.png",
+													"name": "alphakind.png",
+													"size": 260784,
+													"type": "file",
+													"extension": ".png"
+												}
+											],
+											"size": 288559,
+											"type": "directory"
+										},
+										{
+											"path": "assets/default/common/font/localized/ko-kr",
+											"name": "ko-kr",
+											"children": [
+												{
+													"path": "assets/default/common/font/localized/ko-kr/alphakind.fnt",
+													"name": "alphakind.fnt",
+													"size": 30021,
+													"type": "file",
+													"extension": ".fnt"
+												},
+												{
+													"path": "assets/default/common/font/localized/ko-kr/alphakind.png",
+													"name": "alphakind.png",
+													"size": 203258,
+													"type": "file",
+													"extension": ".png"
+												}
+											],
+											"size": 233279,
+											"type": "directory"
+										},
+										{
+											"path": "assets/default/common/font/localized/lt-lt",
+											"name": "lt-lt",
+											"children": [
+												{
+													"path": "assets/default/common/font/localized/lt-lt/alphakind.fnt",
+													"name": "alphakind.fnt",
+													"size": 77672,
+													"type": "file",
+													"extension": ".fnt"
+												},
+												{
+													"path": "assets/default/common/font/localized/lt-lt/alphakind.png",
+													"name": "alphakind.png",
+													"size": 60083,
+													"type": "file",
+													"extension": ".png"
+												}
+											],
+											"size": 137755,
+											"type": "directory"
+										},
+										{
+											"path": "assets/default/common/font/localized/lv-lv",
+											"name": "lv-lv",
+											"children": [
+												{
+													"path": "assets/default/common/font/localized/lv-lv/alphakind.fnt",
+													"name": "alphakind.fnt",
+													"size": 64045,
+													"type": "file",
+													"extension": ".fnt"
+												},
+												{
+													"path": "assets/default/common/font/localized/lv-lv/alphakind.png",
+													"name": "alphakind.png",
+													"size": 65839,
+													"type": "file",
+													"extension": ".png"
+												}
+											],
+											"size": 129884,
+											"type": "directory"
+										},
+										{
+											"path": "assets/default/common/font/localized/nl-nl",
+											"name": "nl-nl",
+											"children": [
+												{
+													"path": "assets/default/common/font/localized/nl-nl/alphakind.fnt",
+													"name": "alphakind.fnt",
+													"size": 51334,
+													"type": "file",
+													"extension": ".fnt"
+												},
+												{
+													"path": "assets/default/common/font/localized/nl-nl/alphakind.png",
+													"name": "alphakind.png",
+													"size": 60440,
+													"type": "file",
+													"extension": ".png"
+												}
+											],
+											"size": 111774,
+											"type": "directory"
+										},
+										{
+											"path": "assets/default/common/font/localized/no-no",
+											"name": "no-no",
+											"children": [
+												{
+													"path": "assets/default/common/font/localized/no-no/alphakind.fnt",
+													"name": "alphakind.fnt",
+													"size": 49704,
+													"type": "file",
+													"extension": ".fnt"
+												},
+												{
+													"path": "assets/default/common/font/localized/no-no/alphakind.png",
+													"name": "alphakind.png",
+													"size": 61961,
+													"type": "file",
+													"extension": ".png"
+												}
+											],
+											"size": 111665,
+											"type": "directory"
+										},
+										{
+											"path": "assets/default/common/font/localized/pl-pl",
+											"name": "pl-pl",
+											"children": [
+												{
+													"path": "assets/default/common/font/localized/pl-pl/alphakind.fnt",
+													"name": "alphakind.fnt",
+													"size": 68333,
+													"type": "file",
+													"extension": ".fnt"
+												},
+												{
+													"path": "assets/default/common/font/localized/pl-pl/alphakind.png",
+													"name": "alphakind.png",
+													"size": 69643,
+													"type": "file",
+													"extension": ".png"
+												}
+											],
+											"size": 137976,
+											"type": "directory"
+										},
+										{
+											"path": "assets/default/common/font/localized/pt-br",
+											"name": "pt-br",
+											"children": [
+												{
+													"path": "assets/default/common/font/localized/pt-br/alphakind.fnt",
+													"name": "alphakind.fnt",
+													"size": 68060,
+													"type": "file",
+													"extension": ".fnt"
+												},
+												{
+													"path": "assets/default/common/font/localized/pt-br/alphakind.png",
+													"name": "alphakind.png",
+													"size": 73970,
+													"type": "file",
+													"extension": ".png"
+												}
+											],
+											"size": 142030,
+											"type": "directory"
+										},
+										{
+											"path": "assets/default/common/font/localized/pt-pt",
+											"name": "pt-pt",
+											"children": [
+												{
+													"path": "assets/default/common/font/localized/pt-pt/alphakind.fnt",
+													"name": "alphakind.fnt",
+													"size": 64161,
+													"type": "file",
+													"extension": ".fnt"
+												},
+												{
+													"path": "assets/default/common/font/localized/pt-pt/alphakind.png",
+													"name": "alphakind.png",
+													"size": 70163,
+													"type": "file",
+													"extension": ".png"
+												}
+											],
+											"size": 134324,
+											"type": "directory"
+										},
+										{
+											"path": "assets/default/common/font/localized/ro-ro",
+											"name": "ro-ro",
+											"children": [
+												{
+													"path": "assets/default/common/font/localized/ro-ro/alphakind.fnt",
+													"name": "alphakind.fnt",
+													"size": 65234,
+													"type": "file",
+													"extension": ".fnt"
+												},
+												{
+													"path": "assets/default/common/font/localized/ro-ro/alphakind.png",
+													"name": "alphakind.png",
+													"size": 63420,
+													"type": "file",
+													"extension": ".png"
+												}
+											],
+											"size": 128654,
+											"type": "directory"
+										},
+										{
+											"path": "assets/default/common/font/localized/ru-ru",
+											"name": "ru-ru",
+											"children": [
+												{
+													"path": "assets/default/common/font/localized/ru-ru/alphakind.fnt",
+													"name": "alphakind.fnt",
+													"size": 75287,
+													"type": "file",
+													"extension": ".fnt"
+												},
+												{
+													"path": "assets/default/common/font/localized/ru-ru/alphakind.png",
+													"name": "alphakind.png",
+													"size": 77938,
+													"type": "file",
+													"extension": ".png"
+												}
+											],
+											"size": 153225,
+											"type": "directory"
+										},
+										{
+											"path": "assets/default/common/font/localized/sv-se",
+											"name": "sv-se",
+											"children": [
+												{
+													"path": "assets/default/common/font/localized/sv-se/alphakind.fnt",
+													"name": "alphakind.fnt",
+													"size": 47950,
+													"type": "file",
+													"extension": ".fnt"
+												},
+												{
+													"path": "assets/default/common/font/localized/sv-se/alphakind.png",
+													"name": "alphakind.png",
+													"size": 60722,
+													"type": "file",
+													"extension": ".png"
+												}
+											],
+											"size": 108672,
+											"type": "directory"
+										},
+										{
+											"path": "assets/default/common/font/localized/th-th",
+											"name": "th-th",
+											"children": [
+												{
+													"path": "assets/default/common/font/localized/th-th/alphakind.fnt",
+													"name": "alphakind.fnt",
+													"size": 45949,
+													"type": "file",
+													"extension": ".fnt"
+												},
+												{
+													"path": "assets/default/common/font/localized/th-th/alphakind.png",
+													"name": "alphakind.png",
+													"size": 76230,
+													"type": "file",
+													"extension": ".png"
+												}
+											],
+											"size": 122179,
+											"type": "directory"
+										},
+										{
+											"path": "assets/default/common/font/localized/tr-tr",
+											"name": "tr-tr",
+											"children": [
+												{
+													"path": "assets/default/common/font/localized/tr-tr/alphakind.fnt",
+													"name": "alphakind.fnt",
+													"size": 59358,
+													"type": "file",
+													"extension": ".fnt"
+												},
+												{
+													"path": "assets/default/common/font/localized/tr-tr/alphakind.png",
+													"name": "alphakind.png",
+													"size": 64557,
+													"type": "file",
+													"extension": ".png"
+												}
+											],
+											"size": 123915,
+											"type": "directory"
+										},
+										{
+											"path": "assets/default/common/font/localized/vi-vn",
+											"name": "vi-vn",
+											"children": [
+												{
+													"path": "assets/default/common/font/localized/vi-vn/alphakind.fnt",
+													"name": "alphakind.fnt",
+													"size": 146731,
+													"type": "file",
+													"extension": ".fnt"
+												},
+												{
+													"path": "assets/default/common/font/localized/vi-vn/alphakind.png",
+													"name": "alphakind.png",
+													"size": 122459,
+													"type": "file",
+													"extension": ".png"
+												}
+											],
+											"size": 269190,
+											"type": "directory"
+										},
+										{
+											"path": "assets/default/common/font/localized/zh-cn",
+											"name": "zh-cn",
+											"children": [
+												{
+													"path": "assets/default/common/font/localized/zh-cn/alphakind.fnt",
+													"name": "alphakind.fnt",
+													"size": 29891,
+													"type": "file",
+													"extension": ".fnt"
+												},
+												{
+													"path": "assets/default/common/font/localized/zh-cn/alphakind.png",
+													"name": "alphakind.png",
+													"size": 290365,
+													"type": "file",
+													"extension": ".png"
+												}
+											],
+											"size": 320256,
+											"type": "directory"
+										}
+									],
+									"size": 4027190,
+									"type": "directory"
+								}
+							],
+							"size": 4027190,
+							"type": "directory"
+						},
+						{
+							"path": "assets/default/common/sound",
+							"name": "sound",
+							"children": [
+								{
+									"path": "assets/default/common/sound/arabic_ending_1.mp4",
+									"name": "arabic_ending_1.mp4",
+									"size": 29505,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/arabic_ending_1.webm",
+									"name": "arabic_ending_1.webm",
+									"size": 24094,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/arabic_impact_1.mp4",
+									"name": "arabic_impact_1.mp4",
+									"size": 21814,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/arabic_impact_1.webm",
+									"name": "arabic_impact_1.webm",
+									"size": 21710,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/arabic_impact_2.mp4",
+									"name": "arabic_impact_2.mp4",
+									"size": 21803,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/arabic_impact_2.webm",
+									"name": "arabic_impact_2.webm",
+									"size": 21841,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/arabic_impact_3.mp4",
+									"name": "arabic_impact_3.mp4",
+									"size": 21842,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/arabic_impact_3.webm",
+									"name": "arabic_impact_3.webm",
+									"size": 21163,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/arabic_impact_4.mp4",
+									"name": "arabic_impact_4.mp4",
+									"size": 21851,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/arabic_impact_4.webm",
+									"name": "arabic_impact_4.webm",
+									"size": 22921,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/arabic_impact_5.mp4",
+									"name": "arabic_impact_5.mp4",
+									"size": 21824,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/arabic_impact_5.webm",
+									"name": "arabic_impact_5.webm",
+									"size": 21672,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/arabic_mystery_1.mp4",
+									"name": "arabic_mystery_1.mp4",
+									"size": 65413,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/arabic_mystery_1.webm",
+									"name": "arabic_mystery_1.webm",
+									"size": 64344,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/arabic_mystery_2.mp4",
+									"name": "arabic_mystery_2.mp4",
+									"size": 65345,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/arabic_mystery_2.webm",
+									"name": "arabic_mystery_2.webm",
+									"size": 70810,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/arabic_mystery_3.mp4",
+									"name": "arabic_mystery_3.mp4",
+									"size": 95271,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/arabic_mystery_3.webm",
+									"name": "arabic_mystery_3.webm",
+									"size": 92349,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/bell_hit_1.mp4",
+									"name": "bell_hit_1.mp4",
+									"size": 27270,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/bell_hit_1.webm",
+									"name": "bell_hit_1.webm",
+									"size": 25065,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/bell_hit_2.mp4",
+									"name": "bell_hit_2.mp4",
+									"size": 32375,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/bell_hit_2.webm",
+									"name": "bell_hit_2.webm",
+									"size": 29892,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/bell_hit_3.mp4",
+									"name": "bell_hit_3.mp4",
+									"size": 38405,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/bell_hit_3.webm",
+									"name": "bell_hit_3.webm",
+									"size": 36431,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/betlevel.mp4",
+									"name": "betlevel.mp4",
+									"size": 2025,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/betlevel.webm",
+									"name": "betlevel.webm",
+									"size": 1647,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/big_coin_1.mp4",
+									"name": "big_coin_1.mp4",
+									"size": 10965,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/big_coin_1.webm",
+									"name": "big_coin_1.webm",
+									"size": 8823,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/big_coin_2.mp4",
+									"name": "big_coin_2.mp4",
+									"size": 11426,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/big_coin_2.webm",
+									"name": "big_coin_2.webm",
+									"size": 9513,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/big_coin_3.mp4",
+									"name": "big_coin_3.mp4",
+									"size": 10774,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/big_coin_3.webm",
+									"name": "big_coin_3.webm",
+									"size": 8584,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/big_diamond_1.mp4",
+									"name": "big_diamond_1.mp4",
+									"size": 11661,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/big_diamond_1.webm",
+									"name": "big_diamond_1.webm",
+									"size": 11118,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/big_diamond_2.mp4",
+									"name": "big_diamond_2.mp4",
+									"size": 11617,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/big_diamond_2.webm",
+									"name": "big_diamond_2.webm",
+									"size": 10473,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/big_diamond_3.mp4",
+									"name": "big_diamond_3.mp4",
+									"size": 11687,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/big_diamond_3.webm",
+									"name": "big_diamond_3.webm",
+									"size": 11094,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/big_glimmer_1.mp4",
+									"name": "big_glimmer_1.mp4",
+									"size": 13595,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/big_glimmer_1.webm",
+									"name": "big_glimmer_1.webm",
+									"size": 11485,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/big_glimmer_2.mp4",
+									"name": "big_glimmer_2.mp4",
+									"size": 11783,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/big_glimmer_2.webm",
+									"name": "big_glimmer_2.webm",
+									"size": 10177,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/big_glimmer_3.mp4",
+									"name": "big_glimmer_3.mp4",
+									"size": 12456,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/big_glimmer_3.webm",
+									"name": "big_glimmer_3.webm",
+									"size": 11665,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/cartoon_transition_2.mp4",
+									"name": "cartoon_transition_2.mp4",
+									"size": 16869,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/cartoon_transition_2.webm",
+									"name": "cartoon_transition_2.webm",
+									"size": 16352,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/click.mp4",
+									"name": "click.mp4",
+									"size": 2315,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/click.webm",
+									"name": "click.webm",
+									"size": 1937,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/coin_flip_1.mp4",
+									"name": "coin_flip_1.mp4",
+									"size": 10736,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/coin_flip_1.webm",
+									"name": "coin_flip_1.webm",
+									"size": 8940,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/coin_flip_2.mp4",
+									"name": "coin_flip_2.mp4",
+									"size": 10571,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/coin_flip_2.webm",
+									"name": "coin_flip_2.webm",
+									"size": 8514,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/coin_flip_3.mp4",
+									"name": "coin_flip_3.mp4",
+									"size": 10883,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/coin_flip_3.webm",
+									"name": "coin_flip_3.webm",
+									"size": 9387,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/coin_fountain_1.mp4",
+									"name": "coin_fountain_1.mp4",
+									"size": 21155,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/coin_fountain_1.webm",
+									"name": "coin_fountain_1.webm",
+									"size": 17941,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/coin_fountain_2.mp4",
+									"name": "coin_fountain_2.mp4",
+									"size": 20924,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/coin_fountain_2.webm",
+									"name": "coin_fountain_2.webm",
+									"size": 17856,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/coin_fountain_3.mp4",
+									"name": "coin_fountain_3.mp4",
+									"size": 21085,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/coin_fountain_3.webm",
+									"name": "coin_fountain_3.webm",
+									"size": 17566,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/coin_fountain_4.mp4",
+									"name": "coin_fountain_4.mp4",
+									"size": 21568,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/coin_fountain_4.webm",
+									"name": "coin_fountain_4.webm",
+									"size": 17969,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/coin_hit_1.mp4",
+									"name": "coin_hit_1.mp4",
+									"size": 8397,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/coin_hit_1.webm",
+									"name": "coin_hit_1.webm",
+									"size": 7641,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/coin_hit_2.mp4",
+									"name": "coin_hit_2.mp4",
+									"size": 11105,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/coin_hit_2.webm",
+									"name": "coin_hit_2.webm",
+									"size": 10280,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/coin_hit_3.mp4",
+									"name": "coin_hit_3.mp4",
+									"size": 11076,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/coin_hit_3.webm",
+									"name": "coin_hit_3.webm",
+									"size": 9657,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/coin_swoosh.mp4",
+									"name": "coin_swoosh.mp4",
+									"size": 43904,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/coin_swoosh.webm",
+									"name": "coin_swoosh.webm",
+									"size": 42675,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/coins.mp4",
+									"name": "coins.mp4",
+									"size": 25855,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/coins.webm",
+									"name": "coins.webm",
+									"size": 25800,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/coins_pour.mp4",
+									"name": "coins_pour.mp4",
+									"size": 8758,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/coins_pour.webm",
+									"name": "coins_pour.webm",
+									"size": 7897,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/count_blip.mp4",
+									"name": "count_blip.mp4",
+									"size": 1282,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/count_blip.webm",
+									"name": "count_blip.webm",
+									"size": 1692,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/delighted_1.mp4",
+									"name": "delighted_1.mp4",
+									"size": 6800,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/delighted_1.webm",
+									"name": "delighted_1.webm",
+									"size": 6448,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/delighted_2.mp4",
+									"name": "delighted_2.mp4",
+									"size": 5662,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/delighted_2.webm",
+									"name": "delighted_2.webm",
+									"size": 5494,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/delighted_3.mp4",
+									"name": "delighted_3.mp4",
+									"size": 6951,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/delighted_3.webm",
+									"name": "delighted_3.webm",
+									"size": 6610,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/delighted_4.mp4",
+									"name": "delighted_4.mp4",
+									"size": 6723,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/delighted_4.webm",
+									"name": "delighted_4.webm",
+									"size": 5983,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/ding_1.mp4",
+									"name": "ding_1.mp4",
+									"size": 11003,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/ding_1.webm",
+									"name": "ding_1.webm",
+									"size": 8727,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/dropgrid_in.mp4",
+									"name": "dropgrid_in.mp4",
+									"size": 21509,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/dropgrid_in.webm",
+									"name": "dropgrid_in.webm",
+									"size": 19162,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/dropgrid_out.mp4",
+									"name": "dropgrid_out.mp4",
+									"size": 21275,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/dropgrid_out.webm",
+									"name": "dropgrid_out.webm",
+									"size": 17539,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/dropswoosh_in.mp4",
+									"name": "dropswoosh_in.mp4",
+									"size": 21506,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/dropswoosh_in.webm",
+									"name": "dropswoosh_in.webm",
+									"size": 14637,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/egypt_ascending_1.mp4",
+									"name": "egypt_ascending_1.mp4",
+									"size": 56205,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/egypt_ascending_1.webm",
+									"name": "egypt_ascending_1.webm",
+									"size": 53007,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/egypt_ascending_2.mp4",
+									"name": "egypt_ascending_2.mp4",
+									"size": 82210,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/egypt_ascending_2.webm",
+									"name": "egypt_ascending_2.webm",
+									"size": 68120,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/egypt_ascending_3.mp4",
+									"name": "egypt_ascending_3.mp4",
+									"size": 92188,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/egypt_ascending_3.webm",
+									"name": "egypt_ascending_3.webm",
+									"size": 88711,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/egypt_intro_1.mp4",
+									"name": "egypt_intro_1.mp4",
+									"size": 74092,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/egypt_intro_1.webm",
+									"name": "egypt_intro_1.webm",
+									"size": 66924,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/egyptian_accent_1.mp4",
+									"name": "egyptian_accent_1.mp4",
+									"size": 88130,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/egyptian_accent_1.webm",
+									"name": "egyptian_accent_1.webm",
+									"size": 82565,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/egyptian_accent_2.mp4",
+									"name": "egyptian_accent_2.mp4",
+									"size": 88218,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/egyptian_accent_2.webm",
+									"name": "egyptian_accent_2.webm",
+									"size": 84368,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/egyptian_price_1.mp4",
+									"name": "egyptian_price_1.mp4",
+									"size": 18398,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/egyptian_price_1.webm",
+									"name": "egyptian_price_1.webm",
+									"size": 16777,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/egyptian_price_2.mp4",
+									"name": "egyptian_price_2.mp4",
+									"size": 18354,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/egyptian_price_2.webm",
+									"name": "egyptian_price_2.webm",
+									"size": 17789,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/egyptian_register_1.mp4",
+									"name": "egyptian_register_1.mp4",
+									"size": 32791,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/egyptian_register_1.webm",
+									"name": "egyptian_register_1.webm",
+									"size": 22216,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/fanfare_1.mp4",
+									"name": "fanfare_1.mp4",
+									"size": 23457,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/fanfare_1.webm",
+									"name": "fanfare_1.webm",
+									"size": 21109,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/fanfare_2.mp4",
+									"name": "fanfare_2.mp4",
+									"size": 26961,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/fanfare_2.webm",
+									"name": "fanfare_2.webm",
+									"size": 24934,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/fanfare_3.mp4",
+									"name": "fanfare_3.mp4",
+									"size": 29914,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/fanfare_3.webm",
+									"name": "fanfare_3.webm",
+									"size": 28620,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/fanfare_4.mp4",
+									"name": "fanfare_4.mp4",
+									"size": 35841,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/fanfare_4.webm",
+									"name": "fanfare_4.webm",
+									"size": 35955,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/fuming_1.mp4",
+									"name": "fuming_1.mp4",
+									"size": 7186,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/fuming_1.webm",
+									"name": "fuming_1.webm",
+									"size": 7099,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/fuming_2.mp4",
+									"name": "fuming_2.mp4",
+									"size": 6150,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/fuming_2.webm",
+									"name": "fuming_2.webm",
+									"size": 6383,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/fuming_3.mp4",
+									"name": "fuming_3.mp4",
+									"size": 6311,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/fuming_3.webm",
+									"name": "fuming_3.webm",
+									"size": 7220,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/happy_1.mp4",
+									"name": "happy_1.mp4",
+									"size": 9868,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/happy_1.webm",
+									"name": "happy_1.webm",
+									"size": 9514,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/happy_2.mp4",
+									"name": "happy_2.mp4",
+									"size": 13771,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/happy_2.webm",
+									"name": "happy_2.webm",
+									"size": 14440,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/infuriated_1.mp4",
+									"name": "infuriated_1.mp4",
+									"size": 6125,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/infuriated_1.webm",
+									"name": "infuriated_1.webm",
+									"size": 6307,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/infuriated_2.mp4",
+									"name": "infuriated_2.mp4",
+									"size": 8234,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/infuriated_2.webm",
+									"name": "infuriated_2.webm",
+									"size": 9021,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/infuriated_3.mp4",
+									"name": "infuriated_3.mp4",
+									"size": 6889,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/infuriated_3.webm",
+									"name": "infuriated_3.webm",
+									"size": 7284,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/jungle_ambience.mp4",
+									"name": "jungle_ambience.mp4",
+									"size": 403998,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/jungle_ambience.webm",
+									"name": "jungle_ambience.webm",
+									"size": 369364,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/low_diamond_1.mp4",
+									"name": "low_diamond_1.mp4",
+									"size": 6626,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/low_diamond_1.webm",
+									"name": "low_diamond_1.webm",
+									"size": 6081,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/low_diamond_2.mp4",
+									"name": "low_diamond_2.mp4",
+									"size": 6237,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/low_diamond_2.webm",
+									"name": "low_diamond_2.webm",
+									"size": 5909,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/low_diamond_3.mp4",
+									"name": "low_diamond_3.mp4",
+									"size": 6264,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/low_diamond_3.webm",
+									"name": "low_diamond_3.webm",
+									"size": 5625,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/low_diamond_4.mp4",
+									"name": "low_diamond_4.mp4",
+									"size": 6240,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/low_diamond_4.webm",
+									"name": "low_diamond_4.webm",
+									"size": 5332,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/magic_appear_1.mp4",
+									"name": "magic_appear_1.mp4",
+									"size": 19643,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/magic_appear_1.webm",
+									"name": "magic_appear_1.webm",
+									"size": 17426,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/magic_shimmer_2.mp4",
+									"name": "magic_shimmer_2.mp4",
+									"size": 13502,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/magic_shimmer_2.webm",
+									"name": "magic_shimmer_2.webm",
+									"size": 14225,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/map_unfolding_1.mp4",
+									"name": "map_unfolding_1.mp4",
+									"size": 41718,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/map_unfolding_1.webm",
+									"name": "map_unfolding_1.webm",
+									"size": 41336,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/medium_coin_1.mp4",
+									"name": "medium_coin_1.mp4",
+									"size": 8817,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/medium_coin_1.webm",
+									"name": "medium_coin_1.webm",
+									"size": 8337,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/medium_coin_2.mp4",
+									"name": "medium_coin_2.mp4",
+									"size": 6304,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/medium_coin_2.webm",
+									"name": "medium_coin_2.webm",
+									"size": 5564,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/medium_coin_3.mp4",
+									"name": "medium_coin_3.mp4",
+									"size": 6955,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/medium_coin_3.webm",
+									"name": "medium_coin_3.webm",
+									"size": 5711,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/medium_diamond_1.mp4",
+									"name": "medium_diamond_1.mp4",
+									"size": 11348,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/medium_diamond_1.webm",
+									"name": "medium_diamond_1.webm",
+									"size": 10663,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/medium_diamond_2.mp4",
+									"name": "medium_diamond_2.mp4",
+									"size": 11242,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/medium_diamond_2.webm",
+									"name": "medium_diamond_2.webm",
+									"size": 8905,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/medium_diamond_3.mp4",
+									"name": "medium_diamond_3.mp4",
+									"size": 11408,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/medium_diamond_3.webm",
+									"name": "medium_diamond_3.webm",
+									"size": 11251,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/medium_glimmer_1.mp4",
+									"name": "medium_glimmer_1.mp4",
+									"size": 11071,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/medium_glimmer_1.webm",
+									"name": "medium_glimmer_1.webm",
+									"size": 8927,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/medium_glimmer_2.mp4",
+									"name": "medium_glimmer_2.mp4",
+									"size": 11005,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/medium_glimmer_2.webm",
+									"name": "medium_glimmer_2.webm",
+									"size": 8935,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/medium_glimmer_3.mp4",
+									"name": "medium_glimmer_3.mp4",
+									"size": 10920,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/medium_glimmer_3.webm",
+									"name": "medium_glimmer_3.webm",
+									"size": 9069,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/music_bonus_2_level_0.mp4",
+									"name": "music_bonus_2_level_0.mp4",
+									"size": 448308,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/music_bonus_2_level_0.webm",
+									"name": "music_bonus_2_level_0.webm",
+									"size": 475002,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/music_bonus_2_level_1.mp4",
+									"name": "music_bonus_2_level_1.mp4",
+									"size": 449905,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/music_bonus_2_level_1.webm",
+									"name": "music_bonus_2_level_1.webm",
+									"size": 472503,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/music_bonus_2_level_2.mp4",
+									"name": "music_bonus_2_level_2.mp4",
+									"size": 449331,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/music_bonus_2_level_2.webm",
+									"name": "music_bonus_2_level_2.webm",
+									"size": 486599,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/music_bonus_2_level_3.mp4",
+									"name": "music_bonus_2_level_3.mp4",
+									"size": 448977,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/music_bonus_2_level_3.webm",
+									"name": "music_bonus_2_level_3.webm",
+									"size": 477275,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/music_bonus_3_level_1.mp4",
+									"name": "music_bonus_3_level_1.mp4",
+									"size": 274179,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/music_bonus_3_level_1.webm",
+									"name": "music_bonus_3_level_1.webm",
+									"size": 306918,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/music_bonus_3_level_2.mp4",
+									"name": "music_bonus_3_level_2.mp4",
+									"size": 274935,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/music_bonus_3_level_2.webm",
+									"name": "music_bonus_3_level_2.webm",
+									"size": 280255,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/music_bonus_3_level_3.mp4",
+									"name": "music_bonus_3_level_3.mp4",
+									"size": 273705,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/music_bonus_3_level_3.webm",
+									"name": "music_bonus_3_level_3.webm",
+									"size": 281679,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/music_bonus_level_0.mp4",
+									"name": "music_bonus_level_0.mp4",
+									"size": 367564,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/music_bonus_level_0.webm",
+									"name": "music_bonus_level_0.webm",
+									"size": 341734,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/music_bonus_level_1.mp4",
+									"name": "music_bonus_level_1.mp4",
+									"size": 366714,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/music_bonus_level_1.webm",
+									"name": "music_bonus_level_1.webm",
+									"size": 347745,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/music_bonus_level_2.mp4",
+									"name": "music_bonus_level_2.mp4",
+									"size": 367664,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/music_bonus_level_2.webm",
+									"name": "music_bonus_level_2.webm",
+									"size": 376486,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/music_bonus_level_3.mp4",
+									"name": "music_bonus_level_3.mp4",
+									"size": 366927,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/music_bonus_level_3.webm",
+									"name": "music_bonus_level_3.webm",
+									"size": 359251,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/music_level_0.mp4",
+									"name": "music_level_0.mp4",
+									"size": 471301,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/music_level_0.webm",
+									"name": "music_level_0.webm",
+									"size": 519309,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/music_level_1.mp4",
+									"name": "music_level_1.mp4",
+									"size": 470792,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/music_level_1.webm",
+									"name": "music_level_1.webm",
+									"size": 529174,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/music_level_2.mp4",
+									"name": "music_level_2.mp4",
+									"size": 470779,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/music_level_2.webm",
+									"name": "music_level_2.webm",
+									"size": 501673,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/music_level_3.mp4",
+									"name": "music_level_3.mp4",
+									"size": 470896,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/music_level_3.webm",
+									"name": "music_level_3.webm",
+									"size": 453768,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/paper_poof_1.mp4",
+									"name": "paper_poof_1.mp4",
+									"size": 7711,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/paper_poof_1.webm",
+									"name": "paper_poof_1.webm",
+									"size": 6743,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/poof.mp4",
+									"name": "poof.mp4",
+									"size": 5802,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/poof.webm",
+									"name": "poof.webm",
+									"size": 4712,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/pop_1.mp4",
+									"name": "pop_1.mp4",
+									"size": 8091,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/pop_1.webm",
+									"name": "pop_1.webm",
+									"size": 6923,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/pop_2.mp4",
+									"name": "pop_2.mp4",
+									"size": 9102,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/pop_2.webm",
+									"name": "pop_2.webm",
+									"size": 8340,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/pop_multi_1.mp4",
+									"name": "pop_multi_1.mp4",
+									"size": 9571,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/pop_multi_1.webm",
+									"name": "pop_multi_1.webm",
+									"size": 8441,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/pop_multi_2.mp4",
+									"name": "pop_multi_2.mp4",
+									"size": 9629,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/pop_multi_2.webm",
+									"name": "pop_multi_2.webm",
+									"size": 8589,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/pop_multi_3.mp4",
+									"name": "pop_multi_3.mp4",
+									"size": 14054,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/pop_multi_3.webm",
+									"name": "pop_multi_3.webm",
+									"size": 11135,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/raccoon_welcome_1.mp4",
+									"name": "raccoon_welcome_1.mp4",
+									"size": 4133,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/raccoon_welcome_1.webm",
+									"name": "raccoon_welcome_1.webm",
+									"size": 4175,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/raccoon_welcome_2.mp4",
+									"name": "raccoon_welcome_2.mp4",
+									"size": 3463,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/raccoon_welcome_2.webm",
+									"name": "raccoon_welcome_2.webm",
+									"size": 3615,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/raccoon_welcome_3.mp4",
+									"name": "raccoon_welcome_3.mp4",
+									"size": 3389,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/raccoon_welcome_3.webm",
+									"name": "raccoon_welcome_3.webm",
+									"size": 3469,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/rock_magic_1.mp4",
+									"name": "rock_magic_1.mp4",
+									"size": 14538,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/rock_magic_1.webm",
+									"name": "rock_magic_1.webm",
+									"size": 12959,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/rock_magic_2.mp4",
+									"name": "rock_magic_2.mp4",
+									"size": 14468,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/rock_magic_2.webm",
+									"name": "rock_magic_2.webm",
+									"size": 13051,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/rock_magic_3.mp4",
+									"name": "rock_magic_3.mp4",
+									"size": 14559,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/rock_magic_3.webm",
+									"name": "rock_magic_3.webm",
+									"size": 12985,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/scratch.mp4",
+									"name": "scratch.mp4",
+									"size": 4562,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/scratch.webm",
+									"name": "scratch.webm",
+									"size": 4787,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/shimmer_bells_1.mp4",
+									"name": "shimmer_bells_1.mp4",
+									"size": 44668,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/shimmer_bells_1.webm",
+									"name": "shimmer_bells_1.webm",
+									"size": 70981,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/slap.mp4",
+									"name": "slap.mp4",
+									"size": 6991,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/slap.webm",
+									"name": "slap.webm",
+									"size": 6049,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/small_coin_1.mp4",
+									"name": "small_coin_1.mp4",
+									"size": 7627,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/small_coin_1.webm",
+									"name": "small_coin_1.webm",
+									"size": 5152,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/small_coin_2.mp4",
+									"name": "small_coin_2.mp4",
+									"size": 7603,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/small_coin_2.webm",
+									"name": "small_coin_2.webm",
+									"size": 5177,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/small_coin_3.mp4",
+									"name": "small_coin_3.mp4",
+									"size": 7580,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/small_coin_3.webm",
+									"name": "small_coin_3.webm",
+									"size": 5112,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/small_glimmer_1.mp4",
+									"name": "small_glimmer_1.mp4",
+									"size": 11608,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/small_glimmer_1.webm",
+									"name": "small_glimmer_1.webm",
+									"size": 11407,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/small_glimmer_2.mp4",
+									"name": "small_glimmer_2.mp4",
+									"size": 7343,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/small_glimmer_2.webm",
+									"name": "small_glimmer_2.webm",
+									"size": 5778,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/small_glimmer_3.mp4",
+									"name": "small_glimmer_3.mp4",
+									"size": 8700,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/small_glimmer_3.webm",
+									"name": "small_glimmer_3.webm",
+									"size": 7422,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/small_roll_2.mp4",
+									"name": "small_roll_2.mp4",
+									"size": 41544,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/small_roll_2.webm",
+									"name": "small_roll_2.webm",
+									"size": 35763,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/small_tomb_1.mp4",
+									"name": "small_tomb_1.mp4",
+									"size": 27779,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/small_tomb_1.webm",
+									"name": "small_tomb_1.webm",
+									"size": 28637,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/small_tomb_2.mp4",
+									"name": "small_tomb_2.mp4",
+									"size": 39188,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/small_tomb_2.webm",
+									"name": "small_tomb_2.webm",
+									"size": 39498,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/small_tomb_3.mp4",
+									"name": "small_tomb_3.mp4",
+									"size": 39273,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/small_tomb_3.webm",
+									"name": "small_tomb_3.webm",
+									"size": 39033,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/small_win_1.mp4",
+									"name": "small_win_1.mp4",
+									"size": 11539,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/small_win_1.webm",
+									"name": "small_win_1.webm",
+									"size": 10611,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/small_win_2.mp4",
+									"name": "small_win_2.mp4",
+									"size": 11596,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/small_win_2.webm",
+									"name": "small_win_2.webm",
+									"size": 10545,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/sticky_wood_1.mp4",
+									"name": "sticky_wood_1.mp4",
+									"size": 7393,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/sticky_wood_1.webm",
+									"name": "sticky_wood_1.webm",
+									"size": 6427,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/sticky_wood_2.mp4",
+									"name": "sticky_wood_2.mp4",
+									"size": 7214,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/sticky_wood_2.webm",
+									"name": "sticky_wood_2.webm",
+									"size": 5636,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/sticky_wood_3.mp4",
+									"name": "sticky_wood_3.mp4",
+									"size": 6963,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/sticky_wood_3.webm",
+									"name": "sticky_wood_3.webm",
+									"size": 5357,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/success_1.mp4",
+									"name": "success_1.mp4",
+									"size": 15667,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/success_1.webm",
+									"name": "success_1.webm",
+									"size": 16243,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/success_2.mp4",
+									"name": "success_2.mp4",
+									"size": 21871,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/success_2.webm",
+									"name": "success_2.webm",
+									"size": 18226,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/thump_1.mp4",
+									"name": "thump_1.mp4",
+									"size": 2448,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/thump_1.webm",
+									"name": "thump_1.webm",
+									"size": 2013,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/thump_2.mp4",
+									"name": "thump_2.mp4",
+									"size": 2462,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/thump_2.webm",
+									"name": "thump_2.webm",
+									"size": 2057,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/thump_3.mp4",
+									"name": "thump_3.mp4",
+									"size": 2820,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/thump_3.webm",
+									"name": "thump_3.webm",
+									"size": 2269,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/tiny_pop_1.mp4",
+									"name": "tiny_pop_1.mp4",
+									"size": 2002,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/tiny_pop_1.webm",
+									"name": "tiny_pop_1.webm",
+									"size": 2693,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/tiny_pop_3.mp4",
+									"name": "tiny_pop_3.mp4",
+									"size": 12755,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/tiny_pop_3.webm",
+									"name": "tiny_pop_3.webm",
+									"size": 11716,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/update_sweep_1.mp4",
+									"name": "update_sweep_1.mp4",
+									"size": 16305,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/update_sweep_1.webm",
+									"name": "update_sweep_1.webm",
+									"size": 18573,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/update_sweep_2.mp4",
+									"name": "update_sweep_2.mp4",
+									"size": 16546,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/update_sweep_2.webm",
+									"name": "update_sweep_2.webm",
+									"size": 24297,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/update_sweep_3.mp4",
+									"name": "update_sweep_3.mp4",
+									"size": 16513,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/update_sweep_3.webm",
+									"name": "update_sweep_3.webm",
+									"size": 20019,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/update_sweep_4.mp4",
+									"name": "update_sweep_4.mp4",
+									"size": 17109,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/update_sweep_4.webm",
+									"name": "update_sweep_4.webm",
+									"size": 16139,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/update_sweep_5.mp4",
+									"name": "update_sweep_5.mp4",
+									"size": 17061,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/update_sweep_5.webm",
+									"name": "update_sweep_5.webm",
+									"size": 18128,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/update_sweep_6.mp4",
+									"name": "update_sweep_6.mp4",
+									"size": 17066,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/update_sweep_6.webm",
+									"name": "update_sweep_6.webm",
+									"size": 17433,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/whirl_1.mp4",
+									"name": "whirl_1.mp4",
+									"size": 7234,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/whirl_1.webm",
+									"name": "whirl_1.webm",
+									"size": 6748,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/win_count.mp4",
+									"name": "win_count.mp4",
+									"size": 2180,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/win_count.webm",
+									"name": "win_count.webm",
+									"size": 1986,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/win_end_bet_low.mp4",
+									"name": "win_end_bet_low.mp4",
+									"size": 5818,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/win_end_bet_low.webm",
+									"name": "win_end_bet_low.webm",
+									"size": 5557,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/win_end_bet_over.mp4",
+									"name": "win_end_bet_over.mp4",
+									"size": 5904,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/win_end_bet_over.webm",
+									"name": "win_end_bet_over.webm",
+									"size": 6045,
+									"type": "file",
+									"extension": ".webm"
+								},
+								{
+									"path": "assets/default/common/sound/win_end_high.mp4",
+									"name": "win_end_high.mp4",
+									"size": 8694,
+									"type": "file",
+									"extension": ".mp4"
+								},
+								{
+									"path": "assets/default/common/sound/win_end_high.webm",
+									"name": "win_end_high.webm",
+									"size": 7965,
+									"type": "file",
+									"extension": ".webm"
+								}
+							],
+							"size": 17713908,
+							"type": "directory"
+						},
+						{
+							"path": "assets/default/common/spine",
+							"name": "spine",
+							"children": [
+								{
+									"path": "assets/default/common/spine/bonus_choice.atlas",
+									"name": "bonus_choice.atlas",
+									"size": 962,
+									"type": "file",
+									"extension": ".atlas"
+								},
+								{
+									"path": "assets/default/common/spine/bonus_choice.json",
+									"name": "bonus_choice.json",
+									"size": 67639,
+									"type": "file",
+									"extension": ".json"
+								},
+								{
+									"path": "assets/default/common/spine/bonus_choice.ktx2",
+									"name": "bonus_choice.ktx2",
+									"size": 261730,
+									"type": "file",
+									"extension": ".ktx2"
+								},
+								{
+									"path": "assets/default/common/spine/coin.atlas",
+									"name": "coin.atlas",
+									"size": 620,
+									"type": "file",
+									"extension": ".atlas"
+								},
+								{
+									"path": "assets/default/common/spine/coin.json",
+									"name": "coin.json",
+									"size": 16528,
+									"type": "file",
+									"extension": ".json"
+								},
+								{
+									"path": "assets/default/common/spine/coin.ktx2",
+									"name": "coin.ktx2",
+									"size": 70037,
+									"type": "file",
+									"extension": ".ktx2"
+								},
+								{
+									"path": "assets/default/common/spine/encoding.json",
+									"name": "encoding.json",
+									"size": 285,
+									"type": "file",
+									"extension": ".json"
+								},
+								{
+									"path": "assets/default/common/spine/epic_bonus.atlas",
+									"name": "epic_bonus.atlas",
+									"size": 394,
+									"type": "file",
+									"extension": ".atlas"
+								},
+								{
+									"path": "assets/default/common/spine/epic_bonus.json",
+									"name": "epic_bonus.json",
+									"size": 9804,
+									"type": "file",
+									"extension": ".json"
+								},
+								{
+									"path": "assets/default/common/spine/epic_bonus.ktx2",
+									"name": "epic_bonus.ktx2",
+									"size": 173008,
+									"type": "file",
+									"extension": ".ktx2"
+								},
+								{
+									"path": "assets/default/common/spine/localized",
+									"name": "localized",
+									"children": [
+										{
+											"path": "assets/default/common/spine/localized/es-es",
+											"name": "es-es",
+											"children": [
+												{
+													"path": "assets/default/common/spine/localized/es-es/bonus_choice.atlas",
+													"name": "bonus_choice.atlas",
+													"size": 1373,
+													"type": "file",
+													"extension": ".atlas"
+												},
+												{
+													"path": "assets/default/common/spine/localized/es-es/bonus_choice.json",
+													"name": "bonus_choice.json",
+													"size": 67457,
+													"type": "file",
+													"extension": ".json"
+												},
+												{
+													"path": "assets/default/common/spine/localized/es-es/bonus_choice.ktx2",
+													"name": "bonus_choice.ktx2",
+													"size": 331289,
+													"type": "file",
+													"extension": ".ktx2"
+												},
+												{
+													"path": "assets/default/common/spine/localized/es-es/encoding.json",
+													"name": "encoding.json",
+													"size": 246,
+													"type": "file",
+													"extension": ".json"
+												},
+												{
+													"path": "assets/default/common/spine/localized/es-es/epic_bonus.atlas",
+													"name": "epic_bonus.atlas",
+													"size": 424,
+													"type": "file",
+													"extension": ".atlas"
+												},
+												{
+													"path": "assets/default/common/spine/localized/es-es/epic_bonus.json",
+													"name": "epic_bonus.json",
+													"size": 9753,
+													"type": "file",
+													"extension": ".json"
+												},
+												{
+													"path": "assets/default/common/spine/localized/es-es/epic_bonus.ktx2",
+													"name": "epic_bonus.ktx2",
+													"size": 136844,
+													"type": "file",
+													"extension": ".ktx2"
+												},
+												{
+													"path": "assets/default/common/spine/localized/es-es/win_tiers.atlas",
+													"name": "win_tiers.atlas",
+													"size": 1140,
+													"type": "file",
+													"extension": ".atlas"
+												},
+												{
+													"path": "assets/default/common/spine/localized/es-es/win_tiers.json",
+													"name": "win_tiers.json",
+													"size": 30036,
+													"type": "file",
+													"extension": ".json"
+												},
+												{
+													"path": "assets/default/common/spine/localized/es-es/win_tiers.ktx2",
+													"name": "win_tiers.ktx2",
+													"size": 1512380,
+													"type": "file",
+													"extension": ".ktx2"
+												}
+											],
+											"size": 2090942,
+											"type": "directory"
+										}
+									],
+									"size": 2090942,
+									"type": "directory"
+								},
+								{
+									"path": "assets/default/common/spine/raccoon.atlas",
+									"name": "raccoon.atlas",
+									"size": 2280,
+									"type": "file",
+									"extension": ".atlas"
+								},
+								{
+									"path": "assets/default/common/spine/raccoon.json",
+									"name": "raccoon.json",
+									"size": 371489,
+									"type": "file",
+									"extension": ".json"
+								},
+								{
+									"path": "assets/default/common/spine/raccoon.ktx2",
+									"name": "raccoon.ktx2",
+									"size": 184888,
+									"type": "file",
+									"extension": ".ktx2"
+								},
+								{
+									"path": "assets/default/common/spine/special.atlas",
+									"name": "special.atlas",
+									"size": 553,
+									"type": "file",
+									"extension": ".atlas"
+								},
+								{
+									"path": "assets/default/common/spine/special.json",
+									"name": "special.json",
+									"size": 43136,
+									"type": "file",
+									"extension": ".json"
+								},
+								{
+									"path": "assets/default/common/spine/special.ktx2",
+									"name": "special.ktx2",
+									"size": 160098,
+									"type": "file",
+									"extension": ".ktx2"
+								},
+								{
+									"path": "assets/default/common/spine/square_ploff.atlas",
+									"name": "square_ploff.atlas",
+									"size": 285,
+									"type": "file",
+									"extension": ".atlas"
+								},
+								{
+									"path": "assets/default/common/spine/square_ploff.json",
+									"name": "square_ploff.json",
+									"size": 4335,
+									"type": "file",
+									"extension": ".json"
+								},
+								{
+									"path": "assets/default/common/spine/square_ploff.ktx2",
+									"name": "square_ploff.ktx2",
+									"size": 22761,
+									"type": "file",
+									"extension": ".ktx2"
+								},
+								{
+									"path": "assets/default/common/spine/star.atlas",
+									"name": "star.atlas",
+									"size": 387,
+									"type": "file",
+									"extension": ".atlas"
+								},
+								{
+									"path": "assets/default/common/spine/star.json",
+									"name": "star.json",
+									"size": 1228,
+									"type": "file",
+									"extension": ".json"
+								},
+								{
+									"path": "assets/default/common/spine/star.ktx2",
+									"name": "star.ktx2",
+									"size": 10753,
+									"type": "file",
+									"extension": ".ktx2"
+								},
+								{
+									"path": "assets/default/common/spine/win_tiers.atlas",
+									"name": "win_tiers.atlas",
+									"size": 1765,
+									"type": "file",
+									"extension": ".atlas"
+								},
+								{
+									"path": "assets/default/common/spine/win_tiers.json",
+									"name": "win_tiers.json",
+									"size": 48539,
+									"type": "file",
+									"extension": ".json"
+								},
+								{
+									"path": "assets/default/common/spine/win_tiers.ktx2",
+									"name": "win_tiers.ktx2",
+									"size": 1292503,
+									"type": "file",
+									"extension": ".ktx2"
+								}
+							],
+							"size": 4836949,
+							"type": "directory"
+						}
+					],
+					"size": 30568529,
+					"type": "directory"
+				}
+			],
+			"size": 30568529,
+			"type": "directory"
+		},
+		{
+			"path": "assets/social",
+			"name": "social",
+			"children": [
+				{
+					"path": "assets/social/common",
+					"name": "common",
+					"children": [
+						{
+							"path": "assets/social/common/font",
+							"name": "font",
+							"children": [
+								{
+									"path": "assets/social/common/font/localized",
+									"name": "localized",
+									"children": [
+										{
+											"path": "assets/social/common/font/localized/en-us",
+											"name": "en-us",
+											"children": [
+												{
+													"path": "assets/social/common/font/localized/en-us/alphakind.fnt",
+													"name": "alphakind.fnt",
+													"size": 44659,
+													"type": "file",
+													"extension": ".fnt"
+												},
+												{
+													"path": "assets/social/common/font/localized/en-us/alphakind.png",
+													"name": "alphakind.png",
+													"size": 57164,
+													"type": "file",
+													"extension": ".png"
+												}
+											],
+											"size": 101823,
+											"type": "directory"
+										}
+									],
+									"size": 101823,
+									"type": "directory"
+								}
+							],
+							"size": 101823,
+							"type": "directory"
+						}
+					],
+					"size": 101823,
+					"type": "directory"
+				}
+			],
+			"size": 101823,
+			"type": "directory"
+		}
+	],
+	"size": 30670352,
+	"type": "directory"
+}

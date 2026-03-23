@@ -1,0 +1,4 @@
+{
+	"clientconfigurl": "https://stag-casino-client.api.relaxg.net/capi/2.0/casino/games/getclientconfig",
+	"clientconfigurlx": "/casino/getclientconfig.json"
+}

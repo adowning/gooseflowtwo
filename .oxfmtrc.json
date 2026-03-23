@@ -1,0 +1,12 @@
+{
+  "ignorePatterns": ["docs/*", "apps/server/public", "apps/client/public"],
+  "indentStyle": "space",
+  "indentWidth": 2,
+  "lineWidth": 100,
+  "semi": true,
+  "quoteStyle": "prefer-single",
+  "trailingCommas": "all",
+  "bracketSpacing": true,
+  "arrowParens": "always",
+  "jsxQuoteStyle": "prefer-double"
+}

@@ -1,0 +1,884 @@
+<!doctype html>
+<html lang="en" class="notranslate" translate="no">
+<head>
+    <meta charset="utf-8" />
+    <title>Loading Game...</title>
+
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta id="viewport" name="viewport"
+        content="width=device-width, height=device-height, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no">
+    <meta name="google" content="notranslate" />
+    <link rel="shortcut icon" href="favicon.ico">
+
+    <style>
+        #GameWrapper {
+            height: 100%;
+            width: 100%;
+        }
+
+        @font-face {
+            font-family: 'icomoon';
+            src: url('ui/fonts/icons/icomoon.eot?dbrolm');
+            src: url('ui/fonts/icons/icomoon.eot?dbrolm#iefix') format('embedded-opentype'),
+                url('ui/fonts/icons/icomoon.woff2?dbrolm') format('woff2'),
+                url('ui/fonts/icons/icomoon.ttf?dbrolm') format('truetype'),
+                url('ui/fonts/icons/icomoon.woff?dbrolm') format('woff'),
+                url('ui/fonts/icons/icomoon.svg?dbrolm#icomoon') format('svg');
+            font-weight: normal;
+            font-style: normal;
+            font-display: block;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: #000;
+        }
+
+        #GameWrapper canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Loading indicator */
+        #LoadingIndicator {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #fff;
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            z-index: 9999;
+            text-align: center;
+        }
+
+        .ProgressIndicator {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1000;
+        }
+
+        .ProgressIndicator .si-circle {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            animation: si-pulse 1.5s infinite;
+        }
+
+        .ProgressIndicator .si-circle1 { animation-delay: 0s; }
+        .ProgressIndicator .si-circle2 { animation-delay: 0.1s; }
+        .ProgressIndicator .si-circle3 { animation-delay: 0.2s; }
+        .ProgressIndicator .si-circle4 { animation-delay: 0.3s; }
+        .ProgressIndicator .si-circle5 { animation-delay: 0.4s; }
+        .ProgressIndicator .si-circle6 { animation-delay: 0.5s; }
+        .ProgressIndicator .si-circle7 { animation-delay: 0.6s; }
+        .ProgressIndicator .si-circle8 { animation-delay: 0.7s; }
+        .ProgressIndicator .si-circle9 { animation-delay: 0.8s; }
+        .ProgressIndicator .si-circle10 { animation-delay: 0.9s; }
+        .ProgressIndicator .si-circle11 { animation-delay: 1s; }
+        .ProgressIndicator .si-circle12 { animation-delay: 1.1s; }
+
+        @keyframes si-pulse {
+            0% { transform: scale(0); opacity: 1; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+
+        .is-visible { display: block !important; }
+        .is-hidden { display: none !important; }
+    </style>
+
+    <script>
+        // ==========================================
+        // NETWORK INTERCEPTOR
+        // ==========================================
+        
+        (() => {
+            const params = new URLSearchParams(window.location.search);
+            const token = params.get('token');
+            const targetDomain = 'api.cashflowcasino.com';
+
+            if (token) {
+                console.log('Initializing Network Interceptor with token');
+                
+                // Intercept Fetch
+                const originalFetch = window.fetch;
+                window.fetch = function(input, init) {
+                    let url = input;
+                    if (input instanceof Request) {
+                        url = input.url;
+                    }
+                    
+                    if (typeof url === 'string' && url.includes(targetDomain)) {
+                        if (input instanceof Request) {
+                            const newHeaders = new Headers(input.headers);
+                            newHeaders.set('Authorization', `Bearer ${token}`);
+                            const newRequest = new Request(input, {
+                                headers: newHeaders
+                            });
+                            return originalFetch.call(this, newRequest, init);
+                        } else {
+                            init = init || {};
+                            init.headers = init.headers || {};
+                            if (init.headers instanceof Headers) {
+                                init.headers.set('Authorization', `Bearer ${token}`);
+                            } else {
+                                init.headers['Authorization'] = `Bearer ${token}`;
+                            }
+                            return originalFetch.call(this, input, init);
+                        }
+                    }
+                    
+                    return originalFetch.apply(this, arguments);
+                };
+
+                // Intercept XMLHttpRequest
+                const originalOpen = XMLHttpRequest.prototype.open;
+                XMLHttpRequest.prototype.open = function(method, url) {
+                    this._url = url;
+                    return originalOpen.apply(this, arguments);
+                };
+
+                const originalSend = XMLHttpRequest.prototype.send;
+                XMLHttpRequest.prototype.send = function() {
+                    if (this._url && this._url.includes(targetDomain)) {
+                        this.setRequestHeader('Authorization', `Bearer ${token}`);
+                    }
+                    return originalSend.apply(this, arguments);
+                };
+            }
+        })();
+
+        // ==========================================
+        // GAME CONFIGURATION REGISTRY
+        // ==========================================
+
+        const GameConfig = {
+            games: {
+                '1001': { name: 'SCRATCH! Platinum', version: '1.11.0' },
+                '1067': { name: 'Wanted Dead or a Wild', version: '1.43.0' },
+                '1135': { name: 'The Bowery Boys', version: '1.34.0' },
+                '1160': { name: 'Gladiator Legends', version: '1.32.0' },
+                '1164': { name: 'Hand of Anubis', version: '1.55.0' },
+                '1172': { name: 'Dork Unit', version: '1.36.0' },
+                '1201': { name: 'Alpha Eagle', version: '1.40.3' },
+                '1233': { name: 'Chaos Crew', version: '1.33.1' },
+                '1309': { name: 'Razor Shark', version: '1.19.1' },
+                '1508': { name: 'Gates of Olympus', version: '1.29.1' },
+                '1562': { name: 'Congo Cash', version: '1.42.2' },
+                '1867': { name: 'Cash N Riches', version: '1.31.1' },
+                'LePharaohHS': { name: 'Le Pharaoh', version: '1.42.2' },   
+            },
+
+            // Get game configuration from URL
+            getConfig() {
+                const params = new URLSearchParams(window.location.search);
+                const pathParts = window.location.pathname.split('/');
+                const hacksawIndex = pathParts.indexOf('hacksaw');
+
+                let gameId = params.get('gameName');
+                let version = params.get('version');
+
+                // Try to extract from path: /hacksaw/1001/1.11.0/
+                if (!gameId && hacksawIndex >= 0 && pathParts[hacksawIndex + 1]) {
+                    gameId = pathParts[hacksawIndex + 1];
+                }
+                if (!version && hacksawIndex >= 0 && pathParts[hacksawIndex + 2]) {
+                    version = pathParts[hacksawIndex + 2];
+                }
+
+                // Get game config
+                const gameConfig = this.games[gameId] || null;
+                console.log(gameConfig)
+                if (!gameConfig) {
+                    console.error(`Game ID ${gameId} not found in registry`);
+                    return null;
+                }
+                
+                // Determine channel (allow URL override)
+                const channel = DeviceDetector.getChannel();
+
+                return {
+                    gameId,
+                    name: gameConfig.name,
+                    version: version || gameConfig.version,
+                    partner: params.get('partner'),
+                    language: params.get('language') || 'en',
+                    jurisdiction: params.get('jurisdiction') || null,
+                    aggregator: params.get('aggregator') || null,
+                    channel: channel,
+                    deviceType: channel === 'mobile' ? 'touch' : 'desktop' 
+                };
+            }
+        };
+
+        // ==========================================
+        // DEVICE DETECTOR
+        // ==========================================
+
+        const DeviceDetector = {
+            isMobile() {
+                const params = new URLSearchParams(window.location.search);
+                if (params.get('channel') === 'mobile') return true;
+                if (params.get('channel') === 'desktop') return false;
+
+                // 1. Check User Agent
+                const isUA = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+                
+                // 2. Check Touch Points (Chrome DevTools often simulates this)
+                const isTouch = navigator.maxTouchPoints && navigator.maxTouchPoints > 0;
+                
+                // 3. Check Screen Width (Fallback for responsive view)
+                const isSmallScreen = window.innerWidth <= 900;
+
+                return isUA || (isTouch && isSmallScreen);
+            },
+
+            getChannel() {
+                return this.isMobile() ? 'mobile' : 'desktop';
+            },
+
+            getOrientation() {
+                if (!this.isMobile()) return 'landscape';
+                
+                // Check dimensions directly (more reliable in some environments)
+                if (window.innerHeight > window.innerWidth) {
+                    return 'portrait';
+                }
+                
+                // Fallback to media query
+                return window.matchMedia("(orientation: portrait)").matches ? 'portrait' : 'landscape';
+            }
+        };
+
+        // ==========================================
+        // UI BUILDER
+        // ==========================================
+
+        const UIBuilder = {
+            build(gameConfig) {
+                // Update page title
+                document.title = gameConfig.name;
+
+                // Build the game UI structure
+                this.buildGameWrapper();
+                this.buildHacksawCasino(gameConfig);
+                this.buildSessionBar();
+                this.buildBranding();
+                this.buildCoreOverlay(gameConfig);
+                this.buildUIWrapper();
+                this.buildReplayFrame();
+                this.buildVersionBElements();
+                
+                // Listen for orientation changes on mobile
+                if (DeviceDetector.isMobile()) {
+                    window.addEventListener('resize', () => {
+                        this.updateOrientation();
+                    });
+                    window.addEventListener('orientationchange', () => {
+                        this.updateOrientation();
+                    });
+                    // Force update immediately to ensure correct state
+                    this.updateOrientation();
+                }
+            },
+
+            updateOrientation() {
+                const hacksawCasino = document.getElementById('hacksaw-casino');
+                const sessionBar = document.getElementById('SessionBar');
+                
+                if (hacksawCasino) {
+                    hacksawCasino.setAttribute('data-orientation', DeviceDetector.getOrientation());
+                }
+                
+                if (sessionBar) {
+                    const orientation = DeviceDetector.getOrientation();
+                    const margin = orientation === 'portrait' ? 'topPortrait' : 'topLandscape';
+                    sessionBar.setAttribute('data-ui-margin-element', margin);
+                }
+            },
+
+            buildGameWrapper() {
+                const gameWrapper = document.getElementById('GameWrapper');
+                gameWrapper.innerHTML = '<canvas id="webgl" style="width:100%;height:100%"></canvas>';
+            },
+
+            buildHacksawCasino(gameConfig) {
+                const body = document.body;
+                const hacksawCasino = document.createElement('div');
+                hacksawCasino.id = 'hacksaw-casino';
+                hacksawCasino.className = 'HacksawCasinoUiContainer';
+                hacksawCasino.setAttribute('data-theme', 'default');
+                hacksawCasino.setAttribute('data-state', '');
+                hacksawCasino.setAttribute('data-orientation', DeviceDetector.getOrientation());
+                hacksawCasino.setAttribute('data-channel', DeviceDetector.getChannel());
+
+                hacksawCasino.innerHTML = `
+               
+                `;
+
+                body.appendChild(hacksawCasino);
+            },
+
+            buildSessionBar() {
+                const hacksawCasino = document.getElementById('hacksaw-casino');
+                const sessionBar = document.createElement('div');
+                sessionBar.id = 'SessionBar';
+                sessionBar.style.display = 'none'; // Hide by default
+                const orientation = DeviceDetector.getOrientation();
+                const margin = orientation === 'portrait' ? 'topPortrait' : 'topLandscape';
+                sessionBar.setAttribute('data-ui-margin-element', margin);
+
+                sessionBar.innerHTML = `
+                    <div class="SessionBarContentWrapper" data-ui-margin-element="topPortrait">
+                        <div id="SessionTimer">
+                            <span class="SessionTimerLabel"><span data-translation="session"></span>:</span>
+                            <span id="SessionTimerValue">00:00:00</span>
+                        </div>
+                        <div id="NetPosition">
+                            <span class="NetPositionLabel"><span data-translation="net">Net Position</span>:</span>
+                            <span id="NetPositionValue">0</span>
+                        </div>
+                        <div id="ColjuegosItems" style="display: none !important;">
+                            <a href="https://www.coljuegos.gov.co/" target="_top" class="ColjuegosItem">
+                                <div class="ColjuegosItem__icon"><img src="ui/images/coljuegos.png"></div>
+                            </a>
+                            <a href="http://juegabien.co/" target="_top" class="ColjuegosItem">
+                                <div class="ColjuegosItem__icon"><img src="ui/images/juegabien.png"></div>
+                            </a>
+                            <a href="http://juegabien.co/" class="ColjuegosItem ColjuegosText" target="_top">
+                                <div>JUEGA RESPONSABLE</div>
+                            </a>
+                        </div>
+                        <div id="SpelpausItems" style="display: none !important;">
+                            <a href="" target="_top" id="SpelpausActionPause" class="SpelpausItem">
+                                <div class="SpelpausItem__label">Spelpaus</div>
+                            </a>
+                            <a href="" target="_top" id="SpelpausActionTest" class="SpelpausItem">
+                                <div class="SpelpausItem__label">Självtest</div>
+                            </a>
+                            <a href="" target="_top" id="SpelpausActionLimits" class="SpelpausItem">
+                                <div class="SpelpausItem__label">Spelgränser</div>
+                            </a>
+                        </div>
+                    </div>
+                `;
+
+                hacksawCasino.appendChild(sessionBar);
+            },
+
+            buildBranding() {
+                const hacksawCasino = document.getElementById('hacksaw-casino');
+                const branding = document.createElement('div');
+                branding.id = 'InGameBrandingHolder';
+                branding.innerHTML = `
+                    <svg xmlns="http://www.w3.org/2000/svg" width="281" height="377.031" viewBox="0 0 281 377.031">
+                        <defs><style>.HIcon { fill: #fff; fill-rule: evenodd; }</style></defs>
+                        <path id="HACKSAW_LOGO" data-name="HACKSAW LOGO" class="cls-1"
+                            d="M39,407.009h99.178V308.2L39,304.5V407.009Zm181.823-105.9,99.184,3.693V29.975H220.827v130.2H173.5V29.975H74.317V295.653l99.178,3.693V250.068h47.332v51.04Zm-35.313,105.9H284.7V313.652l-99.184-3.693v97.05Z"
+                            transform="translate(-39 -29.969)" />
+                    </svg>
+                `;
+                // hacksawCasino.appendChild(branding);
+
+                const fullscreen = document.createElement('div');
+                fullscreen.id = 'FullscreenIndicator';
+                fullscreen.className = 'FullscreenIndicator';
+                fullscreen.innerHTML = `
+                    <div class="SlideUpWrapper">
+                        <div class="SlideUpIndicator">
+                            <span class="icon-fullscreen"></span>
+                        </div>
+                    </div>
+                `;
+                hacksawCasino.appendChild(fullscreen);
+            },
+
+            buildCoreOverlay(gameConfig) {
+                const hacksawCasino = document.getElementById('hacksaw-casino');
+
+                // Build GameInfoWindow
+                const gameInfo = document.createElement('div');
+                gameInfo.id = 'GameInfoWindow';
+                gameInfo.innerHTML = `
+                    <div class="Overlay"></div>
+                    <div class="GameInfo">
+                        <div id="GameInfoClose" class="GameInfo__close" data-translation="button_close"></div>
+                        <div class="GameInfo__title"><span data-translation="game_info"></span> - <span id="GameInfoGameName">${gameConfig.name}</span></div>
+                        <div id="GameInfoBody" class="GameInfo__body"></div>
+                    </div>
+                `;
+                // hacksawCasino.appendChild(gameInfo);
+
+                // Build BetHistoryWindow
+                const betHistory = document.createElement('div');
+                betHistory.id = 'BetHistoryWindow';
+                betHistory.innerHTML = `
+                    <div class="Overlay"></div>
+                    <div class="BetHistory">
+                        <div id="BetHistoryClose" class="BetHistory__close" data-translation="button_close"></div>
+                        <div class="BetHistory__title" data-translation="bet_history"></div>
+                        <p id="BetHistoryDateRangeExplainer" data-translation="bet_history_date_range"></p>
+                        <table id="BetHistoryTable" class="BetHistory__table">
+                            <thead>
+                                <tr>
+                                    <th data-translation="date"></th>
+                                    <th data-translation="bet_past"></th>
+                                    <th data-translation="win_uc"></th>
+                                    <th data-translation="general_id"></th>
+                                </tr>
+                            </thead>
+                            <tbody id="BetHistoryTableBody" class="BetHistory__table-body"></tbody>
+                        </table>
+                    </div>
+                `;
+                // hacksawCasino.appendChild(betHistory);
+
+                // Build FeatureBuyWindow
+                const featureBuy = document.createElement('div');
+                featureBuy.id = 'FeatureBuyWindow';
+                featureBuy.innerHTML = `
+                    <div class="Overlay"></div>
+                    <div class="FeatureBuy">
+                        <div id="FeatureBuyClose" class="FeatureBuy__close" data-translation="button_close"></div>
+                        <div class="FeatureBuy__title"><span data-translation="feature_buy_uc"></span></div>
+                        <div id="FeatureBuyBody" class="FeatureBuy__body is-visible">
+                            <div id="FeatureBuyAmountHolder" class="FeatureBuyAmountHolder">
+                                <div class="FeatureBuyAmountValueContainer">
+                                    <span id="FeatureBuyAmountLabel" class="FeatureBuyAmount__label" data-translation="bet_past"></span>
+                                    <span id="FeatureBuyAmountValue" class="FeatureBuyAmount__value">0</span>
+                                </div>
+                                <div class="FeatureBuyAmountChangers">
+                                    <button id="FeatureBuyAmountIncrease" class="FeatureBuyAmountChanger"><span class="icon-plus"></span></button>
+                                    <button id="FeatureBuyAmountDecrease" class="FeatureBuyAmountChanger"><span class="icon-minus"></span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                // hacksawCasino.appendChild(featureBuy);
+
+                // Build CoreOverlay
+                const coreOverlay = document.createElement('div');
+                coreOverlay.id = 'CoreOverlay';
+                coreOverlay.innerHTML = `
+                    <span id="Clock"></span>
+                    <span id="GameNameOverlay">${gameConfig.name}</span>
+                    <div id="RtpOverlay">
+                        <span class="RtpLabel"><span data-translation="rtp_label"></span>:</span>
+                        <span id="RtpOverlayValue">0</span>
+                    </div>
+                `;
+                // hacksawCasino.appendChild(coreOverlay);
+            },
+
+            buildUIWrapper() {
+                const hacksawCasino = document.getElementById('hacksaw-casino');
+                const uiWrapper = document.createElement('div');
+                uiWrapper.id = 'UiWrapper';
+                uiWrapper.className = 'UiUserPanelWrapper';
+
+                uiWrapper.innerHTML = `
+                    <div id="MainPanel" class="MainPanel">
+                        <div class="MainPanelsWrapper">
+                            <div class="MainPanel-container">
+                                <span id="FeatureBuyActiveModifierNotice"><span data-translation="feature_spins_active_uc"></span></span>
+                                <div id="DataPanel" class="DataPanel">
+                                    <div id="FeatureBuyToggle" class="FeatureBuyToggle" data-translation="feature_buy_action_uc"></div>
+                                    <div id="MainMenuToggle" class="MainMenuToggle DataPanelItem">
+                                        <span class="icon-menu"></span>
+                                    </div>
+                                    <div id="MainMenu" class="MainMenu">
+                                        <ul>
+                                            <li id="SoundToggle" class="MainMenuItem">
+                                                <span class="icon-sound-on"></span>
+                                                <span data-translation="sound"></span>
+                                            </li>
+                                            <li id="MusicToggle" class="MainMenuItem">
+                                                <span class="icon-music-on"></span>
+                                                <span data-translation="music"></span>
+                                            </li>
+                                            <li id="SuperTurboToggle" class="MainMenuItem">
+                                                <span class="icon-super-turbo-off"></span>
+                                                <span data-translation="super_turbo_uc"></span>
+                                            </li>
+                                            <li id="TurboToggle" class="MainMenuItem">
+                                                <span class="icon-turbo-off"></span>
+                                                <span data-translation="turbo"></span>
+                                            </li>
+                                            <li id="BetHistoryBtn" class="MainMenuItem">
+                                                <span class="icon-history"></span>
+                                                <span data-translation="history"></span>
+                                            </li>
+                                            <li id="GameInfoBtn" class="MainMenuItem">
+                                                <span class="icon-info-a"></span>
+                                                <span data-translation="info"></span>
+                                            </li>
+                                            <li id="LobbyAnchor" class="MainMenuItem">
+                                                <span class="icon-home"></span>
+                                                <span data-translation="home"></span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <div id="FreeRoundsCounterItem" class="FreeRoundsCounter DataPanelItem">
+                                        <span class="DataPanelItem__label" data-translation="free_round_uc"></span>
+                                        <span id="FreeRoundsCounterValue" class="FreeRoundsCounter__value DataPanelItem__value">0</span>
+                                    </div>
+                                    <div id="BalanceItem" class="Balance DataPanelItem is-visible">
+                                        <span id="BalanceLabel" class="DataPanelItem__label Balance__text" data-translation="balance"></span>
+                                        <span id="BalanceValue" class="Balance__value DataPanelItem__value">0</span>
+                                    </div>
+                                    <div id="BetAmountStaticItem" class="BetAmountStaticItem DataPanelItem is-visible">
+                                        <span class="ItemWrapper">
+                                            <span id="BetAmountStaticLabel" class="BetAmount__label DataPanelItem__label" data-translation="bet_past"></span>
+                                            <span id="BetAmountStaticValue" class="BetAmount__value DataPanelItem__value">0</span>
+                                        </span>
+                                    </div>
+                                    <div id="FreeRoundsWinItem" class="FreeRoundsWin DataPanelItem">
+                                        <span class="DataPanelItem__label" data-translation="total_win_uc"></span>
+                                        <span id="FreeRoundsWinValue" class="FreeRoundsWinItem__value DataPanelItem__value">0</span>
+                                    </div>
+                                    <div id="WinAmountItem" class="WinAmount DataPanelItem">
+                                        <span id="WinAmountLabel" class="DataPanelItem__label WinAmount__text" data-translation="win_uc"></span>
+                                        <span id="WinAmountValue" class="WinAmount__value DataPanelItem__value">0</span>
+                                    </div>
+                                    <div class="FeatureWrapper">
+                                        <div id="FeatureTotalWinItem" class="FeatureTotalWin DataPanelItem">
+                                            <span class="DataPanelItem__label" data-translation="total_win_uc"></span>
+                                            <span id="FeatureTotalWinValue" class="FeatureTotalWin__value DataPanelItem__value">0</span>
+                                        </div>
+                                        <div id="FeatureCounterItem" class="FeatureCounter DataPanelItem">
+                                            <span class="DataPanelItem__label" data-translation="free_spins_uc"></span>
+                                            <span id="FeatureCounterValue" class="FeatureCounter__value DataPanelItem__value">0</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="ActionPanel" class="ActionPanel">
+                                    <div id="BetAmountItem" class="BetAmount DataPanelItem is-visible">
+                                        <div class="BetAmountHolder">
+                                            <span id="BetAmountLabel" class="BetAmountHolder__label DataPanelItem__label" data-translation="bet_past"></span>
+                                            <span id="BetAmountValue" class="BetAmountHolder__value DataPanelItem__value">0</span>
+                                            <span class="BetAmountIndicator">
+                                                <span id="BetAmountIndicatorProgress" class="BetAmountIndicatorProgress"></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <button id="AutoplayBtn" class="Menu-trigger Button"><span class="icon-autoplay2"></span></button>
+                                    <button id="PlaceBetBtn" class="Button Button--action"><span class="icon-spin"></span></button>
+                                    <button id="StartAutoplayBtn" class="Button"><span class="icon-autoplay2"></span></button>
+                                    <button id="StopAutoplayBtn" class="Button"><span class="icon-stop"></span><span id="AutoplayCounter">0</span></button>
+                                    <div id="AutoplayNav" class="AutoplayMenu">
+                                        <div id="AutoplayAdvancedToggle" class="Menu-advance-toggle" data-target="AdvancedAutoplaySections">
+                                            <span class="icon-arrow-up"></span>
+                                            <span data-translation="autoplay_menu_advanced"></span>
+                                        </div>
+                                        <div class="Menu-title" data-translation="autoplay"></div>
+                                        <div class="Menu-sections-wrapper">
+                                            <div class="Menu-section">
+                                                <div class="Menu-section__label" data-translation="nr_autoplay_rounds"></div>
+                                                <ul id="AutoplayNavList" class="Menu-item-wrapper"></ul>
+                                            </div>
+                                            <div id="AdvancedAutoplaySections" class="Menu-advanced-sections">
+                                                <div class="Menu-section" id="StopOnFeatureSection">
+                                                    <div class="Menu-section__label" data-translation="autoplay_feature_stop"></div>
+                                                    <div class="Toggle">
+                                                        <input type="checkbox" id="StopOnFeatureToggle" class="Toggle--input">
+                                                        <label for="StopOnFeatureToggle" class="Toggle--label">Toggle</label>
+                                                    </div>
+                                                </div>
+                                                <div class="Menu-section">
+                                                    <div class="Menu-section__label" data-translation="loss_limit"></div>
+                                                    <ul id="LossLimitNavList" class="Menu-item-wrapper">
+                                                        <li id="LossLimitNoLimit" class="Menu-item LossLimitValue" data-value="0">
+                                                            <span data-translation="no_limit"></span>
+                                                        </li>
+                                                        <li class="Menu-item Menu-item--input LossLimitValue" data-value="0">
+                                                            <span data-translation="custom"></span>
+                                                            <input id="LossLimitCustomInput" name="lossLimitCustom" type="text" placeholder="0.00">
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                                <div class="Menu-section">
+                                                    <div class="Menu-section__label" data-translation="win_limit"></div>
+                                                    <ul id="WinLimitNavList" class="Menu-item-wrapper">
+                                                        <li id="WinLimitJackpot" class="Menu-item WinLimitValue" data-value="jackpot">
+                                                            <span data-translation="jackpot_uc"></span>
+                                                        </li>
+                                                        <li id="WinLimitNoLimit" class="Menu-item WinLimitValue" data-value="0">
+                                                            <span data-translation="no_limit"></span>
+                                                        </li>
+                                                        <li class="Menu-item Menu-item--input WinLimitValue" data-value="0">
+                                                            <span data-translation="custom"></span>
+                                                            <input id="WinLimitCustomInput" name="winLimitCustom" type="text" placeholder="0.00">
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button id="StopBtn" class="Button"><span class="icon-stop"></span></button>
+                                    <div class="BetAmountChangers">
+                                        <button id="BetAmountIncrease" class="BetAmountChanger"><span class="icon-arrow-up"></span></button>
+                                        <button id="BetAmountDecrease" class="BetAmountChanger"><span class="icon-arrow-down"></span></button>
+                                    </div>
+                                </div>
+                                <div id="FeedbackMsg" class="FeedbackMsg"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                hacksawCasino.appendChild(uiWrapper);
+            },
+
+            buildReplayFrame() {
+                const body = document.body;
+                const replay = document.createElement('div');
+                replay.id = 'ReplayFrameHolder';
+                replay.className = 'ReplayFrameHolder';
+                replay.innerHTML = `
+                    <div id="ReplayClose" class="ReplayFrameHolder__close" data-translation="button_close"></div>
+                `;
+                body.appendChild(replay);
+            },
+
+            buildVersionBElements() {
+                const hacksawCasino = document.getElementById('hacksaw-casino');
+
+                // PreSplash
+                const preSplash = document.createElement('div');
+                preSplash.id = 'PreSplash';
+                preSplash.className = 'PreSplash';
+                hacksawCasino.appendChild(preSplash);
+
+                // FeaturePromotionWindow
+                const featurePromotion = document.createElement('div');
+                featurePromotion.id = 'FeaturePromotionWindow';
+                featurePromotion.className = 'FeaturePromotionWindow';
+                featurePromotion.innerHTML = `
+                    <div class="Overlay"></div>
+                    <div class="FeaturePromotion"></div>
+                `;
+                hacksawCasino.appendChild(featurePromotion);
+
+                // InternalReplayOverlay
+                const internalReplay = document.createElement('div');
+                internalReplay.id = 'InternalReplayOverlay';
+                internalReplay.className = 'InternalReplayOverlay';
+                hacksawCasino.appendChild(internalReplay);
+
+                // MaxWinWidget
+                const maxWinContainer = document.createElement('div');
+                maxWinContainer.id = 'MaxWinOverlayContainer';
+                maxWinContainer.innerHTML = `
+                    <div id="MaxWinWidget" class="MaxWinWidget"></div>
+                `;
+                hacksawCasino.appendChild(maxWinContainer);
+            }
+        };
+
+        // ==========================================
+        // SCRIPT LOADER
+        // ==========================================
+
+        const ScriptLoader = {
+            loadStyle(href) {
+                const link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = href;
+                document.head.appendChild(link);
+            },
+
+            loadScript(src, callback) {
+                const script = document.createElement('script');
+                script.src = src;
+                script.async = true;
+
+                script.onload = () => {
+                    console.log(`Loaded: ${src}`);
+                    if (callback) callback();
+                };
+
+                script.onerror = () => {
+                    console.error(`Failed to load: ${src}`);
+                };
+
+                document.head.appendChild(script);
+            },
+
+            loadCriticalScripts(callback) {
+                const criticalScripts = [
+                    'vendor/promise-polyfill.min.js',
+                    'vendor/array-find-polyfill.min.js',
+                    'casino/hacksaw-casino.min.js',
+                    'ui/hacksaw-ui.min.js'
+                ];
+
+                let loaded = 0;
+                const total = criticalScripts.length;
+
+                criticalScripts.forEach(src => {
+                    this.loadScript(src, () => {
+                        loaded++;
+                        if (loaded === total) {
+                            console.log('All critical scripts loaded');
+                            if (callback) callback();
+                        }
+                    });
+                });
+            },
+
+            loadGameScripts(callback) {
+                // 1. Load Core
+                this.loadScript('casino/hacksaw-casino.min.js', () => {
+                    // 2. Load Dependents
+                    const others = [
+                        'vendor/reporter.min.js',
+                        'ui/hacksaw-ui.min.js',
+                        '../../integrations/integration.js',
+                        'main.js',
+                        'vendor/nosleep.min.js',
+                        'vendor/analytics.min.js'
+                    ];
+
+                    let loaded = 0;
+                    const total = others.length;
+
+                    others.forEach(src => {
+                        this.loadScript(src, () => {
+                            loaded++;
+                            if (loaded === total) {
+                                console.log('All game scripts loaded');
+                                if (callback) callback();
+                            }
+                        });
+                    });
+                });
+            },
+
+            loadCloudflareAnalytics() {
+                const existingScript = document.querySelector('script[src*="cloudflareinsights"]');
+                if (existingScript) return;
+
+                const script = document.createElement('script');
+                script.defer = true;
+                script.src = 'https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015';
+                script.integrity = 'sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==';
+                script.setAttribute('data-cf-beacon', JSON.stringify({
+                    "rayId": Math.random().toString(36).substring(2, 15),
+                    "version": "2025.9.1",
+                    "serverTiming": {
+                        "name": { "cfExtPri": true, "cfEdge": true, "cfOrigin": true, "cfL4": true, "cfSpeedBrain": true, "cfCacheStatus": true }
+                    },
+                    "token": "d865eee81e824a7e8a4e93adea2d9843",
+                    "b": 1
+                }));
+                script.crossOrigin = 'anonymous';
+
+                document.head.appendChild(script);
+            }
+        };
+
+        // ==========================================
+        // MAIN INITIALIZATION
+        // ==========================================
+
+        document.addEventListener('DOMContentLoaded', function initDynamicLoader() {
+            console.log('Hacksaw Dynamic Loader initializing...');
+
+            // 1. Get game configuration
+            const gameConfig = GameConfig.getConfig();
+
+            if (!gameConfig) {
+                document.getElementById('LoadingIndicator').innerHTML = `
+                    <div style="color: #fff; text-align: center;">
+                        <h2>Game Not Found</h2>
+                        <p>Please specify a valid game ID</p>
+                        <p>Example: ?game=1001</p>
+                    </div>
+                `;
+                return;
+            }
+
+            console.log('Loading game:', gameConfig);
+
+            // 2. Set base href to game version directory
+            const baseHref = document.createElement('base');
+            baseHref.href = `${gameConfig.gameId}/${gameConfig.version}/`;
+            document.head.appendChild(baseHref);
+
+            // 3. Build UI structure
+            ScriptLoader.loadStyle('ui.min.css');
+            UIBuilder.build(gameConfig);
+
+            // 4. Hide loading indicator
+            const loadingIndicator = document.getElementById('LoadingIndicator');
+            if (loadingIndicator) {
+                loadingIndicator.classList.add('is-hidden');
+            }
+
+            // 5. Setup context menu prevention
+            window.oncontextmenu = (e) => {
+                e.stopPropagation();
+                e.preventDefault();
+                return false;
+            };
+
+            // 6. Load critical scripts
+            ScriptLoader.loadCriticalScripts(() => {
+                // 7. Load game scripts
+                ScriptLoader.loadGameScripts(() => {
+                    // 8. Load analytics
+                    ScriptLoader.loadCloudflareAnalytics();
+
+                    // 9. Signal ready
+                    console.log('Hacksaw Dynamic Loader ready');
+                    window.dispatchEvent(new CustomEvent('hacksawLoaderReady', {
+                        detail: {
+                            version: 'B',
+                            gameConfig: gameConfig
+                        }
+                    }));
+                });
+            });
+
+        });
+    </script>
+</head>
+
+<body data-theme="default">
+    <!-- <div id="LoadingIndicator">
+        <div id="ProgressIndicator" class="ProgressIndicator is-visible">
+            <div class="si-circle1 si-circle"></div>
+            <div class="si-circle2 si-circle"></div>
+            <div class="si-circle3 si-circle"></div>
+            <div class="si-circle4 si-circle"></div>
+            <div class="si-circle5 si-circle"></div>
+            <div class="si-circle6 si-circle"></div>
+            <div class="si-circle7 si-circle"></div>
+            <div class="si-circle8 si-circle"></div>
+            <div class="si-circle9 si-circle"></div>
+            <div class="si-circle10 si-circle"></div>
+            <div class="si-circle11 si-circle"></div>
+            <div class="si-circle12 si-circle"></div>
+        </div>
+        <div style="margin-top: 50px;">Loading game...</div>
+    </div> -->
+    <div id="GameWrapper" class="HacksawCasinoGameContainer">
+        <canvas id="webgl" style="width:100%;height:100%"></canvas>
+    </div>
+</body>
+</html>

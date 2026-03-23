@@ -1,0 +1,1197 @@
+<html lang="en" class="notranslate fullscreen-manager-active" translate="no" style="padding-bottom: 0px">
+  <head>
+    <meta charset="utf-8" />
+
+    <title>Wanted Dead or a Wild</title>
+    <script src="/hacksawPatch.js"></script>
+
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta id="viewport" name="viewport" content="width=device-width, height=device-height, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no" />
+    <meta name="google" content="notranslate" />
+    <meta name="robots" content="noindex" />
+    <link rel="shortcut icon" href="favicon.ico" />
+    <base href="https://r2hacksaw.cashflowcasino.com/hacksaw/1067/1.43.0/"></base>
+    <style>
+      #GameWrapper {
+        height: 100%;
+        width: 100%;
+      }
+
+      @font-face {
+        font-family: 'icomoon';
+        src: url('ui/fonts/icons/icomoon.eot?dbrolm');
+        src:
+          url('ui/fonts/icons/icomoon.eot?dbrolm#iefix') format('embedded-opentype'),
+          url('ui/fonts/icons/icomoon.woff2?dbrolm') format('woff2'),
+          url('ui/fonts/icons/icomoon.ttf?dbrolm') format('truetype'),
+          url('ui/fonts/icons/icomoon.woff?dbrolm') format('woff'),
+          url('ui/fonts/icons/icomoon.svg?dbrolm#icomoon') format('svg');
+        font-weight: normal;
+        font-style: normal;
+        font-display: block;
+      }
+    </style>
+    <script type="text/javascript" src="vendor/promise-polyfill.min.js"></script>
+    <script type="text/javascript" src="vendor/array-find-polyfill.min.js"></script>
+    <script>
+      window.oncontextmenu = (e) => {
+        e.stopPropagation()
+        e.preventDefault()
+        return false
+      }
+    </script>
+    <link rel="stylesheet" href="ui.min.css" />
+
+    <style>
+      @font-face {
+        font-family: 'HacksawUI';
+
+        src: url('casino/fonts/localized/en-us/hacksawui_regular.ttf') format('truetype');
+
+        font-weight: normal;
+
+        font-style: normal;
+      }
+
+      @font-face {
+        font-family: 'HacksawUI';
+
+        src: url('casino/fonts/localized/en-us/hacksawui_bold.ttf') format('truetype');
+
+        font-weight: bold;
+
+        font-style: normal;
+      }
+    </style>
+    <script src="https://www.googletagmanager.com/gtag/js?id=G-NMCHCT8T04" async=""></script>
+    <script>
+      window.dataLayer = window.dataLayer || []
+      function gtag() {
+        dataLayer.push(arguments)
+      }
+      gtag('js', new Date())
+      gtag('config', 'G-NMCHCT8T04', {
+        page_title: 'Wanted Dead or a Wild - demo',
+        currency: 'EUR',
+        language: 'en-us',
+        page_referrer: 'https://www.hacksawgaming.com',
+        user_id: 'Demo'
+      })
+    </script>
+  </head>
+
+  <body data-theme="default" class="fullscreen-manager-active">
+    <div class="HacksawCasinoGameContainer HacksawCasinoGameContainer--bottom" id="GameWrapper">
+      <canvas id="webgl" style="width: 100%; height: 100%; outline: none" tabindex="1" width="824" height="1830"></canvas>
+    </div>
+
+    <div
+      class="HacksawCasinoUiContainer fullscreen-manager-active"
+      id="hacksaw-casino"
+      data-theme="default"
+      data-state="hidden"
+      data-orientation="portrait"
+      data-channel="mobile"
+      data-jurisdiction="curacao"
+      data-reveal-behavior="spin"
+      data-layout-type="ribbon"
+      data-layout-position="dock_bottom"
+      data-language="en-us"
+      data-currency="EUR"
+    >
+      <div id="ProgressIndicator" class="ProgressIndicator">
+        <div class="si-circle1 si-circle"></div>
+        <div class="si-circle2 si-circle"></div>
+        <div class="si-circle3 si-circle"></div>
+        <div class="si-circle4 si-circle"></div>
+        <div class="si-circle5 si-circle"></div>
+        <div class="si-circle6 si-circle"></div>
+        <div class="si-circle7 si-circle"></div>
+        <div class="si-circle8 si-circle"></div>
+        <div class="si-circle9 si-circle"></div>
+        <div class="si-circle10 si-circle"></div>
+        <div class="si-circle11 si-circle"></div>
+        <div class="si-circle12 si-circle"></div>
+      </div>
+      <div id="FullscreenIndicator" class="FullscreenIndicator">
+        <div class="SlideUpWrapper">
+          <div class="SlideUpIndicator">
+            <span class="icon-fullscreen"></span>
+          </div>
+        </div>
+      </div>
+
+      <div id="DialogWindow" class="DialogWindow">
+        <div class="Overlay"></div>
+      </div>
+      <div id="NotificationHolder" class="NotificationHolder"></div>
+      <div id="GameInfoWindow" class="GameInfoWindow Modal">
+        <div id="GameInfoClose" class="Modal__close-button"><span></span></div>
+        <div class="GameInfo Modal__container">
+          <div class="GameInfo__inner">
+            <div class="GameInfo__title Modal__title">
+              <div class="GameInfo__title-container">
+                <span data-translation="game_info" data-charcount="9">GAME INFO</span>&nbsp;<span>-</span>&nbsp;<span id="GameInfoGameName" class="GameInfoGameName">Wanted Dead or a Wild</span>
+              </div>
+              <div class="divider--horizontal"></div>
+            </div>
+            <div id="GameInfoBody" class="GameInfo__body">
+              <div>
+                <div>
+                  <section data-gameinfo-section="features">
+                    <h1>ABOUT THE GAME</h1>
+                    <p>
+                      Step into our rough Western themed game filled with merciless outlaws, deadly duels and legendary robberies. Wanted Dead or a Wild is an action packed 5x5 grid game featuring a
+                      max win of up to 12,500x! The max win can be achieved in the base game, Duel at Dawn, and Dead Man's Hand game modes.
+                    </p>
+                    <h2>Duel at Dawn</h2>
+                    <div class="FeatureImage"><img src="gameinfoassets/fs_duel.png" /></div>
+                    <p>
+                      Land three or more DUEL scatter symbols in the base game to trigger the Duel at Dawn bonus feature in which you will get 10 free spins. This feature is loaded with more VS
+                      symbols than in the base game. See the section regarding the VS symbols for more information.
+                    </p>
+                    <h2>Dead Man’s Hand</h2>
+                    <div class="FeatureImage"><img src="gameinfoassets/fs_dead.png" /></div>
+                    <p>
+                      The Dead Man’s Hand bonus feature is triggered if you land three or more DEAD scatter symbols in the base game. The goal is to collect as many wilds and multipliers as possible
+                      during the initial collect phase of this feature. Wilds are collected to the left above the reels and the current total multiplier value is shown to the right. Every time you
+                      collect either a wild or a multiplier, the number of remaining spins is reset to 3. The collect phase continues until you get three non-winning spins in a row.<br /><br />The
+                      game will then change into a "showdown" phase, which is the second phase of this feature, where three spins are awarded. Each of the showdown spins will have the number of
+                      collected wilds applied to the grid, and all wins will then be multiplied with the collected total multiplier. The meter next to the grid displays the number of remaining
+                      spins.<br /><br />The symbols appearing in this feature:<br /><br />Wild and Multiplier symbols.
+                    </p>
+                    <div class="FeatureImage FeatureImage--wild_multiplier"><img src="gameinfoassets/wild_multiplier.png" /></div>
+                    <p>These symbols are non-winning during the collect phase.</p>
+                    <div class="FeatureImage FeatureImage--deads"><img src="gameinfoassets/deads.png" /></div>
+                    <h2>The Great Train Robbery</h2>
+                    <div class="FeatureImage"><img src="gameinfoassets/fs_train.png" /></div>
+                    <p>
+                      Land three or more TRAIN ROBBERY scatter symbols in the base game to trigger The Great Train Robbery bonus feature. This is a sticky wilds bonus game with 10 free spins. All
+                      landed wild symbols will remain sticky for the duration of the feature.
+                    </p>
+                    <h2>VS symbols</h2>
+                    <div class="FeatureImage"><img src="gameinfoassets/duel.png" /></div>
+                    <p>
+                      Each VS symbol will expand if at least 1 VS symbol will form part of a win once expanded. Once triggered, it will expand to cover the entire reel and display two outlaws with
+                      different multipliers. A duel will take place, and the surviving outlaw’s multiplier will be applied across the entire reel. At this point the entire reel also turns WILD. If you
+                      land more than one VS symbol the values will first be added and then multiplied with the line wins.<br /><br />The possible multiplier values are 2x, 3x, 4x, 5x, 6x, 7x, 8x, 9x,
+                      10x, 20x, 25x, 50x and 100x.<br /><br />If you land one VS symbol on each reel so that the whole grid is covered, the grid will be treated as entirely WILD. The VS symbols exist
+                      both in the base game and in the Duel at Dawn bonus feature.
+                    </p>
+                  </section>
+                  <section data-gameinfo-section="paytable">
+                    <h1>SYMBOL PAYOUTS</h1>
+                    <ul class="GameInfo__sym-list">
+                      <li class="SymListItem SymListItem--0">
+                        <span class="SymListItem__symbol"><img src="gameinfoassets/wild.png" /></span
+                        ><span class="SymListItem__payout-values"
+                          ><span class="SymListItem__values"
+                            ><span class="SymListItem__win-length">5</span
+                            ><span class="SymListItem__win-value" data-symbol-win-value="true" data-symbol-id="0" data-symbol-win-multiplier="400" data-charcount="5">40.00</span></span
+                          ></span
+                        >
+                      </li>
+                      <li class="SymListItem SymListItem--1">
+                        <span class="SymListItem__symbol"><img src="gameinfoassets/low_1.png" /></span
+                        ><span class="SymListItem__payout-values"
+                          ><span class="SymListItem__values"
+                            ><span class="SymListItem__win-length">5</span
+                            ><span class="SymListItem__win-value" data-symbol-win-value="true" data-symbol-id="1" data-symbol-win-multiplier="20" data-charcount="4">2.00</span></span
+                          ><span class="SymListItem__values"
+                            ><span class="SymListItem__win-length">4</span
+                            ><span class="SymListItem__win-value" data-symbol-win-value="true" data-symbol-id="1" data-symbol-win-multiplier="10" data-charcount="4">1.00</span></span
+                          ><span class="SymListItem__values"
+                            ><span class="SymListItem__win-length">3</span
+                            ><span class="SymListItem__win-value" data-symbol-win-value="true" data-symbol-id="1" data-symbol-win-multiplier="2" data-charcount="4">0.20</span></span
+                          ></span
+                        >
+                      </li>
+                      <li class="SymListItem SymListItem--2">
+                        <span class="SymListItem__symbol"><img src="gameinfoassets/low_2.png" /></span
+                        ><span class="SymListItem__payout-values"
+                          ><span class="SymListItem__values"
+                            ><span class="SymListItem__win-length">5</span
+                            ><span class="SymListItem__win-value" data-symbol-win-value="true" data-symbol-id="2" data-symbol-win-multiplier="20" data-charcount="4">2.00</span></span
+                          ><span class="SymListItem__values"
+                            ><span class="SymListItem__win-length">4</span
+                            ><span class="SymListItem__win-value" data-symbol-win-value="true" data-symbol-id="2" data-symbol-win-multiplier="10" data-charcount="4">1.00</span></span
+                          ><span class="SymListItem__values"
+                            ><span class="SymListItem__win-length">3</span
+                            ><span class="SymListItem__win-value" data-symbol-win-value="true" data-symbol-id="2" data-symbol-win-multiplier="2" data-charcount="4">0.20</span></span
+                          ></span
+                        >
+                      </li>
+                      <li class="SymListItem SymListItem--3">
+                        <span class="SymListItem__symbol"><img src="gameinfoassets/low_3.png" /></span
+                        ><span class="SymListItem__payout-values"
+                          ><span class="SymListItem__values"
+                            ><span class="SymListItem__win-length">5</span
+                            ><span class="SymListItem__win-value" data-symbol-win-value="true" data-symbol-id="3" data-symbol-win-multiplier="20" data-charcount="4">2.00</span></span
+                          ><span class="SymListItem__values"
+                            ><span class="SymListItem__win-length">4</span
+                            ><span class="SymListItem__win-value" data-symbol-win-value="true" data-symbol-id="3" data-symbol-win-multiplier="10" data-charcount="4">1.00</span></span
+                          ><span class="SymListItem__values"
+                            ><span class="SymListItem__win-length">3</span
+                            ><span class="SymListItem__win-value" data-symbol-win-value="true" data-symbol-id="3" data-symbol-win-multiplier="2" data-charcount="4">0.20</span></span
+                          ></span
+                        >
+                      </li>
+                      <li class="SymListItem SymListItem--4">
+                        <span class="SymListItem__symbol"><img src="gameinfoassets/low_4.png" /></span
+                        ><span class="SymListItem__payout-values"
+                          ><span class="SymListItem__values"
+                            ><span class="SymListItem__win-length">5</span
+                            ><span class="SymListItem__win-value" data-symbol-win-value="true" data-symbol-id="4" data-symbol-win-multiplier="20" data-charcount="4">2.00</span></span
+                          ><span class="SymListItem__values"
+                            ><span class="SymListItem__win-length">4</span
+                            ><span class="SymListItem__win-value" data-symbol-win-value="true" data-symbol-id="4" data-symbol-win-multiplier="10" data-charcount="4">1.00</span></span
+                          ><span class="SymListItem__values"
+                            ><span class="SymListItem__win-length">3</span
+                            ><span class="SymListItem__win-value" data-symbol-win-value="true" data-symbol-id="4" data-symbol-win-multiplier="2" data-charcount="4">0.20</span></span
+                          ></span
+                        >
+                      </li>
+                      <li class="SymListItem SymListItem--5">
+                        <span class="SymListItem__symbol"><img src="gameinfoassets/low_5.png" /></span
+                        ><span class="SymListItem__payout-values"
+                          ><span class="SymListItem__values"
+                            ><span class="SymListItem__win-length">5</span
+                            ><span class="SymListItem__win-value" data-symbol-win-value="true" data-symbol-id="5" data-symbol-win-multiplier="20" data-charcount="4">2.00</span></span
+                          ><span class="SymListItem__values"
+                            ><span class="SymListItem__win-length">4</span
+                            ><span class="SymListItem__win-value" data-symbol-win-value="true" data-symbol-id="5" data-symbol-win-multiplier="10" data-charcount="4">1.00</span></span
+                          ><span class="SymListItem__values"
+                            ><span class="SymListItem__win-length">3</span
+                            ><span class="SymListItem__win-value" data-symbol-win-value="true" data-symbol-id="5" data-symbol-win-multiplier="2" data-charcount="4">0.20</span></span
+                          ></span
+                        >
+                      </li>
+                      <li class="SymListItem SymListItem--6">
+                        <span class="SymListItem__symbol"><img src="gameinfoassets/high_1.png" /></span
+                        ><span class="SymListItem__payout-values"
+                          ><span class="SymListItem__values"
+                            ><span class="SymListItem__win-length">5</span
+                            ><span class="SymListItem__win-value" data-symbol-win-value="true" data-symbol-id="6" data-symbol-win-multiplier="100" data-charcount="5">10.00</span></span
+                          ><span class="SymListItem__values"
+                            ><span class="SymListItem__win-length">4</span
+                            ><span class="SymListItem__win-value" data-symbol-win-value="true" data-symbol-id="6" data-symbol-win-multiplier="50" data-charcount="4">5.00</span></span
+                          ><span class="SymListItem__values"
+                            ><span class="SymListItem__win-length">3</span
+                            ><span class="SymListItem__win-value" data-symbol-win-value="true" data-symbol-id="6" data-symbol-win-multiplier="10" data-charcount="4">1.00</span></span
+                          ></span
+                        >
+                      </li>
+                      <li class="SymListItem SymListItem--7">
+                        <span class="SymListItem__symbol"><img src="gameinfoassets/high_2.png" /></span
+                        ><span class="SymListItem__payout-values"
+                          ><span class="SymListItem__values"
+                            ><span class="SymListItem__win-length">5</span
+                            ><span class="SymListItem__win-value" data-symbol-win-value="true" data-symbol-id="7" data-symbol-win-multiplier="100" data-charcount="5">10.00</span></span
+                          ><span class="SymListItem__values"
+                            ><span class="SymListItem__win-length">4</span
+                            ><span class="SymListItem__win-value" data-symbol-win-value="true" data-symbol-id="7" data-symbol-win-multiplier="50" data-charcount="4">5.00</span></span
+                          ><span class="SymListItem__values"
+                            ><span class="SymListItem__win-length">3</span
+                            ><span class="SymListItem__win-value" data-symbol-win-value="true" data-symbol-id="7" data-symbol-win-multiplier="10" data-charcount="4">1.00</span></span
+                          ></span
+                        >
+                      </li>
+                      <li class="SymListItem SymListItem--8">
+                        <span class="SymListItem__symbol"><img src="gameinfoassets/high_3.png" /></span
+                        ><span class="SymListItem__payout-values"
+                          ><span class="SymListItem__values"
+                            ><span class="SymListItem__win-length">5</span
+                            ><span class="SymListItem__win-value" data-symbol-win-value="true" data-symbol-id="8" data-symbol-win-multiplier="200" data-charcount="5">20.00</span></span
+                          ><span class="SymListItem__values"
+                            ><span class="SymListItem__win-length">4</span
+                            ><span class="SymListItem__win-value" data-symbol-win-value="true" data-symbol-id="8" data-symbol-win-multiplier="100" data-charcount="5">10.00</span></span
+                          ><span class="SymListItem__values"
+                            ><span class="SymListItem__win-length">3</span
+                            ><span class="SymListItem__win-value" data-symbol-win-value="true" data-symbol-id="8" data-symbol-win-multiplier="20" data-charcount="4">2.00</span></span
+                          ></span
+                        >
+                      </li>
+                      <li class="SymListItem SymListItem--9">
+                        <span class="SymListItem__symbol"><img src="gameinfoassets/high_4.png" /></span
+                        ><span class="SymListItem__payout-values"
+                          ><span class="SymListItem__values"
+                            ><span class="SymListItem__win-length">5</span
+                            ><span class="SymListItem__win-value" data-symbol-win-value="true" data-symbol-id="9" data-symbol-win-multiplier="200" data-charcount="5">20.00</span></span
+                          ><span class="SymListItem__values"
+                            ><span class="SymListItem__win-length">4</span
+                            ><span class="SymListItem__win-value" data-symbol-win-value="true" data-symbol-id="9" data-symbol-win-multiplier="100" data-charcount="5">10.00</span></span
+                          ><span class="SymListItem__values"
+                            ><span class="SymListItem__win-length">3</span
+                            ><span class="SymListItem__win-value" data-symbol-win-value="true" data-symbol-id="9" data-symbol-win-multiplier="20" data-charcount="4">2.00</span></span
+                          ></span
+                        >
+                      </li>
+                      <li class="SymListItem SymListItem--10">
+                        <span class="SymListItem__symbol"><img src="gameinfoassets/high_5.png" /></span
+                        ><span class="SymListItem__payout-values"
+                          ><span class="SymListItem__values"
+                            ><span class="SymListItem__win-length">5</span
+                            ><span class="SymListItem__win-value" data-symbol-win-value="true" data-symbol-id="10" data-symbol-win-multiplier="400" data-charcount="5">40.00</span></span
+                          ><span class="SymListItem__values"
+                            ><span class="SymListItem__win-length">4</span
+                            ><span class="SymListItem__win-value" data-symbol-win-value="true" data-symbol-id="10" data-symbol-win-multiplier="200" data-charcount="5">20.00</span></span
+                          ><span class="SymListItem__values"
+                            ><span class="SymListItem__win-length">3</span
+                            ><span class="SymListItem__win-value" data-symbol-win-value="true" data-symbol-id="10" data-symbol-win-multiplier="40" data-charcount="4">4.00</span></span
+                          ></span
+                        >
+                      </li>
+                    </ul>
+                    <p data-part-id="gameRtp">
+                      The symbol payouts displayed above reflect the currently selected bet level. The theoretical payout for this game is 96.38%. The RTP was calculated by simulating 10,000,000,000
+                      rounds.
+                    </p>
+                  </section>
+                  <section data-gameinfo-section="special symbols">
+                    <div class="FeatureImage"><img src="gameinfoassets/wild.png" /></div>
+                    <p>The wild symbol substitutes for all symbols except the bonus game symbols and VS symbols.</p>
+                  </section>
+                  <section data-gameinfo-section="winways">
+                    <h1>WAYS TO WIN</h1>
+                    <p>
+                      The specified requirements for a winning combination in the base game are also used during bonus features or free spins play unless otherwise stated. Each wager is eligible for
+                      all winning combinations unless otherwise stated.
+                    </p>
+                    <p>
+                      You win if matching symbols appear along one of the following predefined lines on adjacent reels from left to right, starting with the leftmost reel. The number of possible lines
+                      in this game is 15. Please consult the paytable for the number of each symbol required to win.
+                    </p>
+                    <span data-part-id="winlines" data-winline-width="5" data-winline-height="5">
+                      <div class="GameInfoWaysToWin GameInfoWaysToWin__Winlines">
+                        <ul class="GameInfoWaysToWin__list GameInfoWaysToWin--winning">
+                          <li class="Winline Winline--cols-5 Winline--rows-5" style="--cols: 5; --rows: 5">
+                            <span class="Winline__index Winline__col--0 Winline__row--0 is-active"></span><span class="Winline__index Winline__col--1 Winline__row--0 is-active"></span
+                            ><span class="Winline__index Winline__col--2 Winline__row--0 is-active"></span><span class="Winline__index Winline__col--3 Winline__row--0 is-active"></span
+                            ><span class="Winline__index Winline__col--4 Winline__row--0 is-active"></span><span class="Winline__index Winline__col--0 Winline__row--1"></span
+                            ><span class="Winline__index Winline__col--1 Winline__row--1"></span><span class="Winline__index Winline__col--2 Winline__row--1"></span
+                            ><span class="Winline__index Winline__col--3 Winline__row--1"></span><span class="Winline__index Winline__col--4 Winline__row--1"></span
+                            ><span class="Winline__index Winline__col--0 Winline__row--2"></span><span class="Winline__index Winline__col--1 Winline__row--2"></span
+                            ><span class="Winline__index Winline__col--2 Winline__row--2"></span><span class="Winline__index Winline__col--3 Winline__row--2"></span
+                            ><span class="Winline__index Winline__col--4 Winline__row--2"></span><span class="Winline__index Winline__col--0 Winline__row--3"></span
+                            ><span class="Winline__index Winline__col--1 Winline__row--3"></span><span class="Winline__index Winline__col--2 Winline__row--3"></span
+                            ><span class="Winline__index Winline__col--3 Winline__row--3"></span><span class="Winline__index Winline__col--4 Winline__row--3"></span
+                            ><span class="Winline__index Winline__col--0 Winline__row--4"></span><span class="Winline__index Winline__col--1 Winline__row--4"></span
+                            ><span class="Winline__index Winline__col--2 Winline__row--4"></span><span class="Winline__index Winline__col--3 Winline__row--4"></span
+                            ><span class="Winline__index Winline__col--4 Winline__row--4"></span>
+                          </li>
+                          <li class="Winline Winline--cols-5 Winline--rows-5" style="--cols: 5; --rows: 5">
+                            <span class="Winline__index Winline__col--0 Winline__row--0"></span><span class="Winline__index Winline__col--1 Winline__row--0"></span
+                            ><span class="Winline__index Winline__col--2 Winline__row--0"></span><span class="Winline__index Winline__col--3 Winline__row--0"></span
+                            ><span class="Winline__index Winline__col--4 Winline__row--0"></span><span class="Winline__index Winline__col--0 Winline__row--1 is-active"></span
+                            ><span class="Winline__index Winline__col--1 Winline__row--1 is-active"></span><span class="Winline__index Winline__col--2 Winline__row--1 is-active"></span
+                            ><span class="Winline__index Winline__col--3 Winline__row--1 is-active"></span><span class="Winline__index Winline__col--4 Winline__row--1 is-active"></span
+                            ><span class="Winline__index Winline__col--0 Winline__row--2"></span><span class="Winline__index Winline__col--1 Winline__row--2"></span
+                            ><span class="Winline__index Winline__col--2 Winline__row--2"></span><span class="Winline__index Winline__col--3 Winline__row--2"></span
+                            ><span class="Winline__index Winline__col--4 Winline__row--2"></span><span class="Winline__index Winline__col--0 Winline__row--3"></span
+                            ><span class="Winline__index Winline__col--1 Winline__row--3"></span><span class="Winline__index Winline__col--2 Winline__row--3"></span
+                            ><span class="Winline__index Winline__col--3 Winline__row--3"></span><span class="Winline__index Winline__col--4 Winline__row--3"></span
+                            ><span class="Winline__index Winline__col--0 Winline__row--4"></span><span class="Winline__index Winline__col--1 Winline__row--4"></span
+                            ><span class="Winline__index Winline__col--2 Winline__row--4"></span><span class="Winline__index Winline__col--3 Winline__row--4"></span
+                            ><span class="Winline__index Winline__col--4 Winline__row--4"></span>
+                          </li>
+                          <li class="Winline Winline--cols-5 Winline--rows-5" style="--cols: 5; --rows: 5">
+                            <span class="Winline__index Winline__col--0 Winline__row--0"></span><span class="Winline__index Winline__col--1 Winline__row--0"></span
+                            ><span class="Winline__index Winline__col--2 Winline__row--0"></span><span class="Winline__index Winline__col--3 Winline__row--0"></span
+                            ><span class="Winline__index Winline__col--4 Winline__row--0"></span><span class="Winline__index Winline__col--0 Winline__row--1"></span
+                            ><span class="Winline__index Winline__col--1 Winline__row--1"></span><span class="Winline__index Winline__col--2 Winline__row--1"></span
+                            ><span class="Winline__index Winline__col--3 Winline__row--1"></span><span class="Winline__index Winline__col--4 Winline__row--1"></span
+                            ><span class="Winline__index Winline__col--0 Winline__row--2 is-active"></span><span class="Winline__index Winline__col--1 Winline__row--2 is-active"></span
+                            ><span class="Winline__index Winline__col--2 Winline__row--2 is-active"></span><span class="Winline__index Winline__col--3 Winline__row--2 is-active"></span
+                            ><span class="Winline__index Winline__col--4 Winline__row--2 is-active"></span><span class="Winline__index Winline__col--0 Winline__row--3"></span
+                            ><span class="Winline__index Winline__col--1 Winline__row--3"></span><span class="Winline__index Winline__col--2 Winline__row--3"></span
+                            ><span class="Winline__index Winline__col--3 Winline__row--3"></span><span class="Winline__index Winline__col--4 Winline__row--3"></span
+                            ><span class="Winline__index Winline__col--0 Winline__row--4"></span><span class="Winline__index Winline__col--1 Winline__row--4"></span
+                            ><span class="Winline__index Winline__col--2 Winline__row--4"></span><span class="Winline__index Winline__col--3 Winline__row--4"></span
+                            ><span class="Winline__index Winline__col--4 Winline__row--4"></span>
+                          </li>
+                          <li class="Winline Winline--cols-5 Winline--rows-5" style="--cols: 5; --rows: 5">
+                            <span class="Winline__index Winline__col--0 Winline__row--0"></span><span class="Winline__index Winline__col--1 Winline__row--0"></span
+                            ><span class="Winline__index Winline__col--2 Winline__row--0"></span><span class="Winline__index Winline__col--3 Winline__row--0"></span
+                            ><span class="Winline__index Winline__col--4 Winline__row--0"></span><span class="Winline__index Winline__col--0 Winline__row--1"></span
+                            ><span class="Winline__index Winline__col--1 Winline__row--1"></span><span class="Winline__index Winline__col--2 Winline__row--1"></span
+                            ><span class="Winline__index Winline__col--3 Winline__row--1"></span><span class="Winline__index Winline__col--4 Winline__row--1"></span
+                            ><span class="Winline__index Winline__col--0 Winline__row--2"></span><span class="Winline__index Winline__col--1 Winline__row--2"></span
+                            ><span class="Winline__index Winline__col--2 Winline__row--2"></span><span class="Winline__index Winline__col--3 Winline__row--2"></span
+                            ><span class="Winline__index Winline__col--4 Winline__row--2"></span><span class="Winline__index Winline__col--0 Winline__row--3 is-active"></span
+                            ><span class="Winline__index Winline__col--1 Winline__row--3 is-active"></span><span class="Winline__index Winline__col--2 Winline__row--3 is-active"></span
+                            ><span class="Winline__index Winline__col--3 Winline__row--3 is-active"></span><span class="Winline__index Winline__col--4 Winline__row--3 is-active"></span
+                            ><span class="Winline__index Winline__col--0 Winline__row--4"></span><span class="Winline__index Winline__col--1 Winline__row--4"></span
+                            ><span class="Winline__index Winline__col--2 Winline__row--4"></span><span class="Winline__index Winline__col--3 Winline__row--4"></span
+                            ><span class="Winline__index Winline__col--4 Winline__row--4"></span>
+                          </li>
+                          <li class="Winline Winline--cols-5 Winline--rows-5" style="--cols: 5; --rows: 5">
+                            <span class="Winline__index Winline__col--0 Winline__row--0"></span><span class="Winline__index Winline__col--1 Winline__row--0"></span
+                            ><span class="Winline__index Winline__col--2 Winline__row--0"></span><span class="Winline__index Winline__col--3 Winline__row--0"></span
+                            ><span class="Winline__index Winline__col--4 Winline__row--0"></span><span class="Winline__index Winline__col--0 Winline__row--1"></span
+                            ><span class="Winline__index Winline__col--1 Winline__row--1"></span><span class="Winline__index Winline__col--2 Winline__row--1"></span
+                            ><span class="Winline__index Winline__col--3 Winline__row--1"></span><span class="Winline__index Winline__col--4 Winline__row--1"></span
+                            ><span class="Winline__index Winline__col--0 Winline__row--2"></span><span class="Winline__index Winline__col--1 Winline__row--2"></span
+                            ><span class="Winline__index Winline__col--2 Winline__row--2"></span><span class="Winline__index Winline__col--3 Winline__row--2"></span
+                            ><span class="Winline__index Winline__col--4 Winline__row--2"></span><span class="Winline__index Winline__col--0 Winline__row--3"></span
+                            ><span class="Winline__index Winline__col--1 Winline__row--3"></span><span class="Winline__index Winline__col--2 Winline__row--3"></span
+                            ><span class="Winline__index Winline__col--3 Winline__row--3"></span><span class="Winline__index Winline__col--4 Winline__row--3"></span
+                            ><span class="Winline__index Winline__col--0 Winline__row--4 is-active"></span><span class="Winline__index Winline__col--1 Winline__row--4 is-active"></span
+                            ><span class="Winline__index Winline__col--2 Winline__row--4 is-active"></span><span class="Winline__index Winline__col--3 Winline__row--4 is-active"></span
+                            ><span class="Winline__index Winline__col--4 Winline__row--4 is-active"></span>
+                          </li>
+                          <li class="Winline Winline--cols-5 Winline--rows-5" style="--cols: 5; --rows: 5">
+                            <span class="Winline__index Winline__col--0 Winline__row--0 is-active"></span><span class="Winline__index Winline__col--1 Winline__row--0"></span
+                            ><span class="Winline__index Winline__col--2 Winline__row--0"></span><span class="Winline__index Winline__col--3 Winline__row--0"></span
+                            ><span class="Winline__index Winline__col--4 Winline__row--0"></span><span class="Winline__index Winline__col--0 Winline__row--1"></span
+                            ><span class="Winline__index Winline__col--1 Winline__row--1 is-active"></span><span class="Winline__index Winline__col--2 Winline__row--1"></span
+                            ><span class="Winline__index Winline__col--3 Winline__row--1"></span><span class="Winline__index Winline__col--4 Winline__row--1"></span
+                            ><span class="Winline__index Winline__col--0 Winline__row--2"></span><span class="Winline__index Winline__col--1 Winline__row--2"></span
+                            ><span class="Winline__index Winline__col--2 Winline__row--2 is-active"></span><span class="Winline__index Winline__col--3 Winline__row--2"></span
+                            ><span class="Winline__index Winline__col--4 Winline__row--2"></span><span class="Winline__index Winline__col--0 Winline__row--3"></span
+                            ><span class="Winline__index Winline__col--1 Winline__row--3"></span><span class="Winline__index Winline__col--2 Winline__row--3"></span
+                            ><span class="Winline__index Winline__col--3 Winline__row--3 is-active"></span><span class="Winline__index Winline__col--4 Winline__row--3"></span
+                            ><span class="Winline__index Winline__col--0 Winline__row--4"></span><span class="Winline__index Winline__col--1 Winline__row--4"></span
+                            ><span class="Winline__index Winline__col--2 Winline__row--4"></span><span class="Winline__index Winline__col--3 Winline__row--4"></span
+                            ><span class="Winline__index Winline__col--4 Winline__row--4 is-active"></span>
+                          </li>
+                          <li class="Winline Winline--cols-5 Winline--rows-5" style="--cols: 5; --rows: 5">
+                            <span class="Winline__index Winline__col--0 Winline__row--0"></span><span class="Winline__index Winline__col--1 Winline__row--0"></span
+                            ><span class="Winline__index Winline__col--2 Winline__row--0"></span><span class="Winline__index Winline__col--3 Winline__row--0"></span
+                            ><span class="Winline__index Winline__col--4 Winline__row--0 is-active"></span><span class="Winline__index Winline__col--0 Winline__row--1"></span
+                            ><span class="Winline__index Winline__col--1 Winline__row--1"></span><span class="Winline__index Winline__col--2 Winline__row--1"></span
+                            ><span class="Winline__index Winline__col--3 Winline__row--1 is-active"></span><span class="Winline__index Winline__col--4 Winline__row--1"></span
+                            ><span class="Winline__index Winline__col--0 Winline__row--2"></span><span class="Winline__index Winline__col--1 Winline__row--2"></span
+                            ><span class="Winline__index Winline__col--2 Winline__row--2 is-active"></span><span class="Winline__index Winline__col--3 Winline__row--2"></span
+                            ><span class="Winline__index Winline__col--4 Winline__row--2"></span><span class="Winline__index Winline__col--0 Winline__row--3"></span
+                            ><span class="Winline__index Winline__col--1 Winline__row--3 is-active"></span><span class="Winline__index Winline__col--2 Winline__row--3"></span
+                            ><span class="Winline__index Winline__col--3 Winline__row--3"></span><span class="Winline__index Winline__col--4 Winline__row--3"></span
+                            ><span class="Winline__index Winline__col--0 Winline__row--4 is-active"></span><span class="Winline__index Winline__col--1 Winline__row--4"></span
+                            ><span class="Winline__index Winline__col--2 Winline__row--4"></span><span class="Winline__index Winline__col--3 Winline__row--4"></span
+                            ><span class="Winline__index Winline__col--4 Winline__row--4"></span>
+                          </li>
+                          <li class="Winline Winline--cols-5 Winline--rows-5" style="--cols: 5; --rows: 5">
+                            <span class="Winline__index Winline__col--0 Winline__row--0 is-active"></span><span class="Winline__index Winline__col--1 Winline__row--0"></span
+                            ><span class="Winline__index Winline__col--2 Winline__row--0 is-active"></span><span class="Winline__index Winline__col--3 Winline__row--0"></span
+                            ><span class="Winline__index Winline__col--4 Winline__row--0 is-active"></span><span class="Winline__index Winline__col--0 Winline__row--1"></span
+                            ><span class="Winline__index Winline__col--1 Winline__row--1 is-active"></span><span class="Winline__index Winline__col--2 Winline__row--1"></span
+                            ><span class="Winline__index Winline__col--3 Winline__row--1 is-active"></span><span class="Winline__index Winline__col--4 Winline__row--1"></span
+                            ><span class="Winline__index Winline__col--0 Winline__row--2"></span><span class="Winline__index Winline__col--1 Winline__row--2"></span
+                            ><span class="Winline__index Winline__col--2 Winline__row--2"></span><span class="Winline__index Winline__col--3 Winline__row--2"></span
+                            ><span class="Winline__index Winline__col--4 Winline__row--2"></span><span class="Winline__index Winline__col--0 Winline__row--3"></span
+                            ><span class="Winline__index Winline__col--1 Winline__row--3"></span><span class="Winline__index Winline__col--2 Winline__row--3"></span
+                            ><span class="Winline__index Winline__col--3 Winline__row--3"></span><span class="Winline__index Winline__col--4 Winline__row--3"></span
+                            ><span class="Winline__index Winline__col--0 Winline__row--4"></span><span class="Winline__index Winline__col--1 Winline__row--4"></span
+                            ><span class="Winline__index Winline__col--2 Winline__row--4"></span><span class="Winline__index Winline__col--3 Winline__row--4"></span
+                            ><span class="Winline__index Winline__col--4 Winline__row--4"></span>
+                          </li>
+                          <li class="Winline Winline--cols-5 Winline--rows-5" style="--cols: 5; --rows: 5">
+                            <span class="Winline__index Winline__col--0 Winline__row--0"></span><span class="Winline__index Winline__col--1 Winline__row--0 is-active"></span
+                            ><span class="Winline__index Winline__col--2 Winline__row--0"></span><span class="Winline__index Winline__col--3 Winline__row--0 is-active"></span
+                            ><span class="Winline__index Winline__col--4 Winline__row--0"></span><span class="Winline__index Winline__col--0 Winline__row--1 is-active"></span
+                            ><span class="Winline__index Winline__col--1 Winline__row--1"></span><span class="Winline__index Winline__col--2 Winline__row--1 is-active"></span
+                            ><span class="Winline__index Winline__col--3 Winline__row--1"></span><span class="Winline__index Winline__col--4 Winline__row--1 is-active"></span
+                            ><span class="Winline__index Winline__col--0 Winline__row--2"></span><span class="Winline__index Winline__col--1 Winline__row--2"></span
+                            ><span class="Winline__index Winline__col--2 Winline__row--2"></span><span class="Winline__index Winline__col--3 Winline__row--2"></span
+                            ><span class="Winline__index Winline__col--4 Winline__row--2"></span><span class="Winline__index Winline__col--0 Winline__row--3"></span
+                            ><span class="Winline__index Winline__col--1 Winline__row--3"></span><span class="Winline__index Winline__col--2 Winline__row--3"></span
+                            ><span class="Winline__index Winline__col--3 Winline__row--3"></span><span class="Winline__index Winline__col--4 Winline__row--3"></span
+                            ><span class="Winline__index Winline__col--0 Winline__row--4"></span><span class="Winline__index Winline__col--1 Winline__row--4"></span
+                            ><span class="Winline__index Winline__col--2 Winline__row--4"></span><span class="Winline__index Winline__col--3 Winline__row--4"></span
+                            ><span class="Winline__index Winline__col--4 Winline__row--4"></span>
+                          </li>
+                          <li class="Winline Winline--cols-5 Winline--rows-5" style="--cols: 5; --rows: 5">
+                            <span class="Winline__index Winline__col--0 Winline__row--0"></span><span class="Winline__index Winline__col--1 Winline__row--0"></span
+                            ><span class="Winline__index Winline__col--2 Winline__row--0"></span><span class="Winline__index Winline__col--3 Winline__row--0"></span
+                            ><span class="Winline__index Winline__col--4 Winline__row--0"></span><span class="Winline__index Winline__col--0 Winline__row--1 is-active"></span
+                            ><span class="Winline__index Winline__col--1 Winline__row--1"></span><span class="Winline__index Winline__col--2 Winline__row--1 is-active"></span
+                            ><span class="Winline__index Winline__col--3 Winline__row--1"></span><span class="Winline__index Winline__col--4 Winline__row--1 is-active"></span
+                            ><span class="Winline__index Winline__col--0 Winline__row--2"></span><span class="Winline__index Winline__col--1 Winline__row--2 is-active"></span
+                            ><span class="Winline__index Winline__col--2 Winline__row--2"></span><span class="Winline__index Winline__col--3 Winline__row--2 is-active"></span
+                            ><span class="Winline__index Winline__col--4 Winline__row--2"></span><span class="Winline__index Winline__col--0 Winline__row--3"></span
+                            ><span class="Winline__index Winline__col--1 Winline__row--3"></span><span class="Winline__index Winline__col--2 Winline__row--3"></span
+                            ><span class="Winline__index Winline__col--3 Winline__row--3"></span><span class="Winline__index Winline__col--4 Winline__row--3"></span
+                            ><span class="Winline__index Winline__col--0 Winline__row--4"></span><span class="Winline__index Winline__col--1 Winline__row--4"></span
+                            ><span class="Winline__index Winline__col--2 Winline__row--4"></span><span class="Winline__index Winline__col--3 Winline__row--4"></span
+                            ><span class="Winline__index Winline__col--4 Winline__row--4"></span>
+                          </li>
+                          <li class="Winline Winline--cols-5 Winline--rows-5" style="--cols: 5; --rows: 5">
+                            <span class="Winline__index Winline__col--0 Winline__row--0"></span><span class="Winline__index Winline__col--1 Winline__row--0"></span
+                            ><span class="Winline__index Winline__col--2 Winline__row--0"></span><span class="Winline__index Winline__col--3 Winline__row--0"></span
+                            ><span class="Winline__index Winline__col--4 Winline__row--0"></span><span class="Winline__index Winline__col--0 Winline__row--1"></span
+                            ><span class="Winline__index Winline__col--1 Winline__row--1 is-active"></span><span class="Winline__index Winline__col--2 Winline__row--1"></span
+                            ><span class="Winline__index Winline__col--3 Winline__row--1 is-active"></span><span class="Winline__index Winline__col--4 Winline__row--1"></span
+                            ><span class="Winline__index Winline__col--0 Winline__row--2 is-active"></span><span class="Winline__index Winline__col--1 Winline__row--2"></span
+                            ><span class="Winline__index Winline__col--2 Winline__row--2 is-active"></span><span class="Winline__index Winline__col--3 Winline__row--2"></span
+                            ><span class="Winline__index Winline__col--4 Winline__row--2 is-active"></span><span class="Winline__index Winline__col--0 Winline__row--3"></span
+                            ><span class="Winline__index Winline__col--1 Winline__row--3"></span><span class="Winline__index Winline__col--2 Winline__row--3"></span
+                            ><span class="Winline__index Winline__col--3 Winline__row--3"></span><span class="Winline__index Winline__col--4 Winline__row--3"></span
+                            ><span class="Winline__index Winline__col--0 Winline__row--4"></span><span class="Winline__index Winline__col--1 Winline__row--4"></span
+                            ><span class="Winline__index Winline__col--2 Winline__row--4"></span><span class="Winline__index Winline__col--3 Winline__row--4"></span
+                            ><span class="Winline__index Winline__col--4 Winline__row--4"></span>
+                          </li>
+                          <li class="Winline Winline--cols-5 Winline--rows-5" style="--cols: 5; --rows: 5">
+                            <span class="Winline__index Winline__col--0 Winline__row--0"></span><span class="Winline__index Winline__col--1 Winline__row--0"></span
+                            ><span class="Winline__index Winline__col--2 Winline__row--0"></span><span class="Winline__index Winline__col--3 Winline__row--0"></span
+                            ><span class="Winline__index Winline__col--4 Winline__row--0"></span><span class="Winline__index Winline__col--0 Winline__row--1"></span
+                            ><span class="Winline__index Winline__col--1 Winline__row--1"></span><span class="Winline__index Winline__col--2 Winline__row--1"></span
+                            ><span class="Winline__index Winline__col--3 Winline__row--1"></span><span class="Winline__index Winline__col--4 Winline__row--1"></span
+                            ><span class="Winline__index Winline__col--0 Winline__row--2 is-active"></span><span class="Winline__index Winline__col--1 Winline__row--2"></span
+                            ><span class="Winline__index Winline__col--2 Winline__row--2 is-active"></span><span class="Winline__index Winline__col--3 Winline__row--2"></span
+                            ><span class="Winline__index Winline__col--4 Winline__row--2 is-active"></span><span class="Winline__index Winline__col--0 Winline__row--3"></span
+                            ><span class="Winline__index Winline__col--1 Winline__row--3 is-active"></span><span class="Winline__index Winline__col--2 Winline__row--3"></span
+                            ><span class="Winline__index Winline__col--3 Winline__row--3 is-active"></span><span class="Winline__index Winline__col--4 Winline__row--3"></span
+                            ><span class="Winline__index Winline__col--0 Winline__row--4"></span><span class="Winline__index Winline__col--1 Winline__row--4"></span
+                            ><span class="Winline__index Winline__col--2 Winline__row--4"></span><span class="Winline__index Winline__col--3 Winline__row--4"></span
+                            ><span class="Winline__index Winline__col--4 Winline__row--4"></span>
+                          </li>
+                          <li class="Winline Winline--cols-5 Winline--rows-5" style="--cols: 5; --rows: 5">
+                            <span class="Winline__index Winline__col--0 Winline__row--0"></span><span class="Winline__index Winline__col--1 Winline__row--0"></span
+                            ><span class="Winline__index Winline__col--2 Winline__row--0"></span><span class="Winline__index Winline__col--3 Winline__row--0"></span
+                            ><span class="Winline__index Winline__col--4 Winline__row--0"></span><span class="Winline__index Winline__col--0 Winline__row--1"></span
+                            ><span class="Winline__index Winline__col--1 Winline__row--1"></span><span class="Winline__index Winline__col--2 Winline__row--1"></span
+                            ><span class="Winline__index Winline__col--3 Winline__row--1"></span><span class="Winline__index Winline__col--4 Winline__row--1"></span
+                            ><span class="Winline__index Winline__col--0 Winline__row--2"></span><span class="Winline__index Winline__col--1 Winline__row--2 is-active"></span
+                            ><span class="Winline__index Winline__col--2 Winline__row--2"></span><span class="Winline__index Winline__col--3 Winline__row--2 is-active"></span
+                            ><span class="Winline__index Winline__col--4 Winline__row--2"></span><span class="Winline__index Winline__col--0 Winline__row--3 is-active"></span
+                            ><span class="Winline__index Winline__col--1 Winline__row--3"></span><span class="Winline__index Winline__col--2 Winline__row--3 is-active"></span
+                            ><span class="Winline__index Winline__col--3 Winline__row--3"></span><span class="Winline__index Winline__col--4 Winline__row--3 is-active"></span
+                            ><span class="Winline__index Winline__col--0 Winline__row--4"></span><span class="Winline__index Winline__col--1 Winline__row--4"></span
+                            ><span class="Winline__index Winline__col--2 Winline__row--4"></span><span class="Winline__index Winline__col--3 Winline__row--4"></span
+                            ><span class="Winline__index Winline__col--4 Winline__row--4"></span>
+                          </li>
+                          <li class="Winline Winline--cols-5 Winline--rows-5" style="--cols: 5; --rows: 5">
+                            <span class="Winline__index Winline__col--0 Winline__row--0"></span><span class="Winline__index Winline__col--1 Winline__row--0"></span
+                            ><span class="Winline__index Winline__col--2 Winline__row--0"></span><span class="Winline__index Winline__col--3 Winline__row--0"></span
+                            ><span class="Winline__index Winline__col--4 Winline__row--0"></span><span class="Winline__index Winline__col--0 Winline__row--1"></span
+                            ><span class="Winline__index Winline__col--1 Winline__row--1"></span><span class="Winline__index Winline__col--2 Winline__row--1"></span
+                            ><span class="Winline__index Winline__col--3 Winline__row--1"></span><span class="Winline__index Winline__col--4 Winline__row--1"></span
+                            ><span class="Winline__index Winline__col--0 Winline__row--2"></span><span class="Winline__index Winline__col--1 Winline__row--2"></span
+                            ><span class="Winline__index Winline__col--2 Winline__row--2"></span><span class="Winline__index Winline__col--3 Winline__row--2"></span
+                            ><span class="Winline__index Winline__col--4 Winline__row--2"></span><span class="Winline__index Winline__col--0 Winline__row--3 is-active"></span
+                            ><span class="Winline__index Winline__col--1 Winline__row--3"></span><span class="Winline__index Winline__col--2 Winline__row--3 is-active"></span
+                            ><span class="Winline__index Winline__col--3 Winline__row--3"></span><span class="Winline__index Winline__col--4 Winline__row--3 is-active"></span
+                            ><span class="Winline__index Winline__col--0 Winline__row--4"></span><span class="Winline__index Winline__col--1 Winline__row--4 is-active"></span
+                            ><span class="Winline__index Winline__col--2 Winline__row--4"></span><span class="Winline__index Winline__col--3 Winline__row--4 is-active"></span
+                            ><span class="Winline__index Winline__col--4 Winline__row--4"></span>
+                          </li>
+                          <li class="Winline Winline--cols-5 Winline--rows-5" style="--cols: 5; --rows: 5">
+                            <span class="Winline__index Winline__col--0 Winline__row--0"></span><span class="Winline__index Winline__col--1 Winline__row--0"></span
+                            ><span class="Winline__index Winline__col--2 Winline__row--0"></span><span class="Winline__index Winline__col--3 Winline__row--0"></span
+                            ><span class="Winline__index Winline__col--4 Winline__row--0"></span><span class="Winline__index Winline__col--0 Winline__row--1"></span
+                            ><span class="Winline__index Winline__col--1 Winline__row--1"></span><span class="Winline__index Winline__col--2 Winline__row--1"></span
+                            ><span class="Winline__index Winline__col--3 Winline__row--1"></span><span class="Winline__index Winline__col--4 Winline__row--1"></span
+                            ><span class="Winline__index Winline__col--0 Winline__row--2"></span><span class="Winline__index Winline__col--1 Winline__row--2"></span
+                            ><span class="Winline__index Winline__col--2 Winline__row--2"></span><span class="Winline__index Winline__col--3 Winline__row--2"></span
+                            ><span class="Winline__index Winline__col--4 Winline__row--2"></span><span class="Winline__index Winline__col--0 Winline__row--3"></span
+                            ><span class="Winline__index Winline__col--1 Winline__row--3 is-active"></span><span class="Winline__index Winline__col--2 Winline__row--3"></span
+                            ><span class="Winline__index Winline__col--3 Winline__row--3 is-active"></span><span class="Winline__index Winline__col--4 Winline__row--3"></span
+                            ><span class="Winline__index Winline__col--0 Winline__row--4 is-active"></span><span class="Winline__index Winline__col--1 Winline__row--4"></span
+                            ><span class="Winline__index Winline__col--2 Winline__row--4 is-active"></span><span class="Winline__index Winline__col--3 Winline__row--4"></span
+                            ><span class="Winline__index Winline__col--4 Winline__row--4 is-active"></span>
+                          </li>
+                        </ul>
+                      </div>
+                    </span>
+                  </section>
+                  <section data-gameinfo-section="featureBuy">
+                    <h1>BONUS BUY</h1>
+                    <p>This game offers the possibility to purchase bonus game features directly from the main game by pressing the BUY BONUS button.</p>
+                    <p data-bonus-game-id="freespins_train" data-bonus-game-name="train_robbery_uc" data-bonus-game-populated="true">
+                      The RTP when buying THE GREAT TRAIN ROBBERY is 96.27%. For full information about this feature, see the section above.
+                    </p>
+                    <p data-bonus-game-id="freespins_duel" data-bonus-game-name="duel_at_dawn_uc" data-bonus-game-populated="true">
+                      The RTP when buying DUEL AT DAWN is 96.33%. For full information about this feature, see the section above.
+                    </p>
+                    <p data-bonus-game-id="freespins_dead" data-bonus-game-name="dead_mans_hand_uc" data-bonus-game-populated="true">
+                      The RTP when buying DEAD MAN’S HAND is 96.43%. For full information about this feature, see the section above.
+                    </p>
+                  </section>
+                  <h1>GENERAL</h1>
+                  <section data-gameinfo-section="generalSection-balance">
+                    <p>BALANCE</p>
+                    <p>Your current balance is shown in the BALANCE display. Balance, bets and winnings are presented in the player’s chosen currency.</p>
+                  </section>
+                  <section data-gameinfo-section="generalSection-bet">
+                    <p>BET</p>
+                    <p>The current bet level is shown in the BET display. Change the bet by clicking on the arrows and choosing the bet level of your choice.</p>
+                    <p class="GameInfo__bet-change-icons-container"><span class="icon-arrow-up"></span><span class="icon-arrow-down"></span></p>
+                    <p>The allowed bet levels for this game are between €0.20 and €75.00. Feature buys can exceed this limit.</p>
+                  </section>
+                  <section data-gameinfo-section="generalSection-spin">
+                    <p>SPIN</p>
+                    <p>The game is started by pressing the SPIN symbol button.</p>
+                    <p><span class="icon-spin"></span></p>
+                  </section>
+                  <section data-gameinfo-section="generalSection-win">
+                    <p>WIN</p>
+                    <p>
+                      Winnings and winning combinations are paid according to the paytable. Multiple wins in one round are added together and the total round win will be displayed in the WIN field (to
+                      the right of BALANCE). Separate wins in a winning combination will be displayed during the win presentation. Symbol payouts are displayed in the paytable and reflect the current
+                      bet configuration. Only the highest win per winning way is paid.
+                    </p>
+                  </section>
+                  <section data-gameinfo-section="generalSection-maxwin">
+                    <p>MAX WIN</p>
+                    <p>
+                      The maximum achievable win in this game is 12&nbsp;500 times your bet. The maximum win may be achieved by triggering specific combinations and/or features. When this amount is
+                      reached the game will display a message indicating the maximum win has been reached. The current round will then immediately end and your winnings will be awarded. If this occurs
+                      during free spins and/or other bonus feature(s), the game will return to the main screen and any remaining free spins and/or other bonus feature(s) will be discarded.
+                    </p>
+                  </section>
+
+                  <section data-gameinfo-section="generalSection-fs">
+                    <p>FREE SPINS</p>
+                    <p>
+                      In Free spins the total win for each spin is shown in the WIN field while the accumulating win for all free spins is shown in the TOTAL WIN field next to the number of remaining
+                      spins.
+                    </p>
+                  </section>
+                  <section data-gameinfo-section="generalSection-auto">
+                    <p>AUTOPLAY</p>
+                    <p>
+                      Using Autoplay will let you play a number of game rounds automatically. Press the AUTOPLAY button and choose a number of game rounds to initiate this feature. The remaining
+                      number of spins is displayed. Autoplay is stopped by pressing the STOP button.
+                    </p>
+                    <p><span class="icon-autoplay"></span></p>
+                  </section>
+                  <section data-gameinfo-section="generalSection-adv">
+                    <p>ADVANCED AUTOPLAY SETTINGS</p>
+                    <p>
+                      The Advanced Autoplay settings allow the player to set number of plays, total session lost limit and single win limit. The autoplay feature will stop when any of the selected
+                      limits are exceeded.
+                    </p>
+                  </section>
+                  <section data-gameinfo-section="generalSection-turbo">
+                    <p>TURBO PLAY</p>
+                    <p>The Turbo Play functionality is used to get the fastest game round possible (not available on all operators and jurisdictions). Turbo Play is activated from the menu.</p>
+                  </section>
+
+                  <section data-gameinfo-section="generalSection-add">
+                    <h1>ADDITIONAL INFORMATION</h1>
+                    <p>
+                      In addition to the features described here, the bar on the bottom of the game screen displays the current balance in the chosen currency, the amount paid if a win occurs, and the
+                      amount bet on the last/current proposition.
+                    </p>
+                  </section>
+
+                  <section data-gameinfo-section="generalSection-history">
+                    <h1>HISTORY</h1>
+                    <p>The result of a completed game may be viewed in History immediately after closing the game window. Results of unfinished games are not displayed in History.</p>
+                  </section>
+                  <section data-gameinfo-section="generalSection-terms">
+                    <h1>GENERAL TERMS AND CONDITIONS</h1>
+                    <p>
+                      - Misuse or malfunction voids all pays and plays.<br />- Any visual representation of a physical device (a reel, a wheel of fortune or similar) does not represent a “real”
+                      physical device and the probabilities of it stopping on any particular position is determined by the game’s random number generator, and not the number of positions on each
+                      device.
+                    </p>
+                  </section>
+                  <section data-gameinfo-section="generalSection-dictionary"></section>
+                </div>
+                <div class="GameInfo__edition">
+                  <p data-part-id="generatedAtDate">Game rules generated 2026-01-15 14:59 UTC</p>
+                  <p><span data-part-id="gameVersion">Game version 1.0.2</span><br /><span data-part-id="serverVersion">Server version 2.0.264</span></p>
+                  <p id="HacksawGamingAnchor" class="GameInfo__reference-link"><a href="https://www.hacksawgaming.com/" target="_blank">www.hacksawgaming.com</a></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="FeaturePromotionWindow" class="FeaturePromotionWindow Modal">
+        <div id="FeaturePromotionClose">
+          <div class="Modal__close-button"><span></span></div>
+        </div>
+        <div class="FeaturePromotion Modal__container">
+          <div class="FeaturePromotion__inner">
+            <div class="FeaturePromotion__title"></div>
+            <div id="FeaturePromotionNavBar" class="FeaturePromotionNavBar">
+              <ul id="FeaturePromotionNavList" class="FeaturePromotionNavBar__navlist"></ul>
+            </div>
+            <div id="FeaturePromotionPages" class="FeaturePromotion__pages-container"></div>
+          </div>
+          <div id="FeaturePromotionLeave" class="FeaturePromotion__leave" data-translation="leave_promotion_uc" data-charcount="15">LEAVE PROMOTION</div>
+        </div>
+      </div>
+      <div id="BetHistoryWindow" class="BetHistoryWindow Modal">
+        <div id="BetHistoryClose" class="Modal__close-button"><span></span></div>
+        <div class="BetHistory Modal__container">
+          <div class="BetHistory__inner">
+            <div class="BetHistory__title" data-translation="bet_history" data-charcount="7">HISTORY</div>
+            <div id="BetHistoryNavBar" class="BetHistoryNavBar">
+              <ul class="BetHistoryNavBar__navlist">
+                <li class="BetHistoryNavBar__navitem">
+                  <button id="AllBetsHistoryTab" class="BetHistoryNavBar__button">
+                    <span class="BetHistoryNavBar__title" data-translation="history_bet_uc" data-charcount="7">HISTORY</span>
+                  </button>
+                </li>
+                <li class="BetHistoryNavBar__navitem">
+                  <button id="AllWinsHistoryTab" class="BetHistoryNavBar__button">
+                    <span class="BetHistoryNavBar__title" data-translation="history_biggest_wins_uc" data-charcount="12">BIGGEST WINS</span>
+                    <span class="BetHistoryNavBar__subtitle" data-translation="history_all_games_uc" data-charcount="9">ALL GAMES</span>
+                  </button>
+                </li>
+                <li class="BetHistoryNavBar__navitem">
+                  <button id="CurrentGameWinsHistoryTab" class="BetHistoryNavBar__button">
+                    <span class="BetHistoryNavBar__title" data-translation="history_biggest_wins_uc" data-charcount="12">BIGGEST WINS</span>
+                    <span class="BetHistoryNavBar__subtitle" data-translation="history_current_game_uc" data-charcount="12">CURRENT GAME</span>
+                  </button>
+                </li>
+              </ul>
+            </div>
+            <div class="BetHistory__table-container">
+              <table id="BetHistoryTable" class="BetHistory__table">
+                <thead>
+                  <tr>
+                    <th data-translation="date" data-charcount="4">DATE</th>
+                    <th data-translation="bet_past" data-charcount="3">BET</th>
+                    <th data-translation="win_uc" data-charcount="3">WIN</th>
+                  </tr>
+                </thead>
+                <tbody id="BetHistoryTableBody" class="BetHistory__table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="FeatureBuyWindow" class="FeatureBuyWindow Modal" data-total-item-count="3" data-base-width="1080" data-base-height="690">
+        <div id="FeatureBuyClose" class="Modal__close-button"><span></span></div>
+        <div class="FeatureBuy Modal__container">
+          <div class="FeatureBuy__inner">
+            <div class="FeatureBuy__title Modal__title">
+              <span data-translation="feature_buy_uc" id="FeatureBuyModalTitle" data-charcount="9">BONUS BUY</span>
+              <div class="divider--horizontal"></div>
+            </div>
+            <div id="FeatureBuyBody" class="FeatureBuy__body is-visible">
+              <div id="FeatureBuyAmountHolder" class="FeatureBuyAmountHolder">
+                <div class="FeatureBuyAmountValueContainer">
+                  <div class="FeatureBuyAmountValueContainer__info">
+                    <span id="FeatureBuyAmountLabel" class="FeatureBuyAmount__label" data-translation="bet_past" data-charcount="3">BET</span>
+                    <span id="FeatureBuyAmountValue" class="FeatureBuyAmount__value" data-charcount="5">€2.00</span>
+                  </div>
+                  <div class="FeatureBuyAmountChangers">
+                    <button id="FeatureBuyAmountIncrease" class="FeatureBuyAmountChanger"><span class="icon-plus"></span></button>
+                    <button id="FeatureBuyAmountDecrease" class="FeatureBuyAmountChanger"><span class="icon-minus"></span></button>
+                  </div>
+                </div>
+              </div>
+              <div class="FeatureBuy__items-container">
+                <div class="FeatureBuyItems" id="FeatureBuyItemsContainer">
+                  <ul class="FeatureBuyItemList" data-item-count="3">
+                    <li class="FeatureBuyItem BonusBuyItem" data-grid-area="bonus" data-feature-buy-id="freespins_train" data-item-order="0">
+                      <div class="FeatureBuyGridCard" data-grid-card-type="grid-card-bonus">
+                        <div class="FeatureBuyGridCard__inner">
+                          <div class="FeatureBuyGridCard__content">
+                            <h3 class="FeatureBuyGridCard__title">THE GREAT TRAIN ROBBERY</h3>
+                            <span class="FeatureBuyGridCard__description--volatility">Volatility: Medium</span>
+                            <div class="FeatureBuyGridCard__img-container">
+                              <div class="FeatureBuyGridCard__img-wrapper">
+                                <img class="FeatureBuyGridCard__image" src="gameinfoassets/feature_buy_freespins_train.png" />
+                              </div>
+                            </div>
+                            <p class="FeatureBuyGridCard__description--value" data-feature-betcost-value="true" data-feature-betcost-multiplier="80" data-charcount="7">€160.00</p>
+                          </div>
+                          <div class="FeatureBuyGridCard__cta-container">
+                            <button
+                              class="FeatureBuyGridCard__button"
+                              data-feature-buy-id-cta="freespins_train"
+                              data-feature-buy-image="gameinfoassets/feature_buy_freespins_train.png"
+                              data-feature-buy-title="THE GREAT TRAIN ROBBERY"
+                            >
+                              BUY
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </li>
+                    <li class="FeatureBuyItem BonusBuyItem" data-grid-area="bonus" data-feature-buy-id="freespins_duel" data-item-order="1">
+                      <div class="FeatureBuyGridCard" data-grid-card-type="grid-card-bonus">
+                        <div class="FeatureBuyGridCard__inner">
+                          <div class="FeatureBuyGridCard__content">
+                            <h3 class="FeatureBuyGridCard__title">DUEL AT DAWN</h3>
+                            <span class="FeatureBuyGridCard__description--volatility">Volatility: Very high</span>
+                            <div class="FeatureBuyGridCard__img-container">
+                              <div class="FeatureBuyGridCard__img-wrapper">
+                                <img class="FeatureBuyGridCard__image" src="gameinfoassets/feature_buy_freespins_duel.png" />
+                              </div>
+                            </div>
+                            <p class="FeatureBuyGridCard__description--value" data-feature-betcost-value="true" data-feature-betcost-multiplier="200" data-charcount="7">€400.00</p>
+                          </div>
+                          <div class="FeatureBuyGridCard__cta-container">
+                            <button
+                              class="FeatureBuyGridCard__button"
+                              data-feature-buy-id-cta="freespins_duel"
+                              data-feature-buy-image="gameinfoassets/feature_buy_freespins_duel.png"
+                              data-feature-buy-title="DUEL AT DAWN"
+                            >
+                              BUY
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </li>
+                    <li class="FeatureBuyItem BonusBuyItem" data-grid-area="bonus" data-feature-buy-id="freespins_dead" data-item-order="2">
+                      <div class="FeatureBuyGridCard" data-grid-card-type="grid-card-bonus">
+                        <div class="FeatureBuyGridCard__inner">
+                          <div class="FeatureBuyGridCard__content">
+                            <h3 class="FeatureBuyGridCard__title">DEAD MAN’S HAND</h3>
+                            <span class="FeatureBuyGridCard__description--volatility">Volatility: High</span>
+                            <div class="FeatureBuyGridCard__img-container">
+                              <div class="FeatureBuyGridCard__img-wrapper">
+                                <img class="FeatureBuyGridCard__image" src="gameinfoassets/feature_buy_freespins_dead.png" />
+                              </div>
+                            </div>
+                            <p class="FeatureBuyGridCard__description--value" data-feature-betcost-value="true" data-feature-betcost-multiplier="400" data-charcount="7">€800.00</p>
+                          </div>
+                          <div class="FeatureBuyGridCard__cta-container">
+                            <button
+                              class="FeatureBuyGridCard__button"
+                              data-feature-buy-id-cta="freespins_dead"
+                              data-feature-buy-image="gameinfoassets/feature_buy_freespins_dead.png"
+                              data-feature-buy-title="DEAD MAN’S HAND"
+                            >
+                              BUY
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div id="FeatureBuyConfirmBody" class="FeatureBuy__confirm-box-body">
+              <div class="FeatureBuyConfirmBox">
+                <div class="FeatureBuyConfirmBox__inner">
+                  <h3 id="FeatureBuyConfirmTitle" class="FeatureBuyConfirmBox__title"></h3>
+                  <div class="FeatureBuyConfirmBox__img-container">
+                    <div class="FeatureBuyConfirmBox__img-wrapper">
+                      <img id="FeatureBuyConfirmImage" class="FeatureBuyConfirmBox__image" src="" />
+                    </div>
+                  </div>
+                  <div class="FeatureBuyConfirmBox__content-container">
+                    <div class="FeatureBuyConfirmBox__content-wrapper">
+                      <span id="FeatureBuyConfirmValue" class="FeatureBuyConfirmAmount__value">0</span>
+                      <span id="FeatureBuyConfirmLabel" class="FeatureBuyConfirmAmount__label" data-translation="feature_buy_confirm" data-charcount="36">Will be subtracted from your balance</span>
+                    </div>
+                  </div>
+                  <div class="FeatureBuyConfirmBox__cta-container">
+                    <button id="FeatureBuyConfirmBackButton" class="FeatureBuyConfirmBox__button--dismiss" data-translation="back_uc" data-charcount="4">BACK</button>
+                    <button id="FeatureBuyConfirmButton" class="FeatureBuyConfirmBox__button--accept" data-feature-buy-confirm="" data-translation="ok_uc" data-charcount="2">OK</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="CoreOverlay" id="CoreOverlay">
+        <div class="CoreOverlay__inner">
+          <div class="CoreOverlay--session"></div>
+
+          <div class="CoreOverlay--meta-data">
+            <div class="CoreOverlay__container GameInfoWidget">
+              <span id="Clock" class="Clock inline-padding" data-charcount="5">07:46</span>
+              <span id="GameNameOverlay" class="GameNameOverlay divider-vertical inline-padding">Wanted Dead or a Wild</span>
+              <span id="RtpOverlay" class="RtpOverlay divider-vertical inline-padding">
+                <span class="RtpLabel"><span data-translation="rtp_label" data-charcount="3">RTP</span>:</span>
+                <span id="RtpOverlayValue" class="inline-padding">0</span>
+              </span>
+            </div>
+            <div class="CoreOverlay__container MaxWinWidget" id="MaxWinOverlayContainer"></div>
+          </div>
+
+          <div class="CoreOverlay--game-branding">
+            <div id="InGameBrandingHolder" class="InGameBrandingHolder is-visible">
+              <span class="branding-logo"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="UiWrapper" class="UiUserPanelWrapper" data-dock-position="bottom">
+        <div class="UiRibbonUserPanel">
+          <div class="UiRibbonUserPanel__container">
+            <div id="MainPanel" class="MainPanel">
+              <div class="MainPanel__container">
+                <span id="FeatureBuyActiveModifierNotice" class="FeatureBuyActiveModifierNotice">
+                  <span data-translation="feature_spins_active_uc" data-charcount="23">FEATURESPINS™ ACTIVATED</span>
+                </span>
+                <div class="ToggleButton__container--feature-buy">
+                  <button id="FeatureBuyToggle" class="ToggleButton--feature-buy is-visible" tabindex="-1" data-translation="feature_buy_action_uc" data-charcount="9">BUY BONUS</button>
+                </div>
+                <div id="DataPanel" class="DataPanel">
+                  <div id="MainMenu" class="MainMenu">
+                    <ul>
+                      <li id="SoundToggle" class="MainMenuItem MainMenuItem--sound">
+                        <span class="icon-sound-on"></span>
+                        <span data-translation="sound" data-charcount="5">SOUND</span>
+                      </li>
+                      <li id="MusicToggle" class="MainMenuItem MainMenuItem--music">
+                        <span class="icon-music-on"></span>
+                        <span data-translation="music" data-charcount="5">MUSIC</span>
+                      </li>
+                      <li class="MainMenuItem MainMenuItem--super-turbo Accordion">
+                        <div class="Accordion__header">
+                          <div id="SuperTurboToggle" class="Accordion__title super-turbo-off">
+                            <span class="icon-super-turbo-off"></span>
+                            <span data-translation="super_turbo_uc" data-charcount="12">SUPER TURBO™</span>
+                          </div>
+                        </div>
+                        <div class="Accordion__panel">
+                          <div class="Accordion__panel-inner">
+                            <div class="Accordion__container">
+                              <div class="Accordion__subtitle" data-translation="base_game_uc" data-charcount="9">BASE GAME</div>
+                              <div class="Toggle--md outline-toggler">
+                                <input type="checkbox" id="SuperTurboBaseGameToggler" class="Toggle--input" />
+                                <label for="SuperTurboBaseGameToggler" class="Toggle--label"></label>
+                              </div>
+                            </div>
+                            <div class="Accordion__container">
+                              <div class="Accordion__subtitle" data-translation="bonus_game_uc" data-charcount="10">BONUS GAME</div>
+                              <div class="Toggle--md outline-toggler">
+                                <input type="checkbox" id="SuperTurboBonusGameToggler" class="Toggle--input" />
+                                <label for="SuperTurboBonusGameToggler" class="Toggle--label"></label>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </li>
+                      <li class="MainMenuItem MainMenuItem--turbo Accordion">
+                        <div class="Accordion__header">
+                          <div id="TurboToggle" class="Accordion__title turbo-off">
+                            <span class="icon-turbo-off"></span>
+                            <span data-translation="turbo" data-charcount="5">TURBO</span>
+                          </div>
+                        </div>
+                        <div class="Accordion__panel">
+                          <div class="Accordion__panel-inner">
+                            <div class="Accordion__containe">
+                              <div class="Accordion__subtitle" data-translation="base_game_uc" data-charcount="9">BASE GAME</div>
+                              <div class="Toggle--md outline-toggler">
+                                <input type="checkbox" id="TurboBaseGameToggler" class="Toggle--input" />
+                                <label for="TurboBaseGameToggler" class="Toggle--label"></label>
+                              </div>
+                            </div>
+                            <div class="Accordion__containe">
+                              <div class="Accordion__subtitle" data-translation="bonus_game_uc" data-charcount="10">BONUS GAME</div>
+                              <div class="Toggle--md outline-toggler">
+                                <input type="checkbox" id="TurboBonusGameToggler" class="Toggle--input" />
+                                <label for="TurboBonusGameToggler" class="Toggle--label"></label>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </li>
+
+                      <li id="GameInfoBtn" class="MainMenuItem MainMenuItem--info">
+                        <span class="icon-info-a"></span>
+                        <span data-translation="info_uc" data-charcount="4">INFO</span>
+                      </li>
+
+                      <li id="LobbyAnchor" class="MainMenuItem MainMenuItem--lobby">
+                        <span class="icon-home"></span>
+                        <span data-translation="home" data-charcount="4">HOME</span>
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="ToggleButton__container--main-menu">
+                    <button id="MainMenuToggle" class="Button ToggleButton--main-menu">
+                      <span class="icon-menu"></span>
+                    </button>
+                  </div>
+                  <span class="divider--vertical"></span>
+                  <div class="DataPanel__container">
+                    <div id="FreeRoundsCounterItem" class="FreeRoundsCounter DataPanelItem">
+                      <span class="DataPanelItem__label" data-translation="free_round_uc" data-charcount="10">FREE ROUND</span>
+                      <span id="FreeRoundsCounterValue" class="DataPanelItem__value">0</span>
+                    </div>
+                    <div id="BalanceItem" class="Balance DataPanelItem is-visible">
+                      <span id="BalanceLabel" class="DataPanelItem__label" data-translation="balance" data-charcount="12">DEMO BALANCE</span>
+                      <span id="BalanceValue" class="DataPanelItem__value" data-charcount="9">€5,000.00</span>
+                    </div>
+                    <div id="BetAmountStaticItem" class="BetAmountStaticItem DataPanelItem is-visible">
+                      <div class="ItemWrapper">
+                        <div class="ItemWrapper__inner">
+                          <span id="BetAmountStaticLabel" class="DataPanelItem__label" data-translation="bet_past" data-charcount="8">DEMO BET</span>
+                          <span id="BetAmountStaticValue" class="DataPanelItem__value ActiveBetAmountValue pulse-animate" data-charcount="5">€2.00</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div id="FreeRoundsWinItem" class="FreeRoundsWin DataPanelItem">
+                      <span class="DataPanelItem__label" data-translation="total_win_uc" data-charcount="9">TOTAL WIN</span>
+                      <span id="FreeRoundsWinValue" class="DataPanelItem__value">0</span>
+                    </div>
+                    <div id="WinAmountItem" class="WinAmount DataPanelItem">
+                      <span id="WinAmountLabel" class="DataPanelItem__label" data-translation="win_uc" data-charcount="3">WIN</span>
+                      <span id="WinAmountValue" class="DataPanelItem__value" data-main-field="win-amount">0</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="FeaturePanel">
+                  <div id="FeatureTotalWinItem" class="FeatureTotalWin">
+                    <span class="DataPanelItem__label FeatureTotalWin__label" data-translation="total_win_uc" data-charcount="9">TOTAL WIN</span>
+                    <span id="FeatureTotalWinValue" class="FeatureTotalWin__value DataPanelItem__value">0</span>
+                  </div>
+                  <span class="divider--vertical"></span>
+                  <div id="FeatureCounterItem" class="FeatureCounter">
+                    <span id="FeatureCounterLabel" class="DataPanelItem__label FeatureCounter__label" data-translation="free_spins_label_uc" data-charcount="10">FREE SPINS</span>
+                    <span id="FeatureCounterValue" class="FeatureCounter__value DataPanelItem__value">0</span>
+                  </div>
+                </div>
+                <div id="ActionPanel" class="ActionPanel">
+                  <div id="BetAmountItem" class="BetAmountWidget is-visible">
+                    <div class="BetAmountWidget__container">
+                      <span id="BetAmountLabel" class="BetAmountWidget__label DataPanelItem__label" data-translation="bet_past" data-charcount="8">DEMO BET</span>
+                      <span id="BetAmountValue" class="BetAmountWidget__value DataPanelItem__value" data-charcount="5">€2.00</span>
+                      <span class="BetAmountProgressbar">
+                        <span id="BetAmountIndicatorProgress" class="BetAmountProgressbar__inner" style="width: 34.62%"></span>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="divider--vertical"></div>
+                  <div class="ActionPanel__container--game-actions">
+                    <div class="BetAmountChangersWidget">
+                      <button id="BetAmountIncrease" class="BetAmountChanger--increase-bet">
+                        <span class="icon-arrow-up"></span>
+                      </button>
+                      <button id="BetAmountDecrease" class="BetAmountChanger--decrease-bet">
+                        <span class="icon-arrow-down"></span>
+                      </button>
+                    </div>
+                    <button id="PlaceBetBtn" class="Button CircleButton--place-bet" type="button">
+                      <span class="icon-spin branding-logo"></span>
+                    </button>
+                    <button id="StartAutoplayBtn" class="Button CircleButton--start-autoplay" type="button">
+                      <span class="icon-autoplay2"></span>
+                    </button>
+                    <button id="StopAutoplayBtn" class="Button CircleButton--stop-autoplay" type="button">
+                      <span class="icon-stop"></span>
+                      <span id="AutoplayCounter" class="AutoplayCounter">0</span>
+                    </button>
+                    <button id="StopBtn" class="Button CircleButton--stop-round" type="button">
+                      <span class="icon-stop"></span>
+                    </button>
+                  </div>
+                  <div class="ActionPanel__container--autoplay">
+                    <button id="AutoplayBtn" class="Button ToggleButton--autoplay-menu">
+                      <span class="icon-autoplay2"></span>
+                    </button>
+                  </div>
+                  <div class="ToggleButton__container--feature-promotion"></div>
+                </div>
+                <div class="AutoplayMenuPanel">
+                  <div id="AutoplayNav" class="AutoplayMenu">
+                    <div class="AutoplayMenu__inner">
+                      <div class="AutoplayMenu__container--super-title">
+                        <p class="AutoplayMenu__super-title" data-translation="autoplay" data-charcount="8">AUTOPLAY</p>
+                        <button id="AutoplayAdvancedToggle" class="ToggleButton--advanced-autoplay-menu" data-target="AdvancedAutoplaySections">
+                          <span class="icon-arrow-up"></span>
+                          <span class="toggle-text" data-translation="autoplay_menu_advanced" data-charcount="8">ADVANCED</span>
+                        </button>
+                      </div>
+                      <div class="AutoplayMenu__body">
+                        <div class="AutoplayMenu__container--basic">
+                          <div class="Fieldset Menu-section">
+                            <div class="Fieldset__legend" data-translation="nr_autoplay_rounds" data-charcount="16">NUMBER OF ROUNDS</div>
+                            <div class="Fieldset__items-group">
+                              <ul id="AutoplayNavList" class="TabGroup__list">
+                                <li class="TabRoundedButton AutoplayValue is-selected" data-value="10"><span>10</span></li>
+                                <li class="TabRoundedButton AutoplayValue" data-value="25"><span>25</span></li>
+                                <li class="TabRoundedButton AutoplayValue" data-value="50"><span>50</span></li>
+                                <li class="TabRoundedButton AutoplayValue" data-value="75"><span>75</span></li>
+                                <li class="TabRoundedButton AutoplayValue" data-value="100"><span>100</span></li>
+                                <li class="TabRoundedButton AutoplayValue" data-value="500"><span>500</span></li>
+                                <li class="TabRoundedButton AutoplayValue" data-value="1000"><span>1000</span></li>
+                              </ul>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="AutoplayMenu__container--togglable" id="AdvancedAutoplaySections">
+                          <div class="Fieldset Menu-section" id="StopOnFeatureSection">
+                            <div class="Fieldset__legend" data-translation="autoplay_feature_stop" data-charcount="27">STOP ON SPECIAL FEATURE WIN</div>
+                            <div class="Fieldset__items-group">
+                              <div class="Toggle">
+                                <input type="checkbox" id="StopOnFeatureToggle" class="Toggle--input" />
+                                <label for="StopOnFeatureToggle" class="Toggle--label">Toggle</label>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="Fieldset Menu-section">
+                            <div class="Fieldset__legend" data-translation="loss_limit" data-charcount="10">LOSS LIMIT</div>
+                            <div class="Fieldset__items-group">
+                              <ul id="LossLimitNavList" class="TabGroup__list">
+                                <li class="TabRoundedButton LossLimitValue" data-value="5"><span>5X BET</span></li>
+                                <li class="TabRoundedButton LossLimitValue" data-value="20"><span>20X BET</span></li>
+                                <li class="TabRoundedButton LossLimitValue" data-value="50"><span>50X BET</span></li>
+                                <li id="LossLimitNoLimit" class="Button TabRoundedButton Button--no-loss-limits LossLimitValue" data-value="0">
+                                  <span data-translation="no_limit" data-charcount="8">NO LIMIT</span>
+                                </li>
+                                <li class="TabComboInput LossLimitValue" data-value="1">
+                                  <span data-translation="custom" data-charcount="6">Custom</span>
+                                  <input id="LossLimitCustomInput" name="lossLimitCustom" type="text" placeholder="1.0" autocomplete="off" maxlength="12" />
+                                </li>
+                              </ul>
+                            </div>
+                          </div>
+                          <div class="Fieldset Menu-section">
+                            <div class="Fieldset__legend" data-translation="win_limit" data-charcount="16">SINGLE WIN LIMIT</div>
+                            <div class="Fieldset__items-group">
+                              <ul id="WinLimitNavList" class="TabGroup__list">
+                                <li class="TabRoundedButton WinLimitValue" data-value="10"><span>10X BET</span></li>
+                                <li class="TabRoundedButton WinLimitValue" data-value="20"><span>20X BET</span></li>
+                                <li class="TabRoundedButton WinLimitValue" data-value="75"><span>75X BET</span></li>
+
+                                <li id="WinLimitNoLimit" class="Button TabRoundedButton Button--no-win-limits WinLimitValue" data-value="0">
+                                  <span data-translation="no_limit" data-charcount="8">NO LIMIT</span>
+                                </li>
+                                <li class="TabComboInput WinLimitValue" data-value="1">
+                                  <span data-translation="custom" data-charcount="6">Custom</span>
+                                  <input id="WinLimitCustomInput" name="winLimitCustom" type="text" placeholder="1.0" autocomplete="off" maxlength="12" />
+                                </li>
+                              </ul>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div id="FeedbackMsg" class="FeedbackMsg"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="InternalReplayOverlay" class="InternalReplayOverlay">
+        <div class="InternalReplayWatermark"></div>
+      </div>
+    </div>
+
+    <div id="ReplayFrameHolder" class="ReplayFrameHolder">
+      <div id="ReplayClose" class="ReplayFrameHolder__close" data-translation="close" data-charcount="5">Close</div>
+    </div>
+
+    <script type="text/javascript" src="casino/hacksaw-casino.min.js"></script>
+    <script type="text/javascript" src="ui/hacksaw-ui.min.js"></script>
+    <script type="text/javascript" src="../../integrations/integration.js"></script>
+    <script type="text/javascript" src="main.js"></script>
+    <script type="text/javascript" src="vendor/needles.umd.js"></script>
+
+    <script type="text/javascript" src="vendor/nosleep.min.js"></script>
+    <script type="text/javascript" src="vendor/analytics.min.js"></script>
+    <script type="text/javascript" src="vendor/reporter.min.js"></script>
+    <script
+      defer=""
+      src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015"
+      integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ=="
+      data-cf-beacon='{"rayId":"9d16afcd1b6e6be0","serverTiming":{"name":{"cfExtPri":true,"cfEdge":true,"cfOrigin":true,"cfL4":true,"cfSpeedBrain":true,"cfCacheStatus":true}},"version":"2025.9.1","token":"d865eee81e824a7e8a4e93adea2d9843"}'
+      crossorigin="anonymous"
+    ></script>
+
+    <div id="PreloadIndicator"></div>
+  </body>
+</html>
+
+

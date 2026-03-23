@@ -1,0 +1,51 @@
+{
+  "name": "@cashflow/core",
+  "private": true,
+  "type": "module",
+  "module": "index.ts",
+  "exports": {
+    "./config/tsconfig.base.json": "./config/tsconfig.base.json",
+    "./config/client.env": "./config/client.env.ts",
+    "./config/server.env": "./config/server.env.ts",
+    "./config": "./config/index.ts",
+    "./db": "./db/index.ts",
+    "./db/schema": "./db/schema.ts",
+    "./db/repositories": "./db/repositories/index.ts",
+    "./db/tables": "./db/tables/index.ts",
+    "./db/tables/types": "./db/tables/types.ts",
+    "./db/types/providers": "./db/types/providers.ts",
+    "./auth": "./auth/index.ts",
+    "./errors": "./errors/index.ts",
+    "./events": "./events/index.ts",
+    "./email": "./email/index.ts",
+    "./events/types": "./events/types.ts",
+    ".": "./index.ts"
+  },
+  "scripts": {
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:push": "drizzle-kit push",
+    "db:pull": "drizzle-kit pull",
+    "db:studio": "drizzle-kit studio",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@better-auth/drizzle-adapter": "^1.5.3",
+    "@paralleldrive/cuid2": "catalog:",
+    "better-auth": "catalog:",
+    "bun": "^1.3.10",
+    "drizzle-orm": "catalog:",
+    "resend": "^6.9.4",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "^25.2.1",
+    "bun-types": "catalog:",
+    "dotenv": "^17.2.3",
+    "drizzle-kit": "catalog:",
+    "pg": "^8.19.0"
+  },
+  "peerDependencies": {
+    "typescript": "catalog:"
+  }
+}

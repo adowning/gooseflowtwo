@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hacksaw Game Loader</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #000;
+        }
+
+        #game-frame {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .error {
+            color: #ff4444;
+            font-family: system-ui, -apple-system, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <script>
+        (async () => {
+            // Get params from URL
+            const params = new URLSearchParams(window.location.search);
+            const gameName = params.get('game');
+            const token = params.get('token');
+            const gameId = params.get('gameid');
+
+            if (!gameName) {
+                document.body.innerHTML = '<div class="error">Error: No game parameter provided.<br>Usage: ?game=gameName&token=xxx&gameid=xxx</div>';
+                return;
+            }
+
+            try {
+                // Fetch hacksaw.json to get game URLs
+                const response = await fetch('./game-numbers.json');
+                if (!response.ok) {
+                    throw new Error('Failed to load hacksaw.json');
+                }
+
+                const data = await response.json();
+                let gameUrl = data.hacksaw[gameName];
+
+                if (!gameUrl) {
+                    const availableGames = Object.keys(data.hacksaw).join(', ');
+                    document.body.innerHTML = `<div class="error">Error: Game "${gameName}" not found.<br><br>Available games:<br>${availableGames}</div>`;
+                    return;
+                }
+
+                // Switch to mobile channel for better experience
+                gameUrl = gameUrl.replace('channel=desktop', 'channel=mobile');
+
+                // Build the proxy URL - patch.js will be injected server-side
+                const proxyUrl = `/api/hacksaw-proxy/game?url=${encodeURIComponent(gameUrl)}&token=${encodeURIComponent(token || '')}&gameId=${encodeURIComponent(gameId || '')}`;
+
+                // Create iframe with the proxied game
+                const iframe = document.createElement('iframe');
+                iframe.id = 'game-frame';
+                iframe.src = proxyUrl;
+                iframe.allow = 'autoplay; fullscreen';
+                iframe.allowFullscreen = true;
+                document.body.appendChild(iframe);
+
+            } catch (error) {
+                document.body.innerHTML = `<div class="error">Error: ${error.message}</div>`;
+            }
+        })();
+    </script>
+</body>
+
+</html>

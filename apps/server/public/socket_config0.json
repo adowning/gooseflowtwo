@@ -1,0 +1,8 @@
+{
+	"port": "/ws/kickass",
+	"host": "api.cashflowcasino.com",
+	"prefix": "https://",
+	"host_ws": "localhost",
+	"prefix_ws": "ws://",
+	"ssl": false
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "operator_id": "xsygS7wl82MSXdkyH4N9OOiZzCyhouse",
+    "date": "2026-01-09T00:00:00",
+    "total_turnover_credits": 260,
+    "total_payout_credits": 0,
+    "ggr_gross_credits": 260,
+    "ggr_real_credits": 250,
+    "ggr_bonus_credits": 10,
+    "beginning_bank_balance": 999987565,
+    "ending_bank_balance": 999987825,
+    "total_fiat_cash_in_cents": 0,
+    "total_bets": 4,
+    "updated_at": "2026-01-09T11:23:12.671"
+  },
+  {
+    "operator_id": "xsygS7wl82MSXdkyH4N9OOiZzCyhouse",
+    "date": "2026-01-13T00:00:00",
+    "total_turnover_credits": 110,
+    "total_payout_credits": 43,
+    "ggr_gross_credits": 67,
+    "ggr_real_credits": 21,
+    "ggr_bonus_credits": 46,
+    "beginning_bank_balance": 999987225,
+    "ending_bank_balance": 999987292,
+    "total_fiat_cash_in_cents": 0,
+    "total_bets": 4,
+    "updated_at": "2026-01-13T11:23:12.671"
+  },
+  {
+    "operator_id": "xsygS7wl82MSXdkyH4N9OOiZzCyhouse",
+    "date": "2026-01-15T00:00:00",
+    "total_turnover_credits": 1002,
+    "total_payout_credits": 549,
+    "ggr_gross_credits": 453,
+    "ggr_real_credits": 437,
+    "ggr_bonus_credits": 16,
+    "beginning_bank_balance": 999986692,
+    "ending_bank_balance": 999986663,
+    "total_fiat_cash_in_cents": 0,
+    "total_bets": 20,
+    "updated_at": "2026-01-15T19:08:59.575"
+  },
+  {
+    "operator_id": "xsygS7wl82MSXdkyH4N9OOiZzCyhouse",
+    "date": "2026-01-18T00:00:00",
+    "total_turnover_credits": 5400,
+    "total_payout_credits": 590,
+    "ggr_gross_credits": 4810,
+    "ggr_real_credits": 4810,
+    "ggr_bonus_credits": 0,
+    "beginning_bank_balance": 999981658,
+    "ending_bank_balance": 999986468,
+    "total_fiat_cash_in_cents": 0,
+    "total_bets": 18,
+    "updated_at": "2026-01-18T16:14:01.589"
+  }
+]

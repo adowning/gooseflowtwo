@@ -1,0 +1,143 @@
+{
+  "healthCheck": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+  "privateData": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+  "relaxg": {
+    "funmoneylogin": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "play": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "setsavedsettings": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } }
+  },
+  "users": {
+    "getMe": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "getDepositLogs": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "getUserById": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "patch": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "get": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "streaming": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "getMyGameStats": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "updateBot": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "listUsers": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "allUserNames": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "referrals": {
+      "list": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+      "stats": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } }
+    }
+  },
+  "vip": {
+    "getMyVipInfo": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "getRanks": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "getLevels": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "getRewardsHistory": {
+      "~orpc": { "errorMap": {}, "meta": {}, "route": {} }
+    },
+    "getProgress": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } }
+  },
+  "games": {
+    "list": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "topWins": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "enter": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "leave": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "history": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "categories": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "developers": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "getGameDetails": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } }
+  },
+  "wallet": {
+    "processDeposit": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "listProducts": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "getProducts": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "initiateDeposit": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "requestWithdrawal": {
+      "~orpc": { "errorMap": {}, "meta": {}, "route": {} }
+    },
+    "getMyHistory": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "getBalance": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "listDeposits": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "listWithdrawals": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "cancelPendingDeposit": {
+      "~orpc": { "errorMap": {}, "meta": {}, "route": {} }
+    },
+    "cancelPendingWithdrawal": {
+      "~orpc": { "errorMap": {}, "meta": {}, "route": {} }
+    },
+    "getOperator": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "getDepositMethods": {
+      "~orpc": { "errorMap": {}, "meta": {}, "route": {} }
+    }
+  },
+  "tournaments": {
+    "list": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "getDetails": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "getLeaderboard": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "join": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } }
+  },
+  "dashboard": {
+    "getData": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "getBetsHistory": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "getPlayerDetail": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "getGameHistory": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "getAuditLogs": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "getGamesAnalytics": {
+      "~orpc": { "errorMap": {}, "meta": {}, "route": {} }
+    }
+  },
+  "dashboardStream": {
+    "streamPulse": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } }
+  },
+  "dashboardActions": {
+    "toggleEmergencyStop": {
+      "~orpc": { "errorMap": {}, "meta": {}, "route": {} }
+    }
+  },
+  "bots": {
+    "createBotOperator": {
+      "~orpc": { "errorMap": {}, "meta": {}, "route": {} }
+    },
+    "deleteBotOperator": {
+      "~orpc": { "errorMap": {}, "meta": {}, "route": {} }
+    },
+    "list": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "create": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "reset": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } }
+  },
+  "affiliates": {
+    "dashboard": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "withdrawals": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "requestWithdrawal": {
+      "~orpc": { "errorMap": {}, "meta": {}, "route": {} }
+    },
+    "cancelWithdrawal": {
+      "~orpc": { "errorMap": {}, "meta": {}, "route": {} }
+    },
+    "approveWithdrawal": {
+      "~orpc": { "errorMap": {}, "meta": {}, "route": {} }
+    },
+    "rejectWithdrawal": {
+      "~orpc": { "errorMap": {}, "meta": {}, "route": {} }
+    },
+    "agentTree": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "lifetimeStats": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "getData": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "updateCode": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "claimCode": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "claimEarnings": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "recordClick": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "linkCustomer": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "askAssistant": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "list": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "stats": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } }
+  },
+  "cdc": {
+    "stream": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "health": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } }
+  },
+  "operators": {
+    "getOverview": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } }
+  },
+  "cashier": {
+    "getPlayers": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "getBundles": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "processDeposit": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "getOperatorInfo": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } },
+    "searchPlayers": { "~orpc": { "errorMap": {}, "meta": {}, "route": {} } }
+  }
+}

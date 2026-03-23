@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relax Gaming</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #000;
+        }
+        #game-container {
+            width: 100%;
+            height: 100%;
+        }
+        #loading {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #fff;
+            font-family: Arial, sans-serif;
+            font-size: 18px;
+            z-index: 9999;
+        }
+        #error {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #ff4444;
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            text-align: center;
+            z-index: 9999;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="loading">Loading game...</div>
+    <div id="error"></div>
+    <div id="game-container"></div>
+
+    <script>
+        /**
+         * Relax Gaming Static Loader
+         * Pure HTML/JS implementation - no PHP/Blade
+         * 
+         * Configuration:
+         * - Token: from URL param 'token' or cookie 'token'
+         * - Game ID: from URL param 'gameid' or 'gid'
+         * - API Base: configured via RELAX_API_BASE or auto-detected
+         * - CDN Base: configured via RELAX_CDN_BASE
+         */
+
+        // ============================================
+        // CONFIGURATION
+        // ============================================
+        const CONFIG = {
+            // API endpoints - matches relax.ts routes https://r2relax.cashflowcasino.com/casino/games-mt/bookof99/index.html
+            API_BASE: window.RELAX_API_BASE || '',
+            CDN_BASE: window.RELAX_CDN_BASE || 'https://r2relax.cashflowcasino.com/casino/games-mt',
+            PROXY_URL: window.RELAX_PROXY_URL || '',
+            
+            // Route mappings (from relax.ts)
+            ROUTES: {
+                '/engine2/game/funmoneylogin': '/api-reference/relaxg/funmoneylogine2',
+                '/engine1/game/funmoneylogin': '/api-reference/relaxg/funmoneylogine1',
+                '/engine2/game/play': '/api-reference/relaxg/playe2',
+                '/engine1/game/play': '/api-reference/relaxg/playe1',
+                '/casino/token/gettoken': '/api-reference/relaxg/gettoken',
+                '/engine1/game/setrestorestate': '/api-reference/relaxg/setrestorestatee1',
+                '/engine2/game/setrestorestate': '/api-reference/relaxg/setrestorestatee2',
+                '/casino/games/getclientconfig': '/api-reference/relaxg/getclientconfig',
+                '/engine2/game/setsavedsettings': '/api-reference/relaxg/setsavedsettingse2',
+                '/engine1/game/setsavedsettings': '/api-reference/relaxg/setsavedsettingse1',
+                '/engine2/game/setrealitychecklimits': '/api-reference/relaxg/setrealitychecklimitse2',
+                '/engine1/game/setrealitychecklimits': '/api-reference/relaxg/setrealitychecklimitse1',
+                '/engine2/game/gamefinished': '/api-reference/relaxg/gamefinishede2',
+                '/engine1/game/gamefinished': '/api-reference/relaxg/gamefinishede1',
+                '/engine2/game/ping': '/api-reference/relaxg/pinge2',
+                '/engine1/game/ping': '/api-reference/relaxg/pinge1',
+            },
+            
+            // Engine detection
+            ENGINE_PATTERNS: {
+                ENGINE2: ['/engine2/'],
+                ENGINE1: ['/engine1/']
+            }
+        };
+
+        // ============================================
+        // UTILITY FUNCTIONS
+        // ============================================
+        const Utils = {
+            // Get URL parameters
+            getUrlParams() {
+                const params = new URLSearchParams(window.location.search);
+                return {
+                    token: params.get('token') || this.getCookie('token'),
+                    gameid: params.get('gameid') || params.get('gid'),
+                    jurisdiction: params.get('jurisdiction'),
+                    channel: params.get('channel'),
+                    partnerid: params.get('partnerid'),
+                    apex: params.get('apex'),
+                    lang: params.get('lang'),
+                    moneymode: params.get('moneymode'),
+                    configurl: params.get('configurl'),
+                    gameurl: params.get('gameurl'),
+                };
+            },
+
+            // Get cookie value
+            getCookie(name) {
+                const value = `; ${document.cookie}`;
+                const parts = value.split(`; ${name}=`);
+                if (parts.length === 2) return parts.pop().split(';').shift();
+                return null;
+            },
+
+            // Set cookie
+            setCookie(name, value, days = 7) {
+                const expires = new Date(Date.now() + days * 864e5).toUTCString();
+                document.cookie = `${name}=${value}; expires=${expires}; path=/; SameSite=Lax`;
+            },
+
+            // Build query string
+            buildQuery(params) {
+                return Object.entries(params)
+                    .filter(([_, v]) => v !== null && v !== undefined)
+                    .map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`)
+                    .join('&');
+            },
+
+            // Parse query string
+            parseQuery(queryString) {
+                const params = {};
+                new URLSearchParams(queryString).forEach((value, key) => {
+                    params[key] = value;
+                });
+                return params;
+            },
+
+            // Detect which engine to use based on URL
+            detectEngine(url) {
+                if (CONFIG.ENGINE_PATTERNS.ENGINE2.some(p => url.includes(p))) return 'engine2';
+                if (CONFIG.ENGINE_PATTERNS.ENGINE1.some(p => url.includes(p))) return 'engine1';
+                return 'engine2'; // Default
+            },
+
+            // Get appropriate API endpoint
+            getApiEndpoint(relaxPath) {
+                // Check direct route mappings
+                for (const [route, endpoint] of Object.entries(CONFIG.ROUTES)) {
+                    if (relaxPath.includes(route)) {
+                        return `${CONFIG.API_BASE}${endpoint}`;
+                    }
+                }
+                // Fallback: construct from path
+                return `${CONFIG.API_BASE}/api-reference/relaxg${relaxPath}`;
+            }
+        };
+
+        // ============================================
+        // GAME LOADER
+        // ============================================
+        const GameLoader = {
+            params: null,
+            gameContainer: null,
+            loadingEl: null,
+            errorEl: null,
+
+            init() {
+                this.params = Utils.getUrlParams();
+                this.gameContainer = document.getElementById('game-container');
+                this.loadingEl = document.getElementById('loading');
+                this.errorEl = document.getElementById('error');
+
+                // Validate required params
+                if (!this.params.gameid) {
+                    this.showError('Missing game ID. Please provide gameid or gid parameter.');
+                    return;
+                }
+
+                // Store token in cookie if from URL
+                if (this.params.token) {
+                    Utils.setCookie('token', this.params.token);
+                }
+
+                // Check for redirect (jurisdiction setup)
+                if (!this.params.jurisdiction) {
+                    this.redirectWithParams();
+                    return;
+                }
+
+                // Load the game
+                this.loadGame();
+            },
+
+            redirectWithParams() {
+                const baseParams = {
+                    token: this.params.token,
+                    gameid: this.params.gameid,
+                    jurisdiction: 'MT',
+                    channel: 'web',
+                    partnerid: '1',
+                    apex: '0',
+                    lang: 'en_US',
+                    moneymode: 'fun',
+                    configurl: `${window.location.origin}/api-reference/relaxg/getclientconfig_${this.params.token}_${this.params.gameid}`,
+                    gameurl: '',
+                };
+                
+                const queryString = Utils.buildQuery(baseParams);
+                const newUrl = `${window.location.pathname}?${queryString}`;
+                
+                console.log('[Relax] Redirecting with jurisdiction:', newUrl);
+                window.location.href = newUrl;
+            },
+
+            async loadGame() {
+                try {
+                    console.log('[Relax] Loading game:', this.params.gameid);
+                    
+                    // Set base href FIRST on the actual document (before any assets load)
+                    const baseHref = `${CONFIG.CDN_BASE}/${this.params.gameid}/`;
+                    let baseTag = document.querySelector('base');
+                    if (!baseTag) {
+                        baseTag = document.createElement('base');
+                        document.head.insertBefore(baseTag, document.head.firstChild);
+                    }
+                    baseTag.href = baseHref;
+                    console.log('[Relax] Base href set to:', baseHref);
+                    
+                    // Construct game URL (matches PHP version structure)
+                    const gameUrl = `${CONFIG.CDN_BASE}/${this.params.gameid}/index.html?lang=en_US&gameid=${this.params.gameid}&jurisdiction=MT&gameurl=&apex=1&channel=web&moneymode=fun&partnerid=1&fullscreen=false`;
+                    
+                    // Fetch game HTML
+                    const response = await fetch(gameUrl);
+                    if (!response.ok) {
+                        throw new Error(`Failed to load game: ${response.status}`);
+                    }
+                    
+                    let html = await response.text();
+                    
+                    // Modify HTML (equivalent to PHP modify_game())
+                    html = this.modifyGameHtml(html);
+                    
+                    // Inject into page
+                    this.injectGame(html);
+                    
+                    // Setup API interception
+                    this.setupApiInterception();
+                    
+                    this.hideLoading();
+                    
+                } catch (error) {
+                    console.error('[Relax] Failed to load game:', error);
+                    this.showError(`Failed to load game: ${error.message}`);
+                }
+            },
+
+            modifyGameHtml(html) {
+                const assetUrl = `${window.location.origin}/dynamic_asset/relax/`;
+                const configUrl = `${assetUrl}getclientconfig_${this.params.token}_${this.params.gameid}`;
+                
+                // Replace config.js reference
+                html = html.replace(
+                    /config\.js/g,
+                    `${assetUrl}config.js?gid=${this.params.gameid}&internal_token=${this.params.token}`
+                );
+                
+                // Replace getclientconfig references
+                html = html.replace(
+                    /getclientconfig/g,
+                    `getclientconfig_${this.params.token}_${this.params.gameid}`
+                );
+                
+                // Disable Google Analytics
+                html = html.replace(/UA-10/g, 'DISABLED-GA');
+                html = html.replace(/window\.ga/g, '//window.ga');
+                html = html.replace(/ga\(/g, '//ga(');
+                
+                // Remove sentry
+                html = html.replace(/sentry/gi, '');
+                
+                // Replace spinDelay
+                html = html.replace(/spinDelay:\s*true/g, 'spinDelay: false');
+                
+                // Set locale
+                html = html.replace(/en_GB/g, 'en_US');
+                
+                // Modify game server API endpoint
+                const apiEndpoint = `${window.location.origin}/api-reference/relaxg`;
+                html = html.replace(
+                    /https:\/\/dev-casino-client\.api\.relaxg\.net\/game/g,
+                    apiEndpoint
+                );
+                html = html.replace(
+                    /https:\/\/stag-casino-client\.api\.relaxg\.net\/game/g,
+                    apiEndpoint
+                );
+                html = html.replace(
+                    /https:\/\/iomeu-casino-client\.api\.relaxg\.com\/game/g,
+                    apiEndpoint
+                );
+                
+                // Remove base tag from HTML (we already set it on document.head)
+                html = html.replace(/<base\s+href="[^"]*"[^>]*>/i, '');
+                
+                console.log('[Relax] HTML modifications applied');
+                return html;
+            },
+
+            injectGame(html) {
+                // Parse and inject HTML
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(html, 'text/html');
+                
+                // Clear container
+                this.gameContainer.innerHTML = '';
+                
+                // Copy head elements (scripts, styles, meta)
+                doc.head.querySelectorAll('script, link, style, meta').forEach(el => {
+                    if (el.tagName === 'SCRIPT' && el.src) {
+                        // Fix relative URLs
+                        if (el.src.startsWith('http')) {
+                            document.head.appendChild(el.cloneNode(true));
+                        } else {
+                            const script = document.createElement('script');
+                            script.src = `${CONFIG.CDN_BASE}/${this.params.gameid}/${el.src.replace(/^\//, '')}`;
+                            if (el.type) script.type = el.type;
+                            document.head.appendChild(script);
+                        }
+                    } else if (el.tagName === 'LINK' && el.rel === 'stylesheet') {
+                        if (el.href.startsWith('http')) {
+                            document.head.appendChild(el.cloneNode(true));
+                        } else {
+                            const link = document.createElement('link');
+                            link.rel = 'stylesheet';
+                            link.href = `${CONFIG.CDN_BASE}/${this.params.gameid}/${el.href.replace(/^\//, '')}`;
+                            document.head.appendChild(link);
+                        }
+                    } else {
+                        document.head.appendChild(el.cloneNode(true));
+                    }
+                });
+                
+                // Inject body content
+                this.gameContainer.innerHTML = doc.body.innerHTML;
+                
+                // Execute inline scripts
+                doc.body.querySelectorAll('script').forEach(oldScript => {
+                    if (oldScript.src) {
+                        const script = document.createElement('script');
+                        script.src = oldScript.src;
+                        if (oldScript.type) script.type = oldScript.type;
+                        if (oldScript.async) script.async = oldScript.async;
+                        if (oldScript.defer) script.defer = oldScript.defer;
+                        this.gameContainer.appendChild(script);
+                    } else if (oldScript.textContent) {
+                        const script = document.createElement('script');
+                        script.textContent = oldScript.textContent;
+                        this.gameContainer.appendChild(script);
+                    }
+                });
+            },
+
+            setupApiInterception() {
+                // Intercept XMLHttpRequest
+                const originalXhrOpen = XMLHttpRequest.prototype.open;
+                const originalXhrSend = XMLHttpRequest.prototype.send;
+                const self = this;
+                
+                XMLHttpRequest.prototype.open = function(method, url, ...args) {
+                    this._relaxUrl = url;
+                    this._relaxMethod = method;
+                    return originalXhrOpen.call(this, method, url, ...args);
+                };
+                
+                XMLHttpRequest.prototype.send = function(body) {
+                    if (this._relaxUrl && self.shouldIntercept(this._relaxUrl)) {
+                        const interceptedUrl = self.interceptApiCall(this._relaxUrl);
+                        console.log('[Relax] XHR Intercepted:', this._relaxUrl, '->', interceptedUrl);
+                        
+                        // Update the request URL
+                        originalXhrOpen.call(this, this._relaxMethod, interceptedUrl, true);
+                        
+                        // Add auth headers
+                        this.setRequestHeader('X-Game-Token', self.params.token);
+                        this.setRequestHeader('X-Game-Id', self.params.gameid);
+                    }
+                    return originalXhrSend.call(this, body);
+                };
+
+                // Intercept fetch
+                const originalFetch = window.fetch;
+                window.fetch = async (url, options = {}) => {
+                    if (typeof url === 'string' && this.shouldIntercept(url)) {
+                        const interceptedUrl = this.interceptApiCall(url);
+                        console.log('[Relax] Fetch Intercepted:', url, '->', interceptedUrl);
+                        
+                        // Add auth headers
+                        options.headers = {
+                            ...options.headers,
+                            'X-Game-Token': this.params.token,
+                            'X-Game-Id': this.params.gameid,
+                        };
+                        
+                        return originalFetch(interceptedUrl, options);
+                    }
+                    return originalFetch(url, options);
+                };
+
+                console.log('[Relax] API interception setup complete');
+            },
+
+            shouldIntercept(url) {
+                // Check if this is a Relax Gaming API call
+                const relaxDomains = [
+                    'relaxg.net',
+                    'relaxg.com',
+                    'dev-casino-client.api',
+                    'stag-casino-client.api',
+                    'iomeu-casino-client.api'
+                ];
+                
+                return relaxDomains.some(domain => url.includes(domain));
+            },
+
+            interceptApiCall(url) {
+                try {
+                    const urlObj = new URL(url);
+                    const path = urlObj.pathname;
+                    
+                    // Find matching route
+                    for (const [route, endpoint] of Object.entries(CONFIG.ROUTES)) {
+                        if (path.includes(route) || url.includes(route)) {
+                            // Preserve query parameters
+                            const query = urlObj.search;
+                            return `${CONFIG.API_BASE}${endpoint}${query}`;
+                        }
+                    }
+                    
+                    // Default: replace domain with our API
+                    return url.replace(urlObj.origin, CONFIG.API_BASE);
+                } catch (e) {
+                    console.error('[Relax] Failed to intercept URL:', url, e);
+                    return url;
+                }
+            },
+
+            hideLoading() {
+                if (this.loadingEl) {
+                    this.loadingEl.style.display = 'none';
+                }
+            },
+
+            showError(message) {
+                if (this.loadingEl) {
+                    this.loadingEl.style.display = 'none';
+                }
+                if (this.errorEl) {
+                    this.errorEl.textContent = message;
+                    this.errorEl.style.display = 'block';
+                }
+                console.error('[Relax]', message);
+            }
+        };
+
+        // ============================================
+        // CONFIG.JS HANDLER
+        // ============================================
+        const ConfigHandler = {
+            // Generate dynamic config.js content
+            generateConfig(gameId, token) {
+                const apiEndpoint = `${window.location.origin}/api-reference/relaxg`;
+                
+                return `
+                    // Relax Gaming Config - Generated by Static Loader
+                    window.relaxConfig = window.relaxConfig || {};
+                    window.relaxConfig.gameServerApi = "${apiEndpoint}";
+                    window.relaxConfig.token = "${token}";
+                    window.relaxConfig.gameId = "${gameId}";
+                    window.relaxConfig.disableRgApi = true;
+                    window.relaxConfig.loadRgApiLibUrl = false;
+                    window.relaxConfig.spinDelay = false;
+                    window.relaxConfig.locale = "en_US";
+                    window.relaxConfig.currency = "USD";
+                    window.relaxConfig.moneyMode = "fun";
+                    
+                    // Override server URL
+                    if (window.serverUrl) {
+                        window.serverUrl = "${apiEndpoint}";
+                    }
+                `;
+            },
+
+            // Serve config.js via Service Worker or direct injection
+            setup() {
+                if ('serviceWorker' in navigator) {
+                    this.registerServiceWorker();
+                }
+            },
+
+            async registerServiceWorker() {
+                const swCode = this.generateServiceWorker();
+                const blob = new Blob([swCode], { type: 'application/javascript' });
+                const swUrl = URL.createObjectURL(blob);
+                
+                try {
+                    const registration = await navigator.serviceWorker.register(swUrl);
+                    console.log('[Relax] Service Worker registered:', registration);
+                } catch (error) {
+                    console.error('[Relax] Service Worker registration failed:', error);
+                }
+            },
+
+            generateServiceWorker() {
+                return `
+                    self.addEventListener('fetch', event => {
+                        const url = new URL(event.request.url);
+                        
+                        // Intercept config.js requests
+                        if (url.pathname.includes('config.js')) {
+                            event.respondWith(
+                                new Response(\`
+                                    window.relaxConfig = {
+                                        gameServerApi: "${window.location.origin}/api-reference/relaxg",
+                                        disableRgApi: true,
+                                        loadRgApiLibUrl: false,
+                                        spinDelay: false,
+                                        locale: "en_US"
+                                    };
+                                \`, {
+                                    headers: { 'Content-Type': 'application/javascript' }
+                                })
+                            );
+                        }
+                    });
+                `;
+            }
+        };
+
+        // ============================================
+        // INITIALIZE
+        // ============================================
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('[Relax] Static Loader initializing...');
+            
+            // Setup config handler
+            ConfigHandler.setup();
+            
+            // Initialize game loader
+            GameLoader.init();
+        });
+
+        // Expose for debugging
+        window.RelaxLoader = {
+            GameLoader,
+            ConfigHandler,
+            Utils,
+            CONFIG
+        };
+    </script>
+</body>
+</html>

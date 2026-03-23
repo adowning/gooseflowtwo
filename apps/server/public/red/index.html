@@ -1,0 +1,204 @@
+<!doctype html>
+<html style="background: black" translate="no" class="notranslate">
+
+<head>
+  <title>Loading...</title>
+
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="google" content="notranslate" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="theme-color" content="#ffffff" />
+  <!-- <script src="/redtigerPatch.js"></script> -->
+  <!-- Dynamic FavIcons -->
+  <script>
+    (() => {
+      var params = new URLSearchParams(window.location.search);
+      var g = params.get("game");
+      if (!g) return;
+      var base =
+        "https://cdn-eu.cloudedge.info/all/games/slots/" +
+        g +
+        "/assets/default/page/favicons/";
+      document.write(
+        '<link rel="apple-touch-icon" sizes="180x180" href="' +
+        base +
+        'apple-touch-icon.png">',
+      );
+      document.write(
+        '<link rel="icon" type="image/png" sizes="32x32" href="' +
+        base +
+        'favicon-32x32.png">',
+      );
+      document.write(
+        '<link rel="icon" type="image/png" sizes="16x16" href="' +
+        base +
+        'favicon-16x16.png">',
+      );
+      document.write(
+        '<link rel="mask-icon" href="' +
+        base +
+        'safari-pinned-tab.svg" color="#5bbad5">',
+      );
+      document.write(
+        '<link rel="shortcut icon" href="' + base + 'favicon.ico">',
+      );
+    })();
+  </script>
+</head>
+
+<body>
+  <img class="loading-icon" style="
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        margin: auto;
+      " src="https://cdn-eu.cloudedge.info/all/games/assets/loading.svg" />
+  <div class="gamesPanel" id="gamesPanel"></div>
+  <!-- Initialize com.casino namespace and load Bridge -->
+  <script type="text/javascript">
+    (() => {
+      var params = new URLSearchParams(window.location.search);
+      var t = params.get("token");
+      var g = params.get("game");
+      if (!g) return;
+
+      g = g.replace("RTG", "");
+      window.__RTG_GAME_NAME__ = g;
+      window.__RTG_TOKEN__ = t;
+      window.com = window.com || {};
+      window.com.casino = window.com.casino || {};
+      com.casino.cdn = `https://cdn-eu.cloudedge.info/all/games/slots/${g}/`;
+      com.casino.baseCdn = `https://cdn-eu.cloudedge.info/all/games/`;
+      com.casino.barsPath = `https://cdn-eu.cloudedge.info/all/games/slots/${g}/../../bars-next/`;
+      // com.casino.bridgePath = `https://cdn-eu.cloudedge.info/all/games/slots/${g}/../../bridge/`;
+      com.casino.bridgePath = "https://api.cashflowcasino.com/red/";
+      console.log("[RedTiger] Loading bridge for game:", g);
+
+      // Dynamically load Bridge
+      document.write(
+        `<script type="text/javascript" crossorigin="" src="${com.casino.bridgePath}bridge.min.js?t=1741608002324"></scr` +
+        `ipt>`,
+      );
+      // document.write(
+      //   `<script type="text/javascript" crossorigin="" src="/red/bridge.min.js?t=1741608002324"></scr` +
+      //   `ipt>`,
+      // );
+    })();
+  </script>
+
+  <!-- Launcher - initialize bridge with game config -->
+  <script type="text/javascript">
+    (() => {
+      "use strict";
+
+      var g = window.__RTG_GAME_NAME__;
+      var token = window.__RTG_TOKEN__;
+      var gameCdn =
+        "https://cdn-eu.cloudedge.info/all/games/slots/" + g + "/";
+
+      if (com.casino.debug) com.casino.debug.onlyGaff = true;
+
+      document.title = g.replace(/([A-Z])/g, " $1").trim();
+
+      // XHR PATCH for auth header
+      if (token) {
+        var originalOpen = XMLHttpRequest.prototype.open;
+        var originalSetRequestHeader =
+          XMLHttpRequest.prototype.setRequestHeader;
+
+        XMLHttpRequest.prototype.open = function (
+          method,
+          url,
+          async,
+          user,
+          password,
+        ) {
+          this._url = url;
+          originalOpen.call(this, method, url, async, user, password);
+          if (url && url.includes("cashflowcasino")) {
+            originalSetRequestHeader.call(
+              this,
+              "Authorization",
+              "Bearer " + token,
+            );
+          }
+        };
+
+        XMLHttpRequest.prototype.setRequestHeader = function (header, value) {
+          originalSetRequestHeader.call(this, header, value);
+        };
+      }
+
+      console.log("[RedTiger Dynamic] Initializing game:", g);
+
+      var get = com.casino.utils.getURLParams();
+
+      com.casino.preconfig = {
+        bridge: {
+          postParams: [],
+          feedUrl: "https://feed-rtg.redtiger.com",
+          provider: "kronos",
+          operator: "redtiger",
+          timestamp: "?t=1765977292272",
+          notifications: {
+            inRealPlay: true,
+            inDemoPlay: false,
+            showUnfinishedWins: true,
+            showUnfinishedNoWins: false,
+          },
+          bridgeLaunch: true,
+        },
+        server: {
+          rgsApi: "https://api.cashflowcasino.com/redtiger/platform/",
+          launchParams: {
+            gameId: g,
+          },
+        },
+        game: {
+          namespace: "com.casino.game",
+          preconfig: {
+            cdn: gameCdn,
+            delayedBalanceUpdate: false,
+            defaultLang: "en",
+            splash: true,
+            hideCurrency: get["hideCurrency"] === "true",
+            disclaimer: "",
+            skin: "next-name-payouts",
+            skinURL: get["skinURL"],
+            gameType: "slot",
+            gameAppId: g,
+            responsive: true,
+            addedAnticipation:
+              get["addedAnticipation"] === "false" ? false : true,
+          },
+        },
+        bars: {
+          basePath: gameCdn + "../../bars-next/",
+          options: {
+            historySrc: gameCdn + "../../history/",
+            hasGamble: true,
+          },
+        },
+        bonusWheel: {
+          cdn: gameCdn,
+          basePath: "../../scenes/bonus-wheels/{skin}/",
+          skin: get["bonusWheelSkin"] || "base-wheel",
+          enabled: true,
+        },
+        analytics: {
+          gaTrackingIds: ["G-5YV4BNS2LW"],
+        },
+      };
+
+      com.casino.bridge.init(com.casino.preconfig);
+    })();
+  </script>
+</body>
+
+</html>

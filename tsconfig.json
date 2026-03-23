@@ -1,0 +1,32 @@
+{
+  "extends": "./packages/core/config/tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@cashflow/*": ["packages/*"],
+      "@apps/*": ["apps/*"]
+    },
+    "plugins": [
+      {
+        "name": "@vue/typescript-plugin",
+        "languages": ["vue"]
+      }
+    ]
+  },
+  "include": [
+    ".",
+    "apps/server/public/red/bridge.min.js",
+    "apps/server/public/redtiger/bridge.min.js",
+    "apps/server/public/redtiger/bridge.min.js"
+  ],
+  "exclude": [
+    "**/node_modules",
+    "**/dist",
+    "**/.turbo",
+    "apps/dashboard",
+    "temp",
+    "infra",
+    "docs",
+    "docs/conductor"
+  ]
+}

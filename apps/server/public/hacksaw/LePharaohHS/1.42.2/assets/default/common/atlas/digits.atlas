@@ -1,0 +1,96 @@
+digits.png
+size: 512, 512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+0
+  rotate: false
+  xy: 1, 1
+  size: 76, 97
+  orig: 76, 111
+  offset: 0, 14
+  index: -1
+1
+  rotate: false
+  xy: 79, 99
+  size: 56, 96
+  orig: 76, 111
+  offset: 10, 15
+  index: -1
+2
+  rotate: false
+  xy: 1, 100
+  size: 76, 97
+  orig: 76, 111
+  offset: 0, 14
+  index: -1
+3
+  rotate: false
+  xy: 1, 199
+  size: 76, 97
+  orig: 76, 111
+  offset: 0, 14
+  index: -1
+4
+  rotate: false
+  xy: 77, 397
+  size: 76, 96
+  orig: 76, 111
+  offset: 0, 15
+  index: -1
+5
+  rotate: false
+  xy: 1, 397
+  size: 74, 97
+  orig: 76, 111
+  offset: 1, 14
+  index: -1
+6
+  rotate: false
+  xy: 78, 298
+  size: 76, 96
+  orig: 76, 111
+  offset: 0, 15
+  index: -1
+7
+  rotate: false
+  xy: 155, 396
+  size: 76, 96
+  orig: 76, 111
+  offset: 0, 15
+  index: -1
+8
+  rotate: false
+  xy: 1, 298
+  size: 75, 97
+  orig: 76, 111
+  offset: 0, 14
+  index: -1
+9
+  rotate: false
+  xy: 79, 1
+  size: 76, 96
+  orig: 76, 111
+  offset: 0, 15
+  index: -1
+10
+  rotate: false
+  xy: 137, 99
+  size: 40, 59
+  orig: 40, 111
+  offset: 0, 0
+  index: -1
+11
+  rotate: false
+  xy: 157, 1
+  size: 40, 44
+  orig: 40, 111
+  offset: 0, 15
+  index: -1
+x
+  rotate: false
+  xy: 79, 197
+  size: 76, 71
+  orig: 76, 111
+  offset: 0, 15
+  index: -1

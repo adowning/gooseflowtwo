@@ -1,0 +1,110 @@
+symbols.png
+size: 1024, 1024
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+dead_1
+  rotate: false
+  xy: 221, 855
+  size: 144, 136
+  orig: 250, 250
+  offset: 54, 39
+  index: -1
+dead_2
+  rotate: false
+  xy: 274, 532
+  size: 169, 126
+  orig: 250, 250
+  offset: 40, 41
+  index: -1
+dead_3
+  rotate: false
+  xy: 1, 716
+  size: 157, 142
+  orig: 250, 250
+  offset: 47, 39
+  index: -1
+dead_4
+  rotate: false
+  xy: 152, 186
+  size: 172, 151
+  orig: 250, 250
+  offset: 39, 40
+  index: -1
+high_1
+  rotate: false
+  xy: 1, 186
+  size: 149, 179
+  orig: 250, 250
+  offset: 51, 29
+  index: -1
+high_2
+  rotate: false
+  xy: 145, 367
+  size: 157, 163
+  orig: 250, 250
+  offset: 46, 37
+  index: -1
+high_3
+  rotate: false
+  xy: 181, 1
+  size: 166, 145
+  orig: 250, 250
+  offset: 45, 46
+  index: -1
+high_4
+  rotate: false
+  xy: 1, 367
+  size: 142, 176
+  orig: 250, 250
+  offset: 54, 30
+  index: -1
+high_5
+  rotate: false
+  xy: 1, 545
+  size: 161, 169
+  orig: 250, 250
+  offset: 44, 34
+  index: -1
+low_1
+  rotate: false
+  xy: 258, 668
+  size: 152, 131
+  orig: 255, 255
+  offset: 52, 58
+  index: -1
+low_2
+  rotate: false
+  xy: 160, 716
+  size: 96, 137
+  orig: 255, 255
+  offset: 80, 55
+  index: -1
+low_3
+  rotate: false
+  xy: 164, 532
+  size: 108, 134
+  orig: 255, 255
+  offset: 74, 57
+  index: -1
+low_4
+  rotate: false
+  xy: 1, 860
+  size: 115, 138
+  orig: 255, 255
+  offset: 71, 55
+  index: -1
+low_5
+  rotate: false
+  xy: 118, 860
+  size: 101, 138
+  orig: 255, 255
+  offset: 78, 55
+  index: -1
+wild
+  rotate: false
+  xy: 1, 1
+  size: 178, 183
+  orig: 200, 200
+  offset: 11, 8
+  index: -1

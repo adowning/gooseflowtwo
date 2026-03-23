@@ -1,0 +1,54 @@
+misc_two.png
+size: 2048, 2048
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+bonus_logo
+  rotate: false
+  xy: 1, 1010
+  size: 1015, 221
+  orig: 1015, 221
+  offset: 0, 0
+  index: -1
+epic_logo
+  rotate: false
+  xy: 1, 1233
+  size: 1015, 220
+  orig: 1015, 220
+  offset: 0, 0
+  index: -1
+logo
+  rotate: false
+  xy: 1018, 1010
+  size: 1015, 221
+  orig: 1015, 221
+  offset: 0, 0
+  index: -1
+plus_four
+  rotate: false
+  xy: 1228, 739
+  size: 514, 253
+  orig: 514, 253
+  offset: 0, 0
+  index: -1
+plus_two
+  rotate: false
+  xy: 1228, 484
+  size: 527, 253
+  orig: 527, 253
+  offset: 0, 0
+  index: -1
+reel_highlight
+  rotate: false
+  xy: 1, 1
+  size: 1225, 1007
+  orig: 1225, 1007
+  offset: 0, 0
+  index: -1
+retrigger
+  rotate: false
+  xy: 1228, 1
+  size: 687, 481
+  orig: 687, 481
+  offset: 0, 0
+  index: -1

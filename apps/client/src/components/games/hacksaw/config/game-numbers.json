@@ -1,0 +1,449 @@
+{
+  "hacksaw": {
+    "AlphaEagleHS": {
+      "id": "1201",
+      "version": "1.35.0",
+      "params": "?language=en&channel=desktop&gameid=1201&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "BalloonsHS": {
+      "id": "1061",
+      "version": "1.4.0",
+      "params": "?language=en&channel=desktop&gameid=1061&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "BornWildHS": {
+      "id": "1189",
+      "version": "1.10.0",
+      "params": "?language=en&channel=desktop&gameid=1189&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "BoxesHS": {
+      "id": "1154",
+      "version": "1.11.0",
+      "params": "?language=en&channel=desktop&gameid=1154&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "BreakBonesHS": {
+      "id": "1205",
+      "version": "1.16.0",
+      "params": "?language=en&channel=desktop&gameid=1205&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "BreakTheIceHS": {
+      "id": "1050",
+      "version": "1.5.0",
+      "params": "?language=en&channel=desktop&gameid=1050&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "BuffaloStack'n'syncHS": {
+      "id": "1176",
+      "version": "1.35.0",
+      "params": "?language=en&channel=desktop&gameid=1176&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "CashCompassHS": {
+      "id": "1055",
+      "version": "1.57.0",
+      "params": "?language=en&channel=desktop&gameid=1055&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "CashPoolHS": {
+      "id": "1065",
+      "version": "1.3.0",
+      "params": "?language=en&channel=desktop&gameid=1065&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "CashQuestHS": {
+      "id": "1099",
+      "version": "1.19.0",
+      "params": "?language=en&channel=desktop&gameid=1099&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "CashVaultIHS": {
+      "id": "1024",
+      "version": "1.5.0",
+      "params": "?language=en&channel=desktop&gameid=1024&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "CashVaultIiHS": {
+      "id": "1025",
+      "version": "1.4.0",
+      "params": "?language=en&channel=desktop&gameid=1025&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "ChaosCrew3HS": {
+      "id": "1867",
+      "version": "1.31.1",
+      "params": "?language=en&channel=desktop&gameid=1867&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "ChaosCrewHS": {
+      "id": "1059",
+      "version": "1.53.0",
+      "params": "?language=en&channel=desktop&gameid=1059&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "ChaosCrewScratchHS": {
+      "id": "1092",
+      "version": "1.4.0",
+      "params": "?language=en&channel=desktop&gameid=1092&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "CoinsHS": {
+      "id": "1148",
+      "version": "1.15.0",
+      "params": "?language=en&channel=desktop&gameid=1148&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "CrazyDonutsHS": {
+      "id": "1062",
+      "version": "1.3.0",
+      "params": "?language=en&channel=desktop&gameid=1062&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "CubesHS": {
+      "id": "1048",
+      "version": "1.56.0",
+      "params": "?language=en&channel=desktop&gameid=1048&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "CutTheGrassHS": {
+      "id": "1046",
+      "version": "1.4.0",
+      "params": "?language=en&channel=desktop&gameid=1046&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "DiamondRushHS": {
+      "id": "1022",
+      "version": "1.5.0",
+      "params": "?language=en&channel=desktop&gameid=1022&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "DorkUnitHS": {
+      "id": "1172",
+      "version": "1.36.0",
+      "params": "?language=en&channel=desktop&gameid=1172&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "DoubleRainbowHS": {
+      "id": "1144",
+      "version": "1.40.0",
+      "params": "?language=en&channel=desktop&gameid=1144&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "DoubleSalary1YearHS": {
+      "id": "1034",
+      "version": "1.3.0",
+      "params": "?language=en&channel=desktop&gameid=1034&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "DreamCarSpeedHS": {
+      "id": "1019",
+      "version": "1.3.0",
+      "params": "?language=en&channel=desktop&gameid=1019&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "DreamCarSuvHS": {
+      "id": "1018",
+      "version": "1.3.0",
+      "params": "?language=en&channel=desktop&gameid=1018&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "DreamCarUrbanHS": {
+      "id": "1017",
+      "version": "1.3.0",
+      "params": "?language=en&channel=desktop&gameid=1017&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "Express200ScratchHS": {
+      "id": "1006",
+      "version": "1.3.0",
+      "params": "?language=en&channel=desktop&gameid=1006&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "FootballScratchHS": {
+      "id": "1079",
+      "version": "1.2.0",
+      "params": "?language=en&channel=desktop&gameid=1079&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "ForestFortuneHS": {
+      "id": "1185",
+      "version": "1.8.0",
+      "params": "?language=en&channel=desktop&gameid=1185&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "FrogsHS": {
+      "id": "1051",
+      "version": "1.3.0",
+      "params": "?language=en&channel=desktop&gameid=1051&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "FruitDuelHS": {
+      "id": "1197",
+      "version": "1.28.0",
+      "params": "?language=en&channel=desktop&gameid=1197&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "GladiatorLegendsHS": {
+      "id": "1160",
+      "version": "1.32.0",
+      "params": "?language=en&channel=desktop&gameid=1160&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "GoPandaHS": {
+      "id": "1064",
+      "version": "1.3.0",
+      "params": "?language=en&channel=desktop&gameid=1064&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "GoldCoinsHS": {
+      "id": "1052",
+      "version": "1.4.0",
+      "params": "?language=en&channel=desktop&gameid=1052&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "GoldRushHS": {
+      "id": "1020",
+      "version": "1.5.0",
+      "params": "?language=en&channel=desktop&gameid=1020&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "HandOfAnubisHS": {
+      "id": "1164",
+      "version": "1.55.0",
+      "params": "?language=en&channel=desktop&gameid=1164&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "HappyScratchHS": {
+      "id": "1014",
+      "version": "1.3.0",
+      "params": "?language=en&channel=desktop&gameid=1014&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "HarvestWildsHS": {
+      "id": "1140",
+      "version": "1.24.0",
+      "params": "?language=en&channel=desktop&gameid=1140&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "IteroHS": {
+      "id": "1168",
+      "version": "1.31.0",
+      "params": "?language=en&channel=desktop&gameid=1168&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "ItsBananas!HS": {
+      "id": "1031",
+      "version": "1.4.0",
+      "params": "?language=en&channel=desktop&gameid=1031&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "JokerBombsHS": {
+      "id": "1117",
+      "version": "1.22.0",
+      "params": "?language=en&channel=desktop&gameid=1117&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "KingCarrotHS": {
+      "id": "1127",
+      "version": "1.24.0",
+      "params": "?language=en&channel=desktop&gameid=1127&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "KingTreasureHS": {
+      "id": "1010",
+      "version": "1.4.0",
+      "params": "?language=en&channel=desktop&gameid=1010&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "KoiCashHS": {
+      "id": "1053",
+      "version": "1.4.0",
+      "params": "?language=en&channel=desktop&gameid=1053&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "LeBanditHS": {
+      "id": "1309",
+      "version": "1.19.1",
+      "params": "?language=en&channel=desktop&gameid=1309&mode=2&token=demo&lobbyurl=&env=https://api.cashflowcasino.com/api-r&alwaysredirect=true"
+    },
+    "LePharaohHS": {
+      "id": "1562",
+      "version": "1.42.2",
+      "params": "?language=en&channel=desktop&gameid=1562&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "LuckyNumbersX12HS": {
+      "id": "1028",
+      "version": "1.5.0",
+      "params": "?language=en&channel=desktop&gameid=1028&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "LuckyNumbersX16HS": {
+      "id": "1029",
+      "version": "1.5.0",
+      "params": "?language=en&channel=desktop&gameid=1029&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "LuckyNumbersX20HS": {
+      "id": "1030",
+      "version": "1.5.0",
+      "params": "?language=en&channel=desktop&gameid=1030&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "LuckyNumbersX8HS": {
+      "id": "1027",
+      "version": "1.5.0",
+      "params": "?language=en&channel=desktop&gameid=1027&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "LuckyScratchHS": {
+      "id": "1016",
+      "version": "1.2.0",
+      "params": "?language=en&channel=desktop&gameid=1016&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "LuckyShotHS": {
+      "id": "1023",
+      "version": "1.4.0",
+      "params": "?language=en&channel=desktop&gameid=1023&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "MiamiMultiplierHS": {
+      "id": "1049",
+      "version": "1.47.0",
+      "params": "?language=en&channel=desktop&gameid=1049&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "MinesHS": {
+      "id": "1126",
+      "version": "1.20.0",
+      "params": "?language=en&channel=desktop&gameid=1126&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "MysteryMotelHS": {
+      "id": "1071",
+      "version": "1.45.0",
+      "params": "?language=en&channel=desktop&gameid=1071&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "OmnomHS": {
+      "id": "1043",
+      "version": "1.42.0",
+      "params": "?language=en&channel=desktop&gameid=1043&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "OutlawsIncHS": {
+      "id": "1083",
+      "version": "1.40.0",
+      "params": "?language=en&channel=desktop&gameid=1083&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "PrinceTreasureHS": {
+      "id": "1013",
+      "version": "1.4.0",
+      "params": "?language=en&channel=desktop&gameid=1013&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "QueenTreasureHS": {
+      "id": "1011",
+      "version": "1.4.0",
+      "params": "?language=en&channel=desktop&gameid=1011&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "RatRichesHS": {
+      "id": "1063",
+      "version": "1.3.0",
+      "params": "?language=en&channel=desktop&gameid=1063&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "RipCityHS": {
+      "id": "1233",
+      "version": "1.33.1",
+      "params": "?language=en&channel=desktop&gameid=1233&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "RocketReelsHS": {
+      "id": "1102",
+      "version": "1.30.0",
+      "params": "?language=en&channel=desktop&gameid=1102&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "RubyRushHS": {
+      "id": "1021",
+      "version": "1.5.0",
+      "params": "?language=en&channel=desktop&gameid=1021&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "Scratch!BronzeHS": {
+      "id": "1004",
+      "version": "1.6.0",
+      "params": "?language=en&channel=desktop&gameid=1004&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "Scratch!GoldHS": {
+      "id": "1002",
+      "version": "1.5.0",
+      "params": "?language=en&channel=desktop&gameid=1002&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "Scratch!PlatinumHS": {
+      "id": "1001",
+      "version": "1.11.0",
+      "params": "?language=en&channel=desktop&gameid=1001&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "Scratch!SilverHS": {
+      "id": "1003",
+      "version": "1.5.0",
+      "params": "?language=en&channel=desktop&gameid=1003&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "ScratchemHS": {
+      "id": "1047",
+      "version": "1.5.0",
+      "params": "?language=en&channel=desktop&gameid=1047&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "ScratchyBigHS": {
+      "id": "1009",
+      "version": "1.4.0",
+      "params": "?language=en&channel=desktop&gameid=1009&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "ScratchyHS": {
+      "id": "1008",
+      "version": "1.4.0",
+      "params": "?language=en&channel=desktop&gameid=1008&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "ScratchyMiniHS": {
+      "id": "1007",
+      "version": "1.2.0",
+      "params": "?language=en&channel=desktop&gameid=1007&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "ShaveTheBeardHS": {
+      "id": "1045",
+      "version": "1.3.0",
+      "params": "?language=en&channel=desktop&gameid=1045&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "ShaveTheSheepHS": {
+      "id": "1060",
+      "version": "1.2.0",
+      "params": "?language=en&channel=desktop&gameid=1060&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "SnowScratcherHS": {
+      "id": "1109",
+      "version": "1.2.0",
+      "params": "?language=en&channel=desktop&gameid=1109&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "SpookyScaryScratchyHS": {
+      "id": "1108",
+      "version": "1.4.0",
+      "params": "?language=en&channel=desktop&gameid=1108&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "Stack'emHS": {
+      "id": "1084",
+      "version": "1.48.0",
+      "params": "?language=en&channel=desktop&gameid=1084&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "Stick'emHS": {
+      "id": "1042",
+      "version": "1.44.0",
+      "params": "?language=en&channel=desktop&gameid=1042&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "SummerScratchHS": {
+      "id": "1180",
+      "version": "1.11.0",
+      "params": "?language=en&channel=desktop&gameid=1180&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "TastyTreatsHS": {
+      "id": "1096",
+      "version": "1.14.0",
+      "params": "?language=en&channel=desktop&gameid=1096&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "TheBoweryBoysHS": {
+      "id": "1135",
+      "version": "1.34.0",
+      "params": "?language=en&channel=desktop&gameid=1135&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "ThePerfectScratchHS": {
+      "id": "1080",
+      "version": "1.3.0",
+      "params": "?language=en&channel=desktop&gameid=1080&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "TheRespinnersHS": {
+      "id": "1058",
+      "version": "1.36.0",
+      "params": "?language=en&channel=desktop&gameid=1058&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "TimeSpinnersHS": {
+      "id": "1181",
+      "version": "1.63.0",
+      "params": "?language=en&channel=desktop&gameid=1181&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "ToshiVideoClubHS": {
+      "id": "1087",
+      "version": "1.37.0",
+      "params": "?language=en&channel=desktop&gameid=1087&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "UndeadFortuneHS": {
+      "id": "1193",
+      "version": "1.43.0",
+      "params": "?language=en&channel=desktop&gameid=1193&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "WantedDeadOrAWildHS": {
+      "id": "1067",
+      "version": "1.43.0",
+      "params": "?language=en&channel=desktop&gameid=1067&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "WarriorWaysHS": {
+      "id": "1131",
+      "version": "1.27.0",
+      "params": "?language=en&channel=desktop&gameid=1131&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "XpanderHS": {
+      "id": "1093",
+      "version": "1.38.0",
+      "params": "?language=en&channel=desktop&gameid=1093&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    },
+    "ZeZeusHS": {
+      "id": "1508",
+      "version": "1.29.1",
+      "params": "?language=en&channel=desktop&gameid=1508&mode=2&token=demo&lobbyurl=&env=https://rgs-demo.hacksawgaming.com/api&alwaysredirect=true"
+    }
+  }
+}

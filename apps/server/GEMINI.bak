@@ -1,0 +1,270 @@
+# SERVER APP KNOWLEDGE BASE
+
+**Path:** `apps/server/`
+
+## OVERVIEW
+
+
+**Tech Stack:**
+
+- **Runtime:** Bun
+- **Framework:** Bun.serve + Hono (Middleware)
+- **API:** oRPC (`@orpc/server`)
+- **Auth:** Better-Auth (`@cashflow/core`)
+- **Validation:** Zod
+
+## STRUCTURE
+
+```
+apps/server/
+├── src/
+│   ├── main.ts      # Bun.serve entry, route definitions, Game Provider routing
+│   ├── app.ts       # Hono app, oRPC handler, auth middleware
+│   ├── cors.ts      # Custom CORS wrapper for Bun routes
+│   ├── static.ts    # Static file serving middleware (SPA fallback)
+│   └── rpc.ts       # (Legacy/Reference)
+├── scripts/
+│   ├── seed/        # Integration testing & demo data generation
+│   ├── seed-data/   # JSON seed data files
+│   ├── db.ts        # Database utilities
+│   └── ...
+├── tests/           # Bun test files
+├── public/          # Static web assets (SPA, games)
+├── logs/            # Application logs
+└── dist/            # Compiled output
+```
+
+## WHERE TO LOOK
+
+| Task           | Location                    | Notes                                              |
+| -------------- | --------------------------- | -------------------------------------------------- |
+| Server entry   | `src/main.ts`               | `Bun.serve` implementation                         |
+| HTTP routes    | `src/main.ts` routes object | Declarative route definitions (`/health`, `/auth`) |
+| Game Providers | `src/main.ts` fetch()       | Routing for `/hacksaw/*` and `/api/rtg/*`          |
+| oRPC Routes    | `src/app.ts`                | `RPCHandler` with Hono middleware                  |
+| CORS config    | `src/cors.ts`               | Custom CORS wrapper                                |
+| Static files   | `src/static.ts`             | `serveWebApp` middleware                           |
+| Auth routes    | `src/main.ts`               | `/auth/*` → `auth.handler` directly                |
+
+### Seed Scripts
+
+**See `scripts/seed/AGENTS.md`** for:
+
+- Database seeding and integration testing
+- Demo data generation (investor presentations)
+- Error handling protocols and invariants
+
+## CONVENTIONS
+
+- **Bun Runtime**: All server code runs on Bun.
+- **Declarative Routes**: Use `routes:` object in `Bun.serve` for simple endpoints.
+- **Provider Routing**: Game provider webhooks (Hacksaw, RedTiger) are intercepted in `fetch` before Hono.
+- **oRPC First**: API logic is handled via oRPC (`RPCHandler`) in `src/app.ts`.
+- **Graceful Shutdown**: `stopper.bind(server)` must be used.
+- **Console Capture**: `consoleCapture.start()` used for debugging/logging.
+
+## SERVER LIFECYCLE
+
+### Startup (main.ts)
+
+```typescript
+1. consoleCapture.start()           // Debug logging
+2. initializeApiServices()          // Init hooks/services
+3. Bun.serve({                       // HTTP + WS server
+   routes: CORS({                   // Declarative routes
+     "/health": () => Response,
+     "/auth/*": auth.handler,
+   }),
+   fetch: (req, server) => {        // Dynamic routing
+     // 1. Game Providers (Hacksaw, RedTiger)
+     // 2. WebSocket Manual Upgrade (/ws/user)
+     // 3. Fallback to Hono App (src/app.ts)
+   },
+   websocket: wsDriver.handlers(),   // WS Handlers
+})
+4. gameSessionService.start(server)
+5. stopper.bind(server)             // Graceful shutdown
+```
+
+### Request Flow (Hono App)
+
+```
+Hono App (src/app.ts)
+  ↓
+/rpc/* Middleware
+  ↓
+Auth Check (getSession)
+  ↓
+RPCHandler.handle(req, context)
+  ↓
+oRPC Procedures (@cashflow/api/routers)
+```
+
+## ARCHITECTURE PATTERNS
+
+### Provider Routing (main.ts)
+
+Game provider requests are intercepted early for performance and specific handling:
+
+```typescript
+if (url.pathname.startsWith("/hacksaw/")) {
+  return hacksawApp.fetch(req, server);
+}
+if (url.pathname.startsWith("/api/rtg/")) {
+  return redtigerApp.fetch(req, server);
+}
+```
+
+### oRPC Handler (app.ts)
+
+We use `RPCHandler` manually within Hono middleware to inject the authenticated context:
+
+```typescript
+.use("/rpc/*", async (c, next) => {
+  const session = await auth.api.getSession(...)
+  const { matched, response } = await handler.handle(c.req.raw, {
+    context: { user: session.user, ... }
+  });
+  if (matched) return c.newResponse(response.body, response);
+  await next();
+})
+```
+
+## ANTI-PATTERNS
+
+- **NEVER** use Node.js built-in modules for server operations → use Bun APIs.
+- **NEVER** skip `stopper.bind()` → prevents graceful rollouts.
+- **NEVER** modify `scripts/seed/` logic to bypass validation → fix the platform bug instead.
+- **NEVER** use `any` in request context → ensure `AppData` interface is satisfied.
+- **NEVER** manually parse JSON bodies in oRPC routes → let oRPC handles strict Zod validation.
+- **NEVER** run `tsc` manually → use `bun typecheck`.
+
+## COMMANDS
+
+```bash
+bun run dev           # Dev server with watch
+bun run build         # Build with tsdown
+bun run compile       # Compile to single binary
+bun run db:seed       # Run seed script (watch mode)
+bun run start         # Start production dist
+bun run test          # Run tests
+bun run typecheck     # Type check entire project
+```
+
+## R2 BUCKET MANAGEMENT (Game Providers)
+
+Game provider assets are hosted on Cloudflare R2 buckets. Use `rclone` to manage files.
+
+### Rclone Commands
+
+```bash
+# List bucket contents
+rclone ls cloudflare:hacksaw/hacksaw/
+
+# Download file from R2
+rclone cat cloudflare:hacksaw/hacksaw/game-numbers.json
+
+# Upload file to R2
+rclone copyto ./local-file.js cloudflare:hacksaw/hacksaw/local-file.js
+
+# Download entire directory
+rclone sync cloudflare:hacksaw/hacksaw/ ./local-dir/
+```
+
+### Bucket Structure
+
+```
+cloudflare:hacksaw/
+├── hacksaw/
+│   ├── index.html          # Game loader entry point
+│   ├── hacksawPatch.js     # XHR monkey patch for API routing
+│   ├── game-numbers.json   # Game ID/version mappings
+│   └── {gameId}/           # Individual game assets
+│       └── {version}/
+│           └── index.html
+```
+
+### Hacksaw Game Loader (index.html)
+
+The R2 bucket's `index.html` is the entry point for all Hacksaw games:
+
+1. Reads `gameName` and `token` from URL params
+2. Fetches `game-numbers.json` to lookup game ID/version
+3. Constructs iframe URL pointing to actual game files
+4. **Important**: The JSON structure may have games at root level (`data.RipCityHS`) or nested (`data.hacksaw.RipCityHS`). Code must handle both.
+
+### HacksawPatch.js (XHR Monkey Patching)
+
+The patch file intercepts game client API calls and redirects them to our backend:
+
+**What it does:**
+1. Extracts `token` from URL params and stores in localStorage
+2. Monkeys-patches `XMLHttpRequest.prototype.open` and `XMLHttpRequest.prototype.send`
+3. Redirects Hacksaw API calls to our backend:
+   - `/play/authenticate` → `https://api.cashflowcasino.com/hacksaw/play/authenticate`
+   - `/play/bet` → `https://api.cashflowcasino.com/hacksaw/play/bet`
+4. Injects `Authorization: Bearer {token}` header to all redirected requests
+5. Masks HTTP errors (500, 402) from game client by returning fake "no win" response
+6. Posts error/insufficient funds events to parent window via `postMessage`
+
+**Key redirect pattern:**
+```javascript
+const getRedirectUrl = (urlStr) => {
+  if (urlStr.includes("/play/authenticate")) 
+    return `${API_BASE}/hacksaw/play/authenticate${url.search}`;
+  // ... other endpoints
+};
+```
+
+**Auth injection:**
+```javascript
+XMLHttpRequest.prototype.send = function (body) {
+  if (this._isHacksawRequest) {
+    const token = localStorage.getItem("token");
+    if (token) {
+      this.setRequestHeader("Authorization", `Bearer ${token}`);
+    }
+  }
+  return originalXhrSend.call(this, body);
+};
+```
+
+### Server-Side Provider Routes
+
+The server handles provider requests at specific paths (`main.ts`):
+
+```typescript
+if (url.pathname.startsWith("/hacksaw/play/") ||
+    url.pathname.startsWith("/hacksaw/meta/")) {
+  return hacksawApp.fetch(req, server);
+}
+```
+
+The `hacksawApp` (`packages/api/src/routers/hacksaw.routes.ts`) uses auth middleware:
+
+```typescript
+const authMiddleware = createMiddleware(async (c, next) => {
+  const session = await auth.api.getSession({ headers: c.req.raw.headers });
+  if (!session || !session.user) {
+    return c.json(formatHacksawError("INVALID_TOKEN", "User not authenticated"), 401);
+  }
+  c.set('session', session);
+  await next();
+});
+
+const hacksawApp = new Hono().basePath("/hacksaw").use(authMiddleware);
+```
+
+### Common Issues
+
+1. **Game not found in game-numbers.json**: Check JSON structure (root vs nested)
+2. **401 Unauthorized**: Token not being sent or session expired
+3. **Wrong redirect path**: Ensure patch redirects to `/hacksaw/play/*` not `/api-reference/hacksaw/*`
+
+## NOTES
+
+- **Auth**: Uses Better-Auth. Session object is manually retrieved in Hono middleware for RPC calls.
+- **WebSockets**: The `/ws/user` endpoint performs an auth check before upgrading the connection.
+- **Production**: Compiles to a standalone executable `./server`.
+- **Cloudflare Tunnel**: Production API (`api.cashflowcasino.com`) tunnels to localhost for development.
+- **Game Authentication**: Game clients use Bearer token in Authorization header, injected by patch.js

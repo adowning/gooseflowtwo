@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="en" class="notranslate" translate="no">
+  <head>
+    <meta charset="utf-8" />
+
+    <title>Alpha Eagle</title>
+
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta
+      id="viewport"
+      name="viewport"
+      content="width=device-width,height = device-height, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no"
+    />
+    <meta name="google" content="notranslate" />
+    <link rel="shortcut icon" href="favicon.ico" />
+    <script src="/hacksawPatch.js"></script>
+    <base href="https://r2hacksaw.cashflowcasino.com/hacksaw/1201/1.35.0/"></base>
+    <style>
+      #GameWrapper {
+        height: 100%;
+        width: 100%;
+      }
+
+      @font-face {
+        font-family: "icomoon";
+        src: url("ui/fonts/icons/icomoon.eot?dbrolm");
+        src:
+          url("ui/fonts/icons/icomoon.eot?dbrolm#iefix")
+            format("embedded-opentype"),
+          url("ui/fonts/icons/icomoon.woff2?dbrolm") format("woff2"),
+          url("ui/fonts/icons/icomoon.ttf?dbrolm") format("truetype"),
+          url("ui/fonts/icons/icomoon.woff?dbrolm") format("woff"),
+          url("ui/fonts/icons/icomoon.svg?dbrolm#icomoon") format("svg");
+        font-weight: normal;
+        font-style: normal;
+        font-display: block;
+      }
+    </style>
+    <script
+      type="text/javascript"
+      src="vendor/promise-polyfill.min.js"
+    ></script>
+    <script
+      type="text/javascript"
+      src="vendor/array-find-polyfill.min.js"
+    ></script>
+    <script type="text/javascript" src="ui.min.js"></script>
+    <script>
+      window.oncontextmenu = (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        return false;
+      };
+    </script>
+    <link rel="stylesheet" href="ui.min.css" />
+  </head>
+
+  <body>
+    <div id="GameWrapper">
+      <canvas id="webgl" style="width: 100%; height: 100%"></canvas>
+    </div>
+
+    <div
+      id="hacksaw-casino"
+      data-theme="default"
+      data-state=""
+      data-orientation="landscape"
+      data-channel="mobile"
+    >
+      <div id="ProgressIndicator" class="ProgressIndicator is-visible">
+        <div class="si-circle1 si-circle"></div>
+        <div class="si-circle2 si-circle"></div>
+        <div class="si-circle3 si-circle"></div>
+        <div class="si-circle4 si-circle"></div>
+        <div class="si-circle5 si-circle"></div>
+        <div class="si-circle6 si-circle"></div>
+        <div class="si-circle7 si-circle"></div>
+        <div class="si-circle8 si-circle"></div>
+        <div class="si-circle9 si-circle"></div>
+        <div class="si-circle10 si-circle"></div>
+        <div class="si-circle11 si-circle"></div>
+        <div class="si-circle12 si-circle"></div>
+      </div>
+      <div id="SessionBar" data-ui-margin-element="topLandscape">
+        <div
+          class="SessionBarContentWrapper"
+          data-ui-margin-element="topPortrait"
+        >
+          <div id="SessionTimer">
+            <span class="SessionTimerLabel"
+              ><span data-translation="session"></span>:</span
+            >
+            <span id="SessionTimerValue">00:00:00</span>
+          </div>
+          <div id="NetPosition">
+            <span class="NetPositionLabel"
+              ><span data-translation="net">Net Position</span>:</span
+            >
+            <span id="NetPositionValue">0</span>
+          </div>
+          <div id="ColjuegosItems">
+            <a
+              href="https://www.coljuegos.gov.co/"
+              target="_top"
+              class="ColjuegosItem"
+            >
+              <div class="ColjuegosItem__icon">
+                <img src="images/coljuegos.png" />
+              </div>
+            </a>
+            <a href="http://juegabien.co/" target="_top" class="ColjuegosItem">
+              <div class="ColjuegosItem__icon">
+                <img src="images/juegabien.png" />
+              </div>
+            </a>
+            <a
+              href="http://juegabien.co/"
+              class="ColjuegosItem ColjuegosText"
+              target="_top"
+            >
+              <div>JUEGA RESPONSABLE</div>
+            </a>
+          </div>
+          <div id="SpelpausItems">
+            <a
+              href=""
+              target="_top"
+              id="SpelpausActionPause"
+              class="SpelpausItem"
+            >
+              <div class="SpelpausItem__icon">
+                <svg
+                  height="16"
+                  viewBox="0 0 17 16"
+                  width="17"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <g fill="none" fill-rule="evenodd" transform="translate(-.5)">
+                    <path
+                      d="m16.7407407 7.92592593c0 4.33333337-3.5185185 7.85185187-7.88888885 7.85185187-4.33333333 0-7.88888889-3.5185185-7.88888889-7.88888891.03703704-4.33333333 3.55555556-7.85185185 7.88888889-7.85185185 4.37037035 0 7.88888885 3.51851852 7.88888885 7.88888889z"
+                      fill="#e20d18"
+                    />
+                    <g fill="#fff">
+                      <path
+                        d="m7.62962963 11.8888889h-2.2962963c-.18518518 0-.33333333-.1481482-.33333333-.3333333v-7.29629634c0-.18518519.14814815-.33333333.33333333-.33333333h2.2962963c.18518518 0 .33333333.14814814.33333333.33333333v7.29629634c0 .1851851-.14814815.3333333-.33333333.3333333z"
+                      />
+                      <path
+                        d="m12.3703704 11.9259259h-2.2962963c-.18518521 0-.33333336-.1481481-.33333336-.3333333v-7.33333334c0-.18518519.14814815-.33333333.33333336-.33333333h2.2962963c.1851852 0 .3333333.14814814.3333333.33333333v7.29629634c0 .2222222-.1481481.3703703-.3333333.3703703z"
+                      />
+                    </g>
+                  </g>
+                </svg>
+              </div>
+              <div class="SpelpausItem__label">Spelpaus</div>
+            </a>
+            <a
+              href=""
+              target="_top"
+              id="SpelpausActionTest"
+              class="SpelpausItem"
+            >
+              <div class="SpelpausItem__icon">
+                <svg
+                  height="16"
+                  viewBox="0 0 16 16"
+                  width="16"
+                  xmlns="http://www.w3.org/2000/svg"
+                  xmlns:xlink="http://www.w3.org/1999/xlink"
+                >
+                  <linearGradient
+                    id="a"
+                    x1="111.217434%"
+                    x2="-11.196711%"
+                    y1="50.151765%"
+                    y2="50.151765%"
+                  >
+                    <stop offset="0" stop-color="#e41913" />
+                    <stop offset=".0974402" stop-color="#ea6516" />
+                    <stop offset=".2148" stop-color="#f3a518" />
+                    <stop offset=".3121" stop-color="#f9cd1a" />
+                    <stop offset=".384" stop-color="#fde31a" />
+                    <stop offset=".4228" stop-color="#feeb1a" />
+                    <stop offset=".6231" stop-color="#dfde20" />
+                    <stop offset="1" stop-color="#009245" />
+                  </linearGradient>
+                  <g
+                    fill="none"
+                    fill-rule="evenodd"
+                    transform="translate(-1 -1)"
+                  >
+                    <g transform="translate(.703704 .851852)">
+                      <path
+                        d="m8.11111111 15.8518519c-2.03703704-.0370371-3.96296296-.8518519-5.40740741-2.2962963-1.44444444-1.4814815-2.22222222-3.4074075-2.18518518-5.48148153.03703704-4.18518518 3.48148148-7.62962963 7.7037037-7.62962963h.07407408c2.037037.03703704 3.962963.85185186 5.4074074 2.2962963 1.4444444 1.48148148 2.2222222 3.40740741 2.1851852 5.48148148-.037037 4.18518518-3.4814815 7.62962968-7.70370371 7.62962968z"
+                        fill="#fff"
+                      />
+                      <path
+                        d="m8.18518519.25925926v.37037037h.07407407c2.00000004.03703704 3.88888884.81481481 5.29629634 2.25925926 1.4074074 1.44444444 2.1481481 3.33333333 2.1481481 5.33333333-.037037 4.11111108-3.4074074 7.44444448-7.51851851 7.44444448h-.07407408c-2-.0370371-3.88888889-.8148148-5.2962963-2.2592593-1.4074074-1.4444444-2.14814814-3.3333333-2.14814814-5.33333333.03703703-4.11111111 3.4074074-7.44444444 7.51851852-7.44444444zm0 0c-4.2962963 0-7.81481482 3.48148148-7.88888889 7.77777778-.03703704 4.33333336 3.44444444 7.92592596 7.77777777 7.96296296h.07407408c4.29629625 0 7.81481485-3.4814815 7.88888885-7.77777778.0370371-4.33333333-3.4444444-7.92592592-7.77777774-7.96296296 0 0-.03703704 0-.07407407 0z"
+                        fill="#020203"
+                        fill-rule="nonzero"
+                      />
+                    </g>
+                    <path
+                      d="m15.7272788 8.74153651c.0813805.68803489-.4104101 1.31176929-1.0984449 1.39314969-.6880349.0813805-1.3117693-.41041005-1.3931498-1.09844494-.6463236-5.46437228-8.01249709-5.51698781-8.77056353.02272846-.09393305.6864338-.72654537 1.16675058-1.41297917 1.07281748-.68643381-.093933-1.16675057-.72654534-1.07281752-1.41297914 1.15686494-8.45401306 12.75512842-8.37116832 13.74795492.02272845z"
+                      fill="url(#a)"
+                      fill-rule="nonzero"
+                    />
+                    <path
+                      d="m7.25925926 9.11111111 3.25925924-5.85185185-.66666665 6.66666667c-.22222222.70370367-1 1.11111107-1.7037037.88888887-.70370371-.2222222-1.11111111-.99999999-.88888889-1.70370369z"
+                      fill="#1e1e1c"
+                    />
+                  </g>
+                </svg>
+              </div>
+              <div class="SpelpausItem__label">Självtest</div>
+            </a>
+            <a
+              href=""
+              target="_top"
+              id="SpelpausActionLimits"
+              class="SpelpausItem"
+            >
+              <div class="SpelpausItem__icon" style="padding-top: 1px">
+                <svg
+                  height="17"
+                  viewBox="0 0 19 17"
+                  width="19"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <g
+                    fill="none"
+                    fill-rule="evenodd"
+                    transform="translate(0 -1)"
+                  >
+                    <g transform="translate(.074074 .851852)">
+                      <path
+                        d="m7.96296296 15.6666667c-4.14814815 0-7.51851852-3.3703704-7.51851852-7.51851855s3.37037037-7.51851852 7.51851852-7.51851852c4.14814814 0 7.51851854 3.37037037 7.51851854 7.51851852s-3.3703704 7.51851855-7.51851854 7.51851855z"
+                        fill="#fff"
+                      />
+                      <path
+                        d="m7.96296296 1c3.96296294 0 7.14814814 3.22222222 7.14814814 7.14814815 0 3.96296295-3.2222222 7.14814815-7.14814814 7.14814815-3.96296296 0-7.14814814-3.2222222-7.14814814-7.14814815 0-3.96296296 3.18518518-7.14814815 7.14814814-7.14814815zm0-.74074074c-4.33333333 0-7.88888889 3.51851852-7.88888889 7.88888889 0 4.33333335 3.51851852 7.88888885 7.88888889 7.88888885 4.33333334 0 7.88888894-3.5185185 7.88888894-7.88888885-.0370371-4.37037037-3.5555556-7.88888889-7.88888894-7.88888889z"
+                        fill="#009739"
+                        fill-rule="nonzero"
+                      />
+                    </g>
+                    <g fill="#009739">
+                      <path
+                        d="m5.28268056 4.67890319c-.21130796-.33479961-.11119818-.77750727.22360143-.98881522.33479962-.21130796.77750727-.11119819.98881523.22360143l2.85185185 4.51851852c.21130796.33479961.11119818.77750727-.22360143.98881523-.33479962.21130795-.77750728.11119818-.98881523-.22360144z"
+                        fill-rule="nonzero"
+                      />
+                      <path
+                        d="m5.77973901 11.9218007c-.32500158.2260881-.771748.1459028-.99783605-.1790987-.22608806-.3250016-.1459028-.771748.17909877-.9978361l3.40740741-2.37037035c.32500158-.22608806.771748-.1459028.99783605.17909878.22608806.32500158.1459028.77174799-.17909878.99783605z"
+                        fill-rule="nonzero"
+                      />
+                      <circle cx="14" cy="12.407407" r="4.777778" />
+                    </g>
+                    <g fill="#fff" transform="translate(11.185185 9.740741)">
+                      <path
+                        d="m.11111111.2962963h1v2l1.55555556-2h1.25925926l-1.77777778 2.25925926 1.85185185 2.48148148h-1.22222222l-1.66666667-2.22222223v2.22222223h-1z"
+                      />
+                      <path
+                        d="m5.22222222 1.92592593v.44444444c.07407408-.14814815.18518519-.25925926.33333334-.37037037.11111111-.07407407.22222222-.14814815.33333333-.14814815h.18518518v1c-.07407407 0-.14814814-.03703704-.22222222-.03703704-.18518518 0-.33333333.07407408-.44444444.18518519-.11111111.14814815-.14814815.33333333-.14814815.55555556v1.37037037h-.92592593v-3.07407408h.88888889z"
+                      />
+                    </g>
+                    <path
+                      d="m1.92592593 9.64157407c-.19795318 0-.35842593-.22385762-.35842593-.5 0-.27614237.16047275-.5.35842593-.5h.88888888c.19795318 0 .35842593.22385763.35842593.5 0 .27614238-.16047275.5-.35842593.5z"
+                      fill="#009739"
+                      fill-rule="nonzero"
+                    />
+                    <path
+                      d="m8.75268519 3.7037037c0 .19795318-.22385763.35842593-.5.35842593-.27614238 0-.5-.16047275-.5-.35842593v-.88888889c0-.19795317.22385762-.35842592.5-.35842592.27614237 0 .5.16047275.5.35842592z"
+                      fill="#009739"
+                      fill-rule="nonzero"
+                    />
+                    <path
+                      d="m8.67861111 15.3703704c0 .1979531-.22385762.3584259-.5.3584259-.27614237 0-.5-.1604728-.5-.3584259v-.8888889c0-.1979532.22385763-.3584259.5-.3584259.27614238 0 .5.1604727.5.3584259z"
+                      fill="#009739"
+                      fill-rule="nonzero"
+                    />
+                  </g>
+                </svg>
+              </div>
+              <div class="SpelpausItem__label">Spelgränser</div>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div id="InGameBrandingHolder">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="281"
+          height="377.031"
+          viewBox="0 0 281 377.031"
+        >
+          <defs>
+            <style>
+              .HIcon {
+                fill: #fff;
+                fill-rule: evenodd;
+              }
+            </style>
+          </defs>
+          <path
+            id="HACKSAW_LOGO"
+            data-name="HACKSAW LOGO"
+            class="cls-1"
+            d="M39,407.009h99.178V308.2L39,304.5V407.009Zm181.823-105.9,99.184,3.693V29.975H220.827v130.2H173.5V29.975H74.317V295.653l99.178,3.693V250.068h47.332v51.04Zm-35.313,105.9H284.7V313.652l-99.184-3.693v97.05Z"
+            transform="translate(-39 -29.969)"
+          />
+        </svg>
+      </div>
+      <div id="FullscreenIndicator" class="FullscreenIndicator">
+        <div class="SlideUpWrapper">
+          <div class="SlideUpIndicator">
+            <span class="icon-fullscreen"></span>
+          </div>
+        </div>
+      </div>
+      <div id="DialogWindow">
+        <div class="Overlay"></div>
+      </div>
+      <div id="NotificationHolder"></div>
+      <div id="GameInfoWindow">
+        <div class="Overlay"></div>
+        <div class="GameInfo">
+          <div
+            id="GameInfoClose"
+            class="GameInfo__close"
+            data-translation="button_close"
+          ></div>
+          <div class="GameInfo__title">
+            <span data-translation="game_info"></span> -
+            <span id="GameInfoGameName">Alpha Eagle</span>
+          </div>
+          <div id="GameInfoBody" class="GameInfo__body"></div>
+        </div>
+      </div>
+      <div id="BetHistoryWindow">
+        <div class="Overlay"></div>
+        <div class="BetHistory">
+          <div
+            id="BetHistoryClose"
+            class="BetHistory__close"
+            data-translation="button_close"
+          ></div>
+          <div class="BetHistory__title" data-translation="bet_history"></div>
+          <p
+            id="BetHistoryDateRangeExplainer"
+            data-translation="bet_history_date_range"
+          ></p>
+          <table id="BetHistoryTable" class="BetHistory__table">
+            <thead>
+              <tr>
+                <th data-translation="date"></th>
+                <th data-translation="bet_past"></th>
+                <th data-translation="win_uc"></th>
+                <th data-translation="general_id"></th>
+              </tr>
+            </thead>
+            <tbody
+              id="BetHistoryTableBody"
+              class="BetHistory__table-body"
+            ></tbody>
+          </table>
+        </div>
+      </div>
+      <div id="FeatureBuyWindow">
+        <div class="Overlay"></div>
+        <div class="FeatureBuy">
+          <div
+            id="FeatureBuyClose"
+            class="FeatureBuy__close"
+            data-translation="button_close"
+          ></div>
+          <div class="FeatureBuy__title">
+            <span data-translation="feature_buy_uc"></span>
+          </div>
+          <div id="FeatureBuyBody" class="FeatureBuy__body is-visible">
+            <div id="FeatureBuyAmountHolder" class="FeatureBuyAmountHolder">
+              <div class="FeatureBuyAmountValueContainer">
+                <span
+                  id="FeatureBuyAmountLabel"
+                  class="FeatureBuyAmount__label"
+                  data-translation="bet_past"
+                ></span>
+                <span id="FeatureBuyAmountValue" class="FeatureBuyAmount__value"
+                  >0</span
+                >
+              </div>
+              <div class="FeatureBuyAmountChangers">
+                <button
+                  id="FeatureBuyAmountIncrease"
+                  class="FeatureBuyAmountChanger"
+                >
+                  <span class="icon-plus"></span>
+                </button>
+                <button
+                  id="FeatureBuyAmountDecrease"
+                  class="FeatureBuyAmountChanger"
+                >
+                  <span class="icon-minus"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div id="FeatureBuyConfirmBody" class="FeatureBuy__body">
+            <div class="FeatureBuyConfirmBox">
+              <img id="FeatureBuyConfirmImage" src="" />
+              <div id="FeatureBuyConfirmAmount" class="FeatureBuyConfirmAmount">
+                <span
+                  id="FeatureBuyConfirmValue"
+                  class="FeatureBuyConfirmAmount__value"
+                  >0</span
+                >
+                <span
+                  id="FeatureBuyConfirmLabel"
+                  class="FeatureBuyConfirmAmount__label"
+                  data-translation="feature_buy_confirm"
+                ></span>
+              </div>
+              <div class="FeatureBuyConfirmBox__cta">
+                <button
+                  id="FeatureBuyConfirmBackButton"
+                  class="FeatureBuyConfirmBox__button Button Button--secondary"
+                  data-translation="button_back"
+                ></button>
+                <button
+                  id="FeatureBuyConfirmButton"
+                  class="FeatureBuyConfirmBox__button Button Button--primary"
+                  data-feature-buy-confirm=""
+                  data-translation="button_ok"
+                ></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="CoreOverlay">
+        <span id="Clock"></span>
+        <span id="GameNameOverlay">Alpha Eagle</span>
+        <div id="RtpOverlay">
+          <span class="RtpLabel"
+            ><span data-translation="rtp_label"></span>:</span
+          >
+          <span id="RtpOverlayValue">0</span>
+        </div>
+      </div>
+      <div id="UiWrapper" class="UiUserPanelWrapper">
+        <div id="MainPanel" class="MainPanel">
+          <div class="MainPanelsWrapper">
+            <div class="MainPanel-container">
+              <span id="FeatureBuyActiveModifierNotice"
+                ><span data-translation="feature_spins_active_uc"></span
+              ></span>
+              <div id="DataPanel" class="DataPanel">
+                <div
+                  id="FeatureBuyToggle"
+                  class="FeatureBuyToggle"
+                  data-translation="feature_buy_action_uc"
+                ></div>
+                <div id="MainMenuToggle" class="MainMenuToggle DataPanelItem">
+                  <span class="icon-menu"></span>
+                </div>
+                <div id="MainMenu" class="MainMenu">
+                  <ul>
+                    <li id="SoundToggle" class="MainMenuItem">
+                      <span class="icon-sound-on"></span>
+                      <span data-translation="sound"></span>
+                    </li>
+                    <li id="MusicToggle" class="MainMenuItem">
+                      <span class="icon-music-on"></span>
+                      <span data-translation="music"></span>
+                    </li>
+                    <li id="SuperTurboToggle" class="MainMenuItem">
+                      <span class="icon-super-turbo-off"></span>
+                      <span data-translation="super_turbo_uc"></span>
+                    </li>
+                    <li id="TurboToggle" class="MainMenuItem">
+                      <span class="icon-turbo-off"></span>
+                      <span data-translation="turbo"></span>
+                    </li>
+                    <li id="BetHistoryBtn" class="MainMenuItem">
+                      <span class="icon-history"></span>
+                      <span data-translation="history"></span>
+                    </li>
+                    <li id="GameInfoBtn" class="MainMenuItem">
+                      <span class="icon-info-a"></span>
+                      <span data-translation="info"></span>
+                    </li>
+                    <li id="LobbyAnchor" class="MainMenuItem">
+                      <span class="icon-home"></span>
+                      <span data-translation="home"></span>
+                    </li>
+                  </ul>
+                </div>
+                <div
+                  id="FreeRoundsCounterItem"
+                  class="FreeRoundsCounter DataPanelItem"
+                >
+                  <span
+                    class="DataPanelItem__label"
+                    data-translation="free_round_uc"
+                  ></span>
+                  <span
+                    id="FreeRoundsCounterValue"
+                    class="FreeRoundsCounter__value DataPanelItem__value"
+                    >0</span
+                  >
+                </div>
+                <div id="BalanceItem" class="Balance DataPanelItem is-visible">
+                  <span
+                    id="BalanceLabel"
+                    class="DataPanelItem__label Balance__text"
+                    data-translation="balance"
+                  ></span>
+                  <span
+                    id="BalanceValue"
+                    class="Balance__value DataPanelItem__value"
+                    >0</span
+                  >
+                </div>
+                <div
+                  id="BetAmountStaticItem"
+                  class="BetAmountStaticItem DataPanelItem is-visible"
+                >
+                  <span class="ItemWrapper">
+                    <span
+                      id="BetAmountStaticLabel"
+                      class="BetAmount__label DataPanelItem__label"
+                      data-translation="bet_past"
+                    ></span>
+                    <span
+                      id="BetAmountStaticValue"
+                      class="BetAmount__value DataPanelItem__value"
+                      >0</span
+                    >
+                  </span>
+                </div>
+                <div id="FreeRoundsWinItem" class="FreeRoundsWin DataPanelItem">
+                  <span
+                    class="DataPanelItem__label"
+                    data-translation="total_win_uc"
+                  ></span>
+                  <span
+                    id="FreeRoundsWinValue"
+                    class="FreeRoundsWinItem__value DataPanelItem__value"
+                    >0</span
+                  >
+                </div>
+                <div id="WinAmountItem" class="WinAmount DataPanelItem">
+                  <span
+                    id="WinAmountLabel"
+                    class="DataPanelItem__label WinAmount__text"
+                    data-translation="win_uc"
+                  ></span>
+                  <span
+                    id="WinAmountValue"
+                    class="WinAmount__value DataPanelItem__value"
+                    >0</span
+                  >
+                </div>
+                <div class="FeatureWrapper">
+                  <div
+                    id="FeatureTotalWinItem"
+                    class="FeatureTotalWin DataPanelItem"
+                  >
+                    <span
+                      class="DataPanelItem__label"
+                      data-translation="total_win_uc"
+                    ></span>
+                    <span
+                      id="FeatureTotalWinValue"
+                      class="FeatureTotalWin__value DataPanelItem__value"
+                      >0</span
+                    >
+                  </div>
+                  <div
+                    id="FeatureCounterItem"
+                    class="FeatureCounter DataPanelItem"
+                  >
+                    <span
+                      class="DataPanelItem__label"
+                      data-translation="free_spins_uc"
+                    ></span>
+                    <span
+                      id="FeatureCounterValue"
+                      class="FeatureCounter__value DataPanelItem__value"
+                      >0</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <div id="ActionPanel" class="ActionPanel">
+                <div
+                  id="BetAmountItem"
+                  class="BetAmount DataPanelItem is-visible"
+                >
+                  <div class="BetAmountHolder">
+                    <span
+                      id="BetAmountLabel"
+                      class="BetAmountHolder__label DataPanelItem__label"
+                      data-translation="bet_past"
+                    ></span>
+                    <span
+                      id="BetAmountValue"
+                      class="BetAmountHolder__value DataPanelItem__value"
+                      >0</span
+                    >
+                    <span class="BetAmountIndicator">
+                      <span
+                        id="BetAmountIndicatorProgress"
+                        class="BetAmountIndicatorProgress"
+                      ></span>
+                    </span>
+                  </div>
+                </div>
+
+                <button id="AutoplayBtn" class="Menu-trigger Button">
+                  <span class="icon-autoplay2"></span>
+                </button>
+                <button id="PlaceBetBtn" class="Button Button--action">
+                  <span class="icon-spin"></span>
+                </button>
+                <button id="StartAutoplayBtn" class="Button">
+                  <span class="icon-autoplay2"></span>
+                </button>
+                <button id="StopAutoplayBtn" class="Button">
+                  <span class="icon-stop"></span
+                  ><span id="AutoplayCounter">0</span>
+                </button>
+                <div id="AutoplayNav" class="AutoplayMenu">
+                  <div
+                    id="AutoplayAdvancedToggle"
+                    class="Menu-advance-toggle"
+                    data-target="AdvancedAutoplaySections"
+                  >
+                    <span class="icon-arrow-up"></span>
+                    <span data-translation="autoplay_menu_advanced"></span>
+                  </div>
+                  <div class="Menu-title" data-translation="autoplay"></div>
+                  <div class="Menu-sections-wrapper">
+                    <div class="Menu-section">
+                      <div
+                        class="Menu-section__label"
+                        data-translation="nr_autoplay_rounds"
+                      ></div>
+                      <ul id="AutoplayNavList" class="Menu-item-wrapper"></ul>
+                    </div>
+                    <div
+                      id="AdvancedAutoplaySections"
+                      class="Menu-advanced-sections"
+                    >
+                      <div class="Menu-section" id="StopOnFeatureSection">
+                        <div
+                          class="Menu-section__label"
+                          data-translation="autoplay_feature_stop"
+                        ></div>
+                        <div class="Toggle">
+                          <input
+                            type="checkbox"
+                            id="StopOnFeatureToggle"
+                            class="Toggle--input"
+                          />
+                          <label for="StopOnFeatureToggle" class="Toggle--label"
+                            >Toggle</label
+                          >
+                        </div>
+                      </div>
+                      <div class="Menu-section">
+                        <div
+                          class="Menu-section__label"
+                          data-translation="loss_limit"
+                        ></div>
+                        <ul id="LossLimitNavList" class="Menu-item-wrapper">
+                          <li
+                            id="LossLimitNoLimit"
+                            class="Menu-item LossLimitValue"
+                            data-value="0"
+                          >
+                            <span data-translation="no_limit"></span>
+                          </li>
+                          <li
+                            class="Menu-item Menu-item--input LossLimitValue"
+                            data-value="0"
+                          >
+                            <span data-translation="custom"></span>
+                            <input
+                              id="LossLimitCustomInput"
+                              name="lossLimitCustom"
+                              type="text"
+                              placeholder="0.00"
+                            />
+                          </li>
+                        </ul>
+                      </div>
+                      <div class="Menu-section">
+                        <div
+                          class="Menu-section__label"
+                          data-translation="win_limit"
+                        ></div>
+                        <ul id="WinLimitNavList" class="Menu-item-wrapper">
+                          <li
+                            id="WinLimitJackpot"
+                            class="Menu-item WinLimitValue"
+                            data-value="jackpot"
+                          >
+                            <span data-translation="jackpot_uc"></span>
+                          </li>
+                          <li
+                            id="WinLimitNoLimit"
+                            class="Menu-item WinLimitValue"
+                            data-value="0"
+                          >
+                            <span data-translation="no_limit"></span>
+                          </li>
+                          <li
+                            class="Menu-item Menu-item--input WinLimitValue"
+                            data-value="0"
+                          >
+                            <span data-translation="custom"></span>
+                            <input
+                              id="WinLimitCustomInput"
+                              name="winLimitCustom"
+                              type="text"
+                              placeholder="0.00"
+                            />
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <button id="StopBtn" class="Button">
+                  <span class="icon-stop"></span>
+                </button>
+                <div class="BetAmountChangers">
+                  <button id="BetAmountIncrease" class="BetAmountChanger">
+                    <span class="icon-arrow-up"></span>
+                  </button>
+                  <button id="BetAmountDecrease" class="BetAmountChanger">
+                    <span class="icon-arrow-down"></span>
+                  </button>
+                </div>
+              </div>
+
+              <div id="FeedbackMsg" class="FeedbackMsg"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="ReplayFrameHolder" class="ReplayFrameHolder">
+      <div
+        id="ReplayClose"
+        class="ReplayFrameHolder__close"
+        data-translation="button_close"
+      ></div>
+    </div>
+
+    <div id="PreSplash" class="PreSplash"></div>
+    <div id="FeaturePromotionWindow" class="FeaturePromotionWindow">
+      <div class="Overlay"></div>
+      <div class="FeaturePromotion"></div>
+    </div>
+    <div id="InternalReplayOverlay" class="InternalReplayOverlay"></div>
+    <div id="MaxWinOverlayContainer">
+      <div id="MaxWinWidget" class="MaxWinWidget"></div>
+    </div>
+
+    <script type="text/javascript" src="vendor/reporter.min.js"></script>
+    <script type="text/javascript" src="casino/hacksaw-casino.min.js"></script>
+    <script type="text/javascript" src="ui/hacksaw-ui.min.js"></script>
+    <script
+      type="text/javascript"
+      src="../../integrations/integration.js"
+    ></script>
+    <script type="text/javascript" src="main.js"></script>
+
+    <script type="text/javascript" src="vendor/nosleep.min.js"></script>
+    <script type="text/javascript" src="vendor/analytics.min.js"></script>
+    <script
+      defer
+      src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015"
+      integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ=="
+      data-cf-beacon='{"rayId":"9ba220aa39da1dca","version":"2025.9.1","serverTiming":{"name":{"cfExtPri":true,"cfEdge":true,"cfOrigin":true,"cfL4":true,"cfSpeedBrain":true,"cfCacheStatus":true}},"token":"d865eee81e824a7e8a4e93adea2d9843","b":1}'
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "@cashflow/infra",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "up": "docker compose up -d",
+    "down": "docker compose down",
+    "nuke": "docker compose down -v",
+    "logs": "docker compose logs -f",
+    "studio": "drizzle-kit studio --config ./drizzle/drizzle.config.ts"
+  },
+  "devDependencies": {
+    "drizzle-kit": "catalog:"
+  }
+}

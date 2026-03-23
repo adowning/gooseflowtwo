@@ -1,0 +1,63 @@
+<!doctype html>
+<html>
+  <head>
+    <meta http-equiv="Content-type" content="text/html; charset=utf-8" />
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,height=device-height,minimum-scale=1,maximum-scale=1,user-scalable=no,minimal-ui"
+    />
+    <title>Casino Game</title>
+    <script src="/relaxPatch.js"></script>
+    <script
+      defer
+      src="https://cloud.umami.is/script.js"
+      data-website-id="7922b41f-6eed-484d-baa3-7b24b95bfeb9"
+    ></script>
+
+    <script>
+      // // Get gameid from URL parameters
+      // const urlParams = new URLSearchParams(window.location.search);
+      // const gameid = urlParams.get('gameid');
+
+      // if (gameid) {
+      //   // Redirect to the game's index.html
+      //   window.location.href = `/casino/games-mt/${gameid}/index.html${window.location.search}`;
+      // } else {
+      //   console.error('No gameid parameter found in URL');
+      // }
+      const urlParams = new URLSearchParams(window.location.search);
+      const gameid = urlParams.get("gameid");
+
+      if (gameid) {
+        const gameFolder = `https://r2relax.cashflowcasino.com/casino/games-mt/${gameid}/`;
+        const targetUrl = `${gameFolder}index.html${window.location.search}`;
+
+        fetch(targetUrl)
+          .then((response) => response.text())
+          .then((gameHtml) => {
+            // 1. Inject the patch script immediately after <head>
+            // 2. Inject a <base> tag so the game's relative assets (images/css) load from the correct folder
+            const modifiedHtml = gameHtml
+              .replace("<head>", `<head><base href="${gameFolder}">`)
+              .replace(
+                "<head>",
+                `<head><script src="/relaxPatch.js"></script>`,
+              );
+
+            // 3. Overwrite the current page with the patched game
+            document.open();
+            document.write(modifiedHtml);
+            document.close();
+          })
+          .catch((err) => console.error("Failed to load game:", err));
+      } else {
+        console.error("No gameid parameter found");
+      }
+    </script>
+  </head>
+
+  <body>
+    <div id="pixi-box"></div>
+  </body>
+</html>

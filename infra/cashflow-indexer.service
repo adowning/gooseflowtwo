@@ -1,0 +1,13 @@
+[Unit]
+Description=Cashflow Code Indexer
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/home/ash/Documents/focused/packages/indexer/run-watcher.sh
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

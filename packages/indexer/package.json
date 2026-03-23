@@ -1,0 +1,39 @@
+{
+  "name": "@cashflow/indexer",
+  "private": true,
+  "type": "module",
+  "module": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./chunker": "./src/chunker/index.ts",
+    "./embedder": "./src/embedder/index.ts",
+    "./store": "./src/store/index.ts",
+    "./watcher": "./src/watcher/index.ts",
+    "./scorer": "./src/scorer/index.ts",
+    "./mcp": "./src/mcp/server.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "index": "bun run src/bootstrap.ts",
+    "reindex": "bun run src/bootstrap.ts --force",
+    "watch": "bun run src/bootstrap.ts --watch",
+    "serve": "bun run src/bootstrap.ts --api",
+    "dev:mcp": "bun run src/mcp/server.ts",
+    "service:install": "bash ../../infra/install-indexer-service.sh install",
+    "service:uninstall": "bash ../../infra/install-indexer-service.sh uninstall",
+    "service:status": "bash ../../infra/install-indexer-service.sh status",
+    "service:logs": "bash ../../infra/install-indexer-service.sh logs",
+    "service:restart": "bash ../../infra/install-indexer-service.sh restart"
+  },
+  "dependencies": {
+    "@qdrant/js-client-rest": "^1.12.0",
+    "oxc-parser": "^0.46.0"
+  },
+  "devDependencies": {
+    "bun-types": "catalog:",
+    "typescript": "catalog:"
+  },
+  "peerDependencies": {
+    "typescript": "catalog:"
+  }
+}

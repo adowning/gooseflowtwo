@@ -1,0 +1,47 @@
+coin_animations.png
+size: 512, 512
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+coin_1
+  rotate: false
+  xy: 1, 289
+  size: 141, 141
+  orig: 141, 142
+  offset: 0, 0
+  index: -1
+coin_2
+  rotate: false
+  xy: 101, 145
+  size: 136, 141
+  orig: 141, 142
+  offset: 3, 0
+  index: -1
+coin_3
+  rotate: false
+  xy: 1, 145
+  size: 98, 142
+  orig: 141, 142
+  offset: 22, 0
+  index: -1
+coin_4
+  rotate: false
+  xy: 144, 288
+  size: 42, 140
+  orig: 141, 142
+  offset: 50, 1
+  index: -1
+coin_5
+  rotate: false
+  xy: 1, 1
+  size: 99, 142
+  orig: 141, 142
+  offset: 21, 0
+  index: -1
+coin_6
+  rotate: false
+  xy: 102, 1
+  size: 136, 141
+  orig: 141, 142
+  offset: 3, 0
+  index: -1

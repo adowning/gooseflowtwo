@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Nolimit City Game</title>
+  <style>
+    body,
+    html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #000;
+    }
+
+    #game-target {
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+  <!-- Custom Loader CSS -->
+  <!-- <link rel="stylesheet" href="loader/1.2.439/loader.css" /> -->
+</head>
+
+<body>
+  <!-- Custom Loader Structure -->
+  <div id="loader-container">
+    <div class="bg"></div>
+    <div id="container">
+      <!-- <img id="logo" src="loader/1.2.439/loader.png" /> -->
+      <div id="progress"></div>
+      <div id="subDiv">
+        <img id="sub" />
+      </div>
+    </div>
+    <div id="containermessage" style="display: none">
+      <div id="information">
+        <div class="box" id="message-info"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="game-target"></div>
+
+  <!-- 1. Inject WebSocket Patch -->
+  <script src="patch.js"></script>
+
+  <!-- 2. Load Nolimit API -->
+  <script src="nolimit-latest.min.js"></script>
+
+  <!-- 3. Validation Utils (similar to server's safeParse) -->
+  <script>
+    function safeParse(json) {
+      try {
+        return JSON.parse(json)
+      } catch (e) {
+        return null
+      }
+    }
+  </script>
+
+  <!-- 4. Game Loader Logic -->
+  <script>
+    // Use the custom loader script's logic to handle the UI
+    // We'll dynamically load the custom loader script but control it
+    // const script = document.createElement('script')
+    // script.src = 'loader/1.2.439/loader.js'
+    // document.body.appendChild(script)
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search)
+      const token = params.get('token')
+      const game = params.get('game')
+      const version = params.get('version')
+      const apiUrl = params.get('apiUrl')
+      if (apiUrl === null) throw new Error('no apiUrl')
+      if (apiUrl === undefined) throw new Error('no apiUrl')
+      window.apiUrl = apiUrl + `?token=${token}&data=`
+      console.log(apiUrl)
+      if (!token || !game || !version) {
+        console.error('Missing required parameters')
+        document.getElementById('message-info').innerText = 'Missing game parameters'
+        document.getElementById('containermessage').style.display = 'table'
+        document.getElementById('container').style.display = 'none'
+        return
+      }
+
+      // Construct R2 URL
+      const localGameScript = `https://r2nolimit.cashflowcasino.com/nolimit/${game}/${version}/game.js`
+      console.log('Loading game from:', localGameScript)
+
+      const options = {
+        target: document.getElementById('game-target'),
+        game: game,
+        device: 'mobile',
+        fullscreen: false,
+        operator: 'HOMEPAGE_PUBLIC', // Or appropriate operator code
+        environment: 'demo', // 'partner' or specific prod env
+        localGameScript: localGameScript,
+        // token: token, // Do NOT pass our client token here!
+        playForFunCurrency: 'USD',
+        // Bridge events
+        depositEvent: true,
+        quality: 'high',
+        lobbyEvent: true,
+        // Add any other standard options
+        hideCurrency: true,
+        hideExitButton: true,
+        autoplay: true
+      }
+
+      // Initialize
+      try {
+        window.nolimit.init({
+          operator: options.operator
+        })
+
+        const api = window.nolimit.load(options)
+
+        api.on('exit', () => window.parent.postMessage({ type: 'LOBBY_NAVIGATION' }, '*'))
+        api.on('deposit', () => window.parent.postMessage({ type: 'CASHIER_NAVIGATION' }, '*'))
+        api.on('balance', (balance) => window.parent.postMessage({ type: 'BALANCE_UPDATE', balance }, '*'))
+        api.on('error', (err) => console.error('Nolimit Error:', err))
+
+        // Hook into loader
+        api.on('ready', () => {
+          window.postMessage(JSON.stringify({ game: 'ready' }), '*')
+          window.parent.postMessage({ type: 'GAME_READY' }, '*')
+        })
+      } catch (e) {
+        console.error('Initialization error:', e)
+      }
+    })
+  </script>
+</body>
+
+</html>

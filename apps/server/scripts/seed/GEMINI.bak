@@ -1,0 +1,333 @@
+# SEED SCRIPTS — AGENT KNOWLEDGE BASE
+
+**Path:** `apps/server/scripts/seed/`
+
+> **CRITICAL:** This code's primary purpose is **TESTING**. Seeding is secondary. Every feature must work correctly when these scripts run.
+
+---
+
+## PURPOSE
+
+The seed scripts serve **three critical purposes**:
+
+### 1. Integration Testing (PRIMARY)
+
+The seed scripts are **integration test suites** that simulate real user behavior over time to validate platform integrity.
+
+### 2. Demo Data Generation (SECONDARY)
+
+Creates **realistic demo data** for investor presentations and product demos. The generated data includes:
+
+- Realistic player personas (WHALE, GRINDER, CASUAL) with authentic betting patterns
+- Time-stamped activity spanning weeks/months of gameplay
+- Accurate wagering requirement tracking and bonus completion rates
+- Balance fluctuations that demonstrate platform mechanics
+- Weekly aggregates showing growth metrics and engagement statistics
+
+**This data must be production-quality — investors will see it directly via the dashboard.**
+
+### 3. Validation Harness
+
+Ensures all platform invariants hold:
+
+- Balance consistency across all operations
+- Data relationships remain intact
+- Time-travel simulation (days/weeks in seconds)
+- Game stats accuracy
+- Wagering requirement tracking
+
+**This is NOT just a "populator" — it's a comprehensive validation harness AND demo data generator.**
+
+---
+
+## HOW TO RUN
+
+```bash
+# Fast mode (2 users, 10 days) - Default
+bun run scripts/seed/main.ts
+
+# Full mode (5 users, 30 days)
+bun run scripts/seed/main.ts --full
+
+# Append mode (add bots, don't cleanup existing)
+bun run scripts/seed/main.ts --append
+```
+
+---
+
+## EXECUTION FLOW
+
+```
+1. Cleanup (unless --append)
+   └─> Delete all bot users, sessions, bets, logs
+
+2. Initialize
+   └─> Ensure House Operator exists
+   └─> Fetch active games, products
+
+3. Generate Bots
+   └─> Register users with faker data
+   └─> Assign persona (WHALE/GRINDER/CASUAL)
+   └─> Create wallets
+
+4. Simulate Loop (Day by Day)
+   └─> Each bot plays sessions
+   └─> Deposits when low balance
+   └─> Spins games with realistic RTP (94%)
+   └─> Withdraws (WHALE > 100k, CASUAL > 5k)
+
+5. Validation
+   └─> Balance consistency check
+   └─> Game stats delta validation
+   └─> Bet count verification
+
+6. Reporting
+   └─> Weekly wage tracking
+   └─> Aggregate statistics
+   └─> Save to JSON files
+```
+
+---
+
+## CRITICAL RULES FOR AGENTS
+
+### 1. FIX ROOT CAUSES, NEVER PATCH SEED CODE
+
+**NEVER DO THIS:**
+
+```typescript
+// ❌ WRONG: Commenting out validation to "make it pass"
+// assert(wallet, "Wallet not found")
+if (!wallet) return; // Silent failure - hides platform bug
+```
+
+**DO THIS INSTEAD:**
+
+```typescript
+// ✅ CORRECT: Fix the platform code that creates wallets
+// Go to walletService and ensure wallet is always created
+assert(wallet, "Wallet not found - fix walletService initialization");
+```
+
+**If seed script fails:**
+
+1. Identify the error source (platform vs seed)
+2. Fix the platform code if it's a bug
+3. Fix seed code only if it's using platform incorrectly
+4. Re-run until **zero errors**
+5. Scroll back in your logs after each run to see if an error occured. fix the error and make sure the if a similiar error occurs the script is halted. Do not leave potential errors that allow the script to continue
+
+### 2. NEVER ALTER CRITICAL ASSERTIONS
+
+These assertions guard platform invariants:
+
+- `assert(wallet, ...)` — Wallets must exist
+- `assert(session?.id, ...)` — Game sessions must be created
+- `assert(success, ...)` — Service operations must succeed
+- `validateSimulation()` — Balance/game stats must be consistent
+
+**Removing or bypassing these defeats the purpose of the test.**
+
+### 3. ERROR HANDLING PROTOCOL
+
+When you run the seed script and hit an error:
+
+```
+1. READ THE ERROR MESSAGE
+   └─> What failed? (Registration, deposit, spin, etc.)
+
+2. IDENTIFY ROOT CAUSE
+   └─> Is platform logic broken?
+   └─> Is seed calling platform incorrectly?
+   └─> Is database state inconsistent?
+
+3. FIX THE ROOT CAUSE
+   └─> Edit platform code (services, routers, etc.)
+   └─> OR fix seed code (wrong usage)
+
+4. RE-RUN THE SCRIPT
+   └─>bun run scripts/seed/main.ts
+
+5. REPEAT UNTIL NO ERRORS
+   └─> Every assertion must pass
+   └─> No silent failures
+   └─> Clean exit (✅ Simulation Complete!)
+```
+
+### 4. FEATURE ADDITIONS REQUIRE SEED INTEGRATION
+
+When you add a feature to the platform, you **MUST** ensure it works with seed:
+
+**Examples:**
+
+- Added new game type? → Add to bot game selection
+- Added new payment method? → Add to deposit/withdrawal methods
+- Changed balance logic? → Verify validation still passes
+- Added new user field? → Update bot registration
+
+**Rule of thumb:** If real users interact with it, bots should too.
+
+### 5. DEMO DATA QUALITY STANDARDS
+
+Since seed data is used for investor demos, it must be **production-grade**:
+
+**Data Integrity:**
+
+- No placeholder names — use realistic usernames from faker
+- Accurate timestamps that respect virtual time travel
+- Realistic RTP behavior (94% with proper win distribution)
+- Authentic betting patterns per persona
+
+**Visual Appeal for Demos:**
+
+- Varying user engagement (some churn, some loyal)
+- Clear progression patterns (deposit → play → win/loss → withdraw)
+- Meaningful wagering requirement completion stories
+- Game diversity across different types
+
+**Never compromise demo quality:**
+
+- Don't use "test" or "demo" in usernames
+- Don't create unrealistic betting amounts
+- Don't skip the validation steps — investors might notice inconsistencies
+- Don't generate repetitive or predictable patterns
+
+---
+
+## FILE BREAKDOWN
+
+| File            | Purpose           | Notes                                                   |
+| --------------- | ----------------- | ------------------------------------------------------- |
+| `main.ts`       | Orchestration     | Main loop, cleanup, validation, reporting               |
+| `bot.ts`        | User simulation   | Registration, deposits, spins, withdrawals, WR tracking |
+| `shared.ts`     | Configuration     | Modes (FAST/FULL), time travel, RTP math, bet selection |
+| `validation.ts` | Data integrity    | Balance checks, game stats verification, bet counts     |
+| `reporting.ts`  | Output generation | Weekly aggregates, wage tracking JSON files             |
+| `error.ts`      | Error types       | `SimError`, `assert()`, `panic()` handler               |
+
+---
+
+## MONKEY PATCHES (TIME TRAVEL)
+
+The seed scripts override global state for simulation:
+
+```typescript
+// 1. Seeded Math.random() — Reproducible results
+Math.random = (() => { ... deterministic seed ... })()
+
+// 2. Date override — Virtual time travel
+TimeState.set(startDate.getTime())
+// All Date.now() calls return virtual time
+```
+
+**Never override these in seed code.** Platform code should use `Date.now()` normally — the seed handles the time travel invisibly.
+
+---
+
+## CONFIGURATION MODES
+
+| Mode             | Users | Days | Sessions/Day | Spins/Session | Best For                                 |
+| ---------------- | ----- | ---- | ------------ | ------------- | ---------------------------------------- |
+| `FAST` (default) | 2     | 10   | 2            | 3             | Development iteration                    |
+| `FULL`           | 5     | 30   | 4            | 15            | Investor demos, comprehensive validation |
+
+**For investor demos:** Use `--full` mode to generate rich, diverse activity patterns that showcase the platform over a full month of simulated gameplay. This creates more compelling visualizations and metrics for presentations.
+
+---
+
+## VALIDATION CHECKS
+
+The seed script verifies these invariants after simulation:
+
+1. **Operator Balance Conservation**
+
+   ```
+   initial_balance - final_balance =
+     total_bets - total_wins - total_deposits + total_withdrawals
+   ```
+
+2. **Game Stats Accuracy**
+   - `totalBets` delta matches bet log count
+   - `totalBetAmount` matches sum of all bets
+   - `totalWonAmount` matches sum of all wins
+
+3. **Data Integrity**
+   - No orphaned bet logs (all reference existing users)
+   - No missing wallets for bot users
+   - Time-ordered logs (virtual time respected)
+
+**If validation fails, the seed script crashes. Do NOT suppress this.**
+
+---
+
+## OUTPUT FILES
+
+| File                   | Content                                        |
+| ---------------------- | ---------------------------------------------- |
+| `seeded-bots.json`     | List of all bot user IDs (for `--append` mode) |
+| `wage-tracking.json`   | Per-user weekly wagering requirement data      |
+| `wage-aggregates.json` | Weekly aggregates across all bots              |
+
+These files are generated in `apps/server/` (working directory).
+
+---
+
+## ANTI-PATTERNS
+
+| Never Do This                            | Do This Instead                             |
+| ---------------------------------------- | ------------------------------------------- |
+| Comment out `assert()` to "make it work" | Fix the underlying platform bug             |
+| Modify `CONFIG` to hide errors           | Debug and fix the actual issue              |
+| Use `try/catch` to swallow errors        | Let `SimError` crash and reveal the problem |
+| Skip validation for "speed"              | Validation is the whole point               |
+| Assume silent return means "optional"    | Every failure should crash                  |
+
+---
+
+## COMMON FAILURE MODES
+
+### 1. Registration Failure
+
+```
+Error: Auth API returned no user object
+```
+
+**Fix:** Check `@cashflow/core/auth` sign-up logic. Ensure user creation doesn't silently fail.
+
+### 2. Bet Processing Failure
+
+```
+Error: Service returned success: false
+```
+
+**Fix:** Check `gameplayService.processBetOutcome()`. Why is it returning `{ success: false }`?
+
+### 3. Balance Validation Failure
+
+```
+Error: Balance mismatch in operator account
+```
+
+**Fix:** Check `walletService` operations. Is credit balance being updated correctly?
+
+### 4. Missing Wallet Error
+
+```
+Error: Wallet not found during WR check
+```
+
+**Fix:** Ensure `walletService.getBalance()` creates wallet if it doesn't exist.
+
+---
+
+## WHEN IN DOUBT
+
+1. **Run the seed script:** `bun run scripts/seed/main.ts`
+2. **Read the error:** It tells you exactly what failed
+3. **Find the service:** Go to the platform service that failed
+4. **Fix it:** Edit the service, not the seed
+5. **Re-run:** Repeat until clean exit
+
+**The seed script is your integration test. If it passes, your platform works.**
+
+**For demos:** Run `--full` mode before investor meetings to ensure fresh, compelling data with diverse user stories.

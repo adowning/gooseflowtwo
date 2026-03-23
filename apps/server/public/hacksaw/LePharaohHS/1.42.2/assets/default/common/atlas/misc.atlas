@@ -1,0 +1,61 @@
+misc.png
+size: 2048, 2048
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+button
+  rotate: false
+  xy: 1, 1832
+  size: 371, 190
+  orig: 371, 190
+  offset: 0, 0
+  index: -1
+firefly
+  rotate: false
+  xy: 1307, 1
+  size: 339, 347
+  orig: 350, 350
+  offset: 6, 3
+  index: -1
+heart
+  rotate: false
+  xy: 671, 1832
+  size: 112, 98
+  orig: 112, 98
+  offset: 0, 0
+  index: -1
+heart_frame
+  rotate: false
+  xy: 527, 1832
+  size: 142, 131
+  orig: 142, 131
+  offset: 0, 0
+  index: -1
+reel_bg
+  rotate: false
+  xy: 1, 852
+  size: 1198, 978
+  orig: 1198, 978
+  offset: 0, 0
+  index: -1
+spark_1
+  rotate: false
+  xy: 374, 1832
+  size: 151, 151
+  orig: 151, 151
+  offset: 0, 0
+  index: -1
+spark_2
+  rotate: false
+  xy: 671, 1932
+  size: 89, 89
+  orig: 89, 89
+  offset: 0, 0
+  index: -1
+total_win
+  rotate: false
+  xy: 1, 1
+  size: 1304, 849
+  orig: 1304, 849
+  offset: 0, 0
+  index: -1

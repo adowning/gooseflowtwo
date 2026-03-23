@@ -1,0 +1,346 @@
+# PAYPORTAL PACKAGE KNOWLEDGE BASE
+
+**Path:** `packages/payportal/`
+
+---
+
+## OVERVIEW
+
+The `@cashflow/payportal` package is a Cloudflare Worker that processes CashApp payment notification emails. It acts as a webhook receiver, parsing deposit confirmation emails from CashApp's official domains and notifying the main API of incoming deposits.
+
+**Core Responsibilities:**
+
+- **Email Reception**: Listens for incoming emails via Cloudflare Email Workers trigger
+- **Sender Validation**: Verifies emails originate from authorized CashApp domains
+- **Content Parsing**: Extracts deposit amount and sender cashtag using regex patterns
+- **API Notification**: POSTs parsed deposit data to the main API with authentication
+- **Amount Normalization**: Converts currency amounts to cents for consistent handling
+
+**Workflow:**
+
+```
+CashApp Email ──▶ Cloudflare Email Worker ──▶ Validate Sender ──▶ Parse Amount/Cashtag
+                                                  │
+                                                  ▼
+                                          POST to API_URL
+                                         (with webhook secret)
+```
+
+---
+
+## STRUCTURE
+
+```
+packages/payportal/
+├── src/
+│   ├── index.ts           # Main entry - exports email handler
+│   └── index.test.ts      # Test suite for email parsing
+├── wrangler.jsonc         # Cloudflare Workers configuration
+└── package.json           # Package manifest
+```
+
+### Entry Point (`src/index.ts`)
+
+The worker exports a default object containing an `email` handler function:
+
+```typescript
+export default {
+  async email(message: ForwardableEmailMessage, env: Env, ctx: ExecutionContext) {
+    // 1. Validate sender domain
+    // 2. Parse email content
+    // 3. POST to API
+  }
+};
+```
+
+---
+
+## KEY FEATURES
+
+### 1. Email Parsing Patterns
+
+The worker extracts deposit information using regex patterns on the email subject and body:
+
+**Amount Extraction:**
+- Pattern: `/\$([\d,]+\.?\d*)/`
+- Handles: `$50`, `$1,234.56`, `$0.50`
+- Converts to cents: `$50.00` → `5000`
+
+**Cashtag Extraction:**
+- Pattern: `/\$([A-Za-z0-9]+)/`
+- Extracts sender identifier from email content
+- Example: `$johndoe123` → cashtag: `johndoe123`
+
+**Parsing Flow:**
+
+```typescript
+// Extract amount from subject or body
+const amountMatch = subject.match(/\$([\d,]+\.?\d*)/);
+const amountStr = amountMatch?.[1]?.replace(/,/g, '');
+const amountCents = Math.round(parseFloat(amountStr) * 100);
+
+// Extract cashtag from body
+const cashtagMatch = body.match(/\$([A-Za-z0-9]+)/);
+const cashtag = cashtagMatch?.[1];
+```
+
+### 2. Security
+
+**Authorized Senders:**
+
+Only emails from these domains are processed:
+
+| Email Address | Purpose |
+|---------------|---------|
+| `cash@square.com` | Primary CashApp notifications |
+| `cashapp@square.com` | CashApp service emails |
+| `cash@cash.app` | Direct CashApp domain |
+| `notifications@cash.app` | General notifications |
+
+**Sender Validation:**
+
+```typescript
+const ALLOWED_SENDERS = [
+  'cash@square.com',
+  'cashapp@square.com',
+  'cash@cash.app',
+  'notifications@cash.app'
+];
+
+if (!ALLOWED_SENDERS.includes(message.from)) {
+  message.setReject('Unauthorized sender');
+  return;
+}
+```
+
+**Webhook Authentication:**
+
+All API requests include the `CASHAPP_WEBHOOK_SECRET` for verification:
+
+```typescript
+await fetch(env.API_URL, {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    'X-Webhook-Secret': env.CASHAPP_WEBHOOK_SECRET,
+  },
+  body: JSON.stringify({ cashtag, amountCents }),
+});
+```
+
+### 3. API Integration
+
+**Request Payload:**
+
+```typescript
+interface DepositNotification {
+  cashtag: string;      // Sender's CashApp identifier
+  amountCents: number;  // Deposit amount in cents
+}
+```
+
+**Error Handling:**
+
+- Non-2xx responses from API are logged but don't reject the email
+- Email processing is considered successful once API receives the POST
+- Failed deliveries are retried by Cloudflare's email infrastructure
+
+---
+
+## CONFIGURATION
+
+### wrangler.jsonc
+
+```jsonc
+{
+  "name": "payportal",
+  "main": "src/index.ts",
+  "compatibility_date": "2024-02-08",
+  "observability": {
+    "enabled": true
+  },
+  "triggers": {
+    "email": [
+      {
+        "name": "cashapp-inbound",
+        "destination": "your-routing-address@yourdomain.com"
+      }
+    ]
+  }
+}
+```
+
+### Environment Variables
+
+| Variable | Description | Required |
+|----------|-------------|----------|
+| `API_URL` | Endpoint to POST deposit notifications | Yes |
+| `CASHAPP_WEBHOOK_SECRET` | Authentication token for API requests | Yes |
+
+**Local Development (.dev.vars):**
+
+```bash
+API_URL=http://localhost:3000/api/deposits/cashapp
+CASHAPP_WEBHOOK_SECRET=dev-secret-key
+```
+
+**Production (Cloudflare Dashboard):**
+
+Configure via Workers & Pages → payportal → Settings → Variables
+
+---
+
+## DEPLOYMENT
+
+### Local Development
+
+```bash
+# Install dependencies
+bun install
+
+# Start local dev server with email trigger simulation
+bun run dev
+
+# Run tests
+bun test
+
+# Deploy to Cloudflare
+bun run deploy
+```
+
+### Deployment Commands
+
+| Command | Description |
+|---------|-------------|
+| `bun run dev` | Start local development with wrangler dev |
+| `bun run deploy` | Deploy to Cloudflare Workers |
+| `bun test` | Run test suite |
+| `bun run lint` | Run Biome linting |
+| `bun run typecheck` | TypeScript validation |
+
+### Cloudflare Setup
+
+1. **Email Routing**: Configure in Cloudflare Dashboard → Email → Email Routing
+2. **Destination Address**: Set up the routing address specified in `wrangler.jsonc`
+3. **Catch-all Rule**: Configure to forward CashApp emails to the worker
+
+---
+
+## ANTI-PATTERNS (CRITICAL)
+
+| Category | Never Do This | Do This Instead |
+|----------|---------------|-----------------|
+| **Sender Validation** | Skip sender check | Always validate against `ALLOWED_SENDERS` |
+| **Error Handling** | Throw unhandled errors | Use `message.setReject()` for validation failures |
+| **Secret Exposure** | Log `CASHAPP_WEBHOOK_SECRET` | Never log secrets, use sanitized logging |
+| **Amount Parsing** | Parse amounts with `parseInt()` | Use `parseFloat()` with proper decimal handling |
+| **Async Context** | Use `await` without `ctx.waitUntil()` | Wrap async operations in `ctx.waitUntil()` for background processing |
+| **Email Rejection** | Reject after processing | Only reject before any side effects |
+
+### Security Anti-Patterns
+
+```typescript
+// ❌ WRONG: No sender validation
+export default {
+  async email(message) {
+    const amount = parseAmount(message.headers.get('subject'));
+    await notifyApi(amount); // Dangerous!
+  }
+};
+
+// ✅ CORRECT: Validate sender first
+export default {
+  async email(message, env, ctx) {
+    if (!isAuthorizedSender(message.from)) {
+      message.setReject('Unauthorized sender');
+      return;
+    }
+    // Safe to process
+    const amount = parseAmount(message.headers.get('subject'));
+    ctx.waitUntil(notifyApi(amount));
+  }
+};
+```
+
+### Async Handling
+
+```typescript
+// ❌ WRONG: Blocking the email handler
+await fetch(env.API_URL, { ... }); // May timeout
+
+// ✅ CORRECT: Background processing
+ctx.waitUntil(
+  fetch(env.API_URL, { ... })
+    .then(res => { if (!res.ok) console.error('API error') })
+    .catch(err => console.error('Network error', err))
+);
+```
+
+---
+
+## QUICK REFERENCE
+
+### Import Pattern
+
+```typescript
+// EmailMessage types from Cloudflare Workers types
+interface ForwardableEmailMessage {
+  from: string;
+  to: string;
+  headers: Headers;
+  raw: ReadableStream;
+  setReject(reason: string): void;
+  forward(address: string): Promise<void>;
+}
+```
+
+### Test Pattern
+
+```typescript
+// In src/index.test.ts
+import { describe, it, expect } from 'bun:test';
+import worker from './index';
+
+describe('email handler', () => {
+  it('parses deposit from subject', async () => {
+    const message = createMockEmail({
+      from: 'cash@square.com',
+      subject: 'You received $50.00 from $johndoe',
+      body: '...'
+    });
+    await worker.email(message, mockEnv, mockCtx);
+    expect(fetch).toHaveBeenCalledWith(expect.any(String), {
+      body: expect.stringContaining('"amountCents":5000')
+    });
+  });
+});
+```
+
+### Environment Types
+
+```typescript
+// In src/types.ts or at top of index.ts
+export interface Env {
+  API_URL: string;
+  CASHAPP_WEBHOOK_SECRET: string;
+}
+```
+
+---
+
+## NOTES
+
+- **Email Format**: CashApp emails typically contain the amount in the subject line and the sender's cashtag in the body
+- **Rate Limits**: Cloudflare Email Workers have built-in rate limiting and retry logic
+- **Logging**: Use `console.log` for observability; logs appear in Cloudflare Dashboard
+- **Testing**: Use `wrangler dev --local` for local email simulation
+- **Compatibility Date**: Must be `2024-02-08` or later for Email Workers support
+
+---
+
+## RELATED PACKAGES
+
+| Package | Purpose |
+|---------|---------|
+| `@cashflow/api` | Receives deposit notifications, updates wallet balances |
+| `@cashflow/core` | Contains deposit logging and wallet update logic |

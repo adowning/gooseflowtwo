@@ -1,0 +1,16 @@
+node_modules
+.turbo/
+dist/
+
+# Generated files in source (prevent accidental tsc emissions)
+packages/api/src/**/*.js
+packages/api/src/**/*.js.map
+packages/api/src/**/*.d.ts
+
+# Test auth tokens
+packages/taiko/.auth-token
+
+# Android Keystores
+*.keystore
+*.jks
+.worktrees/

@@ -1,0 +1,9 @@
+{
+  "name": "payportal",
+  "main": "src/index.ts",
+  "compatibility_date": "2024-02-08",
+  "vars": {
+    "API_URL": "https://api.cashflowcasino.com/webhook/cashapp",
+    "CASHAPP_WEBHOOK_SECRET": "jk4kl43jkl4hl3jk4rjnjkfdnlgnjdsdddd",
+  },
+}

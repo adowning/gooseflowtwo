@@ -1,0 +1,197 @@
+{
+	"screenName": "SlotsBottomHUD",
+	"objects": [
+		{
+			"type": "Bg_Portrait",
+			"name": "HudBgPortrait",
+			"x": 192,
+			"y": 35.25,
+			"w": 768,
+			"h": 141
+		},
+		{
+			"type": "PayTableBtn_Portrait",
+			"name": "PayTableBtn",
+			"x": 42.75,
+			"y": 51,
+			"w": 63,
+			"h": 64
+		},
+		{
+			"type": "MaxBetBtn_Portrait",
+			"name": "MaxBetBtn",
+			"x": 43.25,
+			"y": 18.75,
+			"w": 89,
+			"h": 49
+		},
+		{
+			"type": "SpinBtn_Portrait",
+			"name": "SpinBtn",
+			"x": 320.25,
+			"y": 22.75,
+			"w": 15,
+			"h": 15
+		},
+		{
+			"type": "WinBox_Portrait",
+			"name": "WinBox",
+			"x": 170.75,
+			"y": 50.75,
+			"w": 307,
+			"h": 51
+		},
+		{
+			"type": "BetBox_Portrait",
+			"name": "BetBox",
+			"x": 170.5,
+			"y": 20.5,
+			"w": 342,
+			"h": 82
+		},
+		{
+			"type": "Bg_Landscape",
+			"name": "HudBg",
+			"x": 256,
+			"y": 20.25,
+			"w": 1024,
+			"h": 81
+		},
+		{
+			"type": "PayTableBtn_Landscape",
+			"name": "PayTableBtn",
+			"x": 20.25,
+			"y": 18.75,
+			"w": 63,
+			"h": 65
+		},
+		{
+			"type": "MaxBetBtn_Landscape",
+			"name": "MaxBetBtn",
+			"x": 62.25,
+			"y": 19.25,
+			"w": 89,
+			"h": 49
+		},
+		{
+			"type": "StopBtn_Landscape",
+			"name": "StopBtn",
+			"x": 471.75,
+			"y": 21.75,
+			"w": 15,
+			"h": 15
+		},
+		{
+			"type": "AutoSpinBtn_Landscape",
+			"name": "AutoSpinBtn",
+			"x": 471.75,
+			"y": 21.75,
+			"w": 15,
+			"h": 15
+		},
+		{
+			"type": "SpinBtn_Landscape",
+			"name": "SpinBtn",
+			"x": 471.75,
+			"y": 21.75,
+			"w": 15,
+			"h": 15
+		},
+		{
+			"type": "SpinBtnAnim_Landscape",
+			"name": "SpinBtnAnim",
+			"x": 471.75,
+			"y": 21.75,
+			"w": 15,
+			"h": 15
+		},
+		{
+			"type": "AutoSpinAnim_Landscape",
+			"name": "AutoSpinAnim",
+			"x": 471.75,
+			"y": 21.75,
+			"w": 15,
+			"h": 15
+		},
+		{
+			"type": "WinBox_Landscape",
+			"name": "WinBox",
+			"x": 348.25,
+			"y": 18.75,
+			"w": 317,
+			"h": 49
+		},
+		{
+			"type": "WinAmountField_Landscape",
+			"name": "UbuntuMonoBold_34",
+			"x": 348,
+			"y": 15,
+			"w": 308,
+			"h": 30
+		},
+		{
+			"type": "WinLineField_Landscape",
+			"name": "TekoSemiBold_20-hd",
+			"x": 348.25,
+			"y": 25.5,
+			"w": 303,
+			"h": 20
+		},
+		{
+			"type": "BetBox_Landscape",
+			"name": "BetBox",
+			"x": 176,
+			"y": 20.5,
+			"w": 352,
+			"h": 82
+		},
+		{
+			"type": "BetAmountField_Landscape",
+			"name": "UbuntuMonoBold_34",
+			"x": 175.75,
+			"y": 15,
+			"w": 241,
+			"h": 30
+		},
+		{
+			"type": "BetLineField_Landscape",
+			"name": "TekoSemiBold_20-hd",
+			"x": 175.75,
+			"y": 25.5,
+			"w": 241,
+			"h": 20
+		},
+		{
+			"type": "BetDownBtn_Landscape",
+			"name": "BetDownBtn",
+			"x": 107.5,
+			"y": 18.25,
+			"w": 32,
+			"h": 39
+		},
+		{
+			"type": "BetUpBtn_Landscape",
+			"name": "BetUpBtn",
+			"x": 244.75,
+			"y": 18.25,
+			"w": 31,
+			"h": 39
+		},
+		{
+			"type": "FreeSpinBox_Landscape",
+			"name": "FreeSpinBox",
+			"x": 176,
+			"y": 20.5,
+			"w": 352,
+			"h": 82
+		},
+		{
+			"type": "FreeSpinField_Landscape",
+			"name": "UbuntuMonoBold_34",
+			"x": 176.25,
+			"y": 18.75,
+			"w": 309,
+			"h": 31
+		}
+	]
+}

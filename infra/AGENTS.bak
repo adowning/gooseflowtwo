@@ -1,0 +1,378 @@
+# INFRASTRUCTURE KNOWLEDGE BASE
+
+> **Runtime:** Docker Compose • **Network Mode:** Host • **CDC Enabled**
+
+---
+
+## OVERVIEW
+
+This directory contains the local development infrastructure for the Cashflow platform, containerized with Docker Compose. All services run in `network_mode: "host"` for optimal performance, avoiding Docker NAT overhead.
+
+### Directory Structure
+
+```
+infra/
+├── docker-compose.yml          # Main orchestration file
+├── .env                        # Environment variables
+├── schema.sql                  # Database schema (auto-loaded)
+├── schema.ts                   # Drizzle schema definition
+├── postgres/                   # PostgreSQL custom build
+│   ├── Dockerfile              # PostgreSQL 17 + jq
+│   ├── pg_hba.conf             # Client authentication config
+│   ├── postgresql.conf         # Server configuration
+│   └── init-scripts/           # Initialization scripts
+│       ├── 00-prod-data.sql    # Base schema
+│       ├── 01-seed-data.sh     # Seed data loader
+│       ├── 02-replication-setup.sh    # Logical replication setup
+│       ├── 03-cdc-publication.sh      # CDC publication config
+│       └── 04-reset-password.sh       # Utility script
+│   └── seed-data/              # JSON seed files
+├── drizzle/                    # Drizzle Studio (commented out)
+├── production/                 # Production deployment configs
+│   ├── Dockerfile
+│   └── fly.toml
+└── x.sh                        # Infrastructure helper script
+```
+
+---
+
+## SERVICES
+
+### PostgreSQL (`postgres`)
+
+**Purpose:** Primary relational database with CDC support
+
+| Attribute | Value |
+| :-------- | :---- |
+| **Image** | postgres:17 (custom build) |
+| **Port** | 5432 |
+| **Container** | cashflow_db |
+| **Replication** | Logical (wal_level=logical) |
+
+**Configuration:**
+- `wal_level=logical` — Enables CDC via logical replication
+- `max_replication_slots=10` — Supports multiple replication consumers
+- `max_wal_senders=10` — Parallel replication streams
+- Custom `pg_hba.conf` — Access control rules
+
+**Volumes:**
+- `pg_data` — Persistent database storage
+- `00-schema.sql` — Schema initialization (dev only)
+- `init-scripts/` — SQL and shell initialization scripts
+- `seed-data/` — JSON seed files
+
+**CDC Setup:**
+- Publication `cashflow_api_pub` created for `users` and `wallets` tables
+- Runs via `02-replication-setup.sh` and `03-cdc-publication.sh`
+
+---
+
+### Dragonfly (`dragonfly`)
+
+**Purpose:** Redis-compatible in-memory data store (Redis alternative)
+
+| Attribute | Value |
+| :-------- | :---- |
+| **Image** | docker.dragonflydb.io/dragonflydb/dragonfly |
+| **Port** | 6379 |
+| **Container** | auto-assigned |
+| **Memory** | Unlimited (memlock: -1) |
+
+**Advantages over Redis:**
+- Better multi-threading performance
+- Higher throughput under load
+- Drop-in Redis replacement
+
+**Volumes:**
+- `dragonflydata` — Persistent data storage
+
+---
+
+### Adminer (`adminer`)
+
+**Purpose:** Database management UI for PostgreSQL
+
+| Attribute | Value |
+| :-------- | :---- |
+| **Image** | adminer:latest |
+| **Port** | 8080 |
+| **Container** | cashflow_adminer |
+
+**Usage:**
+- Navigate to `http://localhost:8080`
+- System: PostgreSQL
+- Server: localhost:5432
+- Username: neondb_owner (or $POSTGRES_USER)
+- Password: ps (or $POSTGRES_PASSWORD)
+- Database: cashflow_dev (or $POSTGRES_DB)
+
+---
+
+### Qdrant (`qdrant`)
+
+**Purpose:** Vector database for semantic search and embeddings
+
+| Attribute | Value |
+| :-------- | :---- |
+| **Image** | qdrant/qdrant:latest |
+| **HTTP Port** | 6333 |
+| **gRPC Port** | 6334 |
+| **Container** | cashflow_qdrant |
+
+**Configuration:**
+- `QDRANT__SERVICE__GRPC_PORT=6334` — Enables gRPC API
+
+**Volumes:**
+- `qdrant_data` — Persistent vector storage
+
+---
+
+## COMMANDS
+
+### Startup & Shutdown
+
+```bash
+# Start all services (daemon mode)
+docker compose up -d
+
+# Start with build (after Dockerfile changes)
+docker compose up -d --build
+
+# Start specific service
+docker compose up -d postgres
+docker compose up -d dragonfly
+
+# Stop all services
+docker compose down
+
+# Stop and remove volumes (WARNING: deletes data!)
+docker compose down -v
+```
+
+### Service Management
+
+```bash
+# View logs
+docker compose logs -f
+docker compose logs -f postgres
+docker compose logs -f dragonfly
+
+# Restart service
+docker compose restart postgres
+docker compose restart dragonfly
+
+# Check service status
+docker compose ps
+
+# Execute commands in container
+docker exec -it cashflow_db psql -U neondb_owner -d cashflow_dev
+docker exec -it cashflow_db bash
+```
+
+### Database Operations
+
+```bash
+# Connect to PostgreSQL via psql
+docker exec -it cashflow_db psql -U neondb_owner -d cashflow_dev
+
+# Run specific init script manually
+docker exec -it cashflow_db /docker-entrypoint-initdb.d/03-cdc-publication.sh
+
+# Check replication status
+psql -U neondb_owner -d cashflow_dev -c "SELECT * FROM pg_publication;"
+psql -U neondb_owner -d cashflow_dev -c "SELECT * FROM pg_replication_slots;"
+```
+
+### Volume Management
+
+```bash
+# List volumes
+docker volume ls | grep cashflow
+
+# Inspect volume
+docker volume inspect infra_pg_data
+docker volume inspect infra_dragonflydata
+docker volume inspect infra_qdrant_data
+
+# Clean unused volumes
+docker volume prune
+```
+
+---
+
+## CONFIGURATION
+
+### Environment Variables
+
+| Variable | Default | Purpose |
+| :--------- | :------ | :-------- |
+| `POSTGRES_USER` | neondb_owner | Database superuser |
+| `POSTGRES_PASSWORD` | ps | Database password |
+| `POSTGRES_DB` | cashflow_dev | Default database name |
+| `DATABASE_URL` | postgres://neondb_owner:npg_g2tJBIHfp5Xc@localhost:5432/cashflow_dev | Connection string |
+| `REDIS_PASSWORD` | password | Dragonfly/Redis auth |
+| `BETTER_AUTH_SECRET` | (secret) | Auth token signing |
+| `BETTER_AUTH_URL` | http://localhost:3000 | Auth service URL |
+
+### Port Allocation
+
+| Service | Port | Protocol |
+| :-------- | :----- | :--------- |
+| PostgreSQL | 5432 | TCP |
+| Dragonfly | 6379 | TCP |
+| Adminer | 8080 | HTTP |
+| Qdrant HTTP | 6333 | HTTP |
+| Qdrant gRPC | 6334 | gRPC |
+
+---
+
+## ANTI-PATTERNS (CRITICAL)
+
+| Category | Never Do This | Do This Instead |
+| :--------- | :-------------- | :---------------- |
+| **Volumes** | Delete `pg_data` without backup | `docker cp` backup first |
+| **Network** | Use Docker bridge for perf-critical | Use `network_mode: "host"` |
+| **Init Scripts** | Edit scripts without rebuild | Changes auto-load on fresh start |
+| **PostgreSQL** | Modify `pg_hba.conf` directly | Edit file, then restart container |
+| **CDC** | Delete replication slots manually | Use `pg_drop_replication_slot()` |
+| **Seeds** | Edit JSON seed files in container | Edit in `postgres/seed-data/` |
+| **Schema** | Manual SQL changes | Use `bun db:generate` / `bun db:migrate` |
+
+---
+
+## TROUBLESHOOTING
+
+### PostgreSQL Connection Refused
+
+```bash
+# Check if container is running
+docker compose ps
+
+# Check logs for startup errors
+docker compose logs postgres | tail -50
+
+# Verify port availability
+sudo lsof -i :5432
+
+# Force recreate after config changes
+docker compose down
+docker compose up -d --force-recreate postgres
+```
+
+### CDC/Replication Issues
+
+```bash
+# Check publication exists
+psql -U neondb_owner -d cashflow_dev -c "\dRp+"
+
+# Check replication slots
+psql -U neondb_owner -d cashflow_dev -c "SELECT * FROM pg_replication_slots;"
+
+# Verify wal_level
+psql -U neondb_owner -d cashflow_dev -c "SHOW wal_level;"
+
+# Re-run CDC setup
+docker exec -it cashflow_db /docker-entrypoint-initdb.d/03-cdc-publication.sh
+```
+
+### Dragonfly Connection Issues
+
+```bash
+# Check Dragonfly logs
+docker compose logs dragonfly
+
+# Verify port
+redis-cli -p 6379 ping
+
+# Check memory usage
+docker stats dragonfly-container-id
+```
+
+### Init Scripts Not Running
+
+> **Note:** Init scripts only run on fresh database initialization (empty `pg_data` volume).
+
+```bash
+# Reset database (WARNING: DESTROYS DATA!)
+docker compose down -v
+docker compose up -d
+
+# Alternative: Run script manually
+docker exec -it cashflow_db bash
+psql -U neondb_owner -d cashflow_dev < /docker-entrypoint-initdb.d/00-prod-data.sql
+```
+
+### Port Conflicts (Host Mode)
+
+```bash
+# Check what's using the port
+sudo lsof -i :5432
+sudo lsof -i :6379
+sudo lsof -i :8080
+sudo lsof -i :6333
+sudo lsof -i :6334
+
+# Kill process if needed
+kill -9 <PID>
+```
+
+### Schema Not Updating
+
+```bash
+# Schema is loaded from .pg_data/00-schema.sql
+# Update this file, then reset the database:
+docker compose down -v
+docker compose up -d
+
+# Or use Drizzle migrations from the app:
+bun db:push
+```
+
+---
+
+## QUICK REFERENCE
+
+```bash
+# Start infrastructure
+docker compose up -d
+
+# Stop infrastructure
+docker compose down
+
+# Reset everything (data loss!)
+docker compose down -v && docker compose up -d
+
+# View logs
+docker compose logs -f
+
+# Database console
+docker exec -it cashflow_db psql -U neondb_owner -d cashflow_dev
+
+# Adminer UI
+open http://localhost:8080
+
+# Qdrant API
+open http://localhost:6333/dashboard
+
+# Check all ports
+sudo lsof -i :5432,:6379,:8080,:6333,:6334
+```
+
+---
+
+## NOTES
+
+- **Host Mode:** All services use `network_mode: "host"` for performance
+- **Port Conflicts:** Ensure ports 5432, 6379, 8080, 6333, 6334 are free
+- **Data Persistence:** Volumes survive `docker compose down`; use `-v` to delete
+- **CDC Requirement:** `wal_level=logical` required for real-time sync features
+- **Dragonfly:** Drop-in Redis replacement with better multi-threading
+- **Qdrant:** Optional; used for vector/semantic search features
+
+---
+
+## RELATED AGENTS
+
+- [`../AGENTS.md`](../AGENTS.md) — Root project knowledge
+- [`../apps/server/AGENTS.md`](../apps/server/AGENTS.md) — CDC streaming, server lifecycle
+- [`../packages/core/AGENTS.md`](../packages/core/AGENTS.md) — Database, cache layer

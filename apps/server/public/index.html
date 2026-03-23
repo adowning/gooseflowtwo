@@ -1,0 +1,1174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SSE Test Client</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu,
+          sans-serif;
+        background: #1a1a2e;
+        color: #eee;
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      h1 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #00d4ff;
+      }
+
+      .controls {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        margin-bottom: 20px;
+      }
+
+      .panel {
+        background: #16213e;
+        border-radius: 12px;
+        padding: 20px;
+        border: 1px solid #0f3460;
+      }
+
+      .panel h2 {
+        margin-bottom: 15px;
+        font-size: 1.1rem;
+        color: #00d4ff;
+        border-bottom: 1px solid #0f3460;
+        padding-bottom: 10px;
+      }
+
+      .form-group {
+        margin-bottom: 15px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 5px;
+        font-size: 0.9rem;
+        color: #aaa;
+      }
+
+      input,
+      select {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #0f3460;
+        border-radius: 6px;
+        background: #1a1a2e;
+        color: #eee;
+        font-size: 14px;
+      }
+
+      input:focus,
+      select:focus {
+        outline: none;
+        border-color: #00d4ff;
+      }
+
+      button {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 500;
+        transition: all 0.2s;
+      }
+
+      .btn-primary {
+        background: #00d4ff;
+        color: #1a1a2e;
+      }
+
+      .btn-primary:hover {
+        background: #00b8e6;
+      }
+
+      .btn-primary:disabled {
+        background: #555;
+        cursor: not-allowed;
+      }
+
+      .btn-secondary {
+        background: #0f3460;
+        color: #eee;
+      }
+
+      .btn-secondary:hover {
+        background: #1a4a7a;
+      }
+
+      .btn-danger {
+        background: #e74c3c;
+        color: white;
+      }
+
+      .btn-danger:hover {
+        background: #c0392b;
+      }
+
+      .btn-success {
+        background: #27ae60;
+        color: white;
+      }
+
+      .btn-success:hover {
+        background: #219a52;
+      }
+
+      .connection-status {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px;
+        background: #1a1a2e;
+        border-radius: 6px;
+        margin-bottom: 15px;
+      }
+
+      .status-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #e74c3c;
+      }
+
+      .status-dot.connected {
+        background: #27ae60;
+      }
+
+      .status-dot.connecting {
+        background: #f39c12;
+        animation: pulse 1s infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.5;
+        }
+      }
+
+      .messages-container {
+        background: #16213e;
+        border-radius: 12px;
+        padding: 20px;
+        border: 1px solid #0f3460;
+      }
+
+      .messages-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+        border-bottom: 1px solid #0f3460;
+        padding-bottom: 10px;
+      }
+
+      .messages-header h2 {
+        color: #00d4ff;
+      }
+
+      .messages-window {
+        height: 500px;
+        overflow-y: auto;
+        background: #0f0f1a;
+        border-radius: 8px;
+        padding: 10px;
+        font-family: "Monaco", "Menlo", "Ubuntu Mono", monospace;
+        font-size: 13px;
+      }
+
+      .message {
+        padding: 8px 12px;
+        margin-bottom: 8px;
+        border-radius: 6px;
+        border-left: 3px solid #555;
+        background: #1a1a2e;
+        word-break: break-all;
+      }
+
+      .message.incoming {
+        border-left-color: #27ae60;
+      }
+
+      .message.outgoing {
+        border-left-color: #3498db;
+      }
+
+      .message.error {
+        border-left-color: #e74c3c;
+        background: #2c1810;
+      }
+
+      .message.system {
+        border-left-color: #f39c12;
+        background: #2c2510;
+      }
+
+      .message-time {
+        font-size: 11px;
+        color: #666;
+        margin-right: 10px;
+      }
+
+      .message-type {
+        font-weight: bold;
+        color: #00d4ff;
+        margin-right: 10px;
+      }
+
+      .message-payload {
+        color: #aaa;
+        margin-top: 5px;
+        white-space: pre-wrap;
+      }
+
+      .quick-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 15px;
+      }
+
+      .quick-actions button {
+        font-size: 12px;
+        padding: 8px 12px;
+      }
+
+      .stats {
+        display: flex;
+        gap: 20px;
+        margin-top: 10px;
+        padding: 10px;
+        background: #1a1a2e;
+        border-radius: 6px;
+      }
+
+      .stat {
+        text-align: center;
+      }
+
+      .stat-value {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #00d4ff;
+      }
+
+      .stat-label {
+        font-size: 0.8rem;
+        color: #666;
+      }
+
+      .auth-info {
+        font-size: 12px;
+        color: #666;
+        margin-top: 10px;
+        padding: 10px;
+        background: #1a1a2e;
+        border-radius: 6px;
+      }
+
+      .auth-info strong {
+        color: #00d4ff;
+      }
+
+      .json-viewer {
+        max-height: 200px;
+        overflow-y: auto;
+      }
+
+      /* Tab Styling */
+      .tabs-container {
+        margin-top: 30px;
+      }
+
+      .tabs-header {
+        display: flex;
+        gap: 5px;
+        margin-bottom: 0;
+        position: relative;
+        z-index: 1;
+      }
+
+      .tab-btn {
+        background: #0f3460;
+        color: #aaa;
+        border: 1px solid #0f3460;
+        border-bottom: none;
+        padding: 12px 24px;
+        border-radius: 8px 8px 0 0;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: all 0.2s ease;
+      }
+
+      .tab-btn:hover {
+        color: #eee;
+        background: #1a4a7a;
+      }
+
+      .tab-btn.active {
+        background: #16213e;
+        color: #00d4ff;
+        border-top: 2px solid #00d4ff;
+        border-left: 1px solid #0f3460;
+        border-right: 1px solid #0f3460;
+        padding-top: 11px; /* Account for 2px top border */
+      }
+
+      .tab-content {
+        display: none;
+        animation: fadeIn 0.3s ease;
+      }
+
+      .tab-content.active {
+        display: block;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(5px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Pixel 7 Mockup Styling */
+      .phone-mockup-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 60px 20px;
+        background: #0f0f1a;
+        border-radius: 0 0 12px 12px;
+        border: 1px solid #0f3460;
+        border-top: none;
+      }
+
+      .pixel7 {
+        width: 413px; /* 393px + 10px padding * 2 */
+        height: 872px; /* 852px + 10px padding * 2 */
+        background: #0a0a0a;
+        border-radius: 40px;
+        padding: 10px;
+        box-shadow:
+          0 25px 50px -12px rgba(0, 0, 0, 0.7),
+          inset 0 0 2px 1px rgba(255, 255, 255, 0.1);
+        position: relative;
+        border: 1px solid #333;
+      }
+
+      /* Camera/Speaker Area */
+      .pixel7-camera {
+        position: absolute;
+        top: 18px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 14px;
+        height: 14px;
+        background: #111;
+        border-radius: 50%;
+        z-index: 10;
+        box-shadow: inset 0 0 3px rgba(255, 255, 255, 0.2);
+      }
+
+      .pixel7-screen {
+        width: 393px;
+        height: 852px;
+        background: #000;
+        border-radius: 32px;
+        overflow: hidden;
+        position: relative;
+        border: 1px solid #111;
+      }
+
+      .pixel7-iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+        background: #fff; /* Default background for iframe */
+      }
+
+      /* Side Buttons */
+      .pixel7-power {
+        position: absolute;
+        right: -3px;
+        top: 180px;
+        width: 3px;
+        height: 40px;
+        background: #333;
+        border-radius: 0 2px 2px 0;
+      }
+
+      .pixel7-volume {
+        position: absolute;
+        right: -3px;
+        top: 240px;
+        width: 3px;
+        height: 80px;
+        background: #333;
+        border-radius: 0 2px 2px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>📡 SSE Test Client</h1>
+
+      <div class="controls">
+        <!-- Connection Panel -->
+        <div class="panel">
+          <h2>SSE Connection</h2>
+          <div class="connection-status">
+            <div class="status-dot" id="statusDot"></div>
+            <span id="statusText">Disconnected</span>
+          </div>
+          <div class="form-group">
+            <label>SSE Endpoint</label>
+            <input
+              type="text"
+              id="sseUrl"
+              value="/rpc/events/stream"
+              readonly
+            />
+          </div>
+          <button
+            class="btn-primary"
+            id="connectBtn"
+            onclick="toggleConnection()"
+          >
+            Connect
+          </button>
+        </div>
+
+        <!-- Authentication Panel -->
+        <div class="panel">
+          <h2>Authentication</h2>
+          <div class="form-group">
+            <label>User ID</label>
+            <input type="text" id="userId" placeholder="e.g., user_123" />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="password" placeholder="Enter password" />
+          </div>
+          <button class="btn-success" id="authBtn" onclick="authenticate()">
+            Authenticate
+          </button>
+          <div class="auth-info" id="authInfo" style="display: none">
+            Not authenticated
+          </div>
+        </div>
+
+        <!-- Subscribe Panel -->
+        <div class="panel">
+          <h2>Channels</h2>
+          <div class="form-group">
+            <label>Channel Name</label>
+            <input type="text" id="channelName" placeholder="e.g., jackpot" />
+          </div>
+          <div class="quick-actions">
+            <button class="btn-secondary" onclick="subscribeChannel()">
+              Subscribe
+            </button>
+            <button class="btn-secondary" onclick="unsubscribeChannel()">
+              Unsubscribe
+            </button>
+          </div>
+          <div class="quick-actions">
+            <button class="btn-secondary" onclick="subscribeChannel('jackpot')">
+              Jackpot
+            </button>
+            <button
+              class="btn-secondary"
+              onclick="subscribeChannel('platform')"
+            >
+              Platform
+            </button>
+          </div>
+        </div>
+
+        <!-- Game Enter Panel -->
+        <div class="panel">
+          <h2>Game</h2>
+          <div class="form-group">
+            <label>Game Name</label>
+            <input type="text" id="gameName" placeholder="e.g., RipCityHS" />
+          </div>
+          <div class="form-group">
+            <label>Version (optional)</label>
+            <input type="text" id="gameVersion" placeholder="e.g., 1.0.0" />
+          </div>
+          <button class="btn-primary" id="enterBtn" onclick="enterGame()">
+            Enter
+          </button>
+        </div>
+      </div>
+
+      <div class="tabs-container">
+        <div class="tabs-header">
+          <button
+            class="tab-btn active"
+            onclick="switchTab(event, 'messages-tab')"
+          >
+            Messages
+          </button>
+          <button class="tab-btn" onclick="switchTab(event, 'player-view-tab')">
+            Player View
+          </button>
+        </div>
+
+        <div id="messages-tab" class="tab-content active">
+          <!-- Messages Panel -->
+          <div class="messages-container" style="border-top-left-radius: 0">
+            <div class="messages-header">
+              <h2>Messages</h2>
+              <div class="stats">
+                <div class="stat">
+                  <div class="stat-value" id="msgCount">0</div>
+                  <div class="stat-label">Messages</div>
+                </div>
+                <div class="stat">
+                  <div class="stat-value" id="inCount">0</div>
+                  <div class="stat-label">Incoming</div>
+                </div>
+              </div>
+              <div>
+                <button class="btn-secondary" onclick="clearMessages()">
+                  Clear
+                </button>
+                <button class="btn-secondary" onclick="toggleAutoScroll()">
+                  Auto-scroll: ON
+                </button>
+              </div>
+            </div>
+            <div class="messages-window" id="messagesWindow"></div>
+          </div>
+        </div>
+
+        <div id="player-view-tab" class="tab-content">
+          <div class="phone-mockup-container">
+            <div class="pixel7">
+              <div class="pixel7-power"></div>
+              <div class="pixel7-volume"></div>
+              <div class="pixel7-camera"></div>
+              <div class="pixel7-screen">
+                <iframe
+                  src="http://localhost:5173"
+                  class="pixel7-iframe"
+                  id="playerIframe"
+                ></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const eventSource = null;
+      let autoScroll = true;
+      let messageCount = 0;
+      let incomingCount = 0;
+      let outgoingCount = 0;
+      let isAuthenticated = false;
+      let reconnectAttempts = 0;
+      let reconnectTimer = null;
+      const maxReconnectAttempts = 5;
+      const baseReconnectDelay = 1000;
+
+      const statusDot = document.getElementById("statusDot");
+      const statusText = document.getElementById("statusText");
+      const connectBtn = document.getElementById("connectBtn");
+      const authBtn = document.getElementById("authBtn");
+      const messagesWindow = document.getElementById("messagesWindow");
+      const sseUrlInput = document.getElementById("sseUrl");
+
+      function updateStatus(status) {
+        statusDot.className = "status-dot " + status;
+        const enterBtn = document.getElementById("enterBtn");
+        if (status === "connected") {
+          statusText.textContent = "Connected";
+          connectBtn.textContent = "Disconnect";
+          connectBtn.className = "btn-danger";
+        } else if (status === "connecting") {
+          statusText.textContent = "Connecting...";
+          connectBtn.disabled = true;
+        } else {
+          statusText.textContent = "Disconnected";
+          connectBtn.textContent = "Connect";
+          connectBtn.className = "btn-primary";
+          connectBtn.disabled = false;
+          authBtn.disabled = false;
+          if (enterBtn) enterBtn.disabled = true;
+        }
+      }
+
+      function toggleConnection() {
+        // Stop any reconnection attempts
+        stopReconnect();
+
+        if (abortController) {
+          abortController.abort();
+          abortController = null;
+        } else {
+          connect();
+        }
+      }
+
+      let abortController = null;
+
+      async function connect() {
+        const url = sseUrlInput.value;
+        updateStatus("connecting");
+
+        // Get token from URL
+        const sseUrl = new URL(url);
+        const token = sseUrl.searchParams.get("token");
+
+        abortController = new AbortController();
+
+        try {
+          const response = await fetch(url, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              ...(token && { Authorization: `Bearer ${token}` }),
+            },
+            body: JSON.stringify({}),
+            credentials: "include",
+            signal: abortController.signal,
+          });
+
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+          }
+
+          const reader = response.body.getReader();
+          const decoder = new TextDecoder();
+
+          updateStatus("connected");
+          reconnectAttempts = 0;
+          addMessage(
+            {
+              type: "system",
+              payload: { message: "Connected to SSE endpoint: " + url },
+            },
+            "system",
+          );
+
+          // Read the stream
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+
+            const chunk = decoder.decode(value, { stream: true });
+            const lines = chunk.split("\n");
+
+            for (const line of lines) {
+              if (line.startsWith("data: ")) {
+                const data = line.slice(6);
+                if (data) {
+                  try {
+                    const parsed = JSON.parse(data);
+                    incomingCount++;
+                    updateStats();
+                    addMessage(parsed, "incoming");
+                  } catch (e) {
+                    // Handle non-JSON messages
+                    incomingCount++;
+                    updateStats();
+                    addMessage(
+                      {
+                        type: "message",
+                        payload: { data: data },
+                      },
+                      "incoming",
+                    );
+                  }
+                }
+              }
+            }
+          }
+
+          // Stream ended
+          updateStatus("disconnected");
+          addMessage(
+            {
+              type: "system",
+              payload: { message: "SSE connection closed by server" },
+            },
+            "system",
+          );
+
+          // Auto-reconnect
+          if (reconnectAttempts < maxReconnectAttempts) {
+            const delay = baseReconnectDelay * 2 ** reconnectAttempts;
+            addMessage(
+              {
+                type: "system",
+                payload: {
+                  message: `Reconnecting in ${delay}ms... (attempt ${reconnectAttempts + 1}/${maxReconnectAttempts})`,
+                },
+              },
+              "system",
+            );
+            reconnectTimer = setTimeout(() => {
+              reconnectAttempts++;
+              connect();
+            }, delay);
+          }
+        } catch (error) {
+          if (error.name === "AbortError") {
+            // User disconnected
+            updateStatus("disconnected");
+            addMessage(
+              {
+                type: "system",
+                payload: { message: "SSE connection closed by user" },
+              },
+              "system",
+            );
+          } else {
+            console.error("SSE error:", error);
+            updateStatus("disconnected");
+            isAuthenticated = false;
+            updateAuthInfo();
+            addMessage(
+              {
+                type: "error",
+                payload: { message: "SSE error: " + error.message },
+              },
+              "error",
+            );
+
+            // Auto-reconnect on error
+            if (reconnectAttempts < maxReconnectAttempts) {
+              const delay = baseReconnectDelay * 2 ** reconnectAttempts;
+              addMessage(
+                {
+                  type: "system",
+                  payload: {
+                    message: `Reconnecting in ${delay}ms... (attempt ${reconnectAttempts + 1}/${maxReconnectAttempts})`,
+                  },
+                },
+                "system",
+              );
+              reconnectTimer = setTimeout(() => {
+                reconnectAttempts++;
+                connect();
+              }, delay);
+            }
+          }
+        }
+      }
+
+      function stopReconnect() {
+        if (reconnectTimer) {
+          clearTimeout(reconnectTimer);
+          reconnectTimer = null;
+        }
+        reconnectAttempts = 0;
+      }
+
+      async function authenticate() {
+        const userId = document.getElementById("userId").value;
+        const password = document.getElementById("password").value;
+
+        if (!userId || !password) {
+          addMessage(
+            {
+              type: "error",
+              payload: { message: "User ID and Password are required" },
+            },
+            "error",
+          );
+          return;
+        }
+
+        try {
+          addMessage(
+            { type: "system", payload: { message: "Authenticating..." } },
+            "system",
+          );
+
+          const myHeaders = new Headers();
+          myHeaders.append("Content-Type", "application/json");
+
+          const raw = JSON.stringify({
+            username: userId,
+            password: password,
+          });
+
+          const requestOptions = {
+            method: "POST",
+            headers: myHeaders,
+            body: raw,
+            credentials: "include",
+            redirect: "follow",
+          };
+
+          const response = await fetch(
+            "/auth/sign-in/username",
+            requestOptions,
+          );
+
+          if (!response.ok) {
+            const errorText = await response.text();
+            throw new Error(
+              `HTTP error! status: ${response.status}, message: ${errorText}`,
+            );
+          }
+
+          const result = await response.json();
+          console.log("Login result:", result);
+
+          // Assuming the token is in result.token or similar.
+          // Adjust based on actual response structure if needed.
+          const token =
+            result.token ||
+            result.accessToken ||
+            result.data?.token ||
+            result.session?.token;
+
+          if (!token) {
+            throw new Error("No token found in response");
+          }
+
+          addMessage(
+            {
+              type: "system",
+              payload: {
+                message:
+                  "Authentication successful. Connecting to WebSocket...",
+              },
+            },
+            "system",
+          );
+
+          // Store token for SSE connection
+          const sseUrl = new URL(sseUrlInput.value);
+          sseUrl.searchParams.set("token", token);
+          sseUrlInput.value = sseUrl.toString();
+
+          // Connect to SSE
+          if (eventSource) {
+            eventSource.close();
+          }
+          connect();
+
+          isAuthenticated = true;
+          updateAuthInfo(userId);
+        } catch (error) {
+          console.error("Authentication error:", error);
+          addMessage(
+            {
+              type: "error",
+              payload: {
+                message: "Authentication failed",
+                error: error.message,
+              },
+            },
+            "error",
+          );
+        }
+      }
+
+      function updateAuthInfo(userId) {
+        const authInfo = document.getElementById("authInfo");
+        const enterBtn = document.getElementById("enterBtn");
+        if (isAuthenticated && userId) {
+          authInfo.style.display = "block";
+          authInfo.innerHTML = `<strong>Authenticated</strong><br>User: ${userId}`;
+          authBtn.disabled = true;
+          if (enterBtn) enterBtn.disabled = false;
+        } else {
+          authInfo.style.display = "block";
+          authInfo.innerHTML = "Not authenticated";
+          authBtn.disabled = false;
+          if (enterBtn) enterBtn.disabled = true;
+        }
+      }
+
+      function subscribeChannel(channel) {
+        const channelName =
+          channel || document.getElementById("channelName").value;
+        if (!channelName) {
+          addMessage(
+            { type: "error", payload: { message: "Channel name required" } },
+            "error",
+          );
+          return;
+        }
+
+        const msg = {
+          type: "subscribe",
+          payload: { channel: channelName },
+        };
+
+        sendMessage(msg);
+        addMessage(
+          {
+            type: "system",
+            payload: { message: `Subscribed to channel: ${channelName}` },
+          },
+          "system",
+        );
+      }
+
+      function unsubscribeChannel() {
+        const channelName = document.getElementById("channelName").value;
+        if (!channelName) {
+          addMessage(
+            { type: "error", payload: { message: "Channel name required" } },
+            "error",
+          );
+          return;
+        }
+
+        const msg = {
+          type: "unsubscribe",
+          payload: { channel: channelName },
+        };
+
+        sendMessage(msg);
+        addMessage(
+          {
+            type: "system",
+            payload: { message: `Unsubscribed from channel: ${channelName}` },
+          },
+          "system",
+        );
+      }
+
+      async function enterGame() {
+        const gameName = document.getElementById("gameName").value;
+        const gameVersion = document.getElementById("gameVersion").value;
+
+        if (!gameName) {
+          addMessage(
+            { type: "error", payload: { message: "Game name is required" } },
+            "error",
+          );
+          return;
+        }
+
+        // Get token from SSE URL or auth
+        const sseUrl = new URL(sseUrlInput.value);
+        const token = sseUrl.searchParams.get("token");
+
+        if (!token) {
+          addMessage(
+            {
+              type: "error",
+              payload: {
+                message: "Not authenticated. Please authenticate first.",
+              },
+            },
+            "error",
+          );
+          return;
+        }
+
+        try {
+          addMessage(
+            { type: "system", payload: { message: "Entering game..." } },
+            "system",
+          );
+
+          const myHeaders = new Headers();
+          myHeaders.append("Content-Type", "application/json");
+          myHeaders.append("Authorization", `Bearer ${token}`);
+
+          const body = JSON.stringify({
+            name: gameName,
+            ...(gameVersion && { version: gameVersion }),
+          });
+
+          const requestOptions = {
+            method: "POST",
+            headers: myHeaders,
+            body: body,
+            redirect: "follow",
+          };
+
+          const response = await fetch("/rpc/game/enter", requestOptions);
+
+          if (!response.ok) {
+            const errorText = await response.text();
+            throw new Error(
+              `HTTP error! status: ${response.status}, message: ${errorText}`,
+            );
+          }
+
+          const result = await response.json();
+          console.log("Enter game result:", result);
+
+          addMessage(
+            {
+              type: "system",
+              payload: {
+                message: `Game entered successfully! URL: ${result.gameUrl}`,
+              },
+            },
+            "system",
+          );
+
+          addMessage(
+            {
+              type: "game-enter",
+              payload: result,
+            },
+            "incoming",
+          );
+
+          // Optionally open game in new window
+          if (result.gameUrl) {
+            window.open(result.gameUrl, "_blank");
+          }
+        } catch (error) {
+          console.error("Enter game error:", error);
+          addMessage(
+            {
+              type: "error",
+              payload: {
+                message: "Failed to enter game",
+                error: error.message,
+              },
+            },
+            "error",
+          );
+        }
+      }
+
+      function sendMessage(message) {
+        // SSE is server-to-client only, cannot send messages
+        addMessage(
+          {
+            type: "error",
+            payload: {
+              message: "Cannot send messages via SSE (server-to-client only)",
+            },
+          },
+          "error",
+        );
+      }
+
+      function addMessage(data, direction) {
+        messageCount++;
+        updateStats();
+
+        const div = document.createElement("div");
+        div.className = `message ${direction}`;
+
+        const time = new Date().toLocaleTimeString();
+        const type = data.type || "unknown";
+        const payload = JSON.stringify(data.payload || data, null, 2);
+
+        div.innerHTML = `
+        <span class="message-time">${time}</span>
+        <span class="message-type">${type}</span>
+        <div class="message-payload">${escapeHtml(payload)}</div>
+      `;
+
+        messagesWindow.appendChild(div);
+
+        if (autoScroll) {
+          messagesWindow.scrollTop = messagesWindow.scrollHeight;
+        }
+      }
+
+      function escapeHtml(text) {
+        const div = document.createElement("div");
+        div.textContent = text;
+        return div.innerHTML;
+      }
+
+      function clearMessages() {
+        messagesWindow.innerHTML = "";
+        messageCount = 0;
+        incomingCount = 0;
+        outgoingCount = 0;
+        updateStats();
+      }
+
+      function toggleAutoScroll() {
+        autoScroll = !autoScroll;
+        event.target.textContent = `Auto-scroll: ${autoScroll ? "ON" : "OFF"}`;
+      }
+
+      function updateStats() {
+        document.getElementById("msgCount").textContent = messageCount;
+        document.getElementById("inCount").textContent = incomingCount;
+      }
+
+      function switchTab(event, tabId) {
+        // Hide all tab content
+        const tabContents = document.getElementsByClassName("tab-content");
+        for (let i = 0; i < tabContents.length; i++) {
+          tabContents[i].classList.remove("active");
+        }
+
+        // Deactivate all tab buttons
+        const tabButtons = document.getElementsByClassName("tab-btn");
+        for (let i = 0; i < tabButtons.length; i++) {
+          tabButtons[i].classList.remove("active");
+        }
+
+        // Show the specific tab content
+        document.getElementById(tabId).classList.add("active");
+
+        // Activate the button that was clicked
+        event.currentTarget.classList.add("active");
+
+        // If switching to player view, reload iframe to ensure it's fresh
+        if (tabId === "player-view-tab") {
+          const iframe = document.getElementById("playerIframe");
+          // Only reload if it's not already loaded or you want it fresh
+          // iframe.src = iframe.src;
+        }
+      }
+
+      // Keyboard shortcuts
+      document.addEventListener("keydown", (e) => {
+        // Ctrl+Enter to send auth
+        if (e.ctrlKey && e.key === "Enter") {
+          authenticate();
+        }
+        // Escape to disconnect
+        if (e.key === "Escape" && abortController) {
+          abortController.abort();
+          abortController = null;
+        }
+      });
+
+      // Initial status
+      updateStatus("disconnected");
+    </script>
+  </body>
+</html>
