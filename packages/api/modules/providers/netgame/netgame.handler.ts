@@ -34,8 +34,27 @@ import type {
 // const TARGET_WS_URL = "wss://demo.netgame.com/ws/game";
 const TARGET_WS_URL = "wss://play.netgamenv.com/";
 
+interface ServerBalanceState {
+  initialServerBalance: number;
+  lastServerBalance: number;
+}
+
 class NetGameHandler {
   private pendingBets = new Map<string, number>();
+  private serverBalanceStates = new Map<string, ServerBalanceState>();
+
+  private getOrCreateServerBalanceState(userId: string, initialBalance: number): ServerBalanceState {
+    const existing = this.serverBalanceStates.get(userId);
+    if (existing) {
+      return existing;
+    }
+    const newState: ServerBalanceState = {
+      initialServerBalance: initialBalance,
+      lastServerBalance: initialBalance,
+    };
+    this.serverBalanceStates.set(userId, newState);
+    return newState;
+  }
 
   // --- Utility Methods ---
 
@@ -544,6 +563,7 @@ class NetGameHandler {
     ) {
       backendSocket.close();
     }
+    void this.getOrCreateServerBalanceState("" as string, 0);
   }
 }
 
