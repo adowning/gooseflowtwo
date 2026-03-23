@@ -121,7 +121,7 @@ export class GameSessionService {
     const existingSession = await repo.findActiveByUserId(opts.userId);
     if (existingSession) {
       if (opts.gameName === existingSession.gameName) {
-        const vipInfo = await vipService.getVipInfo(opts.userId, opts.operatorId || undefined);
+        const vipInfo = await vipService.getVipInfo(opts.userId);
         console.log(
           `[GameSessionService] existing session found for ${opts.userId} for game ${game.name}`,
         );
@@ -165,7 +165,7 @@ export class GameSessionService {
     });
 
     // Fetch VIP info
-    const vipInfo = await vipService.getVipInfo(opts.userId, opts.operatorId || undefined);
+    const vipInfo = await vipService.getVipInfo(opts.userId);
     console.log(`[GameSessionService] creating session ${opts.userId} for game ${game.name}`);
     // Build the ActiveSession (in-process runtime object)
     const activeSession: ActiveSession = {

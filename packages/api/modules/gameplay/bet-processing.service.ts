@@ -1,13 +1,13 @@
 import { eventBus } from "@cashflow/core";
 import { repositories } from "@cashflow/core/db";
 import { createId } from "@paralleldrive/cuid2";
-import type { GameSession } from "../../";
+import type { GameSession, Wallet } from "../../";
 import { loggingService } from "../../utils/logging";
 import type { ActiveSession } from "../gameSession";
 import { gameSessionService } from "../gameSession";
 import { vipService } from "../vip/vip.service";
+import { walletService } from "../wallet/wallet.service";
 import type { BatchBetLogMeta, BetProcessResult } from "./types";
-import { roundToCents as _roundToCents } from "./utils";
 
 class BetProcessingService {
   private emitBalanceUpdate(params: {
@@ -55,7 +55,7 @@ class BetProcessingService {
 
     Promise.all([
       vipService
-        .processXp(session.userId, session.operatorId, "bet", wager)
+        .processXp(session.userId, "bet", wager)
         .catch((err) => console.error("[Gameplay] Async VIP XP processing failed:", err)),
       loggingService.logBetlog({
         userId: session.userId,
@@ -152,10 +152,9 @@ class BetProcessingService {
 
     const gameSession = activeSession.gameSession;
 
-    const walletRepo = repositories.wallet;
-    let updatedWallet;
+    let updatedWallet: Wallet;
     try {
-      updatedWallet = await walletRepo.processBatch(userId, totalWager, totalWin, batchSize);
+      updatedWallet = await walletService.processBatch(userId, totalWager, totalWin, batchSize);
       console.log("updatedWallet", updatedWallet.creditBalance);
       const newBalance = Number(updatedWallet.creditBalance);
 
@@ -180,7 +179,7 @@ class BetProcessingService {
       console.error(`[Gameplay] Wallet batch sync failed for ${userId}:`, err);
 
       if (String(err).includes("insufficient") || String(err).includes("Insufficient")) {
-        const wallet = await walletRepo.findByUserId(userId).catch(() => null);
+        const wallet = await walletService.getWalletByUserId(userId);
         eventBus.emit("wallet.insufficient_funds", {
           userId,
           requiredAmount: totalWager,

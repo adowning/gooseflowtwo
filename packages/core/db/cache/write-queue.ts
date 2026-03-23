@@ -3,7 +3,7 @@
  * @description Manages the Redis-based write queue for the write-back strategy.
  */
 
-import type { RedisClient } from "bun";
+import type { RedisClient, } from "bun";
 import type { WriteBackConfig, WriteQueueEntry } from "./types";
 
 export class WriteQueue {
@@ -60,7 +60,6 @@ export class WriteQueue {
 
     try {
       // Retrieve batch from the head of the queue
-      // range is inclusive, so 0 to N-1 gets N items
       const batchSize = this.config.maxBatchSize;
       const items = await this.redis.lrange(key, 0, batchSize - 1);
 
@@ -85,12 +84,9 @@ export class WriteQueue {
       }
 
       // Remove processed items from the queue
-      // ltrim keeps the range specified, so we want to keep from batchSize onwards
-      // If we processed N items, we want to keep indices N to end (-1)
       await this.redis.ltrim(key, items.length, -1);
     } catch (error) {
       console.error("[WriteQueue] Failed to flush write queue:", error);
-      // In a real system, you might want dead-letter queue logic here
     } finally {
       this.isFlushing = false;
     }

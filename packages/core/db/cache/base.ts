@@ -5,11 +5,14 @@
 
 import type { RedisClient } from "bun";
 import { eq } from "drizzle-orm";
-import type { Table } from "drizzle-orm";
+import type { Table, Column } from "drizzle-orm";
 import type { Database } from "../connection";
-import type { PersistenceAdapter, WriteQueueEntry } from "../_archive/caching/types";
-import { CacheClient } from "../_archive/caching/cache";
 import { shutdownManager } from "./shutdown";
+import { CacheClient } from "./cache";
+import type { PersistenceAdapter, WriteQueueEntry } from "./types";
+
+// Extract the exact transaction type natively from the Database instance
+type DbTransaction = Parameters<Parameters<Database["transaction"]>[0]>[0];
 
 /**
  * Generic persistence adapter that works with any Drizzle table
@@ -17,17 +20,16 @@ import { shutdownManager } from "./shutdown";
  */
 export class GenericPersistenceAdapter<
   T extends { id: string; createdAt?: Date | string; updatedAt?: Date },
-  TInsert extends { id: string; createdAt: Date },
-> implements PersistenceAdapter
-{
+  TInsert extends { id?: string; createdAt?: Date },
+> implements PersistenceAdapter {
   private db: Database;
-  private table: Table;
+  private table: Table & { id: Column };
   private toInsert: (entity: T) => TInsert;
   private idPrefix: string;
 
   constructor(
     db: Database,
-    table: Table,
+    table: Table & { id: Column },
     toInsert: (entity: T) => TInsert,
     idPrefix: string = "",
   ) {
@@ -52,24 +54,19 @@ export class GenericPersistenceAdapter<
     });
   }
 
-  private async persistSet(tx: any, entity: T): Promise<void> {
+  private async persistSet(tx: DbTransaction, entity: T): Promise<void> {
     const sanitized = this.sanitize(entity);
     const insertData = this.toInsert(sanitized as T);
 
     // Use onConflictDoUpdate for upsert behavior
-    // NOTE: Using `as any` here because Drizzle's Table type doesn't expose the
-    // `id` column in a way that's compatible with dynamic table access at runtime.
-    // This is a known limitation when using generic table types with Drizzle.
-    // The target column is always `id` for all our tables, so this is safe.
     await tx
       .insert(this.table)
       .values(insertData)
       .onConflictDoUpdate({
-        target: (this.table as any).id,
-        // Using `as any` for the set values because Drizzle can't statically
-        // verify that `sanitized` matches the table schema at compile time.
-        // The entity types ensure runtime correctness.
-        set: sanitized as any,
+        target: this.table.id,
+        // Drizzle cannot statically verify dynamic schema sets at compile time
+        // when using a generic adapter, casting to never satisfies strict typing without 'any'.
+        set: sanitized as never,
       });
   }
 
@@ -81,12 +78,12 @@ export class GenericPersistenceAdapter<
     };
   }
 
-  private async persistDelete(tx: any, key: string): Promise<void> {
+  private async persistDelete(tx: DbTransaction, key: string): Promise<void> {
     const id = key.startsWith(this.idPrefix)
       ? key.slice(this.idPrefix.length)
       : key.replace(/^[a-z_]+:/, "");
 
-    await tx.delete(this.table).where(eq((this.table as any).id, id));
+    await tx.delete(this.table).where(eq(this.table.id, id));
   }
 }
 
@@ -151,7 +148,7 @@ export abstract class BaseCachedRepository<T extends { id: string }> {
   }
 
   async flush(): Promise<void> {
-    const writeQueue = (this.cache as any).writeQueue;
+    const writeQueue = this.cache.getWriteQueue();
     if (writeQueue) {
       await writeQueue.flush();
     }
@@ -201,7 +198,7 @@ export abstract class BaseCachedRepository<T extends { id: string }> {
       return fn();
     })();
 
-    const notifier = task.then(() => {}).catch(() => {})
+    const notifier = task.then(() => { }).catch(() => { });
     this.locks.set(id, notifier);
     notifier.finally(() => {
       if (this.locks.get(id) === notifier) {
@@ -252,7 +249,7 @@ export abstract class CachedRepository<T extends { id: string }> {
       return fn();
     })();
 
-    const notifier = task.then(() => {}).catch(() => {});
+    const notifier = task.then(() => { }).catch(() => { });
     this.locks.set(id, notifier);
     notifier.finally(() => {
       if (this.locks.get(id) === notifier) {

@@ -2,7 +2,7 @@
 // Porting the Utils.js logic required for packet decoding
 // to ensure type safety and separation of concerns.
 
-import type { NormalizedAuth, NormalizedFire, NormalizedInbound, NormalizedJoinRoom, NormalizedLeaveRoom, NormalizedPing } from "../../arcade/engine/types";
+import type { NormalizedAuth, NormalizedFire, NormalizedHit, NormalizedInbound, NormalizedJoinRoom, NormalizedLeaveRoom, NormalizedPing } from "../../arcade/engine/types";
 
 export class PacketUtils {
   private constructor() { }
@@ -44,20 +44,20 @@ export class PacketUtils {
     }
 
     while (i < data.length) {
-      c = data[i];
+      c = data[i] ?? 0;
 
       if (c < 128) {
         result += String.fromCharCode(c);
         i++;
       } else if (c > 191 && c < 224) {
         if (i + 1 >= data.length) break; // Truncated
-        c2 = data[i + 1];
+        c2 = data[i + 1] ?? 0;
         result += String.fromCharCode(((c & 31) << 6) | (c2 & 63));
         i += 2;
       } else {
         if (i + 2 >= data.length) break; // Truncated
-        c2 = data[i + 1];
-        c3 = data[i + 2];
+        c2 = data[i + 1] ?? 0;
+        c3 = data[i + 2] ?? 0;
         result += String.fromCharCode(((c & 15) << 12) | ((c2 & 63) << 6) | (c3 & 63));
         i += 3;
       }
@@ -71,10 +71,12 @@ export class PacketUtils {
 
     const tmpCArr = cStr.split(";");
     for (let i = 0; i < tmpCArr.length; i++) {
-      const parts = tmpCArr[i].split("=");
+      const entry = tmpCArr[i];
+      if (!entry) continue;
+      const parts = entry.split("=");
       if (parts.length >= 2) {
-        const key = parts[0].replace(/ +/g, " ").trim();
-        CArr[key] = parts[1];
+        const key = (parts[0] ?? "").replace(/ +/g, " ").trim();
+        CArr[key] = parts[1] ?? "";
       }
     }
     return CArr;
@@ -209,7 +211,7 @@ export class ProtocolBuilder {
     return str;
   }
 }
-export const checkHeartBeat = (messageView: any, msgStr: string, ws: any): boolean => {
+export const checkHeartBeat = (messageView: Int8Array, msgStr: string, ws: { send: (data: ArrayBuffer | Uint8Array) => void }): boolean => {
 
   // KA protocol expects raw ArrayBuffer mostly
 
@@ -265,7 +267,7 @@ export const checkHeartBeat = (messageView: any, msgStr: string, ws: any): boole
   }
   return true
 }
-export const handleHandshake = (ws: any, gameName: string): boolean => {
+export const handleHandshake = (ws: { send: (data: ArrayBuffer | Uint8Array) => void }, gameName: string): boolean => {
 
 
   // Initial Handshake response
@@ -287,83 +289,82 @@ export const handleHandshake = (ws: any, gameName: string): boolean => {
 }
 
 export function decodeKA(raw: string): NormalizedInbound | null {
-  let data;
+  let data: Record<string, unknown>;
   try {
     data = JSON.parse(raw);
   } catch {
     return null;
   }
   switch (data.action) {
-    case "heart":
-      return {
-        type: "ping",
-        userId: "",
-        clientTime: Number((data as any)?.client_time ?? Date.now()),
-      } satisfies NormalizedPing;
-      break;
-    case "connector.accountHandler.twLogin":
-      return {
-        type: "auth",
-        userId: String((data as any)?.accessCode ?? ""),
-        gameId: String((data as any)?.gameId ?? ""),
-      } satisfies NormalizedAuth;
-      break;
-    case "playerControl.tableHandler.searchTableAndJoin":
-      const boardId = (data as any)?.board_id ?? 0;
-      return {
-        type: "join",
-        userId: "", // Handler fills from session
-        roomType: boardId,
-        pos: (data as any)?.seat,
-      } satisfies NormalizedJoinRoom;
-      break;
+case "heart":
+    return {
+      type: "ping",
+      userId: "",
+      clientTime: Number((data as { client_time?: unknown })?.client_time ?? Date.now()),
+    } satisfies NormalizedPing;
+  case "connector.accountHandler.twLogin": {
+    const authData = data as { accessCode?: unknown; gameId?: unknown };
+    return {
+      type: "auth",
+      userId: String(authData.accessCode ?? ""),
+      gameId: String(authData.gameId ?? ""),
+    } satisfies NormalizedAuth;
+  }
+  case "playerControl.tableHandler.searchTableAndJoin": {
+    const joinData = data as { board_id?: number; seat?: number };
+    const boardId = joinData.board_id ?? 0;
+    return {
+      type: "join",
+      userId: "", // Handler fills from session
+      roomType: boardId,
+      pos: joinData.seat,
+    } satisfies NormalizedJoinRoom;
+  }
     case "connector.accountHandler.onPingBalance":
       return {
         type: "balance",
         userId: "", // Handler fills this in from session
       };
-      break;
-    case "fishHunter.areaHandler.onFire":
-      const bullet = (data as any)?.bullet;
-      if (!bullet) return null;
-      return {
-        type: "fire",
-        userId: "",
-        bulletId: bullet.bullet_id ?? 0,
-        bet: Number(bullet.bet ?? 0),
-        angle: Number(bullet.x ?? 0), // NetGame sends angle as x coord
-        lockFishId: bullet.target_serial ?? undefined,
-      } satisfies NormalizedFire;
-      break;
-    case "playerControl.areaHandler.onCollider":
-      const targets = (data as any)?.request?.targets;
-      const fishSerials: string[] = [];
-      if (Array.isArray(targets)) {
-        for (const t of targets) {
-          fishSerials.push(String(t.serial));
-        }
+case "fishHunter.areaHandler.onFire": {
+    const fireData = data as { bullet?: { bullet_id?: number; bet?: number; x?: number; target_serial?: number } };
+    const bullet = fireData.bullet;
+    if (!bullet) return null;
+    return {
+      type: "fire",
+      userId: "",
+      bulletId: bullet.bullet_id ?? 0,
+      bet: Number(bullet.bet ?? 0),
+      angle: Number(bullet.x ?? 0), // NetGame sends angle as x coord
+      lockFishId: bullet.target_serial,
+    } satisfies NormalizedFire;
+  }
+case "playerControl.areaHandler.onCollider": {
+    const hitData = data as { request?: { targets?: { serial: unknown }[]; bullet_id?: number } };
+    const targets = hitData.request?.targets;
+    const fishSerials: string[] = [];
+    if (Array.isArray(targets)) {
+      for (const t of targets) {
+        fishSerials.push(String(t.serial));
       }
-      return {
-        type: "hit",
-        userId: "",
-        bulletId: (data as any)?.request?.bullet_id ?? 0,
-        fishSerials,
-      } satisfies NormalizedHit;
-      break;
+    }
+    return {
+      type: "hit",
+      userId: "",
+      bulletId: hitData.request?.bullet_id ?? 0,
+      fishSerials,
+    } satisfies NormalizedHit;
+  }
     case "areaFishControl.fishHandler.fetchFishInfo":
-      await Info(data);
-      break;
+      return null;
     case "fishHunter.areaHandler.onUpdateCannon":
-      await ChangeBet(data);
-      break;
+      return null;
     case "playerControl.tableHandler.leaveTable":
       return {
         type: "leave",
         userId: "",
       } satisfies NormalizedLeaveRoom;
-      break;
     default:
-      break;
+      return null;
   }
 }
 // let incomingMess: Record<string, unknown>;

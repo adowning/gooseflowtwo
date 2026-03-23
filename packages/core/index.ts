@@ -1,5 +1,6 @@
 // Client-safe: table definitions and types (no bun, no server.env, no db connection)
 
+export { createId } from "@paralleldrive/cuid2";
 export {
   and,
   asc,

@@ -397,7 +397,10 @@ function handleGameClick(game: GameSummary) {
     showOrientationModal.value = true;
     return;
   }
-  if (!gameStore.isGameLoading) navigateToGame(game);
+  if (!gameStore.isGameLoading) {
+    gameStore.setIsPortrait(game.isPortrait ?? true);
+    navigateToGame(game);
+  }
 }
 
 function handleOrientationRotated() {
@@ -452,7 +455,8 @@ function handleOrientationRotated() {
     > -->
     <div
       v-if="!isMobile"
-      class="custom-scrollbar-container m-auto flex w-4/5 max-w-[400px] pt-6"
+      v-show="!isLoading && !gameStore.isGameLoading"
+      class="custom-scrollbar-container m-auto flex w-4/5 max-w-[400px] pt-6 self-center"
       :class="{ 'opacity-0': !isScrollable }"
       @click.stop
     >

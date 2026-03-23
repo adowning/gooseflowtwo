@@ -4,9 +4,9 @@
  * Player-facing and admin endpoints for daily login bonus
  */
 
-import { repositories } from "@cashflow/core/db";
 import { z } from "zod";
 import { authed } from "../../libs/context";
+import { walletService } from "../wallet/wallet.service";
 import { dailyLoginBonusService } from "./daily-login.service";
 import { luckyReelsService } from "./lucky-reels.service";
 import { rewardsService } from "./rewards.service";
@@ -68,9 +68,8 @@ const spin = authed.handler(async ({ context }) => {
   const operatorId = context.userContext.user.activeOperatorId || "";
 
   // Point spin to the same unified claim logic
-  const walletRepo = repositories.wallet;
   const creditWallet = async (uid: string, amount: number) => {
-    await walletRepo.updateBalance(uid, amount, "bonus");
+    await walletService.updateBalance(uid, amount, "bonus");
   };
 
   return await dailyLoginBonusService.processDailyClaim(userId, operatorId, creditWallet);
@@ -111,16 +110,14 @@ const claimReward = authed
     const userId = context.userContext.user.id;
     const operatorId = context.userContext.user.activeOperatorId || "";
 
-    // Wallet repository for crediting
-    const walletRepo = repositories.wallet;
-
+    // Wallet service for crediting
     const creditWallet = async (
       uid: string,
       amount: number,
       _type: "cash" | "bonus",
       _note: string,
     ) => {
-      await walletRepo.updateBalance(uid, amount, "bonus");
+      await walletService.updateBalance(uid, amount, "bonus");
     };
 
     const result = await dailyLoginBonusService.processDailyClaim(userId, operatorId, creditWallet);

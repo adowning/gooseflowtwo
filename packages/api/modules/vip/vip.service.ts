@@ -62,12 +62,9 @@ export interface VipStatusResult {
 
 class VipService {
   private static instance: VipService;
-  private ranksCache: Map<string, VipRank[]> = new Map();
+  private ranksCache: VipRank[] = [];
   // Cache for flattened levels to avoid re-computation
-  private flattenedLevelsCache: Map<
-    string,
-    { rank: VipRank; level: VipLevel; levelIndex: number }[]
-  > = new Map();
+  private flattenedLevelsCache: { rank: VipRank; level: VipLevel; levelIndex: number }[] = [];
 
   private lastSpinCache: Map<string, Date> = new Map();
   private activeTasks: Set<Promise<unknown>> = new Set();
@@ -84,14 +81,13 @@ class VipService {
     }
     return VipService.instance;
   }
-  async open() {}
+  async open() { }
 
   private getFlattenedLevels(
     ranks: VipRank[],
-    operatorId: string,
   ): { rank: VipRank; level: VipLevel; levelIndex: number }[] {
-    if (this.flattenedLevelsCache.has(operatorId)) {
-      return this.flattenedLevelsCache.get(operatorId)!;
+    if (this.flattenedLevelsCache.length > 0) {
+      return this.flattenedLevelsCache;
     }
 
     const allLevels: { rank: VipRank; level: VipLevel; levelIndex: number }[] = [];
@@ -102,7 +98,7 @@ class VipService {
         allLevels.push({ rank, level, levelIndex: globalIndex++ });
       }
     }
-    this.flattenedLevelsCache.set(operatorId, allLevels);
+    this.flattenedLevelsCache = allLevels;
     return allLevels;
   }
 
@@ -121,36 +117,31 @@ class VipService {
   private async initRanks(): Promise<void> {
     console.log("\x1b[38;5;208m[VIP]\x1b[0m Service initialized");
 
-    const ranks = await this.getRanksAsync("xsygS7wl82MSXdkyH4N9OOiZzCyhouse");
-    this.ranksCache.set("system", ranks);
+    const ranks = await this.getRanksAsync();
+    this.ranksCache = ranks;
   }
 
   // ==========================================
   // RANKS CACHE (Using in-memory Map + DB fallback)
   // ==========================================
 
-  getRanks(operatorId?: string): VipRank[] {
-    if (this.ranksCache.size === 0) {
+  getRanks(): VipRank[] {
+    if (this.ranksCache.length === 0) {
       this.initRanks();
     }
-    if (!operatorId) {
-      const first = this.ranksCache.values().next().value;
-      return (first as VipRank[]) || [];
-    }
-    return this.ranksCache.get(operatorId) || [];
+    return this.ranksCache;
   }
 
-  async getRanksAsync(operatorId: string): Promise<VipRank[]> {
+  async getRanksAsync(): Promise<VipRank[]> {
     // Check in-memory cache first
-    const cached = this.ranksCache.get(operatorId);
-    if (cached) return cached;
+    if (this.ranksCache.length > 0) return this.ranksCache;
 
     // Fetch from DB: Get all ranks (vipRanks table doesn't have operatorId column)
     const ranks = await db.select().from(vipRanks);
 
     if (ranks.length > 0) {
-      this.ranksCache.set(operatorId, ranks);
-      this.flattenedLevelsCache.delete(operatorId);
+      this.ranksCache = ranks;
+      this.flattenedLevelsCache = [];
       return ranks;
     }
 
@@ -158,14 +149,9 @@ class VipService {
     return [];
   }
 
-  async invalidateRanksCache(operatorId?: string): Promise<void> {
-    if (operatorId) {
-      this.ranksCache.delete(operatorId);
-      this.flattenedLevelsCache.delete(operatorId);
-    } else {
-      this.ranksCache.clear();
-      this.flattenedLevelsCache.clear();
-    }
+  async invalidateRanksCache(): Promise<void> {
+    this.ranksCache = [];
+    this.flattenedLevelsCache = [];
   }
 
   // ==========================================
@@ -184,8 +170,8 @@ class VipService {
   // TIERS & LEVELS
   // ==========================================
 
-  async getTiersList(operatorId: string) {
-    const ranks = await this.getRanksAsync(operatorId);
+  async getTiersList() {
+    const ranks = await this.getRanksAsync();
     return ranks.map((r) => ({
       id: r.id,
       name: r.name,
@@ -196,8 +182,8 @@ class VipService {
     }));
   }
 
-  async getLevelsList(operatorId: string) {
-    const ranks = await this.getRanksAsync(operatorId);
+  async getLevelsList() {
+    const ranks = await this.getRanksAsync();
     const levels: {
       levelName: string;
       levelNumber: number;
@@ -222,8 +208,8 @@ class VipService {
     return levels.sort((a, b) => a.xp - b.xp);
   }
 
-  async getLevelsByTier(operatorId: string, rankName: string) {
-    const ranks = await this.getRanksAsync(operatorId);
+  async getLevelsByTier(rankName: string) {
+    const ranks = await this.getRanksAsync();
     const rank = ranks.find((r) => r.name === rankName);
     return rank ? rank.levels : [];
   }
@@ -301,7 +287,8 @@ class VipService {
 
     let currentIndex = 0;
     for (let i = 0; i < allLevels.length; i++) {
-      if (xp >= allLevels[i]!.level.xp) {
+      const level = allLevels[i];
+      if (level && xp >= level.level.xp) {
         currentIndex = i;
       }
     }
@@ -336,7 +323,7 @@ class VipService {
       };
     }
 
-    const current = allLevels[currentIndex]!;
+    const current = allLevels[currentIndex];
     const next = allLevels[currentIndex + 1];
 
     let xpToNextLevel = 0;
@@ -347,6 +334,7 @@ class VipService {
 
       progressPercent = Math.min(100, Math.max(0, (xp / xpToNextLevel) * 100));
     }
+    if (!current) throw new Error('doh')
     return {
       rank: current.rank,
       levelConfig: current.level,
@@ -359,22 +347,17 @@ class VipService {
     };
   }
 
-  async getVipInfo(userId: string, operatorId?: string): Promise<VipInfo | null> {
+  async getVipInfo(userId: string,): Promise<VipInfo | null> {
     // Use user repository to get user
     const user = await repositories.user.findById(userId);
     if (!user) return null;
 
-    const effectiveOperatorId = operatorId || user.activeOperatorId;
-    if (!effectiveOperatorId)
-      throwError(ErrorCodes.USER_NO_ACTIVE_OPERATOR, "User has no operatorId");
-
-    const ranks = await this.getRanksAsync(effectiveOperatorId);
+    const ranks = await this.getRanksAsync();
     if (ranks.length === 0) return null;
     const status = this.calculateVipStatus(user.xp, ranks);
 
     // const maxBet = this.resolveMaxBet(ranks, status.thisLevel);
     const maxBet = status.rank.maxBet;
-
     // console.log("user xp ", user.xp);
     // console.log("progressPercent ", status.progressPercent);
     // console.log("levelInRank", status.levelInRank);
@@ -453,11 +436,10 @@ class VipService {
    */
   async processXp(
     userId: string,
-    operatorId: string,
     _xpSource: "bet" | "deposit",
     amount: number,
   ): Promise<VipProgressionResult | undefined> {
-    const task = this._executeProcessXp(userId, operatorId, _xpSource, amount);
+    const task = this._executeProcessXp(userId, _xpSource, amount);
     this.activeTasks.add(task);
     try {
       return await task;
@@ -468,7 +450,6 @@ class VipService {
 
   private async _executeProcessXp(
     userId: string,
-    operatorId: string,
     _xpSource: "bet" | "deposit",
     amount: number,
   ): Promise<VipProgressionResult | undefined> {
@@ -486,12 +467,12 @@ class VipService {
     const currentXp = user.xp ?? 0;
 
     // 2. Load ranks (cached)
-    const ranks = this.getRanks(operatorId);
+    const ranks = this.getRanks();
     let statusBefore: VipStatusResult;
     let allLevels: { rank: VipRank; level: VipLevel; levelIndex: number }[] = [];
 
     if (ranks.length > 0) {
-      allLevels = this.getFlattenedLevels(ranks, operatorId);
+      allLevels = this.getFlattenedLevels(ranks);
       statusBefore = this.calculateVipStatus(currentXp, ranks);
     } else {
       statusBefore = {
@@ -681,7 +662,6 @@ class VipService {
   async addVipPointsForDeposit(
     userId: string,
     depositAmount: number,
-    operatorId: string,
   ): Promise<VipProgressionResult | null> {
     if (depositAmount <= 0) {
       console.warn(`\x1b[38;5;208m[VIP]\x1b[0m Invalid deposit amount: ${depositAmount}`);
@@ -698,7 +678,7 @@ class VipService {
       `\x1b[38;5;208m[VIP]\x1b[0m Adding deposit XP: ${depositAmount} for user ${userId}`,
     );
 
-    const result = await this.processXp(userId, operatorId, "deposit", depositAmount);
+    const result = await this.processXp(userId, "deposit", depositAmount);
     return result ?? null;
   }
 
@@ -743,13 +723,12 @@ class VipService {
   async getReadySpin(
     userId: string,
     userTurnover: number,
-    operatorId: string,
   ): Promise<{
     status: "active" | "waiting" | "lowLevel";
     prizes?: SpinPrize[];
     timeLeft?: { hours: number; minutes: number; seconds: number };
   }> {
-    const ranks = await this.getRanksAsync(operatorId);
+    const ranks = await this.getRanksAsync();
     if (ranks.length === 0) return { status: "lowLevel" };
 
     const status = this.calculateVipStatus(userTurnover, ranks);
@@ -791,9 +770,8 @@ class VipService {
   async playSpin(
     userId: string,
     userTurnover: number,
-    operatorId: string,
   ): Promise<{ rewardId: string; prize: SpinPrize } | null> {
-    const readyCheck = await this.getReadySpin(userId, userTurnover, operatorId);
+    const readyCheck = await this.getReadySpin(userId, userTurnover);
     if (readyCheck.status !== "active" || !readyCheck.prizes) {
       return null;
     }
@@ -802,7 +780,10 @@ class VipService {
     const totalProbability = prizes.reduce((sum, p) => sum + p.probability, 0);
     let random = Math.random() * totalProbability;
 
-    let selectedPrize: SpinPrize = prizes[0]!;
+    let selectedPrize = prizes[0];
+    if (!selectedPrize) {
+      throw new Error("No prizes available");
+    }
     for (const prize of prizes) {
       random -= prize.probability;
       if (random <= 0) {

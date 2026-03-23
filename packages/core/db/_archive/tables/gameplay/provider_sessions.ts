@@ -1,8 +1,8 @@
 import { jsonb, pgTable, text, timestamp } from "drizzle-orm/pg-core";
 import { users } from "../../../tables/users/users";
-import { createId } from "../../../tables/utils";
 import { gameSessions } from "../../../tables/gameplay/game_sessions";
 import { games } from "../../../tables/gameplay/games";
+import { createId } from "@paralleldrive/cuid2";
 
 export const providerSessions = pgTable("provider_sessions", {
   id: text("id")

@@ -162,7 +162,7 @@ class DailyLoginBonusService {
         const isNewPeriod =
           !lastReward || now.getTime() - lastReward.createdAt.getTime() >= twentyFourHours;
 
-        const updateData: any = { lastLoginAt: now };
+        const updateData: { lastLoginAt: Date; canClaimToday?: boolean } = { lastLoginAt: now };
         if (isNewPeriod) {
           updateData.canClaimToday = true;
         }

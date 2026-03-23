@@ -11,7 +11,7 @@ import type { User, UserWithWallet } from "../../tables";
 import { users } from "../../tables";
 import { BaseCachedRepository, type RepositoryConfig } from "../base";
 import { createPersistenceAdapter } from "../factory";
-import type { WalletRepository } from "./wallet-repository";
+import type { WalletRepository } from './wallet-repository'
 
 /**
  * Configuration for UserRepository
@@ -71,13 +71,13 @@ export class UserRepository extends BaseCachedRepository<User> {
     // Use write-through caching via base class
     await this.cache.write(user.id, user);
 
-    // Also maintain username and email index caches
+    // Also maintain username and email index caches as ID mappings
     if (user.username) {
-      await this.cache.set(`username:${user.username}`, user, this.cache.config.ttl);
+      await this.cache.set(`username:${user.username}`, user.id, this.cache.config.ttl);
     }
 
     if (user.email) {
-      await this.cache.set(`email:${user.email}`, user, this.cache.config.ttl);
+      await this.cache.set(`email:${user.email}`, user.id, this.cache.config.ttl);
     }
 
     return user;
@@ -131,15 +131,18 @@ export class UserRepository extends BaseCachedRepository<User> {
    * Find user by username
    */
   async findByUsername(username: string): Promise<User | null> {
-    const cached = await this.cache.get<User>(`username:${username}`);
-    if (cached) return cached;
+    const cachedId = await this.cache.get<string>(`username:${username}`);
+    if (cachedId) {
+      const cachedUser = await this.findById(cachedId);
+      if (cachedUser) return cachedUser;
+    }
 
     const result = await this.db.select().from(users).where(eq(users.username, username)).limit(1);
     const user = result[0] as User | undefined;
 
     if (user) {
       await this.cache.set(user.id, user);
-      await this.cache.set(`username:${username}`, user, this.cache.config.ttl);
+      await this.cache.set(`username:${username}`, user.id, this.cache.config.ttl);
     }
 
     return user || null;
@@ -149,34 +152,24 @@ export class UserRepository extends BaseCachedRepository<User> {
    * Find user by email
    */
   async findByEmail(email: string): Promise<User | null> {
-    const cached = await this.cache.get<User>(`email:${email}`);
-    if (cached) return cached;
+    const cachedId = await this.cache.get<string>(`email:${email}`);
+    if (cachedId) {
+      const cachedUser = await this.findById(cachedId);
+      if (cachedUser) return cachedUser;
+    }
 
     const result = await this.db.select().from(users).where(eq(users.email, email)).limit(1);
     const user = result[0] as User | undefined;
 
     if (user) {
       await this.cache.set(user.id, user);
-      await this.cache.set(`email:${email}`, user, this.cache.config.ttl);
+      await this.cache.set(`email:${email}`, user.id, this.cache.config.ttl);
     }
 
     return user || null;
   }
 
-  /**
-   * Find user by telegram ID
-   */
-  async findByTelegramId(telegramId: string): Promise<User | null> {
-    // Use raw SQL to query telegramId column that may not be in the table type definition
-    const result = await this.db
-      .select()
-      .from(users)
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      .where(eq((users as any).telegramId, telegramId))
-      .limit(1);
-    const user = result[0] as User | undefined;
-    return user || null;
-  }
+
 
   /**
    * Set online status for user

@@ -72,7 +72,7 @@ export const hacksawRouter = o.router({
           const originalLevels = result.betLevels;
           const filteredLevels = originalLevels.filter((level) => {
             const levelNum = Number(level);
-            return !isNaN(levelNum) && levelNum <= maxBet;
+            return !Number.isNaN(levelNum) && levelNum <= maxBet;
           });
 
           // Ensure we have at least one bet level if something goes wrong with types
@@ -131,12 +131,7 @@ export const hacksawRouter = o.router({
         });
       }
 
-      let result: {
-        error?: string;
-        maxAffordableBet?: number;
-        currentBalance?: number;
-        [key: string]: unknown;
-      };
+      let result: Record<string, unknown> = {};
 
       if (
         input.continueInstructions &&
@@ -149,7 +144,7 @@ export const hacksawRouter = o.router({
           "hacksaw",
         );
       } else {
-        result = await processSpin(input, activeSession, "hacksaw", HACKSAW_API_URL_BET);
+        result = await processSpin(input, activeSession, "hacksaw", HACKSAW_API_URL_BET) as Record<string, unknown>;
       }
 
       const totalTime = performance.now() - totalStart;

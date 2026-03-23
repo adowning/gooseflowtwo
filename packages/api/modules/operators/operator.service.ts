@@ -59,8 +59,8 @@ export class OperatorService {
       if (!opsByDate.has(entry.operatorId)) {
         opsByDate.set(entry.operatorId, new Map());
       }
-      const dateMap = opsByDate.get(entry.operatorId)!;
-
+      const dateMap = opsByDate.get(entry.operatorId);
+      if (!dateMap) throw new Error('ouch')
       const current = dateMap.get(entryDate) || {
         wager: 0,
         win: 0,
@@ -121,8 +121,8 @@ export class OperatorService {
             .returning({
               currentBankCreditBalance: operators.currentBankCreditBalance,
             })) as {
-            currentBankCreditBalance: number;
-          }[];
+              currentBankCreditBalance: number;
+            }[];
 
           if (!updatedOp) continue;
 

@@ -28,12 +28,9 @@ export {
 } from "./tables/gameplay/arcade";
 export { blackjackBets } from "./tables/gameplay/blackjack_bets";
 export { blackjackGames } from "./tables/gameplay/blackjack_games";
-export { blackjackMessage } from "./_archive/tables/gameplay/blackjack_message";
 export { gameSessions } from "./tables/gameplay/game_sessions";
 export { games } from "./tables/gameplay/games";
-export { leaderboards } from "./_archive/tables/gameplay/leaderboards";
 export { providerResponses } from "./tables/gameplay/provider_responses";
-export { providerSessions } from "./_archive/tables/gameplay/provider_sessions";
 export { spinLogs } from "./tables/gameplay/spin_logs";
 export { operatorDailyStats } from "./tables/operators/operator_daily_stats";
 export { operators } from "./tables/operators/operators";

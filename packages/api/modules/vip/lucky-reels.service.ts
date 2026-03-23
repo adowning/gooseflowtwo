@@ -8,9 +8,9 @@ import {
   sql,
   vipRewardLogs,
 } from "@cashflow/core";
-import { repositories } from "@cashflow/core/db";
 import { ORPCError } from "@orpc/server";
 import type { LuckyReelsConfig } from "./vip.schema";
+import { walletService } from "../wallet";
 
 export interface LuckyReelsStatus {
   hasEligibleSpin: boolean;
@@ -31,7 +31,7 @@ export interface SpinResult {
 class LuckyReelsService {
   private static instance: LuckyReelsService;
 
-  private constructor() {}
+  private constructor() { }
 
   static getInstance(): LuckyReelsService {
     if (!LuckyReelsService.instance) {
@@ -191,8 +191,6 @@ class LuckyReelsService {
   }
 
   async spin(userId: string, claimId: string): Promise<SpinResult> {
-    const walletRepo = repositories.wallet;
-
     return await db.transaction(async (tx) => {
       const claim = await tx.query.luckyReelsClaims.findFirst({
         where: {
@@ -264,7 +262,7 @@ class LuckyReelsService {
         },
       });
 
-      const updatedWallet = await walletRepo.updateBalance(userId, amountWon, "bonus");
+      const updatedWallet = await walletService.updateBalance(userId, amountWon, "bonus");
 
       return {
         claimId,

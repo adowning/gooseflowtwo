@@ -59,6 +59,7 @@ cashflow/
 - `noUncheckedIndexedAccess: true` — always check indexed access
 - Path aliases: `@cashflow/*` → `packages/*`, `@apps/*` → `apps/*`
 - Extend `packages/core/config/tsconfig.base.json`
+- **(CRITICAL)** never use 'any' as a type 
 
 **Naming:**
 

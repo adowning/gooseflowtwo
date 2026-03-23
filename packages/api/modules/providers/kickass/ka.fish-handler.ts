@@ -20,6 +20,7 @@ import type { WebSocketData } from "../../..";
 import { loggingService } from "../../../utils/logging";
 import type { NormalizedInbound, NormalizedOutbound } from "../../arcade/engine/types";
 import { checkHeartBeat, PacketUtils, handleHandshake } from "./ka.protocol";
+import { buildAPIVersionResponse, buildAuthResponse, buildCheckBrokenGameResponse, decodeNetGame, encodeNetGame } from "../netgame/netgame.protocol";
 
 // ============================================================
 // SESSION STATE
@@ -44,42 +45,39 @@ class KAGameHandler {
   private messageCount = 0
   // --- WebSocket Lifecycle ---
 
-  protected async handleMessage(data: KAMessage) {
-    this.gameCommand = data.action;
-
-    switch (this.gameCommand) {
-      case "heart":
-        await this.Ping(data);
-        break;
-      case "connector.accountHandler.twLogin":
-        await this.Login(data);
-        break;
-      case "playerControl.tableHandler.searchTableAndJoin":
-        this.PingRequest = data;
-        await this.EnterRoom(data);
-        break;
-      case "connector.accountHandler.onPingBalance":
-        this.PingRequest = data;
-        await this.Ping(data);
-        break;
-      case "fishHunter.areaHandler.onFire":
-        await this.Fire(data);
-        break;
-      case "playerControl.areaHandler.onCollider":
-        await this.Hit(data);
-        break;
-      case "areaFishControl.fishHandler.fetchFishInfo":
-        await this.Info(data);
-        break;
-      case "fishHunter.areaHandler.onUpdateCannon":
-        await this.ChangeBet(data);
-        break;
-      case "playerControl.tableHandler.leaveTable":
-        await this.ExitRoom(data);
-        break;
-      default:
-        break;
-    }
+  protected async handleMessage() {
+    // this.gameCommand = data.action;
+    // switch (this.gameCommand) {
+    //   case "heart":
+    //     await this.Ping(data);
+    //     break;
+    //   case "connector.accountHandler.twLogin":
+    //     await this.Login(data);
+    //     break;
+    //   case "playerControl.tableHandler.searchTableAndJoin":
+    //     await this.EnterRoom(data);
+    //     break;
+    //   case "connector.accountHandler.onPingBalance":
+    //     await this.Ping(data);
+    //     break;
+    //   case "fishHunter.areaHandler.onFire":
+    //     await this.Fire(data);
+    //     break;
+    //   case "playerControl.areaHandler.onCollider":
+    //     await this.Hit(data);
+    //     break;
+    //   case "areaFishControl.fishHandler.fetchFishInfo":
+    //     await this.Info(data);
+    //     break;
+    //   case "fishHunter.areaHandler.onUpdateCannon":
+    //     await this.ChangeBet(data);
+    //     break;
+    //   case "playerControl.tableHandler.leaveTable":
+    //     await this.ExitRoom(data);
+    //     break;
+    //   default:
+    //     break;
+    // }
   }
 
   open(ws: ServerWebSocket<WebSocketData>): void {
@@ -124,9 +122,14 @@ class KAGameHandler {
     if (!carryOn) {
       return
     }
+    let data: Record<string, unknown>;
+    try {
+      data = JSON.parse(msgStr);
+    } catch {
+      throw new Error('ack!')
+    }
 
-
-    switch (action) {
+    switch (data.action) {
       case "APIVersionRequest":
         ws.send(buildAPIVersionResponse());
         return;
@@ -142,7 +145,7 @@ class KAGameHandler {
     // Decode to normalized type
     const normalized = decodeNetGame(msgStr);
     if (!normalized) {
-      console.log(`[NetGameFish] Unhandled action: ${action}`);
+      console.log(`[NetGameFish] Unhandled action: ${data.action}`);
       return;
     }
 
@@ -157,7 +160,7 @@ class KAGameHandler {
 
     if (session?.roomId) {
       // Emit leave event to clean up room state
-      eventBus.emit("fish.leave", { userId: user.id } as any);
+      eventBus.emit("fish.leave", { userId: user.id });
     }
 
     this.sessions.delete(user.id);
@@ -211,7 +214,7 @@ class KAGameHandler {
 
       default: {
         // Forward to engine via event bus
-        (eventBus as any).emit(`fish.${msg.type}`, msg);
+        eventBus.emit(`fish.${msg.type}`, msg);
         break;
       }
     }
@@ -219,8 +222,9 @@ class KAGameHandler {
 
   private handleAuth(session: PlayerSession): void {
     // Subscribe to outbound events for this player
-    const handler = (_eventType: string, payload: any) => {
-      if (payload.userId === session.userId || payload.roomId === session.roomId) {
+    const handler = (_eventType: string, payload: unknown) => {
+      const p = payload as { userId?: string; roomId?: string | null };
+      if (p.userId === session.userId || p.roomId === session.roomId) {
         const encoded = encodeNetGame(payload as NormalizedOutbound);
         try {
           session.ws.send(encoded);
@@ -283,7 +287,7 @@ class KAGameHandler {
       "fish-game",
       "fish-game",
       "FishGameFire",
-      { action: "FishGameFire", data: { bullet: msg } } as any,
+      { action: "FishGameFire", data: { bullet: msg } },
       undefined,
       msg.bet,
       0,

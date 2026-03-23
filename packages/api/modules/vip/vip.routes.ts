@@ -1,5 +1,4 @@
 import { db, desc, eq, sql, type VipInfo, vipRewardLogs } from "@cashflow/core";
-import { ORPCError } from "@orpc/server";
 import { z } from "zod";
 import { authed } from "../../libs/context";
 import { bonusRouter } from "./bonus.routes";
@@ -42,9 +41,8 @@ const getMyVipInfo = authed.handler(
  * Note: Public endpoint assumes default operator or system templates if no operator context
  */
 const getRanks = authed.handler(async () => {
-  // For public routes without operator context, we might need a default or fetch system templates
-  // Passing 'default' or similar might trigger fallback to system templates in getRanksAsync
-  const ranks = await vipService.getRanksAsync("default");
+  // For public routes without operator context, we fetch the single platform-wide ranks
+  const ranks = await vipService.getRanksAsync();
   return { ranks };
 });
 
@@ -53,11 +51,9 @@ const getRanks = authed.handler(async () => {
  * Returns flattened list of all VIP levels with XP thresholds
  * This is what the client store expects for calculating progress
  */
-const getLevels = authed.handler(async (ctx) => {
-  const operatorId = ctx.context.userContext.user?.activeOperatorId;
-  // Using 'default' to trigger fallback to system templates if needed
-  if (!operatorId) throw new ORPCError("BAD_REQUEST", { message: "Operator ID not found" });
-  const levels = await vipService.getLevelsList(operatorId);
+const getLevels = authed.handler(async (_ctx) => {
+  // VIP levels are now platform-wide, not operator-specific
+  const levels = await vipService.getLevelsList();
   // Map to the expected format for frontend if needed, but getLevelsList already returns a good structure
   // The frontend expects: { level: number; xpForNext: number; name: string; rankName: string }
   // But getLevelsList returns: { levelName, xp, tiersName, icon, dailyBonusMultiplier }

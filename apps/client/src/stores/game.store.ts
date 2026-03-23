@@ -16,6 +16,7 @@ export const useGameStore = defineStore(
     const isPlaying = ref<boolean>(false);
     const isGameLoading = ref<boolean>(false);
     const isGameLoaderReady = ref<boolean>(false);
+    const isPortrait = ref<boolean>(true);
     const gameCategories = ref<Array<string>>([]);
     const bigWinSpins = ref<Array<BetLog>>([]);
     const gamedevelopers = ref<Array<string>>([]);
@@ -91,6 +92,10 @@ export const useGameStore = defineStore(
 
     function setIsGameLoading(_isGameLoading: boolean) {
       isGameLoading.value = _isGameLoading;
+    }
+
+    function setIsPortrait(_isPortrait: boolean) {
+      isPortrait.value = _isPortrait;
     }
 
     function setGameLoaderReady(_isReady: boolean) {
@@ -405,6 +410,7 @@ export const useGameStore = defineStore(
 
         setGameSession(enterResponse.session as unknown as GameSessionWithRelations);
         setGameEnterItem(enterResponse.token);
+        setIsPortrait(enterResponse.isPortrait !== undefined ? enterResponse.isPortrait : true);
 
         // Refresh user data to get updated balance/session state
         const authStore = useAuthStore();
@@ -451,8 +457,10 @@ export const useGameStore = defineStore(
       isPlaying,
       isGameLoading,
       isGameLoaderReady,
+      isPortrait,
       setIsPlaying,
       setIsGameLoading,
+      setIsPortrait,
       setGameLoaderReady,
       setErrorMessage,
       setGameCategories,

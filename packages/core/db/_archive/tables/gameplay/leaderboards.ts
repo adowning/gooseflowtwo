@@ -1,6 +1,6 @@
 import { integer, jsonb, pgTable, text, timestamp } from "drizzle-orm/pg-core";
 import type { LeaderboardState } from "../../../tables/types";
-import { createId } from "../../../tables/utils";
+import { createId } from "@paralleldrive/cuid2";
 
 export const leaderboards = pgTable("leaderboards", {
   id: text("id")

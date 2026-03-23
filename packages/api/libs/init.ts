@@ -33,7 +33,7 @@ export async function initializeApiServices(): Promise<void> {
   // Register VIP enrichment hook (synchronous - data must be in session)
   registerSessionHook({
     name: "vip-enrichment",
-    enrich: async (userId, operatorId) => {
+    enrich: async (userId, _operatorId) => {
       try {
         // Break circular dependency by importing vipService here
         const { vipService } = await import("../modules/vip/vip.service");
@@ -42,8 +42,7 @@ export async function initializeApiServices(): Promise<void> {
         await vipService.ensureInitialized();
 
         // Generate ephemeral VipInfo for the session
-        const vipInfo = await vipService.getVipInfo(userId, operatorId);
-
+        const vipInfo = await vipService.getVipInfo(userId);
         return { vipInfo: vipInfo ?? undefined };
       } catch (error) {
         console.error(

@@ -64,8 +64,8 @@ class WalletService {
     this.ws = ctx;
   }
 
-  message(_ws: ServerWebSocket<WsAppData>, _message: string | Buffer) {}
-  close(_ws: ServerWebSocket<WsAppData>, _reason: unknown) {}
+  message(_ws: ServerWebSocket<WsAppData>, _message: string | Buffer) { }
+  close(_ws: ServerWebSocket<WsAppData>, _reason: unknown) { }
 
   /**
    * Get or create wallet for a user
@@ -301,10 +301,8 @@ class WalletService {
           };
         }
 
-        // Update wallet balances using repository (write-back caching)
-        const walletRepo = repositories.wallet;
         if (deposit.amountPaidInCents > 0) {
-          await walletRepo.updateBalance(deposit.userId, deposit.amountPaidInCents, "deposit");
+          await this.updateBalance(deposit.userId, deposit.amountPaidInCents, "deposit");
         }
 
         // Deduct from operator bank (liability increases)
@@ -345,27 +343,28 @@ class WalletService {
       });
 
       if (result.success) {
+        if (!result.userId) return false
         // Push SSE Update
         const [wallet, user] = await Promise.all([
-          this.getWalletByUserId(result.userId!),
-          repositories.user.findById(result.userId!),
+          this.getWalletByUserId(result.userId),
+          repositories.user.findById(result.userId),
         ]);
         if (wallet) {
           eventBus.emit("wallet.balance_updated", {
-            userId: result.userId!,
-            operatorId: result.operatorId!,
-            oldBalance: Number(wallet.creditBalance) - result.totalCreditsReceived!,
+            userId: result.userId,
+            operatorId: result.operatorId,
+            oldBalance: Number(wallet.creditBalance) - result.totalCreditsReceived,
             newBalance: Number(wallet.creditBalance),
-            delta: result.totalCreditsReceived!,
+            delta: result.totalCreditsReceived,
             reason: "deposit",
           });
         }
 
         // Push SSE event for operator dashboard (using existing deposit.completed)
         eventBus.emit("deposit.completed", {
-          userId: result.userId!,
-          operatorId: result.operatorId!,
-          amountCents: result.totalCreditsReceived!,
+          userId: result.userId,
+          operatorId: result.operatorId,
+          amountCents: result.totalCreditsReceived,
           bonusCents: 0,
           depositId: depositId,
           username: user?.username || "User",
@@ -377,26 +376,26 @@ class WalletService {
           this.ws.send(
             JSON.stringify({
               type: "IncrementCredits",
-              oldCreditBalance: wallet.creditBalance - result.totalCreditsReceived!,
+              oldCreditBalance: wallet.creditBalance - result.totalCreditsReceived,
               newCreditBalance: wallet.creditBalance,
-              incrementAmount: result.totalCreditsReceived!,
+              incrementAmount: result.totalCreditsReceived,
             }),
           );
         }
 
         // Sync with active game sessions
         if (wallet) {
-          gameSessionService.updateSessionWallet(result.userId!, wallet);
+          gameSessionService.updateSessionWallet(result.userId, wallet);
         }
 
         // Award VIP points
         vipService
-          .addVipPointsForDeposit(result.userId!, result.amountPaidInCents!, result.operatorId!)
+          .addVipPointsForDeposit(result.userId, result.amountPaidInCents)
           .catch((err) => console.error("[Wallet] VIP points award failed:", err));
 
         // Check for Lucky Reels eligibility
         luckyReelsService
-          .onDepositComplete(result.userId!, wallet?.id || result.userId!)
+          .onDepositComplete(result.userId, wallet?.id || result.userId)
           .catch((err) => console.error("[Wallet] Lucky Reels check failed:", err));
 
         return true;
@@ -535,10 +534,9 @@ class WalletService {
         };
       }
 
-      // 4. Deduct Funds (Use wallet repository)
-      const walletRepo = repositories.wallet;
+      // 4. Deduct Funds
       if (request.amountCents > 0) {
-        await walletRepo.updateBalance(request.userId, request.amountCents, "withdrawal");
+        await this.updateBalance(request.userId, request.amountCents, "withdrawal");
       }
 
       // 5. Update Operator Accounting
@@ -589,8 +587,7 @@ class WalletService {
     const walletRepo = repositories.wallet;
 
     try {
-      await walletRepo.updateBalance(userId, amount, type);
-      // Get updated wallet
+      await this.updateBalance(userId, amount, type);
       return await walletRepo.findByUserId(userId);
     } catch (error) {
       console.error(`[WalletService] creditBalance failed for user ${userId}:`, error);
@@ -618,10 +615,9 @@ class WalletService {
       throwError(ErrorCodes.WALLET_INSUFFICIENT_FUNDS);
     }
 
-    // Use repository for write-back caching
     try {
       if (creditDebit > 0) {
-        await walletRepo.updateBalance(userId, creditDebit, type);
+        await this.updateBalance(userId, creditDebit, type);
       }
       // Get updated wallet
       return await walletRepo.findByUserId(userId);
@@ -648,12 +644,10 @@ class WalletService {
       await tx
         .update(operators)
         .set({
-          currentBankCreditBalance: sql`${
-            operators.currentBankCreditBalance
-          } + ${Math.round(currentBalance)}`,
-          currentPlayerLiabilityCredits: sql`${
-            operators.currentPlayerLiabilityCredits
-          } - ${Math.round(currentBalance)}`,
+          currentBankCreditBalance: sql`${operators.currentBankCreditBalance
+            } + ${Math.round(currentBalance)}`,
+          currentPlayerLiabilityCredits: sql`${operators.currentPlayerLiabilityCredits
+            } - ${Math.round(currentBalance)}`,
           updatedAt: new Date(),
         })
         .where(eq(operators.id, oldOperatorId));
@@ -674,8 +668,6 @@ class WalletService {
    * Credit jackpot win to user
    */
   async creditJackpotWin(userId: string, amount: number, operatorId: string): Promise<boolean> {
-    const walletRepo = repositories.wallet;
-
     try {
       await db.transaction(async (tx: Database) => {
         // Update operator (liability increases)
@@ -690,13 +682,120 @@ class WalletService {
       });
 
       // Update player balance via repository (consistent with write-back cache)
-      await walletRepo.updateBalance(userId, amount, "win");
+      await this.updateBalance(userId, amount, "win");
 
       return true;
     } catch (error) {
       console.error(`[WalletService] creditJackpotWin failed for user ${userId}:`, error);
       return false;
     }
+  }
+
+  /**
+   * Update balance for a user
+   */
+  async updateBalance(
+    userId: string,
+    amount: number,
+    type: "win" | "bet" | "deposit" | "withdrawal" | "bonus",
+  ): Promise<Wallet> {
+    const roundedAmount = Math.round(amount);
+    if (roundedAmount < 0) {
+      throw new Error("Amount must be positive");
+    }
+    const walletRepo = repositories.wallet;
+    const wallet = await walletRepo.findByUserId(userId);
+
+    wallet.creditBalance = Math.round(
+      Number(wallet.creditBalance) +
+      (type === "bet" || type === "withdrawal" ? -1 : 1) * roundedAmount,
+    );
+    if (Number(wallet.creditBalance) < 0) {
+      throw new Error("Number(wallet.creditBalance) must be positive");
+    }
+    switch (type) {
+      case "win":
+        wallet.totalCreditsWon = Math.round(Number(wallet.totalCreditsWon || 0) + roundedAmount);
+        break;
+      case "bet":
+        wallet.totalCreditsBet = Math.round(Number(wallet.totalCreditsBet || 0) + roundedAmount);
+        wallet.betCount = Math.round(Number(wallet.betCount || 0) + 1);
+        wallet.wagerRemaining = Math.round(Number(wallet.wagerRemaining || 0) - roundedAmount);
+        if (wallet.wagerRemaining <= 0) {
+          await this.clearWagerAndUnlockBonus(userId, roundedAmount);
+        }
+        break;
+      case "deposit":
+        wallet.totalCreditsFromDeposits = Math.round(
+          Number(wallet.totalCreditsFromDeposits || 0) + roundedAmount,
+        );
+        wallet.wagerRemaining = Math.round(Number(wallet.wagerRemaining || 0) + roundedAmount);
+        break;
+      case "withdrawal":
+        wallet.totalFiatCashedOut = Math.round(
+          Number(wallet.totalFiatCashedOut || 0) + roundedAmount,
+        );
+        break;
+      case "bonus": {
+        const operator = await repositories.operator.findById(wallet.operatorId);
+        if (!operator) {
+          throw new Error("Operator not found");
+        }
+        wallet.wagerRemaining = Math.round(
+          Number(wallet.wagerRemaining || 0) + roundedAmount * (operator?.wagerMultiplier || 1),
+        );
+        break;
+      }
+    }
+
+    wallet.updatedAt = new Date();
+    return await walletRepo.save(wallet);
+  }
+
+  /**
+   * Clear wager requirement and unlock bonus
+   */
+  private async clearWagerAndUnlockBonus(userId: string, bonusAmount: number): Promise<Wallet> {
+    const roundedBonusAmount = Math.round(bonusAmount);
+    const walletRepo = repositories.wallet;
+    const wallet = await walletRepo.findByUserId(userId);
+
+    wallet.creditBalance = Math.round(Number(wallet.creditBalance) + roundedBonusAmount);
+    wallet.wagerRequirement = 0;
+    wallet.wagerRemaining = 0;
+    wallet.updatedAt = new Date();
+
+    return await walletRepo.save(wallet);
+  }
+
+  /**
+   * Process batch of game results
+   */
+  async processBatch(
+    userId: string,
+    totalWager: number,
+    totalWin: number,
+    count: number,
+  ): Promise<Wallet> {
+    const roundedTotalWager = Math.round(totalWager);
+    const roundedTotalWin = Math.round(totalWin);
+    const walletRepo = repositories.wallet;
+    const wallet = await walletRepo.findByUserId(userId);
+
+    const netDelta = roundedTotalWin - roundedTotalWager;
+    const currentBalance = Math.round(Number(wallet.creditBalance));
+
+    if (currentBalance + netDelta < 0) {
+      console.warn(`[WalletService] Batch process results in negative balance for ${userId}`);
+    }
+
+    wallet.creditBalance = Math.round(currentBalance + netDelta);
+    wallet.totalCreditsBet = Math.round(Number(wallet.totalCreditsBet || 0) + totalWager);
+    wallet.totalCreditsWon = Math.round(Number(wallet.totalCreditsWon || 0) + totalWin);
+    wallet.betCount = Math.round(Number(wallet.betCount || 0) + count);
+    wallet.updatedAt = new Date();
+
+    return await walletRepo.save(wallet);
   }
 
   /**

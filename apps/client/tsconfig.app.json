@@ -6,6 +6,7 @@
     "types": ["vue", "bun-types", "node"],
     "composite": false,
     "strict": true,
+    "noImplicitAny": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "erasableSyntaxOnly": true,

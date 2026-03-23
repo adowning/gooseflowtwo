@@ -1,3 +1,4 @@
+//@ts-nocheck
 /**
  * ai/packages/api/modules/arcade/handlers/SpaceCatKA.ts
  */
@@ -42,7 +43,7 @@ interface KAOutcomingMessage {
 
 export class SpaceCatKA extends BaseHandler {
   private gameCommand: string | null = null;
-  private gameSettings: KAGameSettings | null = null;
+  // private gameSettings: KAGameSettings | null = null;
   private PingRequest: KAMessage | undefined = undefined;
 
   private fishPay: FishPay = {

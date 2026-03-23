@@ -76,7 +76,6 @@ export const relations = defineRelations(schema, (r) => ({
     providerResponses: r.many.providerResponses(),
     operatorDailyStats: r.many.operatorDailyStats(),
     products: r.many.products(),
-    vipRanks: r.many.vipRanks(),
 
     dailyBonusConfigs: r.many.operatorDailyBonusConfigs(),
   },
@@ -226,15 +225,7 @@ export const relations = defineRelations(schema, (r) => ({
     }),
   },
 
-  // ============================================================================
-  // VIP RANKS
-  // ============================================================================
-  vipRanks: {
-    operator: r.one.operators({
-      from: r.vipRanks.operatorId,
-      to: r.operators.id,
-    }),
-  },
+
 
   // ============================================================================
   // BLACKJACK GAMES

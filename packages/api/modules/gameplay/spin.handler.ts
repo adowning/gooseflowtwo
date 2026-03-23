@@ -6,7 +6,6 @@ import {
   ErrorCodes,
   eventBus,
   providerResponses as spinLogs,
-  repositories,
   type HacksawSpinResponse,
   type RedtigerSpinResponse,
   type RelaxGamingResponse,
@@ -15,11 +14,13 @@ import {
 import { loggingService } from "../../utils/logging";
 import type { ActiveSession } from "../gameSession";
 import { gameSessionService } from "../gameSession";
+import { walletService } from "../wallet/wallet.service";
 import type { HacksawBetRequest } from "../providers/hacksaw/schema";
 import type { RedTigerRequest, RelaxSpinRequest } from "../providers/relax/schema";
 import { betProcessingService } from "./bet-processing.service";
 import { providerIntegrationService } from "./provider-integration.service";
 import { calculateWinFromEvents } from "./utils";
+import type { SpinResponse } from "./types";
 
 let zeroWin: unknown = null;
 
@@ -28,7 +29,7 @@ export async function processSpin(
   gameSession: ActiveSession,
   provider: string,
   endpoint: string,
-): Promise<RelaxGamingResponse | HacksawSpinResponse | RedtigerSpinResponse | any> {
+): Promise<SpinResponse> {
   // Move DB fallback query inside the logic to avoid any top-level issues
   const getZeroWin = async () => {
     if (zeroWin) return zeroWin;
@@ -57,7 +58,8 @@ export async function processSpin(
     const hacksawBody = body as HacksawBetRequest;
     const bets = hacksawBody.bets;
     if (Array.isArray(bets) && bets.length > 0) {
-      preWager = Number(bets[0]!.betAmount || 0);
+      if (!bets[0]) throw new Error('ouch')
+      preWager = Number(bets[0].betAmount || 0);
     }
   } else if (provider === "relax") {
     console.log("\x1b[33m[Gameplay]\x1b[0m Processing Relax spin");
@@ -77,12 +79,10 @@ export async function processSpin(
   }
 
   if (gameSession.activeWallet) {
-    const walletRepo = repositories.wallet;
-
-    const hasFunds = await walletRepo.hasSufficientBalance(gameSession.userId, preWager);
+    const hasFunds = await walletService.hasSufficientFunds(gameSession.userId, preWager);
 
     if (!hasFunds) {
-      const wallet = await walletRepo.findByUserId(gameSession.userId).catch(() => null);
+      const wallet = await walletService.getWalletByUserId(gameSession.userId);
       const currentBalance = wallet ? Number(wallet.creditBalance) : 0;
 
       console.warn(
@@ -111,7 +111,7 @@ export async function processSpin(
 
           return {
             error: "BET_TOO_HIGH",
-            maxAffordableBet: affordableLevels[0],
+            maxAffordableBet: affordableLevels[0] ?? 0,
             currentBalance,
           };
         }
@@ -165,9 +165,8 @@ export async function processSpin(
         const errorJson = JSON.parse(errorBody);
         // Check if this is a proxy error with upstream info
         if (errorJson.proxyError) {
-          errorDetails = `Upstream ${errorJson.upstreamStatus}: ${
-            errorJson.message || errorJson.upstreamStatusText
-          }`;
+          errorDetails = `Upstream ${errorJson.upstreamStatus}: ${errorJson.message || errorJson.upstreamStatusText
+            }`;
         } else {
           errorDetails = JSON.stringify(errorJson);
         }
@@ -191,12 +190,14 @@ export async function processSpin(
     //   `Provider API error: ${response.status} - ${errorDetails}`,
     // );
     const zw = await getZeroWin();
-    return (
-      (zw as { response?: unknown })?.response || {
-        error: "PROVIDER_ERROR",
-        message: "Provider API failed",
-      }
-    );
+    const fallbackResponse = (zw as { response?: RelaxGamingResponse | HacksawSpinResponse | RedtigerSpinResponse })?.response;
+    if (fallbackResponse) {
+      return fallbackResponse;
+    }
+    return {
+      error: "PROVIDER_ERROR",
+      message: "Provider API failed",
+    };
   }
 
   // Response is OK - now safe to parse as JSON
@@ -213,12 +214,14 @@ export async function processSpin(
     //   "Provider returned invalid JSON in success response",
     // );
     const zw2 = await getZeroWin();
-    return (
-      (zw2 as { response?: unknown })?.response || {
-        error: "PROVIDER_ERROR",
-        message: "Invalid provider response",
-      }
-    );
+    const fallbackResponse2 = (zw2 as { response?: RelaxGamingResponse | HacksawSpinResponse | RedtigerSpinResponse })?.response;
+    if (fallbackResponse2) {
+      return fallbackResponse2;
+    }
+    return {
+      error: "PROVIDER_ERROR",
+      message: "Invalid provider response",
+    };
   }
 
   let winAmount = 0;
@@ -232,8 +235,8 @@ export async function processSpin(
       : 0;
     loggingService.saveHacksawSpin(
       gameSession.user.id,
-      gameSession.gameId! as string,
-      gameSession.gameName!,
+      gameSession.gameId as string,
+      gameSession.gameName,
       hacksawResult,
       preWager, // Pass bet amount from request body (preWager) since response may not echo it
     );

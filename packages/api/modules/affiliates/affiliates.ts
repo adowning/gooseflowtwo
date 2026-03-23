@@ -1,10 +1,11 @@
-import { affiliateWithdrawals, agentTree, createId, db, users } from "@cashflow/core";
+import { affiliateWithdrawals, agentTree, db, users } from "@cashflow/core";
 import { repositories } from "@cashflow/core/db";
 import { ORPCError } from "@orpc/server";
 import { and, desc, eq, sql } from "drizzle-orm";
 import z from "zod";
 import { authed, publicProcedure } from "../../orpc.router";
 import { affiliateService } from "./affiliate.service";
+import { createId } from "@paralleldrive/cuid2";
 
 // Pagination schema
 const PaginationSchema = z.object({

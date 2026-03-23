@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import AppShell from "@/components/layout/AppShell.vue";
-import ModalContainer from "@/components/layout/ModalContainer.vue";
 import { useMonitor } from "@/composables/useMonitor";
 
 useMonitor();

@@ -23,7 +23,7 @@ import {
   wallets,
   withdrawalLogs,
 } from "@cashflow/core";
-import { repositories } from "@cashflow/core/db";
+import { repositories, type SQL } from "@cashflow/core/db";
 import { ORPCError } from "@orpc/server";
 
 // ---------------------------------------------------------------------------
@@ -174,7 +174,7 @@ class UsersService {
       conditions.push(eq(users.activeOperatorId, operatorId));
     }
 
-    let orderByClause: any = desc(users.createdAt);
+    let orderByClause: SQL = desc(users.createdAt);
 
     if (sorting?.key && sorting?.direction) {
       const direction = sorting.direction === "asc" ? asc : desc;

@@ -8,7 +8,6 @@
  */
 
 import {
-  createId,
   db,
   eq,
   type OperatorDailyBonusConfig,
@@ -16,6 +15,7 @@ import {
   type PrizeDayConfig,
   type PrizeSegment,
 } from "@cashflow/core";
+import { createId } from "@paralleldrive/cuid2";
 
 type DailyBonusConfig = {
   isEnabled: boolean;

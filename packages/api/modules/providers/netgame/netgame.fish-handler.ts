@@ -103,7 +103,7 @@ class NetGameHandler {
 
     if (session?.roomId) {
       // Emit leave event to clean up room state
-      eventBus.emit("fish.leave", { userId: user.id } as any);
+      eventBus.emit("fish.leave", { userId: user.id });
     }
 
     this.sessions.delete(user.id);
@@ -157,7 +157,7 @@ class NetGameHandler {
 
       default: {
         // Forward to engine via event bus
-        (eventBus as any).emit(`fish.${msg.type}`, msg);
+        eventBus.emit(`fish.${msg.type}`, msg);
         break;
       }
     }
@@ -165,8 +165,9 @@ class NetGameHandler {
 
   private handleAuth(session: PlayerSession): void {
     // Subscribe to outbound events for this player
-    const handler = (_eventType: string, payload: any) => {
-      if (payload.userId === session.userId || payload.roomId === session.roomId) {
+    const handler = (_eventType: string, payload: unknown) => {
+      const p = payload as { userId?: string; roomId?: string | null };
+      if (p.userId === session.userId || p.roomId === session.roomId) {
         const encoded = encodeNetGame(payload as NormalizedOutbound);
         try {
           session.ws.send(encoded);
@@ -229,7 +230,7 @@ class NetGameHandler {
       "fish-game",
       "fish-game",
       "FishGameFire",
-      { action: "FishGameFire", data: { bullet: msg } } as any,
+      { action: "FishGameFire", data: { bullet: msg } },
       undefined,
       msg.bet,
       0,

@@ -104,10 +104,11 @@ export function decodeNetGame(raw: string): NormalizedInbound | null {
     }
 
     case "AuthRequest": {
+      const authData = data as { accessCode?: unknown; gameId?: unknown };
       return {
         type: "auth",
-        userId: String((data as any)?.accessCode ?? ""),
-        gameId: String((data as any)?.gameId ?? ""),
+        userId: String(authData.accessCode ?? ""),
+        gameId: String(authData.gameId ?? ""),
       } satisfies NormalizedAuth;
     }
 
@@ -123,12 +124,13 @@ export function decodeNetGame(raw: string): NormalizedInbound | null {
     }
 
     case "FishGameJoinTable": {
-      const boardId = (data as any)?.board_id ?? 0;
+      const joinData = data as { board_id?: number; seat?: number };
+      const boardId = joinData.board_id ?? 0;
       return {
         type: "join",
         userId: "", // Handler fills from session
         roomType: boardId,
-        pos: (data as any)?.seat,
+        pos: joinData.seat,
       } satisfies NormalizedJoinRoom;
     }
 
@@ -140,7 +142,8 @@ export function decodeNetGame(raw: string): NormalizedInbound | null {
     }
 
     case "FishGameFire": {
-      const bullet = (data as any)?.bullet;
+      const fireData = data as { bullet?: { bullet_id?: number; bet?: number; x?: number; target_serial?: number } };
+      const bullet = fireData.bullet;
       if (!bullet) return null;
       return {
         type: "fire",
@@ -148,12 +151,13 @@ export function decodeNetGame(raw: string): NormalizedInbound | null {
         bulletId: bullet.bullet_id ?? 0,
         bet: Number(bullet.bet ?? 0),
         angle: Number(bullet.x ?? 0), // NetGame sends angle as x coord
-        lockFishId: bullet.target_serial ?? undefined,
+        lockFishId: bullet.target_serial,
       } satisfies NormalizedFire;
     }
 
     case "FishGameHit": {
-      const targets = (data as any)?.request?.targets;
+      const hitData = data as { request?: { targets?: { serial: unknown }[]; bullet_id?: number } };
+      const targets = hitData.request?.targets;
       const fishSerials: string[] = [];
       if (Array.isArray(targets)) {
         for (const t of targets) {
@@ -163,24 +167,26 @@ export function decodeNetGame(raw: string): NormalizedInbound | null {
       return {
         type: "hit",
         userId: "",
-        bulletId: (data as any)?.request?.bullet_id ?? 0,
+        bulletId: hitData.request?.bullet_id ?? 0,
         fishSerials,
       } satisfies NormalizedHit;
     }
 
     case "FishGamePing": {
+      const pingData = data as { client_time?: unknown };
       return {
         type: "ping",
         userId: "",
-        clientTime: Number((data as any)?.client_time ?? Date.now()),
+        clientTime: Number(pingData.client_time ?? Date.now()),
       } satisfies NormalizedPing;
     }
 
     case "SyncTime": {
+      const syncData = data as { client_time?: unknown };
       return {
         type: "ping",
         userId: "",
-        clientTime: Number((data as any)?.client_time ?? Date.now()),
+        clientTime: Number(syncData.client_time ?? Date.now()),
       } satisfies NormalizedPing;
     }
 

@@ -261,6 +261,7 @@ onUnmounted(() => {
   eventBus.off("ws:message:insufficient_funds_bet", () => {});
   eventBus.off("ws:message:bet_too_high", () => {});
   gameStore.setIsPlaying(false);
+  gameStore.setIsPortrait(true);
   gameStore.setGameLoaderReady(false);
 });
 

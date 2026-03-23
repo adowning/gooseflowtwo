@@ -4,8 +4,8 @@
  */
 
 import type { RedisClient } from "bun";
-import type { CacheConfig, CacheStats } from "./types";
 import { WriteQueue } from "./write-queue";
+import type { CacheConfig, CacheStats } from "./types";
 
 /**
  * A caching client that uses Redis to store and retrieve data.
@@ -89,8 +89,6 @@ export class CacheClient {
 
     const data = await fetcher();
     if (data !== undefined && data !== null) {
-      // For all strategies, a fetch miss usually populates the cache
-      // unless we want strict read-only behavior, but standard cache-aside implies populaton.
       await this.set(key, data, ttl);
     }
     return data;
@@ -136,8 +134,6 @@ export class CacheClient {
       await this.set(key, value);
     } else {
       // Default: cache-aside
-      // We assume the caller handles the DB write externally.
-      // We just invalidate the cache so the next fetch re-populates it.
       await this.invalidate([key]);
     }
   }
@@ -187,12 +183,10 @@ export class CacheClient {
    * @param keys Array of keys to remove.
    */
   async invalidate(keys: string[]): Promise<void> {
-    console.log("invalidate ", keys);
     if (!this.redis) return;
     try {
       const prefixedKeys = keys.map((key) => (this.config.prefix || "") + key);
       if (prefixedKeys.length > 0) {
-        console.log(prefixedKeys);
         await this.redis.del(...prefixedKeys);
       }
     } catch {
@@ -311,10 +305,6 @@ export class CacheClient {
       },
 
       async invalidatePattern(pattern: string): Promise<void> {
-        // We can't easily track keys from a pattern without running 'keys' command first.
-        // This is expensive and racy.
-        // For safety, we will just execute it. Rollback of 'pattern invalidation' is impossible anyway.
-        // Optimistic updates usually target specific keys.
         return cacheInstance.invalidatePattern(pattern);
       },
     };

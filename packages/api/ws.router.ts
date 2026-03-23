@@ -308,7 +308,7 @@ export class WebSocketRouter {
         } else {
           if (gameName.endsWith("NG")) {
             netgameHandler.open(ws);
-            netgameLocalHandler.open(ws)j
+            netgameLocalHandler.open(ws)
             svc.attachWs(gameSessionId, ws);
           }
           if (gameName.endsWith("NLC")) {

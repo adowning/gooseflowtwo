@@ -2,28 +2,38 @@
 import RewardsToast from "@/components/rewards/RewardsToast.vue";
 import { useLayoutVisibility } from "@/composables/useLayoutVisibility";
 import { useMonitor } from "@/composables/useMonitor";
+import { useGameStore } from "@/stores/game.store";
 import ChatView from "@/views/chat/ChatView.vue";
 
 const { isMobile } = useMonitor();
 const { shouldShowNavigation, isFullscreenRoute } = useLayoutVisibility();
+const gameStore = useGameStore();
 </script>
 
 <template>
   <!-- Desktop Layout - Centered container with decorative wrapper -->
-  <div v-if="!isMobile" class="desktop-wrapper">
-    <div class="if-wrapper">
-      <div
-        style="
+  <div
+    v-if="!isMobile"
+    class="desktop-wrapper"
+    :class="{ 'landscape-mode': !gameStore.isPortrait && (gameStore.isGameLoading || gameStore.isPlaying) }"
+  >
+    <div
+      class="if-wrapper"
+      :class="{ 'landscape-mode': !gameStore.isPortrait && (gameStore.isGameLoading || gameStore.isPlaying) }"
+    >
+      <div style="
           display: inline-block;
           width: auto;
           margin: 0 auto;
           position: relative;
           border: 0px solid black;
           border-radius: 10px;
-        "
-      >
+        ">
         <div class="scale-container">
-          <div class="app-content">
+          <div
+            class="app-content"
+            :class="{ 'landscape-mode': !gameStore.isPortrait && (gameStore.isGameLoading || gameStore.isPlaying) }"
+          >
             <ShowToasts />
             <RewardsToast />
             <TopBar v-if="shouldShowNavigation && !isFullscreenRoute" />
@@ -78,6 +88,11 @@ const { shouldShowNavigation, isFullscreenRoute } = useLayoutVisibility();
   padding-top: 3.75vh;
 }
 
+.desktop-wrapper.landscape-mode {
+  align-items: center;
+  padding-top: 0;
+}
+
 /*
  * ifWrapper - 1200px wide container, centered
  * Contains the centered app/iframe
@@ -106,6 +121,12 @@ const { shouldShowNavigation, isFullscreenRoute } = useLayoutVisibility();
   box-shadow: rgba(0, 0, 0, 0.8) 0px 0px 24px 0px;
 }
 
+.if-wrapper.landscape-mode {
+  height: auto;
+  width: auto;
+  max-width: 95vw;
+}
+
 /*
  * scaleContainer - Black background container with shadow
  */
@@ -128,7 +149,7 @@ const { shouldShowNavigation, isFullscreenRoute } = useLayoutVisibility();
   overflow: hidden;
   height: 75vh;
   background-image: url("/images/starsbg.webp");
-  background-size: 120% 120%;
+  background-size: 100% 100%;
   background-origin: border-box;
   background-position: center;
   background-repeat: no-repeat;
@@ -137,6 +158,13 @@ const { shouldShowNavigation, isFullscreenRoute } = useLayoutVisibility();
   display: flex;
   flex-direction: column;
   position: relative;
+}
+
+.app-content.landscape-mode {
+  aspect-ratio: 16 / 9;
+  width: 854px;
+  max-width: 90vw;
+  height: auto;
 }
 
 .mobile-viewport {
@@ -160,6 +188,7 @@ const { shouldShowNavigation, isFullscreenRoute } = useLayoutVisibility();
 
   /* Optional: Add a border so you can see the frame while debugging */
 }
+
 /*
  * Mobile Section - Full viewport layout
  */

@@ -3,10 +3,12 @@
  * @description Factory for creating GenericPersistenceAdapter instances with type-safe entity configurations.
  */
 
-import type { Table } from "drizzle-orm";
+import type { Table, Column } from "drizzle-orm";
 import type { Database } from "../connection";
 import { useDatabase } from "../connection";
 import { GenericPersistenceAdapter } from "./base";
+
+type TableWithId = Table & { id: Column };
 
 // Import table definitions from schema
 import { wallets as walletsTable } from "../schema";
@@ -47,7 +49,7 @@ interface BaseEntity {
  * Wallet entity configuration
  */
 interface WalletEntityConfig {
-	table: Table;
+	table: Table & { id: Column };
 	prefix: string;
 	toDraft: (entity: Wallet) => WalletDraft;
 }
@@ -56,7 +58,7 @@ interface WalletEntityConfig {
  * User entity configuration
  */
 interface UserEntityConfig {
-	table: Table;
+	table: Table & { id: Column };
 	prefix: string;
 	toDraft: (entity: User) => UserDraft;
 }
@@ -65,7 +67,7 @@ interface UserEntityConfig {
  * GameSession entity configuration
  */
 interface GameSessionEntityConfig {
-	table: Table;
+	table: Table & { id: Column };
 	prefix: string;
 	toDraft: (entity: GameSession) => GameSessionDraft;
 }
@@ -74,7 +76,7 @@ interface GameSessionEntityConfig {
  * Operator entity configuration
  */
 interface OperatorEntityConfig {
-	table: Table;
+	table: Table & { id: Column };
 	prefix: string;
 	toDraft: (entity: Operator) => OperatorDraft;
 }
@@ -83,7 +85,7 @@ interface OperatorEntityConfig {
  * AgentProfile entity configuration
  */
 interface AgentProfileEntityConfig {
-	table: Table;
+	table: Table & { id: Column };
 	prefix: string;
 	toDraft: (entity: AgentProfile) => AgentProfileInsert;
 }
@@ -258,7 +260,7 @@ export const entityConfigs = {
 export function createPersistenceAdapter(
 	entityType: EntityType,
 	db?: Database,
-): GenericPersistenceAdapter<BaseEntity, { id: string; createdAt: Date }> {
+): GenericPersistenceAdapter<BaseEntity, { id?: string; createdAt?: Date }> {
 	// Validate entity type exists
 	if (!entityConfigs[entityType]) {
 		throw new Error(
@@ -266,11 +268,11 @@ export function createPersistenceAdapter(
 		);
 	}
 
-	const config = entityConfigs[entityType];
+	const config = entityConfigs[entityType] as typeof entityConfigs[EntityType] & { table: TableWithId };
 	const database = db ?? useDatabase();
 
 	// Type-safe adapter factory with proper validation
-	const toInsertFn = (entity: BaseEntity): { id: string; createdAt: Date } => {
+	const toInsertFn = (entity: BaseEntity) => {
 		// Validate entity has required id field
 		const entityId = entity.id;
 		if (!entityId) {
@@ -281,10 +283,7 @@ export function createPersistenceAdapter(
 		}
 
 		const draft = config.toDraft(entity as never);
-		return {
-			id: draft.id ?? entityId,
-			createdAt: draft.createdAt ?? new Date(),
-		};
+		return draft;
 	};
 
 	return new GenericPersistenceAdapter(
