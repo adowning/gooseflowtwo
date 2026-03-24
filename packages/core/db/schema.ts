@@ -32,6 +32,7 @@ export { gameSessions } from "./tables/gameplay/game_sessions";
 export { games } from "./tables/gameplay/games";
 export { providerResponses } from "./tables/gameplay/provider_responses";
 export { spinLogs } from "./tables/gameplay/spin_logs";
+export { userFavorites } from "./tables/gameplay/user_favorites";
 export { operatorDailyStats } from "./tables/operators/operator_daily_stats";
 export { operators } from "./tables/operators/operators";
 export { products } from "./tables/operators/products";

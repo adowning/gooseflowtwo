@@ -18,6 +18,7 @@ export * from "./gameplay/game_sessions";
 export * from "./gameplay/games";
 export * from "./gameplay/provider_responses";
 export * from "./gameplay/spin_logs";
+export * from "./gameplay/user_favorites";
 export * from "./operators/operator_daily_stats";
 // export * from "./users/sessions"
 export * from "./operators/operators";

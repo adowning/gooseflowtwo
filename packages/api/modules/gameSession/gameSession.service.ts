@@ -5,7 +5,7 @@ import type { Logger } from "../../utils/logger";
 import { logger } from "../../utils/logger";
 import type { WebSocketData } from "../../ws.router";
 import type { AbstractPlayer } from "../arcade/services/players/AbstractPlayer";
-import type { RedTigerRequest } from "../providers/redtiger/schema";
+import type { RedTigerSettingsRequest } from "../providers/redtiger/schema";
 import { vipService } from "../vip/vip.service";
 import type { UnifiedAuthRequest } from "./schema";
 import {
@@ -57,7 +57,9 @@ export class GameSessionService {
   static getInstance(deps?: { logger: Logger }): GameSessionService {
     if (!GameSessionService.instance) {
       if (!deps) {
-        throw new Error("GameSessionService must be initialized with deps first");
+        throw new Error(
+          "GameSessionService must be initialized with deps first",
+        );
       }
       GameSessionService.instance = new GameSessionService(deps);
     }
@@ -166,7 +168,9 @@ export class GameSessionService {
 
     // Fetch VIP info
     const vipInfo = await vipService.getVipInfo(opts.userId);
-    console.log(`[GameSessionService] creating session ${opts.userId} for game ${game.name}`);
+    console.log(
+      `[GameSessionService] creating session ${opts.userId} for game ${game.name}`,
+    );
     // Build the ActiveSession (in-process runtime object)
     const activeSession: ActiveSession = {
       gameSessionId: opts.userId,
@@ -191,34 +195,47 @@ export class GameSessionService {
 
     this.sessions.set(opts.userId, activeSession);
     this.broadcastPresence(user, activeSession);
-    console.log(`[GameSessionService] created session ${opts.userId} for game ${game.name}`);
+    console.log(
+      `[GameSessionService] created session ${opts.userId} for game ${game.name}`,
+    );
     return activeSession;
   }
 
-  async close(gameSessionId: string, status: GameSessionStatus = "completed"): Promise<void> {
+  async close(
+    gameSessionId: string,
+    status: GameSessionStatus = "completed",
+  ): Promise<void> {
     const session = this.sessions.get(gameSessionId);
     if (!session) {
       throw new Error("Session not found");
     }
 
-    // Close WebSocket first
-    // this.closeWebSocket(gameSessionId, status);
+    if (!session.gameSession) {
+      throw new Error("Session gameSession is null");
+    }
 
-    // Remove from in-process map
+    const durationSeconds = Math.floor(
+      (Date.now() - session.gameSession.createdAt.getTime()) / 1000,
+    );
+
     this.sessions.delete(gameSessionId);
 
-    // Update DB via repository (write-back)
+    session.gameSession.status = status;
+    session.gameSession.durationSeconds = durationSeconds;
+    session.gameSession.updatedAt = new Date();
+
     try {
       const repo = repositories.gameSession;
-      await repo.updateStatus(gameSessionId, status);
+      await repo.save(session.gameSession);
     } catch (err) {
       this._logger.error(
         `[GameSessionService] failed to update session ${gameSessionId} in DB: ${err}`,
       );
     }
 
-    // this.broadcastPresence();
-    this._logger.info(`[GameSessionService] closed session ${gameSessionId} (${status})`);
+    this._logger.info(
+      `[GameSessionService] closed session ${gameSessionId} (${status}) after ${durationSeconds}s`,
+    );
   }
 
   async restartGameSession(
@@ -261,7 +278,10 @@ export class GameSessionService {
 
   // ---- Wallet Updates ------------------------------------------------------
 
-  updateSessionWallet(userId: string, wallet: ActiveSession["activeWallet"]): void {
+  updateSessionWallet(
+    userId: string,
+    wallet: ActiveSession["activeWallet"],
+  ): void {
     let count = 0;
     for (const session of this.sessions.values()) {
       if (session.userId === userId) {
@@ -314,7 +334,9 @@ export class GameSessionService {
       ws.subscribe(PRESENCE_TOPIC);
     }
 
-    this._logger.info(`[GameSessionService] WS attached to session ${gameSessionId}`);
+    this._logger.info(
+      `[GameSessionService] WS attached to session ${gameSessionId}`,
+    );
     // this.broadcastPresence();
     return true;
   }
@@ -348,12 +370,17 @@ export class GameSessionService {
   // ---- Provider Initialization ---------------------------------------------
 
   async initialize(
-    input: UnifiedAuthRequest | RedTigerRequest | Record<string, unknown>,
+    input:
+      | UnifiedAuthRequest
+      | RedTigerSettingsRequest
+      | Record<string, unknown>,
     userId: string,
     endpoint: string,
     provider: string,
   ): Promise<unknown> {
-    this._logger.info(`[GameSessionService] Initializing ${provider} session for ${userId}`);
+    this._logger.info(
+      `[GameSessionService] Initializing ${provider} session for ${userId}`,
+    );
 
     const response = await fetch(endpoint, {
       method: "POST",
@@ -436,7 +463,9 @@ export class GameSessionService {
     return undefined;
   }
 
-  private toPresenceEntries(sessions: Iterable<ActiveSession>): PresenceEntry[] {
+  private toPresenceEntries(
+    sessions: Iterable<ActiveSession>,
+  ): PresenceEntry[] {
     const entries: PresenceEntry[] = [];
     for (const session of sessions) {
       entries.push({
@@ -451,7 +480,10 @@ export class GameSessionService {
     return entries;
   }
 
-  private async resolveGameName(userId: string, providedGameName?: string): Promise<string> {
+  private async resolveGameName(
+    userId: string,
+    providedGameName?: string,
+  ): Promise<string> {
     if (providedGameName) {
       return providedGameName;
     }
@@ -484,7 +516,8 @@ export class GameSessionService {
 
   private async sweep(): Promise<void> {
     const now = Date.now();
-    const expiredSessions: Array<{ id: string; reason: GameSessionStatus }> = [];
+    const expiredSessions: Array<{ id: string; reason: GameSessionStatus }> =
+      [];
 
     for (const session of this.sessions.values()) {
       // Check inactivity timeout
@@ -511,7 +544,9 @@ export class GameSessionService {
     // Close expired sessions
     for (const { id, reason } of expiredSessions) {
       this.close(id, reason).catch((err) => {
-        this._logger.error(`[GameSessionService] Failed to close expired session: ${err}`);
+        this._logger.error(
+          `[GameSessionService] Failed to close expired session: ${err}`,
+        );
       });
     }
   }
