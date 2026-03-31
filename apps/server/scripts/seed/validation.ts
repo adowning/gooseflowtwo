@@ -2,6 +2,17 @@ import { betLogs, db, sql } from "../db";
 import type { Bot } from "./bot";
 import { assert, SimError } from "./error";
 
+interface UserWithWallet {
+  id: string;
+  username: string;
+  xp: number;
+  activeWallet: {
+    totalCreditsBet: number;
+    totalFiatDeposited: number;
+    betCount: number;
+  } | null;
+}
+
 export async function validateSimulation(
   initialOperatorBalance: number,
   initialGameStats: Map<
@@ -46,6 +57,9 @@ export async function validateSimulation(
   }
 
   const betLogDelta = Number(betCount?.count || 0) - initialBetCount;
+  if (balanceDelta !== 0) {
+    console.log(`📈 Operator balance moved by ${balanceDelta / 100} credits (${betLogDelta} bets)`);
+  }
 
   // LOGIC CHECK: Game Stats vs Bet Logs
   if (totalBetsDelta !== betLogDelta) {
@@ -73,7 +87,7 @@ export async function validateSimulation(
       ),
     columns: { id: true, username: true, xp: true },
     with: { activeWallet: true },
-  })) as any[];
+  })) as unknown as UserWithWallet[];
 
   for (const user of sampleUsers) {
     // const userWallet = (user.activeWallet || 0)
