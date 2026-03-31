@@ -66,15 +66,12 @@ export const ServerEnvSchema = z.object({
     .url()
     .optional()
     .default("https://d059d559b54c11f29d0b573ee9509f77.r2.cloudflarestorage.com"),
-  R2_ACCESS_KEY_ID: z.string().optional().default("3a19772474f3a9ca66231f45b2d992b4"),
-  R2_SECRET_ACCESS_KEY: z
-    .string()
-    .optional()
-    .default("17da326a37622a75e4f49b1421e9ccb387f072d19e4f7411f9b4f5b9a5baf1f4"),
+  R2_ACCESS_KEY_ID: z.string().optional(),
+  R2_SECRET_ACCESS_KEY: z.string().optional(),
   R2_BUCKET_NAME: z.string().optional().default("apkfiles"),
   R2_PUBLIC_URL: z.string().url().optional(),
 
-  RESEND_API_KEY: z.string().optional().default("re_PQa2yoRJ_NoAYdKYFFQb2kfndEcbaB5Ui"),
+  RESEND_API_KEY: z.string().optional(),
   SMTP_FROM_EMAIL: z.string().email().optional().default("noreply@email.cashflowcasino.com"),
   SMTP_FROM_NAME: z.string().optional().default("CashFlow Casino"),
 
@@ -102,3 +99,37 @@ if (!parsed.success) {
 export const env = parsed.success
   ? parsed.data
   : (ServerEnvSchema.parse({}) as z.infer<typeof ServerEnvSchema>);
+
+// Production validation: ensure required secrets are present
+function validateProductionSecrets(): void {
+  if (env.NODE_ENV !== "production") {
+    // Warn about missing secrets in development
+    const missingSecrets: string[] = [];
+    if (!env.R2_ACCESS_KEY_ID) missingSecrets.push("R2_ACCESS_KEY_ID");
+    if (!env.R2_SECRET_ACCESS_KEY) missingSecrets.push("R2_SECRET_ACCESS_KEY");
+    if (!env.RESEND_API_KEY) missingSecrets.push("RESEND_API_KEY");
+
+    if (missingSecrets.length > 0) {
+      console.warn(
+        `[DEV] Missing secrets (will use placeholder in production): ${missingSecrets.join(", ")}`,
+      );
+    }
+    return;
+  }
+
+  // Fail fast in production if secrets are missing
+  const requiredSecrets = [
+    { key: "R2_ACCESS_KEY_ID", value: env.R2_ACCESS_KEY_ID },
+    { key: "R2_SECRET_ACCESS_KEY", value: env.R2_SECRET_ACCESS_KEY },
+    { key: "RESEND_API_KEY", value: env.RESEND_API_KEY },
+  ];
+
+  const missing = requiredSecrets.filter((s) => !s.value);
+  if (missing.length > 0) {
+    throw new Error(
+      `Missing required production secrets: ${missing.map((s) => s.key).join(", ")}`,
+    );
+  }
+}
+
+validateProductionSecrets();
