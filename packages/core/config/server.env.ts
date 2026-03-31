@@ -4,6 +4,8 @@ export const ServerEnvSchema = z.object({
   DATABASE_URL: z.string().min(1),
   REDIS_URL: z.string().url().optional().default("redis://localhost:6379"),
   NODE_ENV: z.enum(["development", "production", "test"]).default("development"),
+  LOG_LEVEL: z.enum(["trace", "debug", "info", "warn", "error", "fatal"]).optional(),
+  LOG_FORMAT: z.enum(["json", "pretty"]).optional(),
 
   HOUSE_ID: z.string().min(1).default("hg54fir8m8a0fxvbppkjfom4"),
 
