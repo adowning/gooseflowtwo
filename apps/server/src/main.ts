@@ -5,6 +5,7 @@ import {
   type AppData,
   appRouter,
   consoleCapture,
+  createRequestContext,
   createStopper,
   gameSessionService,
   initializeApiServices,
@@ -15,7 +16,13 @@ import {
   type WebSocketData,
   wsRouter,
 } from "@cashflow/api";
-import { auth, initRedis, initRepositories, shutdownManager } from "@cashflow/core";
+import {
+  auth,
+  initRedis,
+  initRepositories,
+  shutdownManager,
+} from "@cashflow/core";
+import type { Wallet } from "@cashflow/core/db/tables";
 import { env } from "@cashflow/core/config/server.env";
 import { createConnection } from "@cashflow/core/db";
 import { OpenAPIHandler } from "@orpc/openapi/fetch";
@@ -58,10 +65,17 @@ function headersToObject(h: Headers): Record<string, string> {
 }
 
 // ─── Request logging ───────────────────────────────────────────────────────
-function logRequest(req: Request, status: number, duration: number, id: string) {
+function logRequest(
+  req: Request,
+  status: number,
+  duration: number,
+  id: string,
+  userId?: string,
+) {
   const method = req.method;
   const path = new URL(req.url).pathname;
-  console.log(`[${id.slice(0, 8)}] ${method} ${path} ${status} (${duration.toFixed(1)}ms)`);
+  const userInfo = userId ? ` [user:${userId.slice(0, 8)}]` : "";
+  console.log(`[${id.slice(0, 8)}]${userInfo} ${method} ${path} ${status} (${duration.toFixed(1)}ms)`);
 }
 
 // ─── CORS ──────────────────────────────────────────────────────────────────
@@ -170,9 +184,10 @@ async function handlePragmatic(req: Request, pathname: string): Promise<Response
     }
 
     const userId = session?.user?.id ? Number(session.user.id) : 1;
-    const userBalance = session?.user?.activeWallet
-      ? (Number((session.user.activeWallet as any).creditBalance) || 100000) / 100
-      : 1000;
+    const userBalance =
+      session?.user?.activeWallet
+        ? (Number((session.user.activeWallet as Wallet).creditBalance) || 100000) / 100
+        : 1000;
 
     const gameIdMap: Record<string, number> = {
       GatesOfOlympus: 1,
@@ -249,14 +264,14 @@ async function startServer() {
       async fetch(req, server) {
         const url = new URL(req.url);
         const pathname = url.pathname;
-        const requestId = randomUUID();
+        const requestCtx = createRequestContext(req);
         const start = performance.now();
 
         // CORS preflight
         if (req.method === "OPTIONS") {
           const res = corsResponse(204);
-          logRequest(req, 204, performance.now() - start, requestId);
-          return res;
+          logRequest(req, 204, performance.now() - start, requestCtx.requestId, requestCtx.userId);
+          return requestCtx.addHeadersToResponse(res);
         }
 
         // Health check
@@ -265,16 +280,16 @@ async function startServer() {
             status: 200,
             headers: CORS_HEADERS,
           });
-          logRequest(req, 200, performance.now() - start, requestId);
-          return res;
+          logRequest(req, 200, performance.now() - start, requestCtx.requestId, requestCtx.userId);
+          return requestCtx.addHeadersToResponse(res);
         }
 
         // Auth routes (Better Auth handler)
         if (pathname.startsWith("/auth/")) {
           const res = await auth.handler(req);
           for (const [k, v] of Object.entries(CORS_HEADERS)) res.headers.set(k, v);
-          logRequest(req, res.status, performance.now() - start, requestId);
-          return res;
+          logRequest(req, res.status, performance.now() - start, requestCtx.requestId, requestCtx.userId);
+          return requestCtx.addHeadersToResponse(res);
         }
 
         // Public static files
@@ -285,16 +300,16 @@ async function startServer() {
             const file = Bun.file(filePath);
             if (await file.exists()) {
               const res = new Response(file, { headers: CORS_HEADERS });
-              logRequest(req, 200, performance.now() - start, requestId);
-              return res;
+              logRequest(req, 200, performance.now() - start, requestCtx.requestId, requestCtx.userId);
+              return requestCtx.addHeadersToResponse(res);
             }
           }
           const res = new Response("Not Found", {
             status: 404,
             headers: CORS_HEADERS,
           });
-          logRequest(req, 404, performance.now() - start, requestId);
-          return res;
+          logRequest(req, 404, performance.now() - start, requestCtx.requestId, requestCtx.userId);
+          return requestCtx.addHeadersToResponse(res);
         }
 
         // WebSocket upgrade
@@ -311,24 +326,25 @@ async function startServer() {
               status: 401,
               headers: CORS_HEADERS,
             });
-            logRequest(req, 401, performance.now() - start, requestId);
-            return res;
+            logRequest(req, 401, performance.now() - start, requestCtx.requestId, requestCtx.userId);
+            return requestCtx.addHeadersToResponse(res);
           }
+          requestCtx.setUserId(session.user.id);
           const result = await wsRouter.upgrade(req, server, session);
           if (result === true) {
-            logRequest(req, 101, performance.now() - start, requestId);
+            logRequest(req, 101, performance.now() - start, requestCtx.requestId, requestCtx.userId);
             return;
           } else if (result instanceof Response) {
             for (const [k, v] of Object.entries(CORS_HEADERS)) result.headers.set(k, v);
-            logRequest(req, result.status, performance.now() - start, requestId);
-            return result;
+            logRequest(req, result.status, performance.now() - start, requestCtx.requestId, requestCtx.userId);
+            return requestCtx.addHeadersToResponse(result);
           }
           const res = new Response("WebSocket upgrade failed", {
             status: 500,
             headers: CORS_HEADERS,
           });
-          logRequest(req, 500, performance.now() - start, requestId);
-          return res;
+          logRequest(req, 500, performance.now() - start, requestCtx.requestId, requestCtx.userId);
+          return requestCtx.addHeadersToResponse(res);
         }
 
         // ─── oRPC: Updater paths (public) ────────────────────────────────
@@ -345,14 +361,14 @@ async function startServer() {
                 ...CORS_HEADERS,
               },
             });
-            logRequest(req, res.status, performance.now() - start, requestId);
-            return res;
+            logRequest(req, res.status, performance.now() - start, requestCtx.requestId, requestCtx.userId);
+            return requestCtx.addHeadersToResponse(res);
           }
           const res = corsResponse(404, JSON.stringify({ error: "Not Found" }), {
             "Content-Type": "application/json",
           });
-          logRequest(req, 404, performance.now() - start, requestId);
-          return res;
+          logRequest(req, 404, performance.now() - start, requestCtx.requestId, requestCtx.userId);
+          return requestCtx.addHeadersToResponse(res);
         }
 
         // ─── oRPC: Game provider paths (direct, with auth) ───────────────
@@ -360,8 +376,8 @@ async function startServer() {
           // Pragmatic proxy routes (HTML/form-data, not oRPC)
           const pragmaticRes = await handlePragmatic(req, pathname);
           if (pragmaticRes) {
-            logRequest(req, pragmaticRes.status, performance.now() - start, requestId);
-            return pragmaticRes;
+            logRequest(req, pragmaticRes.status, performance.now() - start, requestCtx.requestId, requestCtx.userId);
+            return requestCtx.addHeadersToResponse(pragmaticRes);
           }
 
           // RedTiger body wrapping — wrap bare JSON in { data: ... }
@@ -390,9 +406,10 @@ async function startServer() {
             const res = corsResponse(404, JSON.stringify({ error: "Unauthorized" }), {
               "Content-Type": "application/json",
             });
-            logRequest(req, 401, performance.now() - start, requestId);
-            return res;
+            logRequest(req, 401, performance.now() - start, requestCtx.requestId, requestCtx.userId);
+            return requestCtx.addHeadersToResponse(res);
           }
+          requestCtx.setUserId(session.user.id);
 
           const { matched, response } = await providerOpenApi.handle(orpcReq, {
             prefix: "/",
@@ -407,15 +424,15 @@ async function startServer() {
                 ...CORS_HEADERS,
               },
             });
-            logRequest(req, res.status, performance.now() - start, requestId);
-            return res;
+            logRequest(req, res.status, performance.now() - start, requestCtx.requestId, requestCtx.userId);
+            return requestCtx.addHeadersToResponse(res);
           }
 
           const res = corsResponse(404, JSON.stringify({ error: "Not Found" }), {
             "Content-Type": "application/json",
           });
-          logRequest(req, 404, performance.now() - start, requestId);
-          return res;
+          logRequest(req, 404, performance.now() - start, requestCtx.requestId, requestCtx.userId);
+          return requestCtx.addHeadersToResponse(res);
         }
 
         // ─── oRPC: Frontend RPC handler (/rpc/*) ────────────────────────
@@ -426,9 +443,10 @@ async function startServer() {
               status: 401,
               headers: CORS_HEADERS,
             });
-            logRequest(req, 401, performance.now() - start, requestId);
-            return res;
+            logRequest(req, 401, performance.now() - start, requestCtx.requestId, requestCtx.userId);
+            return requestCtx.addHeadersToResponse(res);
           }
+          requestCtx.setUserId(session.user.id);
 
           const { matched, response } = await rpcHandler.handle(req, {
             prefix: "/rpc",
@@ -443,16 +461,16 @@ async function startServer() {
                 ...CORS_HEADERS,
               },
             });
-            logRequest(req, res.status, performance.now() - start, requestId);
-            return res;
+            logRequest(req, res.status, performance.now() - start, requestCtx.requestId, requestCtx.userId);
+            return requestCtx.addHeadersToResponse(res);
           }
 
           // Unmatched /rpc/* → JSON 404, not HTML
           const res = corsResponse(404, JSON.stringify({ error: "Not Found", path: pathname }), {
             "Content-Type": "application/json",
           });
-          logRequest(req, 404, performance.now() - start, requestId);
-          return res;
+          logRequest(req, 404, performance.now() - start, requestCtx.requestId, requestCtx.userId);
+          return requestCtx.addHeadersToResponse(res);
         }
 
         // ─── API docs (Scalar) ───────────────────────────────────────────
@@ -478,8 +496,8 @@ async function startServer() {
               ...CORS_HEADERS,
             },
           });
-          logRequest(req, 200, performance.now() - start, requestId);
-          return res;
+          logRequest(req, 200, performance.now() - start, requestCtx.requestId, requestCtx.userId);
+          return requestCtx.addHeadersToResponse(res);
         }
 
         if (pathname === "/openapi.json") {
@@ -488,8 +506,8 @@ async function startServer() {
             const res = new Response(specFile, {
               headers: { "Content-Type": "application/json", ...CORS_HEADERS },
             });
-            logRequest(req, 200, performance.now() - start, requestId);
-            return res;
+            logRequest(req, 200, performance.now() - start, requestCtx.requestId, requestCtx.userId);
+            return requestCtx.addHeadersToResponse(res);
           }
         }
 
@@ -538,8 +556,8 @@ async function startServer() {
                 "Content-Type": "application/json",
               },
             );
-            logRequest(req, 400, performance.now() - start, requestId);
-            return res;
+            logRequest(req, 400, performance.now() - start, requestCtx.requestId, requestCtx.userId);
+            return requestCtx.addHeadersToResponse(res);
           }
           const success = await walletService.confirmCashAppDeposit(
             body.cashtagName,
@@ -549,8 +567,8 @@ async function startServer() {
             const res = corsResponse(200, JSON.stringify({ success: true }), {
               "Content-Type": "application/json",
             });
-            logRequest(req, 200, performance.now() - start, requestId);
-            return res;
+            logRequest(req, 200, performance.now() - start, requestCtx.requestId, requestCtx.userId);
+            return requestCtx.addHeadersToResponse(res);
           }
           const res = corsResponse(
             404,
@@ -559,15 +577,15 @@ async function startServer() {
               "Content-Type": "application/json",
             },
           );
-          logRequest(req, 404, performance.now() - start, requestId);
-          return res;
+          logRequest(req, 404, performance.now() - start, requestCtx.requestId, requestCtx.userId);
+          return requestCtx.addHeadersToResponse(res);
         }
 
         // ─── Static files ────────────────────────────────────────────────
         const staticRes = await serveStatic(pathname);
         if (staticRes) {
-          logRequest(req, 200, performance.now() - start, requestId);
-          return staticRes;
+          logRequest(req, 200, performance.now() - start, requestCtx.requestId, requestCtx.userId);
+          return requestCtx.addHeadersToResponse(staticRes);
         }
 
         // ─── SPA fallback ────────────────────────────────────────────────
@@ -576,8 +594,8 @@ async function startServer() {
           const res = corsResponse(404, JSON.stringify({ error: "Not Found", path: pathname }), {
             "Content-Type": "application/json",
           });
-          logRequest(req, 404, performance.now() - start, requestId);
-          return res;
+          logRequest(req, 404, performance.now() - start, requestCtx.requestId, requestCtx.userId);
+          return requestCtx.addHeadersToResponse(res);
         }
 
         // Serve index.html for SPA routes
@@ -589,16 +607,16 @@ async function startServer() {
               ...CORS_HEADERS,
             },
           });
-          logRequest(req, 200, performance.now() - start, requestId);
-          return res;
+          logRequest(req, 200, performance.now() - start, requestCtx.requestId, requestCtx.userId);
+          return requestCtx.addHeadersToResponse(res);
         }
 
         const res = new Response("Not Found", {
           status: 404,
           headers: CORS_HEADERS,
         });
-        logRequest(req, 404, performance.now() - start, requestId);
-        return res;
+        logRequest(req, 404, performance.now() - start, requestCtx.requestId, requestCtx.userId);
+        return requestCtx.addHeadersToResponse(res);
       },
       error(error) {
         logger.error(error);

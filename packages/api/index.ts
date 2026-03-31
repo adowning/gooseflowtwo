@@ -25,4 +25,6 @@ export { appRouter, authed, o, publicProcedure } from "./orpc.router";
 export * from "./utils/logger";
 // export * from "./utils/cors";
 export * from "./utils/stopper";
+export { loggingService } from "./utils/logging";
 export * from "./ws.router";
+export * from "./middleware/request-context";
