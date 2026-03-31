@@ -1,5 +1,6 @@
 import { betProcessingService, gameSessionService, walletService } from "@cashflow/api";
 import { auth } from "@cashflow/core";
+import type { DepositLog } from "@cashflow/core/db/tables/types";
 import { faker } from "@faker-js/faker";
 import {
   authSessions,
@@ -182,8 +183,8 @@ export class Bot {
 
     const depositWR = userBalance.wagerRemaining || 0;
     const bonusWR = activeBonuses
-      .filter((b: any) => b.status === ("active" as any))
-      .reduce((sum: number, b: any) => sum + (b.depositWageringRequiredAfter || 0), 0);
+      .filter((b: DepositLog) => b.status === "active")
+      .reduce((sum: number, b: DepositLog) => sum + (b.depositWageringRequiredAfter || 0), 0);
 
     return { depositWR, bonusWR };
   }
