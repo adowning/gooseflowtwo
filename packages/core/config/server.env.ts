@@ -100,36 +100,39 @@ export const env = parsed.success
   ? parsed.data
   : (ServerEnvSchema.parse({}) as z.infer<typeof ServerEnvSchema>);
 
-// Production validation: ensure required secrets are present
-function validateProductionSecrets(): void {
+/**
+ * Validates that all required environment variables are present in production.
+ * Throws an error listing missing variables if any are found.
+ * Should be called at server startup before any critical operations.
+ */
+export function validateProductionEnv(): void {
   if (env.NODE_ENV !== "production") {
-    // Warn about missing secrets in development
-    const missingSecrets: string[] = [];
-    if (!env.R2_ACCESS_KEY_ID) missingSecrets.push("R2_ACCESS_KEY_ID");
-    if (!env.R2_SECRET_ACCESS_KEY) missingSecrets.push("R2_SECRET_ACCESS_KEY");
-    if (!env.RESEND_API_KEY) missingSecrets.push("RESEND_API_KEY");
-
-    if (missingSecrets.length > 0) {
-      console.warn(
-        `[DEV] Missing secrets (will use placeholder in production): ${missingSecrets.join(", ")}`,
-      );
-    }
     return;
   }
 
-  // Fail fast in production if secrets are missing
-  const requiredSecrets = [
-    { key: "R2_ACCESS_KEY_ID", value: env.R2_ACCESS_KEY_ID },
-    { key: "R2_SECRET_ACCESS_KEY", value: env.R2_SECRET_ACCESS_KEY },
-    { key: "RESEND_API_KEY", value: env.RESEND_API_KEY },
+  // Required secrets for production
+  const required: Array<{ key: string; reason: string }> = [
+    { key: "DATABASE_URL", reason: "Database connection required" },
+    { key: "R2_ACCESS_KEY_ID", reason: "R2/S3 storage required for app updates" },
+    { key: "R2_SECRET_ACCESS_KEY", reason: "R2/S3 storage required for app updates" },
+    { key: "JWT_SECRET", reason: "JWT signing required for auth" },
   ];
 
-  const missing = requiredSecrets.filter((s) => !s.value);
+  // Conditionally required: RESEND_API_KEY only if email is enabled
+  if (env.RESEND_API_KEY) {
+    required.push({ key: "RESEND_API_KEY", reason: "Email enabled" });
+  }
+
+  const missing = required.filter(({ key }) => !process.env[key]);
+
   if (missing.length > 0) {
-    throw new Error(
-      `Missing required production secrets: ${missing.map((s) => s.key).join(", ")}`,
-    );
+    const errorMessage = [
+      "❌ Missing required environment variables in production:",
+      ...missing.map(({ key, reason }) => `  - ${key}: ${reason}`),
+      "",
+      "Set these via: fly secrets set KEY=value",
+    ].join("\n");
+
+    throw new Error(errorMessage);
   }
 }
-
-validateProductionSecrets();

@@ -23,7 +23,7 @@ import {
   shutdownManager,
 } from "@cashflow/core";
 import type { Wallet } from "@cashflow/core/db/tables";
-import { env } from "@cashflow/core/config/server.env";
+import { env, validateProductionEnv } from "@cashflow/core/config/server.env";
 import { createConnection } from "@cashflow/core/db";
 import { OpenAPIHandler } from "@orpc/openapi/fetch";
 import { RPCHandler } from "@orpc/server/fetch";
@@ -244,6 +244,9 @@ async function serveStatic(pathname: string): Promise<Response | null> {
 let started = false;
 
 async function startServer() {
+  // Fail fast in production if required environment variables are missing
+  validateProductionEnv();
+
   consoleCapture.start();
 
   createConnection(env.DATABASE_URL);
