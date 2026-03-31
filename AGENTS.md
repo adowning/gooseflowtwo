@@ -149,6 +149,35 @@ bun run deploy               # Fly.io deploy
 
 ---
 
+## SECRETS MANAGEMENT
+
+**NEVER commit secrets to git.**
+
+### Required Environment Variables (Production)
+- `DATABASE_URL` - PostgreSQL connection string
+- `JWT_SECRET` - JWT signing secret
+- `REDIS_URL` - Dragonfly/Redis connection string
+- `R2_ACCESS_KEY_ID` - Cloudflare R2 access key (for file uploads)
+- `R2_SECRET_ACCESS_KEY` - Cloudflare R2 secret key
+- `R2_BUCKET_NAME` - Cloudflare R2 bucket name
+
+### Optional Environment Variables
+- `LOG_LEVEL` - Logging level (default: info)
+- `LOG_FORMAT` - Log output format (default: text)
+- `PORT` - Server port (default: 3000)
+
+### Local Development
+1. Copy `.env.example` to `.env`
+2. Fill in your local values
+3. Never commit `.env` files
+
+### Production Deployment
+- Set secrets via Fly.io secrets: `fly secrets set KEY=value`
+- Validation fails fast on startup if required secrets are missing
+- All secrets are injected at runtime via Fly.io's secret management
+
+---
+
 ## CHILD AGENTS
 
 - [`packages/core/AGENTS.md`](packages/core/AGENTS.md) — DB schema, auth, config, repositories
