@@ -309,7 +309,7 @@ export const useGameStore = defineStore(
       setSuccess(false);
       try {
         const response = await apiClient.games.topWins({ limit: 20 });
-        setGameBigWins(response as any as BetLog[]);
+        setGameBigWins(response as BetLog[]);
         setSuccess(true);
       } catch (error: any) {
         setErrorMessage(error.message || "Failed to fetch top wins");
