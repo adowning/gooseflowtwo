@@ -302,7 +302,7 @@ export const useTransactionStore = defineStore("transactions", () => {
     try {
       const response = await apiClient.users.getDepositLogs({ id: userId });
       setSuccess(true);
-      setDepositHistory(response.data as any);
+      setDepositHistory(response.data as DepositLog[]);
     } catch (e: any) {
       setSuccess(false);
       setErrorMessage(handleException(e.code));
