@@ -1,5 +1,6 @@
 import fs from "node:fs";
-import { vipService } from "@cashflow/api";
+import path from "node:path";
+import { loggingService, logger, vipService } from "@cashflow/api";
 import {
   accounts,
   affiliateWithdrawals,
@@ -11,6 +12,7 @@ import {
   db,
   depositLogs,
   gameSessions,
+  games as gamesTable,
   initRedis,
   initRepositories,
   operatorDailyStats,
@@ -35,14 +37,6 @@ import {
 } from "./reporting";
 import { APPEND_MODE, CONFIG, MODE, productDefaults, TimeState, TRACKING_FILE } from "./shared";
 import { validateSimulation } from "./validation";
-
-// Initialize logger
-const logger = {
-  info: console.info,
-  warning: console.warn,
-  error: console.error,
-  debug: console.debug,
-};
 
 // --- HELPERS ---
 function loadPreviousBotIds(): string[] {
@@ -90,10 +84,10 @@ async function cleanupAllBotData() {
         inArray(users.activeOperatorId, nonHouseOpIds),
       ),
     );
-  console.log(botUsers.length);
+  logger.info(botUsers.length);
 
   const botIds = botUsers.map((u) => u.id);
-  console.log(botIds);
+  logger.info(botIds);
   if (botIds.length === 0) return;
   const botOps = await db
     .select({ id: operators.id })
@@ -198,7 +192,60 @@ async function main() {
 
     assert(availableProducts.length > 0, "Products found in database");
     if (!availableProducts) return;
-    const games = await db.query.games.findMany();
+
+    let games = await db.query.games.findMany();
+
+    if (games.length === 0) {
+      logger.info("📦 No games found. Seeding from infra/postgres/seed-data/games.json...");
+      const seedDataPath = path.resolve(process.cwd(), "../../infra/postgres/seed-data/games.json");
+      if (!fs.existsSync(seedDataPath)) {
+        throw new SimError("Seed data not found", { path: seedDataPath });
+      }
+      const rawData = JSON.parse(fs.readFileSync(seedDataPath, "utf-8"));
+
+      const mappedGames = rawData.map((g: any) => ({
+        id: g.id,
+        version: g.version,
+        isActive: g.is_active,
+        name: g.name,
+        title: g.title ?? g.name, // Fallback if title is null
+        category: g.category?.toLowerCase() || "slots",
+        thumbnailUrl: g.thumbnail_url,
+        url: g.url,
+        volatility: g.volatility || 1,
+        developer: g.developer,
+        currentRtp: g.current_rtp || 0,
+        targetRtp: g.target_rtp || 85,
+        gameStatus: g.status || "ACTIVE", // Map 'status' to 'gameStatus'
+        totalBetAmount: g.total_bet_amount || 0,
+        totalWonAmount: g.total_won_amount || 0,
+        totalBets: g.total_bets || 0,
+        totalWins: g.total_wins || 0,
+        hitPercentage: g.hit_percentage || 0,
+        totalSecondsPlayed: g.total_seconds_played || 0,
+        reelStrips:
+          typeof g.reel_strips === "string"
+            ? JSON.parse(g.reel_strips)
+            : g.reel_strips || { base: {} },
+        distinctPlayers: g.distinct_players || [],
+        startedAt: g.started_at || new Date().toISOString(),
+        minBet: g.min_bet || 100,
+        maxBet: g.max_bet || 100000,
+        isFeatured: g.is_featured || false,
+        goldsvetData: g.goldsvet_data,
+        relaxData: g.relax_data,
+        hacksawData: g.hacksaw_data,
+        paytable: g.paytable,
+        linesPercentConfig: g.lines_percent_config,
+        createdAt: g.created_at || new Date().toISOString(),
+        updatedAt: g.updated_at || new Date().toISOString(),
+      }));
+
+      // Insert seeded games
+      await db.insert(gamesTable).values(mappedGames);
+      games = await db.query.games.findMany();
+      logger.info(`✅ Seeded ${games.length} games.`);
+    }
 
     assert(games.length > 0, "No games found in database. Cannot simulate.");
 
@@ -262,8 +309,8 @@ async function main() {
     }
 
     // 6. Flush pending logs before validation
-    console.log("\n📅 Flushing remaining async logs & cache...");
-    // await loggingService.shutdown();
+    logger.info("\n📅 Flushing remaining async logs & cache...");
+    await loggingService.shutdown();
     await vipService.shutdown();
 
     await shutdownManager.flushRepositories(10000);
@@ -272,7 +319,7 @@ async function main() {
     await validateSimulation(initialOperatorBalance, initialGameStats, initialBetCount, newBots);
 
     // 8. Reporting
-    console.log("\n📅 Finalizing wage tracking data...");
+    logger.info("\n📅 Finalizing wage tracking data...");
     for (const bot of newBots) {
       if (bot.weekData) await bot.finalizeCurrentWeek(); // Now async and throws
     }
@@ -282,7 +329,7 @@ async function main() {
     saveWageAggregates(weeklyAggregates);
     displayWeeklyAggregates(weeklyAggregates);
 
-    console.log("\n✅ Simulation Complete!");
+    logger.info("\n✅ Simulation Complete!");
     process.exit(0);
   } catch (error) {
     panic(error, {

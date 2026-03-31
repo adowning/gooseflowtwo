@@ -1,3 +1,4 @@
+import { logger } from "@cashflow/api";
 import { BaseProvider, type SpinResult } from "./BaseProvider";
 
 export class HacksawProvider extends BaseProvider {
@@ -8,7 +9,7 @@ export class HacksawProvider extends BaseProvider {
   private sessionToken: string = "";
 
   async launchGame() {
-    console.log(
+    logger.info(
       `🎮 Launching game via card click: ${this.config.gameTitle} (${this.config.gameId})`,
     );
     await this.clickGameCard();
@@ -36,14 +37,14 @@ export class HacksawProvider extends BaseProvider {
       // }, 15000);
 
       if (this.sessionToken) {
-        console.log(`✅ Game iframe detected with token: ${this.sessionToken.substring(0, 8)}...`);
+        logger.info(`✅ Game iframe detected with token: ${this.sessionToken.substring(0, 8)}...`);
       } else {
-        console.log("✅ Game iframe detected");
+        logger.info("✅ Game iframe detected");
       }
       await new Promise((r) => setTimeout(r, 2000));
       return true;
     } catch (e) {
-      console.log(`❌ No game iframe found: ${e}`);
+      logger.info(`❌ No game iframe found: ${e}`);
       return false;
     }
   }
@@ -54,7 +55,7 @@ export class HacksawProvider extends BaseProvider {
     this.betDeclined = false;
     this.lastWinAmount = 0;
 
-    console.log("🎰 Triggering spin via API call...");
+    logger.info("🎰 Triggering spin via API call...");
 
     try {
       // const spinResult = await evaluate(async () => {
@@ -122,7 +123,7 @@ export class HacksawProvider extends BaseProvider {
       this.lastSpinResult = spinResultData;
       return spinResultData.success;
     } catch (e) {
-      console.log(`⚠️ Spin error: ${e instanceof Error ? e.message : e}`);
+      logger.info(`⚠️ Spin error: ${e instanceof Error ? e.message : e}`);
       return false;
     }
   }

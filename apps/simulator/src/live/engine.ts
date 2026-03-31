@@ -3,6 +3,7 @@
  * Each actor connects via ORPC + WebSocket to exercise the full stack.
  */
 
+import { logger } from "@cashflow/api";
 import { printLiveReport } from "../shared/reporting";
 import { type ActorResult, BotActor } from "./actor";
 import { ConcurrencyLimiter } from "./limiter";
@@ -34,12 +35,12 @@ export async function runLive(options: LiveOptions): Promise<void> {
     spawnDelay: { min: 2000, max: 10000 },
   };
 
-  console.log("🚀 Starting Live Simulator");
-  console.log(`   Actors: ${config.actorCount}`);
-  console.log(`   Duration: ${(config.duration / 1000).toFixed(0)}s`);
-  console.log(`   Server: ${config.serverUrl}`);
-  console.log(`   Max Concurrent: ${config.maxConcurrent}`);
-  console.log("");
+  logger.info("🚀 Starting Live Simulator");
+  logger.info(`   Actors: ${config.actorCount}`);
+  logger.info(`   Duration: ${(config.duration / 1000).toFixed(0)}s`);
+  logger.info(`   Server: ${config.serverUrl}`);
+  logger.info(`   Max Concurrent: ${config.maxConcurrent}`);
+  logger.info("");
 
   const limiter = new ConcurrencyLimiter(config.maxConcurrent);
   const actors: BotActor[] = [];
@@ -50,7 +51,7 @@ export async function runLive(options: LiveOptions): Promise<void> {
 
   // Graceful shutdown
   const shutdown = () => {
-    console.log("\n🛑 Shutting down...");
+    logger.info("\n🛑 Shutting down...");
     running = false;
     for (const actor of actors) {
       actor.stop();
@@ -73,7 +74,7 @@ export async function runLive(options: LiveOptions): Promise<void> {
 
     // Check duration limit
     if (Date.now() - startTime > config.duration) {
-      console.log("⏰ Duration limit reached, stopping spawns");
+      logger.info("⏰ Duration limit reached, stopping spawns");
       break;
     }
 
@@ -108,7 +109,7 @@ export async function runLive(options: LiveOptions): Promise<void> {
   }
 
   // Wait for all actors to finish or timeout
-  console.log("\n⏳ Waiting for actors to complete...");
+  logger.info("\n⏳ Waiting for actors to complete...");
 
   const maxWait = config.duration + 30000; // Extra 30s grace period
   const waitStart = Date.now();
@@ -150,5 +151,5 @@ export async function runLive(options: LiveOptions): Promise<void> {
   process.off("SIGINT", shutdown);
   process.off("SIGTERM", shutdown);
 
-  console.log("\n✅ Live simulation complete!");
+  logger.info("\n✅ Live simulation complete!");
 }

@@ -1,6 +1,7 @@
 /**
  * Post-run validation and statistics reporting.
  */
+import { logger } from "@cashflow/api";
 
 interface TableStats {
   [tableName: string]: number;
@@ -37,68 +38,68 @@ interface LiveReport {
  * Print a historical mode report.
  */
 export function printHistoricalReport(report: HistoricalReport): void {
-  console.log("\n" + "=".repeat(60));
-  console.log("📊 HISTORICAL SIMULATION REPORT");
-  console.log("=".repeat(60));
-  console.log(`  Mode:           ${report.mode}`);
-  console.log(`  Duration:       ${(report.durationMs / 1000).toFixed(1)}s`);
-  console.log(`  Operator:       ${report.operatorName} (${report.operatorId})`);
-  console.log("");
-  console.log("  --- Users ---");
-  console.log(`  Total Users:    ${report.totalUsers}`);
-  console.log("");
-  console.log("  Persona Distribution:");
+  logger.info("\n" + "=".repeat(60));
+  logger.info("📊 HISTORICAL SIMULATION REPORT");
+  logger.info("=".repeat(60));
+  logger.info(`  Mode:           ${report.mode}`);
+  logger.info(`  Duration:       ${(report.durationMs / 1000).toFixed(1)}s`);
+  logger.info(`  Operator:       ${report.operatorName} (${report.operatorId})`);
+  logger.info("");
+  logger.info("  --- Users ---");
+  logger.info(`  Total Users:    ${report.totalUsers}`);
+  logger.info("");
+  logger.info("  Persona Distribution:");
   for (const [persona, count] of Object.entries(report.personaDistribution)) {
     const pct = ((count / report.totalUsers) * 100).toFixed(1);
-    console.log(`    ${persona.padEnd(15)} ${String(count).padStart(4)} (${pct}%)`);
+    logger.info(`    ${persona.padEnd(15)} ${String(count).padStart(4)} (${pct}%)`);
   }
-  console.log("");
-  console.log("  --- Financial ---");
-  console.log(`  Deposits:       ${report.totalDeposits}`);
-  console.log(`  Withdrawals:    ${report.totalWithdrawals}`);
-  console.log(`  Bets:           ${report.totalBets}`);
-  console.log(`  Wins:           ${report.totalWins}`);
-  console.log("");
-  console.log("  --- Rows Inserted ---");
+  logger.info("");
+  logger.info("  --- Financial ---");
+  logger.info(`  Deposits:       ${report.totalDeposits}`);
+  logger.info(`  Withdrawals:    ${report.totalWithdrawals}`);
+  logger.info(`  Bets:           ${report.totalBets}`);
+  logger.info(`  Wins:           ${report.totalWins}`);
+  logger.info("");
+  logger.info("  --- Rows Inserted ---");
   for (const [table, count] of Object.entries(report.rowsInserted)) {
-    console.log(`    ${table.padEnd(25)} ${count}`);
+    logger.info(`    ${table.padEnd(25)} ${count}`);
   }
-  console.log("");
-  console.log("  --- Ledger Validation ---");
+  logger.info("");
+  logger.info("  --- Ledger Validation ---");
   if (report.ledgerValid) {
-    console.log("    ✅ All user ledgers balanced");
+    logger.info("    ✅ All user ledgers balanced");
   } else {
-    console.log("    ❌ Ledger errors found:");
+    logger.error("    ❌ Ledger errors found:");
     for (const err of report.ledgerErrors) {
-      console.log(`      - ${err}`);
+      logger.error(`      - ${err}`);
     }
   }
-  console.log("=".repeat(60));
+  logger.info("=".repeat(60));
 }
 
 /**
  * Print a live mode report.
  */
 export function printLiveReport(report: LiveReport): void {
-  console.log("\n" + "=".repeat(60));
-  console.log("📊 LIVE SIMULATION REPORT");
-  console.log("=".repeat(60));
-  console.log(`  Total Actors:      ${report.totalActors}`);
-  console.log(`  Completed:         ${report.completedActors}`);
-  console.log(`  Error Rate:        ${(report.errorRate * 100).toFixed(1)}%`);
-  console.log(`  Total Spins:       ${report.totalSpins}`);
-  console.log(`  Total Bet:         ${(report.totalBet / 100).toFixed(2)}`);
-  console.log(`  Total Won:         ${(report.totalWon / 100).toFixed(2)}`);
-  console.log(`  Avg Session:       ${(report.avgSessionDurationMs / 1000).toFixed(1)}s`);
+  logger.info("\n" + "=".repeat(60));
+  logger.info("📊 LIVE SIMULATION REPORT");
+  logger.info("=".repeat(60));
+  logger.info(`  Total Actors:      ${report.totalActors}`);
+  logger.info(`  Completed:         ${report.completedActors}`);
+  logger.info(`  Error Rate:        ${(report.errorRate * 100).toFixed(1)}%`);
+  logger.info(`  Total Spins:       ${report.totalSpins}`);
+  logger.info(`  Total Bet:         ${(report.totalBet / 100).toFixed(2)}`);
+  logger.info(`  Total Won:         ${(report.totalWon / 100).toFixed(2)}`);
+  logger.info(`  Avg Session:       ${(report.avgSessionDurationMs / 1000).toFixed(1)}s`);
   if (report.errors.length > 0) {
-    console.log("");
-    console.log("  --- Errors ---");
+    logger.info("");
+    logger.info("  --- Errors ---");
     for (const e of report.errors.slice(0, 20)) {
-      console.log(`    [${e.actorId}] ${e.error}`);
+      logger.info(`    [${e.actorId}] ${e.error}`);
     }
     if (report.errors.length > 20) {
-      console.log(`    ... and ${report.errors.length - 20} more`);
+      logger.info(`    ... and ${report.errors.length - 20} more`);
     }
   }
-  console.log("=".repeat(60));
+  logger.info("=".repeat(60));
 }

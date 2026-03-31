@@ -1,6 +1,7 @@
 import { $, type Subprocess, spawn } from "bun";
 import fs from "fs";
 import path from "path";
+import { logger } from "@cashflow/api";
 import type { BaseProvider, ProviderConfig } from "./providers/BaseProvider";
 import { HacksawProvider } from "./providers/HacksawProvider";
 import { KickAssProvider } from "./providers/KickAssProvider";
@@ -44,7 +45,7 @@ export class GameTestRunner {
 
   log(message: string) {
     const logLine = `[${new Date().toISOString()}] ${message}`;
-    console.log(logLine);
+    logger.info(logLine);
     this.testLogStream?.write(logLine + "\n");
   }
 
@@ -225,7 +226,7 @@ export class GameTestRunner {
       const lines = data.split("\n").filter((l) => l.trim());
       for (const line of lines) {
         const formatted = `[${prefix}] ${line}`;
-        console.log(formatted);
+        logger.info(formatted);
         this.testLogStream?.write(formatted + "\n");
       }
     };

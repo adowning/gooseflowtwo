@@ -1,4 +1,4 @@
-import { betProcessingService, gameSessionService, walletService } from "@cashflow/api";
+import { betProcessingService, gameSessionService, logger, walletService } from "@cashflow/api";
 import { auth } from "@cashflow/core";
 import type { DepositLog } from "@cashflow/core/db/tables/types";
 import { faker } from "@faker-js/faker";
@@ -30,10 +30,6 @@ import {
 // export const authClient = createAuthClient({
 //   plugins: [inferAdditionalFields<typeof auth>()],
 // });
-
-const traceLogger = {
-  debug: console.debug,
-};
 
 // Initialize services
 
@@ -160,7 +156,7 @@ export class Bot {
     this.weekData.endingBonusWR = bonusWR;
     this.weeklyStats.push({ ...this.weekData });
 
-    console.log(`📅 [Week Complete] ${this.username} | WR: ${(depositWR / 100).toFixed(2)}`);
+    logger.info(`📅 [Week Complete] ${this.username} | WR: ${(depositWR / 100).toFixed(2)}`);
     this.weekData = null;
   }
 
@@ -247,7 +243,7 @@ export class Bot {
         .where(eq(wallets.userId, this.id));
 
       this.status = "online";
-      console.log(`✅ [Register] ${this.username}`);
+      logger.info(`✅ [Register] ${this.username}`);
     } catch (e: any) {
       // Re-throw as SimError with context
       throw new SimError(`Registration Failed: ${e.message}`, {
@@ -264,7 +260,7 @@ export class Bot {
     this.ensureWeekDataInitialized(); // Consolidated week data management
 
     if (!this.weekData) {
-      console.log(`[Deposit] Week data not initialized for ${this.username}, skipping deposit`);
+      logger.info(`[Deposit] Week data not initialized for ${this.username}, skipping deposit`);
       return; // Silent return - weekData initialization failed
     }
 
@@ -286,7 +282,7 @@ export class Bot {
         "deposit_instore_cash",
         "deposit_instore_card",
       ]);
-      console.log(product.id);
+      logger.info(product.id);
       const depositLog = await walletService.initiateDeposit(
         this.id,
         this.operatorId,
@@ -311,7 +307,7 @@ export class Bot {
       // Timestamp fix
       const virtualDate = new Date(TimeState.now()); //.toString();
       // const virtualDate = new Date(VIRTUAL_TIME).toString();
-      console.log("start");
+      logger.debug("start");
       // const [updatedDeposit] = await db.update(depositLogs).set({
       //   // createdAt: virtualDate,//.toString(),
       //   completedAt: virtualDate //new Date(TimeState.now()),
@@ -323,18 +319,18 @@ export class Bot {
         })
         .where(eq(depositLogs.id, depositLog.id))
         .returning();
-      console.log("end");
+      logger.debug("end");
 
-      console.log("amountPaidInCents ", updatedDeposit?.amountPaidInCents);
-      console.log("realAmountReceivedInCents", updatedDeposit?.realAmountReceivedInCents);
-      console.log("bonusAmountReceivedInCents", updatedDeposit?.bonusAmountReceivedInCents);
-      console.log("totalAmountReceivedInCents", updatedDeposit?.totalAmountReceivedInCents);
-      console.log("depositWageringRequiredBefore", updatedDeposit?.depositWageringRequiredBefore);
-      console.log("depositWageringRequiredAfter", updatedDeposit?.depositWageringRequiredAfter);
-      console.log("totalAmountBefore", updatedDeposit?.totalAmountBefore);
-      console.log("totalAmountAfter", updatedDeposit?.totalAmountAfter);
+      logger.debug(`amountPaidInCents ${updatedDeposit?.amountPaidInCents}`);
+      logger.debug(`realAmountReceivedInCents ${updatedDeposit?.realAmountReceivedInCents}`);
+      logger.debug(`bonusAmountReceivedInCents ${updatedDeposit?.bonusAmountReceivedInCents}`);
+      logger.debug(`totalAmountReceivedInCents ${updatedDeposit?.totalAmountReceivedInCents}`);
+      logger.debug(`depositWageringRequiredBefore ${updatedDeposit?.depositWageringRequiredBefore}`);
+      logger.debug(`depositWageringRequiredAfter ${updatedDeposit?.depositWageringRequiredAfter}`);
+      logger.debug(`totalAmountBefore ${updatedDeposit?.totalAmountBefore}`);
+      logger.debug(`totalAmountAfter ${updatedDeposit?.totalAmountAfter}`);
 
-      console.log(`💳 [Deposit] ${this.username} +${product.priceInCents / 100}`);
+      logger.info(`💳 [Deposit] ${this.username} +${product.priceInCents / 100}`);
     } catch (e: any) {
       throw new SimError(`Deposit Failed: ${e.message}`, {
         userId: this.id,
@@ -351,7 +347,7 @@ export class Bot {
     this.ensureWeekDataInitialized(); // Consolidated week data management
 
     if (!this.weekData) {
-      console.log(`[PlaySession] Week data not initialized for ${this.username}, skipping session`);
+      logger.info(`[PlaySession] Week data not initialized for ${this.username}, skipping session`);
       return; // Silent return - weekData initialization failed
     }
 
@@ -434,7 +430,7 @@ export class Bot {
       const winMult = isWin ? generateWinMultiplier() : 0;
       const win = Math.floor(bet * winMult);
 
-      traceLogger.debug(
+      logger.debug(
         `[BOT] Spinning ${game.name} | user: ${this.username} | bet: ${bet} | win: ${win} | balance_before: ${this.balance}`,
       );
 
@@ -442,10 +438,10 @@ export class Bot {
       try {
         session.activeWallet = activeWallet;
         const result = await betProcessingService.processBetOutcome(this.id, bet, win, session);
-        console.log(JSON.stringify(result));
+        logger.debug(`Bet result: ${JSON.stringify(result)}`);
 
         if (!result.success || result.error) {
-          console.log(result.error);
+          logger.error(`Bet error: ${result.error}`);
           throw new Error("Service returned success: false");
         }
 
@@ -471,7 +467,7 @@ export class Bot {
           this.weekData.totalWins += win;
           this.weekData.depositWRAdded += bet;
         }
-        console.log(
+        logger.debug(
           `[Bot] ${this.username} spun ${game.name} with ${bet} and won ${win} with ${result.balance}`,
         );
       } catch (e: any) {
@@ -507,7 +503,7 @@ export class Bot {
       assert(withdrawalLog, "Withdrawal service returned undefined");
 
       this.balance -= amount;
-      console.log(`🏧 [Withdraw] ${this.username} -${(amount / 100).toFixed(2)}`);
+      logger.info(`🏧 [Withdraw] ${this.username} -${(amount / 100).toFixed(2)}`);
 
       if (this.weekData) this.weekData.totalWithdrawalAmount += amount;
 

@@ -1,3 +1,4 @@
+import { logger } from "@cashflow/api";
 import { TimeState } from "./shared";
 
 export class SimError extends Error {
@@ -11,28 +12,28 @@ export class SimError extends Error {
 }
 
 export function panic(error: any, context: Record<string, any> = {}): never {
-  console.error("\n\n🚨 🚨 🚨 SIMULATION CRASHED 🚨 🚨 🚨");
-  console.error("────────────────────────────────────────");
+  logger.error("\n\n🚨 🚨 🚨 SIMULATION CRASHED 🚨 🚨 🚨");
+  logger.error("────────────────────────────────────────");
 
   if (error instanceof SimError) {
-    console.error(`❌ ERROR: ${error.message}`);
-    console.error("DATA DUMP:", JSON.stringify({ ...error.context, ...context }, null, 2));
+    logger.error(`❌ ERROR: ${error.message}`);
+    logger.error(`DATA DUMP: ${JSON.stringify({ ...error.context, ...context }, null, 2)}`);
   } else if (error instanceof Error) {
-    console.error(`❌ SYSTEM ERROR: ${error.message}`);
-    console.error(`STACK: ${error.stack}`);
+    logger.error(`❌ SYSTEM ERROR: ${error.message}`);
+    logger.error(`STACK: ${error.stack}`);
     if (Object.keys(context).length) {
-      console.error("CONTEXT:", JSON.stringify(context, null, 2));
+      logger.error(`CONTEXT: ${JSON.stringify(context, null, 2)}`);
     }
   } else {
-    console.error("❌ UNKNOWN ERROR:", error);
+    logger.error(`❌ UNKNOWN ERROR: ${error}`);
   }
 
   // Dump Time State
   const virtualDate = new Date(TimeState.now());
-  console.error("────────────────────────────────────────");
-  console.error(`🕒 VIRTUAL TIME OF DEATH: ${virtualDate.toISOString()}`);
-  console.error(`⏳ TIMESTAMP: ${TimeState.now()}`);
-  console.error("────────────────────────────────────────");
+  logger.error("────────────────────────────────────────");
+  logger.error(`🕒 VIRTUAL TIME OF DEATH: ${virtualDate.toISOString()}`);
+  logger.error(`⏳ TIMESTAMP: ${TimeState.now()}`);
+  logger.error("────────────────────────────────────────");
 
   process.exit(1);
 }

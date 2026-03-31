@@ -1,6 +1,7 @@
 import type { AppRouterClient } from "@cashflow/api";
 import { createORPCClient, onError } from "@orpc/client";
 import { RPCLink } from "@orpc/client/fetch";
+import { logger } from "@cashflow/api";
 
 /**
  * Per-user token store for multi-actor simulation.
@@ -47,7 +48,7 @@ export function createApiClient(userId: string): AppRouterClient {
     },
     interceptors: [
       onError((error: any) => {
-        console.error(error);
+        logger.error(`${error}`);
       }),
     ],
   });

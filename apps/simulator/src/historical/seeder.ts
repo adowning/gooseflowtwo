@@ -41,6 +41,7 @@ import {
   withdrawalLogs,
 } from "@cashflow/core";
 import { env } from "@cashflow/core/config/server.env";
+import { logger } from "@cashflow/api";
 import { createId } from "@paralleldrive/cuid2";
 import { DEMO_OPERATOR, MODES, PERSONAS, PRODUCT_DEFAULTS } from "../constants";
 import { printHistoricalReport } from "../shared/reporting";
@@ -78,7 +79,7 @@ interface RunConfig {
 // ============================================================================
 
 async function cleanupDemoData(): Promise<void> {
-  console.log("🧹 Cleaning up BOT_OP operator and user data...");
+  logger.info("🧹 Cleaning up BOT_OP operator and user data...");
 
   // Find the BOT_OP operator
   const botOp = await db
@@ -88,15 +89,15 @@ async function cleanupDemoData(): Promise<void> {
     .limit(1);
 
   if (botOp.length === 0) {
-    console.log("  No BOT_OP operator found, skipping cleanup.");
+    logger.info("  No BOT_OP operator found, skipping cleanup.");
     return;
   }
 
   const botOpId = botOp[0]!.id;
-  console.log(`  Found operator: ${botOp[0]!.name} (${botOpId})`);
+  logger.info(`  Found operator: ${botOp[0]!.name} (${botOpId})`);
 
   // Delete operator daily stats FIRST (foreign key constraint)
-  console.log("   ...clearing operator stats");
+  logger.info("   ...clearing operator stats");
   await db.delete(operatorDailyStats).where(eq(operatorDailyStats.operatorId, botOpId));
 
   // Find all bot users for this operator
@@ -106,11 +107,11 @@ async function cleanupDemoData(): Promise<void> {
     .where(eq(users.activeOperatorId, botOpId));
 
   const botIds = botUsers.map((u) => u.id);
-  console.log(`  Found ${botIds.length} bot user(s) to clean up`);
+  logger.info(`  Found ${botIds.length} bot user(s) to clean up`);
 
   if (botIds.length > 0) {
     // Delete all transactional data
-    console.log("   ...clearing transactional data");
+    logger.info("   ...clearing transactional data");
     await db.delete(betLogs).where(inArray(betLogs.userId, botIds));
     await db.delete(gameSessions).where(inArray(gameSessions.userId, botIds));
     await db.delete(authSessions).where(inArray(authSessions.userId, botIds));
@@ -125,20 +126,20 @@ async function cleanupDemoData(): Promise<void> {
 
     await db.delete(chatMessages).where(inArray(chatMessages.senderId, botIds));
     await db.delete(users).where(inArray(users.id, botIds));
-    console.log("   ...clearing users");
+    logger.info("   ...clearing users");
     await db.delete(users).where(inArray(users.id, botIds));
 
     // Delete wallets
-    console.log("   ...clearing wallets");
+    logger.info("   ...clearing wallets");
     await db.delete(wallets).where(inArray(wallets.userId, botIds));
   }
 
   // Delete products and operator
-  console.log("   ...clearing products and operator");
+  logger.info("   ...clearing products and operator");
   await db.delete(products).where(eq(products.operatorId, botOpId));
   await db.delete(operators).where(eq(operators.id, botOpId));
 
-  console.log("✨ Cleanup complete. All BOT_OP data wiped.\n");
+  logger.info("✨ Cleanup complete. All BOT_OP data wiped.\n");
 }
 
 // ============================================================================
@@ -146,7 +147,7 @@ async function cleanupDemoData(): Promise<void> {
 // ============================================================================
 
 async function createDemoOperator() {
-  console.log("🏢 Creating demo operator...");
+  logger.info("🏢 Creating demo operator...");
 
   const operatorId = createId();
 
@@ -172,7 +173,7 @@ async function createDemoOperator() {
   }));
 
   const createdProducts = await db.insert(products).values(productRows).returning();
-  console.log(
+  logger.info(
     `  ✅ Created operator "${DEMO_OPERATOR.name}" (${operatorId}) with ${createdProducts.length} products`,
   );
 
@@ -192,7 +193,7 @@ async function createUsersAndWallets(
   generatedUsers: GeneratedUser[];
   walletMap: Map<string, string>;
 }> {
-  console.log(`👥 Generating ${config.users} users...`);
+  logger.info(`👥 Generating ${config.users} users...`);
 
   const generatedUsers = generateUsers(config.users, operatorId, startDate, endDate);
   const generatedWallets = generateWallets(generatedUsers, operatorId);
@@ -203,16 +204,16 @@ async function createUsersAndWallets(
     walletMap.set(w.userId, w.id);
   }
 
-  console.log("  Inserting wallets...");
+  logger.info("  Inserting wallets...");
   const walletRows = generatedWallets.map((w) => ({
     ...w,
     createdAt: w.createdAt,
     updatedAt: w.updatedAt,
   }));
 
-  await batchInsert(wallets as any, walletRows, "wallets");
+  await batchInsert(wallets, walletRows, "wallets");
 
-  console.log("  Inserting users...");
+  logger.info("  Inserting users...");
   const userRows = generatedUsers.map((u) => ({
     id: u.id,
     username: u.username,
@@ -233,10 +234,10 @@ async function createUsersAndWallets(
     updatedAt: u.joinedAt,
   }));
 
-  await batchInsert(users as any, userRows, "users");
+  await batchInsert(users, userRows, "users");
 
   // Insert fake auth sessions
-  console.log("  Inserting auth sessions...");
+  logger.info("  Inserting auth sessions...");
   const sessionRows = generatedUsers.map((u) => ({
     id: `bot-session-${u.id}`,
     userId: u.id,
@@ -246,7 +247,7 @@ async function createUsersAndWallets(
     updatedAt: u.joinedAt,
   }));
 
-  await batchInsert(authSessions as any, sessionRows, "auth_sessions");
+  await batchInsert(authSessions, sessionRows, "auth_sessions");
 
   return { generatedUsers, walletMap };
 }
@@ -285,11 +286,11 @@ async function simulateDays(
   }
 
   // Batch buffers
-  const depositBuffer = new BatchBuffer(depositLogs as any, "deposit_logs");
-  const withdrawalBuffer = new BatchBuffer(withdrawalLogs as any, "withdrawal_logs");
-  const betLogBuffer = new BatchBuffer(betLogs as any, "bet_logs");
-  const providerResponseBuffer = new BatchBuffer(providerResponses as any, "provider_responses");
-  const sessionBuffer = new BatchBuffer(gameSessions as any, "game_sessions");
+  const depositBuffer = new BatchBuffer(depositLogs, "deposit_logs");
+  const withdrawalBuffer = new BatchBuffer(withdrawalLogs, "withdrawal_logs");
+  const betLogBuffer = new BatchBuffer(betLogs, "bet_logs");
+  const providerResponseBuffer = new BatchBuffer(providerResponses, "provider_responses");
+  const sessionBuffer = new BatchBuffer(gameSessions, "game_sessions");
 
   let totalDeposits = 0;
   let totalWithdrawals = 0;
@@ -349,7 +350,7 @@ async function simulateDays(
           );
           // Credits received = real + bonus
           ledger.deposit(deposit.totalAmountReceivedInCents);
-          await depositBuffer.addAndFlush(deposit as any);
+          await depositBuffer.addAndFlush(deposit);
           totalDeposits++;
         }
 
@@ -366,7 +367,7 @@ async function simulateDays(
           game.provider,
           sessionTime,
         );
-        await sessionBuffer.addAndFlush(session as any);
+        await sessionBuffer.addAndFlush(session);
 
         // Generate spins
         let spins = config.spinsPerSession;
@@ -390,8 +391,8 @@ async function simulateDays(
           ledger.bet(spin.bet);
           if (spin.win > 0) ledger.win(spin.win);
 
-          await betLogBuffer.addAndFlush(spin.betLog as any);
-          await providerResponseBuffer.addAndFlush(spin.providerResponse as any);
+          await betLogBuffer.addAndFlush(spin.betLog);
+          await providerResponseBuffer.addAndFlush(spin.providerResponse);
 
           totalBets += spin.bet;
           totalWins += spin.win;
@@ -412,7 +413,7 @@ async function simulateDays(
               new Date(spinTime.getTime() + 60000), // 1 min after last spin
             );
             ledger.withdraw(withdrawAmount);
-            await withdrawalBuffer.addAndFlush(withdrawal as any);
+            await withdrawalBuffer.addAndFlush(withdrawal);
             totalWithdrawals++;
           }
         }
@@ -420,16 +421,19 @@ async function simulateDays(
     }
   }
 
-  console.log("");
+  logger.info("");
 
   // Final flush all buffers
-  console.log("📦 Flushing remaining batch buffers...");
+  logger.info("📦 Flushing remaining batch buffers...");
   const rowsInserted: Record<string, number> = {};
+  // CRITICAL: Flush order matters for FK constraints!
+  // 1. game_sessions must be flushed BEFORE bet_logs (bet_logs.game_session_id FK)
+  // 2. deposit_logs and withdrawal_logs are independent
   rowsInserted["deposit_logs"] = await depositBuffer.flushAll();
   rowsInserted["withdrawal_logs"] = await withdrawalBuffer.flushAll();
-  rowsInserted["bet_logs"] = await betLogBuffer.flushAll();
   rowsInserted["provider_responses"] = await providerResponseBuffer.flushAll();
   rowsInserted["game_sessions"] = await sessionBuffer.flushAll();
+  rowsInserted["bet_logs"] = await betLogBuffer.flushAll();
 
   return { totalDeposits, totalWithdrawals, totalBets, totalWins, ledgers };
 }
@@ -442,7 +446,7 @@ function validateLedgers(ledgers: Map<string, UserLedger>): {
   valid: boolean;
   errors: string[];
 } {
-  console.log("🔍 Validating ledgers...");
+  logger.info("🔍 Validating ledgers...");
   const errors: string[] = [];
   let validCount = 0;
 
@@ -455,9 +459,9 @@ function validateLedgers(ledgers: Map<string, UserLedger>): {
     }
   }
 
-  console.log(`  ${validCount}/${ledgers.size} ledgers valid`);
+  logger.info(`  ${validCount}/${ledgers.size} ledgers valid`);
   if (errors.length > 0) {
-    console.log(`  ❌ ${errors.length} ledger errors`);
+    logger.error(`  ❌ ${errors.length} ledger errors`);
   }
 
   return { valid: errors.length === 0, errors };
@@ -490,14 +494,18 @@ export async function runHistorical(options: HistoricalOptions): Promise<void> {
     : options.fast || (!options.users && !options.days)
       ? "FAST"
       : "CUSTOM";
-  console.log(`🚀 Starting Historical Seeder [${modeLabel}]`);
-  console.log(
+  logger.info(`🚀 Starting Historical Seeder [${modeLabel}]`);
+  logger.info(
     `   Users: ${config.users}, Days: ${config.days}, Sessions/day: ${config.maxSessionsPerDay}, Spins/session: ${config.spinsPerSession}`,
   );
 
   // Initialize infrastructure
   initRedis(env.REDIS_URL);
   initRepositories({ redisUrl: env.REDIS_URL, debug: false });
+
+  // Clear any stale write queue entries from previous failed runs
+  // This prevents FK violation errors when stale entries retry with deleted IDs
+  await Bun.redis.del("write-queue");
 
   const endDate = new Date();
   const startDate = new Date();
@@ -523,7 +531,7 @@ export async function runHistorical(options: HistoricalOptions): Promise<void> {
     maxBet: g.maxBet || 500,
   }));
 
-  console.log(`  Found ${games.length} games available\n`);
+  logger.info(`  Found ${games.length} games available\n`);
 
   // Step 4: Generate users + wallets
   const { generatedUsers, walletMap } = await createUsersAndWallets(
@@ -534,7 +542,7 @@ export async function runHistorical(options: HistoricalOptions): Promise<void> {
   );
 
   // Step 5: Run daily simulation
-  console.log("");
+  logger.info("");
   const simResults = await simulateDays(
     operator.id,
     generatedUsers,
@@ -548,7 +556,7 @@ export async function runHistorical(options: HistoricalOptions): Promise<void> {
   const ledgerResult = validateLedgers(simResults.ledgers);
 
   // Step 7: Update wallet balances in DB
-  console.log("💰 Updating final wallet balances...");
+  logger.info("💰 Updating final wallet balances...");
   for (const user of generatedUsers) {
     const ledger = simResults.ledgers.get(user.id)!;
     const snapshot = ledger.getSnapshot();
@@ -608,5 +616,5 @@ export async function runHistorical(options: HistoricalOptions): Promise<void> {
     ledgerErrors: ledgerResult.errors,
   });
 
-  console.log("\n✅ Historical simulation complete!");
+  logger.info("\n✅ Historical simulation complete!");
 }

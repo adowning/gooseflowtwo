@@ -1,3 +1,4 @@
+import { logger } from "@cashflow/api";
 import { betLogs, db, sql } from "../db";
 import type { Bot } from "./bot";
 import { assert, SimError } from "./error";
@@ -22,7 +23,7 @@ export async function validateSimulation(
   initialBetCount: number,
   bots: Bot[],
 ) {
-  console.log("\n\n📊 Running End-of-Simulation Validation...");
+  logger.info("\n\n📊 Running End-of-Simulation Validation...");
 
   // 1. Fetch Final State
   const finalOperator = await db.query.operators.findFirst({
@@ -58,7 +59,7 @@ export async function validateSimulation(
 
   const betLogDelta = Number(betCount?.count || 0) - initialBetCount;
   if (balanceDelta !== 0) {
-    console.log(`📈 Operator balance moved by ${balanceDelta / 100} credits (${betLogDelta} bets)`);
+    logger.info(`📈 Operator balance moved by ${balanceDelta / 100} credits (${betLogDelta} bets)`);
   }
 
   // LOGIC CHECK: Game Stats vs Bet Logs
@@ -73,7 +74,7 @@ export async function validateSimulation(
   // LOGIC CHECK: Balance Movement
   if (balanceDelta === 0 && totalBetsDelta > 0) {
     // NOTE: This might be valid if wins == losses exactly, but highly unlikely
-    console.warn("⚠️ WARNING: Operator balance did not move despite bets being placed.");
+    logger.warn("⚠️ WARNING: Operator balance did not move despite bets being placed.");
   }
 
   // LOGIC CHECK: VIP XP
@@ -125,5 +126,5 @@ export async function validateSimulation(
     }
   }
 
-  console.log("✅ Validation Passed: Integrity Checks OK.");
+  logger.info("✅ Validation Passed: Integrity Checks OK.");
 }

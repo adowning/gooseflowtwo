@@ -1,4 +1,5 @@
 import { auth } from "@cashflow/core";
+import { logger } from "@cashflow/api";
 
 async function main() {
   try {
@@ -10,9 +11,9 @@ async function main() {
         username: "tester",
       },
     });
-    console.log("Created tester user:", res);
+    logger.info(`Created tester user: ${res}`);
   } catch (err) {
-    console.error("Failed:", err);
+    logger.error(`Failed: ${err}`);
   }
   process.exit(0);
 }

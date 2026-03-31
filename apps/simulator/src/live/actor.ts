@@ -6,6 +6,7 @@
  *                  ↘ ERROR → RETRY (with backoff) → IDLE
  */
 import { faker } from "@faker-js/faker";
+import { logger } from "@cashflow/api";
 import { createId } from "@paralleldrive/cuid2";
 import { randInt } from "../shared/utils";
 import { Connector } from "./connector";
@@ -161,7 +162,7 @@ export class BotActor {
     } catch (e: any) {
       this.state.status = "error";
       this.setError(e.message || "Unknown error");
-      console.error(`[Actor ${this.id}] Error:`, e.message);
+      logger.error(`[Actor ${this.id}] Error: ${e.message}`);
     } finally {
       this.state.completedAt = Date.now();
       await this.connector.disconnect().catch(() => {});

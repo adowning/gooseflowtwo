@@ -1,8 +1,9 @@
+import { logger } from "@cashflow/api";
 import { BaseProvider } from "./BaseProvider";
 
 export class RedTigerProvider extends BaseProvider {
   async launchGame() {
-    console.log(
+    logger.info(
       `🎮 Launching game via card click: ${this.config.gameTitle} (${this.config.gameId})`,
     );
     await this.clickGameCard();
@@ -20,13 +21,13 @@ export class RedTigerProvider extends BaseProvider {
       await new Promise((r) => setTimeout(r, 2000));
       return true;
     } catch (e) {
-      console.log(`❌ Verify game error: ${e}`);
+      logger.info(`❌ Verify game error: ${e}`);
       return false;
     }
   }
 
   async spin(): Promise<boolean> {
-    console.log("🎰 Spin simulated (cross-origin iframe)");
+    logger.info("🎰 Spin simulated (cross-origin iframe)");
     await new Promise((r) => setTimeout(r, 1000));
     return true;
   }

@@ -1,3 +1,4 @@
+import { logger } from "@cashflow/api";
 import { type GameInfo, GameTestRunner } from "./GameTestRunner";
 
 async function main() {
@@ -9,16 +10,16 @@ async function main() {
   const specificGame = args.find((a) => a.startsWith("--game="))?.split("=")[1];
   const allDevs = args.includes("--alldevs");
 
-  console.log("=".repeat(60));
-  console.log("🎰 CASHEFLOW E2E GAME TEST SUITE");
-  console.log("=".repeat(60));
-  console.log(`📊 Spins per game: ${spinsPerGame}`);
+  logger.info("=".repeat(60));
+  logger.info("🎰 CASHEFLOW E2E GAME TEST SUITE");
+  logger.info("=".repeat(60));
+  logger.info(`📊 Spins per game: ${spinsPerGame}`);
   if (specificGame) {
-    console.log(`🎮 Testing specific game: ${specificGame}`);
+    logger.info(`🎮 Testing specific game: ${specificGame}`);
   } else if (allDevs) {
-    console.log(`🎮 Testing one game from each developer`);
+    logger.info(`🎮 Testing one game from each developer`);
   }
-  console.log("=".repeat(60));
+  logger.info("=".repeat(60));
 
   const _runner = new GameTestRunner();
 
@@ -44,7 +45,7 @@ async function main() {
     // const exitCode = results.every(r => r.success) ? 0 : 1;
     // process.exit(exitCode);
   } catch (error) {
-    console.error("💥 Fatal error:", error);
+    logger.error(`💥 Fatal error: ${error}`);
     process.exit(1);
   }
 }

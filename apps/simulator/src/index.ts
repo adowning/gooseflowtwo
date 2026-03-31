@@ -1,10 +1,11 @@
+import { logger } from "@cashflow/api";
 import { checkSafety } from "./safety";
 
 const args = process.argv.slice(2);
 const mode = args[0]; // "historical" or "live"
 
 function printUsage(): void {
-  console.log(`
+  logger.info(`
 🎰 Cashflow Simulator
 
 Usage:
@@ -61,13 +62,13 @@ async function main(): Promise<void> {
       serverUrl: parseFlag("url", "http://localhost:3000"),
     });
   } else {
-    console.error(`Unknown mode: ${mode}`);
+    logger.error(`Unknown mode: ${mode}`);
     printUsage();
     process.exit(1);
   }
 }
 
 main().catch((err) => {
-  console.error("💥 Simulator crashed:", err);
+  logger.error(`💥 Simulator crashed: ${err}`);
   process.exit(1);
 });

@@ -3,6 +3,7 @@
  * Prevents accidental execution against production databases.
  */
 import { env } from "@cashflow/core/config/server.env";
+import { logger } from "@cashflow/api";
 
 export function checkSafety(): void {
   // 1. NODE_ENV must NOT be "production"
@@ -18,8 +19,8 @@ export function checkSafety(): void {
   // 3. Warn if DATABASE_URL points to a non-local/non-dev database
   const dbUrl = env.DATABASE_URL || "";
   if (dbUrl.includes("neon.tech") || dbUrl.includes("aws") || dbUrl.includes("prod")) {
-    console.warn("⚠️  WARNING: DATABASE_URL appears to point to a remote/production database");
+    logger.warn("⚠️  WARNING: DATABASE_URL appears to point to a remote/production database");
   }
 
-  console.log("✅ Safety checks passed");
+  logger.info("✅ Safety checks passed");
 }

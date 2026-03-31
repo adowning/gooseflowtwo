@@ -2,17 +2,13 @@
  * Batch insert utilities for high-throughput data generation.
  */
 import { db } from "@cashflow/core";
-
-type AnyTable = any; // Drizzle table type — avoids drizzle-orm/pg-core import
+import { logger } from "@cashflow/api";
 
 const BATCH_SIZE = 500;
 
-/**
- * Insert rows in batches to avoid memory exhaustion.
- */
-export async function batchInsert<T extends Record<string, unknown>>(
-  table: AnyTable,
-  rows: T[],
+export async function batchInsert(
+  table: any,
+  rows: any[],
   label?: string,
 ): Promise<number> {
   if (rows.length === 0) return 0;
@@ -26,25 +22,22 @@ export async function batchInsert<T extends Record<string, unknown>>(
       process.stdout.write(`\r  ${label}: ${inserted}/${rows.length} rows`);
     }
   }
-  if (label) console.log("");
+  if (label) logger.info("");
   return inserted;
 }
 
-/**
- * Buffered batch writer that flushes when buffer reaches BATCH_SIZE.
- */
-export class BatchBuffer<T extends Record<string, unknown>> {
-  private buffer: T[] = [];
-  private table: AnyTable;
+export class BatchBuffer {
+  private buffer: any[] = [];
+  private table: any;
   private totalFlushed = 0;
   private label: string;
 
-  constructor(table: AnyTable, label: string) {
+  constructor(table: any, label: string) {
     this.table = table;
     this.label = label;
   }
 
-  add(row: T): void {
+  add(row: any): void {
     this.buffer.push(row);
   }
 
@@ -59,7 +52,7 @@ export class BatchBuffer<T extends Record<string, unknown>> {
 
   async flushAll(): Promise<number> {
     await this.flush();
-    console.log(`\r  ${this.label}: ${this.totalFlushed} rows (done)`);
+    logger.info(`\r  ${this.label}: ${this.totalFlushed} rows (done)`);
     return this.totalFlushed;
   }
 
@@ -71,10 +64,7 @@ export class BatchBuffer<T extends Record<string, unknown>> {
     return this.totalFlushed + this.buffer.length;
   }
 
-  /**
-   * Auto-flush when buffer exceeds threshold.
-   */
-  async addAndFlush(row: T): Promise<void> {
+  async addAndFlush(row: any): Promise<void> {
     this.add(row);
     if (this.buffer.length >= BATCH_SIZE) {
       await this.flush();

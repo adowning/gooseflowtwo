@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { logger } from "@cashflow/api";
 import type { Bot } from "./bot";
 import {
   type UserWeekData,
@@ -75,38 +76,38 @@ export function saveWageTrackingData(allBots: Bot[]) {
     }
   }
   fs.writeFileSync(WAGE_TRACKING_FILE, JSON.stringify(allWeekData, null, 2));
-  console.log(`💾 Saved ${allWeekData.length} user-week data points to ${WAGE_TRACKING_FILE}`);
+  logger.info(`💾 Saved ${allWeekData.length} user-week data points to ${WAGE_TRACKING_FILE}`);
 }
 
 export function saveWageAggregates(aggregates: WeeklyAggregate[]) {
   fs.writeFileSync(WAGE_AGGREGATE_FILE, JSON.stringify(aggregates, null, 2));
-  console.log(`💾 Saved ${aggregates.length} weekly aggregates to ${WAGE_AGGREGATE_FILE}`);
+  logger.info(`💾 Saved ${aggregates.length} weekly aggregates to ${WAGE_AGGREGATE_FILE}`);
 }
 
 export function displayWeeklyAggregates(aggregates: WeeklyAggregate[]) {
-  console.log(
+  logger.info(
     "\n┌────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐",
   );
-  console.log(
+  logger.info(
     "│                                                                               WEEKLY WAGE TRACKING AGGREGATES                                                                               │",
   );
-  console.log(
+  logger.info(
     "├────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤",
   );
 
   for (const agg of aggregates) {
     const weekStr = `${agg.weekStart.toISOString().split("T")[0]} to ${agg.weekEnd.toISOString().split("T")[0]}`;
-    console.log(`│ Week: ${weekStr.padEnd(70)} │`);
-    console.log(
+    logger.info(`│ Week: ${weekStr.padEnd(70)} │`);
+    logger.info(
       `│   Users: ${agg.totalUsers.toString().padStart(3)} (${agg.activeUsers.toString().padStart(3)} active) | Starting WR: ${((agg.totalStartingDepositWR + agg.totalStartingBonusWR) / 100).toFixed(2).padStart(10)} | Added WR: ${((agg.totalDepositWRAdded + agg.totalBonusWRAdded) / 100).toFixed(2).padStart(10)} │`,
     );
-    console.log(
+    logger.info(
       `│   Completed WR: ${((agg.totalDepositWRCompleted + agg.totalBonusWRCompleted) / 100).toFixed(2).padStart(12)} | Ending WR: ${((agg.totalEndingDepositWR + agg.totalEndingBonusWR) / 100).toFixed(2).padStart(12)} | Completion Rate: ${agg.wageringCompletionRate.toFixed(1).padStart(6)}% │`,
     );
-    console.log(
+    logger.info(
       `│   Total Bets: ${(agg.totalBetsPlaced / 100).toFixed(2).padStart(12)} | Total Wins: ${(agg.totalWins / 100).toFixed(2).padStart(12)} | depositLogs: ${(agg.totalDepositAmount / 100).toFixed(2).padStart(12)} | Withdrawals: ${(agg.totalWithdrawalAmount / 100).toFixed(2).padStart(10)} │`,
     );
-    console.log(
+    logger.info(
       "├────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤",
     );
   }
@@ -119,16 +120,16 @@ export function displayWeeklyAggregates(aggregates: WeeklyAggregate[]) {
   const totalAllBets = aggregates.reduce((sum, agg) => sum + agg.totalBetsPlaced, 0);
   const totalAllWins = aggregates.reduce((sum, agg) => sum + agg.totalWins, 0);
 
-  console.log(
+  logger.info(
     "│ SUMMARY STATISTICS                                                                                                                         │",
   );
-  console.log(
+  logger.info(
     `│   Total Weeks: ${totalWeeks.toString().padStart(3)} | Total Users: ${totalUsers.toString().padStart(3)} | Active Users: ${totalActiveUsers.toString().padStart(3)} (${((totalActiveUsers / totalUsers) * 100).toFixed(1)}%)                      │`,
   );
-  console.log(
+  logger.info(
     `│   Avg Completion Rate: ${avgCompletionRate.toFixed(1).padStart(6)}% | Total Bets: ${(totalAllBets / 100).toFixed(2).padStart(12)} | Total Wins: ${(totalAllWins / 100).toFixed(2).padStart(12)} | Net GGR: ${((totalAllBets - totalAllWins) / 100).toFixed(2).padStart(12)} │`,
   );
-  console.log(
+  logger.info(
     "└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘",
   );
 }
