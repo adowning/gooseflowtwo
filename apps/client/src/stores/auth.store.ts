@@ -1,5 +1,6 @@
 import type {
   Operator,
+  OperatorWithProducts,
   User,
   UserWithRelations,
   VipInfo,
@@ -157,8 +158,8 @@ export const useAuthStore = defineStore(
         }
 
         if (user && wallet && operator) {
-          userWithRelations.value = user as any as UserWithRelations;
-          transactionStore.setOperatorData(operator as any);
+          userWithRelations.value = { ...user, activeWallet: wallet } as UserWithRelations;
+          transactionStore.setOperatorData(operator as OperatorWithProducts);
           transactionStore.setWalletData(wallet);
           if (vipInfo) vipStore.setVipInfo(vipInfo as VipInfo);
           isInitialized.value = true;
