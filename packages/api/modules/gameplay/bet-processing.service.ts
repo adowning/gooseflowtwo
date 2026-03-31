@@ -1,8 +1,9 @@
-import { eventBus } from "@cashflow/core";
+import { eventBus, emitValidated } from "@cashflow/core";
 import { repositories } from "@cashflow/core/db";
 import { createId } from "@paralleldrive/cuid2";
 import type { GameSession, Wallet } from "../../";
 import { loggingService } from "../../utils/logging";
+import { logger } from "../../utils/logger";
 import type { ActiveSession } from "../gameSession";
 import { gameSessionService } from "../gameSession";
 import { vipService } from "../vip/vip.service";
@@ -20,7 +21,7 @@ class BetProcessingService {
     const { userId, operatorId, newBalance, delta, type } = params;
     const oldBalance = newBalance - delta;
 
-    eventBus.emit(`gameplay.${type}`, {
+    emitValidated(`gameplay.${type}`, {
       oldBalance,
       newBalance,
       userId,
@@ -44,19 +45,19 @@ class BetProcessingService {
     gameSessionRepo.upsertFromCreate(gameSession);
   }
 
-  private dispatchAsyncUpdates(
+  private async dispatchAsyncUpdates(
     session: GameSession,
     wager: number,
     win: number,
     walletId: string,
     batchMeta?: BatchBetLogMeta,
-  ) {
+  ): Promise<void> {
     const timestamp = Date.now();
 
-    Promise.all([
+    await Promise.all([
       vipService
         .processXp(session.userId, "bet", wager)
-        .catch((err) => console.error("[Gameplay] Async VIP XP processing failed:", err)),
+        .catch((err) => logger.error("[Gameplay] Async VIP XP processing failed: " + (err instanceof Error ? err.message : err))),
       loggingService.logBetlog({
         userId: session.userId,
         walletId,
@@ -72,7 +73,7 @@ class BetProcessingService {
         vipPointsAdded: Math.floor(wager * 0.1),
         batchMeta,
       }),
-    ]).catch((err) => console.error("[Gameplay] Async background updates failed:", err));
+    ]).catch((err) => logger.error("[Gameplay] Async background updates failed: " + (err instanceof Error ? err.message : err)));
   }
 
   async processBetOutcome(
@@ -81,7 +82,7 @@ class BetProcessingService {
     creditsWon: number,
     currentSession: ActiveSession,
   ): Promise<BetProcessResult> {
-    console.log("incoming process data: ", wagerAmount, creditsWon);
+    logger.debug("incoming process data: " + wagerAmount + " " + creditsWon);
     return await this.processBatch(
       userId,
       [{ wagerAmount, creditsWon }],
@@ -89,16 +90,6 @@ class BetProcessingService {
       undefined,
       currentSession,
     );
-
-    // const walletRepo = getWalletRepository();
-    // const updatedWallet = await walletRepo.findByUserId(userId);
-
-    // return {
-    //     success: true,
-    //     balance: Number(updatedWallet.creditBalance),
-    //     creditsWon,
-    //     txId: createId(),
-    // };
   }
 
   public async processBatch(
@@ -140,7 +131,7 @@ class BetProcessingService {
     const activeSession = providedSession ?? gameSessionService.getActiveSessionByUserId(userId);
 
     if (!activeSession || !activeSession.gameSession) {
-      console.warn(`[Gameplay] No active session found for batch processing user ${userId}`);
+      logger.warn(`[Gameplay] No active session found for batch processing user ${userId}`);
       return {
         success: false,
         balance: 0,
@@ -155,7 +146,7 @@ class BetProcessingService {
     let updatedWallet: Wallet;
     try {
       updatedWallet = await walletService.processBatch(userId, totalWager, totalWin, batchSize);
-      console.log("updatedWallet", updatedWallet.creditBalance);
+      logger.debug("updatedWallet " + updatedWallet.creditBalance);
       const newBalance = Number(updatedWallet.creditBalance);
 
       if (totalWin > 0) {
@@ -176,7 +167,7 @@ class BetProcessingService {
         });
       }
     } catch (err) {
-      console.error(`[Gameplay] Wallet batch sync failed for ${userId}:`, err);
+      logger.error(`[Gameplay] Wallet batch sync failed for ${userId}: ` + (err instanceof Error ? err.message : err));
 
       if (String(err).includes("insufficient") || String(err).includes("Insufficient")) {
         const wallet = await walletService.getWalletByUserId(userId);
@@ -206,7 +197,7 @@ class BetProcessingService {
       batchEndTime,
     };
 
-    this.dispatchAsyncUpdates(gameSession, totalWager, totalWin, updatedWallet.id, batchMeta);
+    await this.dispatchAsyncUpdates(gameSession, totalWager, totalWin, updatedWallet.id, batchMeta);
 
     return {
       success: true,
