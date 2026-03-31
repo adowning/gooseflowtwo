@@ -38,6 +38,8 @@ interface PatchApiUserByIdData {
     displayName?: string;
     avatar?: string;
     email?: string;
+    cashtag?: string;
+    cashtagName?: string;
   };
 }
 export const useUserStore = defineStore("user", () => {
@@ -143,7 +145,7 @@ export const useUserStore = defineStore("user", () => {
       if (authStore.userWithRelations && response) {
         authStore.setUser({
           ...authStore.userWithRelations,
-          avatar: (response as any).avatar,
+          avatar: (response as unknown as UserAvatarUpdateResponse).avatar,
         });
       }
 
@@ -289,8 +291,8 @@ export const useUserStore = defineStore("user", () => {
       const errorObj: ApiError = {
         name: e.name,
         message: e.message,
-        ...("code" in e && { code: (e as any).code }),
-        ...("details" in e && { details: (e as any).details }),
+        ...("code" in e && { code: (e as Error & { code?: string | number }).code }),
+        ...("details" in e && { details: (e as Error & { details?: unknown }).details }),
       };
       return errorObj;
     }
@@ -303,13 +305,13 @@ export const useUserStore = defineStore("user", () => {
   async function dispatchUserCashtag(
     cashtag: string,
   ): Promise<ApiResponse<UserBasicUpdateResponse>> {
-    return updateUser({ body: { cashtag } as any });
+    return updateUser({ body: { cashtag } });
   }
 
   async function dispatchUserCashtagName(
     cashtagName: string,
   ): Promise<ApiResponse<UserBasicUpdateResponse>> {
-    return updateUser({ body: { cashtagName } as any });
+    return updateUser({ body: { cashtagName } });
   }
   // ==========================================
   // PRESENCE ACTIONS
