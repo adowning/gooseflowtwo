@@ -1,5 +1,6 @@
 import { env } from "@cashflow/core/config/server.env";
 import { Resend } from "resend";
+import { logger } from "../utils/logger";
 
 export interface EmailOptions {
   to: string;
@@ -32,7 +33,7 @@ function getResend(): Resend {
 export async function sendEmail(options: EmailOptions): Promise<EmailResult> {
   const apiKey = env.RESEND_API_KEY;
   if (!apiKey) {
-    console.warn("[Email] RESEND_API_KEY not configured - skipping email");
+    logger.warn("[Email] RESEND_API_KEY not configured - skipping email");
     return { success: false, error: "Email not configured" };
   }
 
@@ -52,15 +53,15 @@ export async function sendEmail(options: EmailOptions): Promise<EmailResult> {
     });
 
     if (error) {
-      console.error("[Email] Resend error:", error.message);
+      logger.error("[Email] Resend error:", error.message);
       return { success: false, error: error.message };
     }
 
     const messageId = data?.id;
-    console.log(`[Email] Sent successfully${messageId ? `: ${messageId}` : ""}`);
+    logger.info(`[Email] Sent successfully${messageId ? `: ${messageId}` : ""}`);
     return { success: true, messageId };
   } catch (error) {
-    console.error("[Email] Send error:", error);
+    logger.error("[Email] Send error:", error);
     return {
       success: false,
       error: error instanceof Error ? error.message : "Unknown error",

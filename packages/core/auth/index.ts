@@ -21,6 +21,7 @@ import {
   wallets,
 } from "../db";
 import { executeSessionHooks } from "./hooks";
+import { logger } from "../utils/logger";
 
 export { executeSessionHooks };
 
@@ -61,7 +62,7 @@ export const auth = betterAuth({
               creditBalance: 0,
             })
             .returning();
-          console.log("Creating user with walletId:", wallet);
+          logger.debug("Creating user with walletId:", wallet);
           return {
             data: {
               ...user,
@@ -94,16 +95,21 @@ export const auth = betterAuth({
                 await walletRepo.save(wallet as Wallet);
               } catch (cacheError) {
                 // Log but don't fail - cache population is not critical
-                console.warn("[Auth Hook] Failed to populate wallet cache:", cacheError);
+                logger.warn(
+                  "[Auth Hook] Failed to populate wallet cache:",
+                  cacheError,
+                );
               }
             }
 
             // 3. Handle Referral / Agent Tree
             if (newUser.referralCode) {
+              // Cast to access additional field not in base type
+              const referralCode = (newUser as Record<string, unknown>)["referralCode"] as string;
               const [referringAgent] = await db
                 .select({ id: users.id })
                 .from(users)
-                .where(eq(users.referralCode, (newUser as any).referralCode))
+                .where(eq(users.referralCode, referralCode))
                 .limit(1);
 
               if (referringAgent) {
@@ -153,7 +159,7 @@ export const auth = betterAuth({
               })
               .where(eq(users.id, newUser.id));
           } catch (err) {
-            console.error("[Auth Hook] Error in after hook:", err);
+            logger.error("[Auth Hook] Error in after hook:", err);
             throw err;
           }
         },
@@ -163,7 +169,11 @@ export const auth = betterAuth({
       create: {
         after: async (session) => {
           // Get user's operatorId
-          const [user] = await db.select().from(users).where(eq(users.id, session.userId)).limit(1);
+          const [user] = await db
+            .select()
+            .from(users)
+            .where(eq(users.id, session.userId))
+            .limit(1);
 
           await db
             .update(users)
@@ -330,7 +340,7 @@ export const auth = betterAuth({
     //   enableSessionForAPIKeys: true,
     // }),
     customSession(async ({ user, session }): Promise<CustomSessionData> => {
-      console.log("getting custom auth session");
+      logger.debug("getting custom auth session");
       const userRepository = repositories.user;
       const operatorRepository = repositories.operator;
 
@@ -338,8 +348,9 @@ export const auth = betterAuth({
       if (!userWithWallet) {
         throw new Error("User not found");
       }
-      console.log("phone", userWithWallet.phone);
-      const operator = await operatorRepository.findById(userWithWallet.activeOperatorId);
+      const operator = await operatorRepository.findById(
+        userWithWallet.activeOperatorId,
+      );
       if (!operator) {
         throw new Error("Operator not found");
       }
@@ -359,7 +370,7 @@ export const auth = betterAuth({
         roles: userWithWallet.roles || ["player"],
         user: userWithWallet,
         operator,
-        vipInfo: hookResults.vipInfo as any, // Cast as any if undefined to satisfy interface
+        vipInfo: hookResults.vipInfo ?? null,
         session,
       };
     }),
@@ -371,7 +382,7 @@ export type CustomSessionData = {
   roles: string[];
   user: UserWithWallet;
   operator: Partial<OperatorWithProducts>;
-  vipInfo: VipInfo;
+  vipInfo: VipInfo | null;
   session: Partial<InferSelectModel<typeof authSessions>>;
 };
 

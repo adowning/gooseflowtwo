@@ -9,6 +9,7 @@
 
 import { eventBus } from "../events";
 import type { CustomSessionData } from "./index";
+import { logger } from "../utils/logger";
 
 /**
  * Hook interface for session enrichment.
@@ -33,7 +34,7 @@ class HookRegistry {
 
   register(hook: SessionEnrichmentHook): void {
     if (this.hooks.has(hook.name)) {
-      console.warn(`[Auth Hook] Hook "${hook.name}" already registered. Skipping.`);
+      logger.warn(`[Auth Hook] Hook "${hook.name}" already registered. Skipping.`);
       return;
     }
     this.hooks.set(hook.name, hook);
@@ -52,7 +53,7 @@ class HookRegistry {
         const hookResult = await hook.enrich(userId, operatorId);
         Object.assign(results, hookResult);
       } catch (error) {
-        console.error(
+        logger.error(
           `[Auth Hook] Error in ${hook.name}:`,
           error instanceof Error ? error.message : error,
         );
