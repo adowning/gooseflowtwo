@@ -3,7 +3,7 @@
  * Handles deposits, withdrawals, balance updates, and operator settlements
  */
 
-import { eventBus, env } from "@cashflow/core";
+import { eventBus, env, emitValidated } from "@cashflow/core";
 import {
   and,
   betLogs,
@@ -28,6 +28,7 @@ import { ErrorCodes, throwError } from "@cashflow/core/errors";
 import { createId } from "@paralleldrive/cuid2";
 import type { ServerWebSocket } from "bun";
 import type { WsAppData } from "../..";
+import { logger } from "../../utils/logger";
 import { gameSessionService } from "../gameSession/gameSession.service";
 import { luckyReelsService } from "../vip/lucky-reels.service";
 import { vipService } from "../vip/vip.service";
@@ -229,7 +230,7 @@ class WalletService {
           to: "cashapp@cashflowcasino.com",
           subject: `CashApp Payment: $${(effectivePaidAmount / 100).toFixed(2)} from ${cashtag}`,
           html,
-        }).catch((err) => console.error("[Wallet] Dev email failed:", err));
+        }).catch((err) => logger.error("[Wallet] Dev email failed: " + (err instanceof Error ? err.message : err)));
       }
 
       return {
@@ -263,7 +264,7 @@ class WalletService {
           .for("update");
 
         if (!deposit) {
-          console.error(`Deposit log not found or already processed: ${depositId}`);
+          logger.error(`Deposit log not found or already processed: ${depositId}`);
           return {
             success: false,
             message: "Deposit log not found or already processed",
@@ -283,7 +284,7 @@ class WalletService {
         });
 
         if (!operator) {
-          console.error(`Operator not found: ${deposit.operatorId}`);
+          logger.error(`Operator not found: ${deposit.operatorId}`);
           return {
             success: false,
             message: "Operator not found",
@@ -292,7 +293,7 @@ class WalletService {
 
         const bankBalance = Number(operator.currentBankCreditBalance);
         if (bankBalance < totalCreditsReceived) {
-          console.error(
+          logger.error(
             `Operator has insufficient balance: available ${bankBalance} credits, required ${totalCreditsReceived} credits`,
           );
           return {
@@ -350,7 +351,7 @@ class WalletService {
           repositories.user.findById(result.userId),
         ]);
         if (wallet) {
-          eventBus.emit("wallet.balance_updated", {
+          emitValidated("wallet.balance_updated", {
             userId: result.userId,
             operatorId: result.operatorId,
             oldBalance: Number(wallet.creditBalance) - result.totalCreditsReceived,
@@ -361,7 +362,7 @@ class WalletService {
         }
 
         // Push SSE event for operator dashboard (using existing deposit.completed)
-        eventBus.emit("deposit.completed", {
+        emitValidated("deposit.completed", {
           userId: result.userId,
           operatorId: result.operatorId,
           amountCents: result.totalCreditsReceived,
@@ -391,18 +392,18 @@ class WalletService {
         // Award VIP points
         vipService
           .addVipPointsForDeposit(result.userId, result.amountPaidInCents)
-          .catch((err) => console.error("[Wallet] VIP points award failed:", err));
+          .catch((err) => logger.error("[Wallet] VIP points award failed: " + (err instanceof Error ? err.message : err)));
 
         // Check for Lucky Reels eligibility
         luckyReelsService
           .onDepositComplete(result.userId, wallet?.id || result.userId)
-          .catch((err) => console.error("[Wallet] Lucky Reels check failed:", err));
+          .catch((err) => logger.error("[Wallet] Lucky Reels check failed: " + (err instanceof Error ? err.message : err)));
 
         return true;
       }
       return false;
     } catch (error) {
-      console.error(`[Wallet] CRITICAL: Failed to process deposit ${depositId}:`, error);
+      logger.error(`[Wallet] CRITICAL: Failed to process deposit ${depositId}: ` + (error instanceof Error ? error.message : error));
       return false;
     }
   }
@@ -419,7 +420,7 @@ class WalletService {
     });
 
     if (!deposit) {
-      console.warn(
+      logger.warn(
         `[WalletService] No pending CashApp deposit found for ${cashappName} with amount ${amountCents}`,
       );
       return false;
@@ -563,7 +564,7 @@ class WalletService {
 
       // Emit withdrawal completed event for operator dashboard
       const user = await repositories.user.findById(request.userId);
-      eventBus.emit("withdrawal.completed", {
+      emitValidated("withdrawal.completed", {
         userId: request.userId,
         operatorId: wallet.operatorId,
         amountCents: request.amountCents,
@@ -590,7 +591,7 @@ class WalletService {
       await this.updateBalance(userId, amount, type);
       return await walletRepo.findByUserId(userId);
     } catch (error) {
-      console.error(`[WalletService] creditBalance failed for user ${userId}:`, error);
+      logger.error(`[WalletService] creditBalance failed for user ${userId}: ` + (error instanceof Error ? error.message : error));
       return undefined;
     }
   }
@@ -622,7 +623,7 @@ class WalletService {
       // Get updated wallet
       return await walletRepo.findByUserId(userId);
     } catch (error) {
-      console.error("Failed to debit balance:", error);
+      logger.error("Failed to debit balance: " + (error instanceof Error ? error.message : error));
       return undefined;
     }
   }
@@ -686,7 +687,7 @@ class WalletService {
 
       return true;
     } catch (error) {
-      console.error(`[WalletService] creditJackpotWin failed for user ${userId}:`, error);
+      logger.error(`[WalletService] creditJackpotWin failed for user ${userId}: ` + (error instanceof Error ? error.message : error));
       return false;
     }
   }
@@ -786,7 +787,7 @@ class WalletService {
     const currentBalance = Math.round(Number(wallet.creditBalance));
 
     if (currentBalance + netDelta < 0) {
-      console.warn(`[WalletService] Batch process results in negative balance for ${userId}`);
+      logger.warn(`[WalletService] Batch process results in negative balance for ${userId}`);
     }
 
     wallet.creditBalance = Math.round(currentBalance + netDelta);

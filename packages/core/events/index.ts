@@ -29,3 +29,5 @@
 
 export { EventBus, eventBus } from "./bus";
 export * from "./types";
+export * from "./schemas";
+export { emitValidated } from "./emit-validated";
