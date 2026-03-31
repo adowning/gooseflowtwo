@@ -16,7 +16,7 @@
 import { env } from "@cashflow/core/config/server.env";
 import type { ServerWebSocket } from "bun";
 import { loggingService } from "../../../utils/logging";
-import type { WebSocketData } from "../../../ws.router";
+import type { WebSocketData } from "../../../types/websocket";
 import type {
   APIVersionResponse,
   AuthResponse,
@@ -24,10 +24,47 @@ import type {
   CheckBrokenGameResponse,
   FishGameRequestTableListResponse,
   FishGameResponse,
+  NetGameAction,
   NetGameRequest,
   NetGameResponse,
   SyncTimeResponse,
 } from "./netgame.types";
+
+// --- Type Guard for NetGame Request Validation ---
+
+const VALID_NETGAME_ACTIONS: NetGameAction[] = [
+  "APIVersionRequest",
+  "CheckBrokenGameRequest",
+  "AuthRequest",
+  "BalanceRequest",
+  "SyncTime",
+  "FishGameRequestTableList",
+  "FishGameJoinTable",
+  "FishGameFire",
+  "FishGameHit",
+  "FishGamePing",
+  "FishGameDropFromTable",
+  "FishGameStartBonus",
+  "FishGameActiveBullet",
+  "FishGameBonusQuantities",
+  "FishGamePlayerInfo",
+  "FishGameSpawnFish",
+  "FishGameRemoveFish",
+  "FishGameCollectWin",
+  "FishGameStartTimeLine",
+];
+
+/**
+ * Validates that a parsed message is a valid NetGameRequest
+ */
+function isValidNetGameRequest(msg: unknown): msg is NetGameRequest {
+  if (typeof msg !== "object" || msg === null) return false;
+  const m = msg as Record<string, unknown>;
+  return (
+    typeof m.action === "string" &&
+    VALID_NETGAME_ACTIONS.includes(m.action as NetGameAction)
+  );
+}
 
 // --- Local Types ---
 
@@ -43,7 +80,10 @@ class NetGameHandler {
   private pendingBets = new Map<string, number>();
   private serverBalanceStates = new Map<string, ServerBalanceState>();
 
-  private getOrCreateServerBalanceState(userId: string, initialBalance: number): ServerBalanceState {
+  private getOrCreateServerBalanceState(
+    userId: string,
+    initialBalance: number,
+  ): ServerBalanceState {
     const existing = this.serverBalanceStates.get(userId);
     if (existing) {
       return existing;
@@ -69,13 +109,23 @@ class NetGameHandler {
   /**
    * Calculate client balance using delta tracking
    */
-  private calculateClientBalance(ws: ServerWebSocket<WebSocketData>, serverBalance: number): number {
+  private calculateClientBalance(
+    ws: ServerWebSocket<WebSocketData>,
+    serverBalance: number,
+  ): number {
     const state = this.serverBalanceStates.get(ws.data.userId);
     if (!state) {
+      this.debugLog(
+        `[BALANCE] No state for user ${ws.data.userId}, returning raw credit balance: ${ws.data.activeWallet.creditBalance.toFixed(4)}`,
+      );
       return ws.data.activeWallet.creditBalance;
     }
     const delta = serverBalance - state.initialServerBalance;
-    return ws.data.activeWallet.creditBalance + delta;
+    const finalBalance = ws.data.activeWallet.creditBalance + delta;
+    this.debugLog(
+      `[BALANCE_CALC] User: ${ws.data.userId} | Server: ${serverBalance?.toFixed(4)} | Initial: ${state.initialServerBalance?.toFixed(4)} | Delta: ${delta.toFixed(4)} | Wallet: ${ws.data.activeWallet.creditBalance.toFixed(4)} | Final: ${finalBalance.toFixed(4)}`,
+    );
+    return finalBalance;
   }
 
   /**
@@ -110,6 +160,59 @@ class NetGameHandler {
     return response;
   }
 
+  /**
+   * Modify FishGame response with correct balance
+   */
+  private modifyFishGameResponse(
+    ws: ServerWebSocket<WebSocketData>,
+    response: FishGameResponse,
+  ): FishGameResponse {
+    const serverBalance = response.data?.balance;
+
+    if (serverBalance !== undefined) {
+      // Update state first
+      const state = this.serverBalanceStates.get(ws.data.userId);
+      if (state) {
+        state.lastServerBalance = serverBalance;
+      }
+
+      // Calculate and patch root balance
+      const clientBalance = this.calculateClientBalance(ws, serverBalance);
+      this.debugLog(
+        `[BALANCE_PATCH] Root: ${response.action} | Old: ${serverBalance?.toFixed(4)} -> New: ${clientBalance.toFixed(4)}`,
+      );
+      response.data!.balance = clientBalance;
+
+      // Patch root credits if present
+      if (
+        response.data?.credits !== undefined &&
+        typeof response.data.credits === "number"
+      ) {
+        response.data.credits = Math.round(clientBalance * 100);
+      }
+    }
+
+    // Patch players_info if present
+    const playersInfo = response.data?.players_info;
+    if (playersInfo && playersInfo.length > 0) {
+      const currentServerBalance =
+        serverBalance ??
+        this.serverBalanceStates.get(ws.data.userId)?.lastServerBalance ??
+        0;
+      const clientBalance = this.calculateClientBalance(
+        ws,
+        currentServerBalance,
+      );
+
+      for (const player of playersInfo) {
+        player.balance = clientBalance.toFixed(2);
+        player.credits = Math.round(clientBalance * 100);
+      }
+    }
+
+    return response;
+  }
+
   // --- Logging ---
 
   private debugLog(message: string, ...args: unknown[]): void {
@@ -136,7 +239,9 @@ class NetGameHandler {
   ): void {
     this.debugLog(`Sending error: ${code} - ${errorMessage}`);
     // Send error message as JSON
-    ws.send(JSON.stringify({ action: "Error", result: false, message: errorMessage }));
+    ws.send(
+      JSON.stringify({ action: "Error", result: false, message: errorMessage }),
+    );
   }
 
   // --- Response Handlers ---
@@ -155,36 +260,41 @@ class NetGameHandler {
     ws: ServerWebSocket<WebSocketData>,
     response: FishGameResponse,
   ): Promise<void> {
-    this.debugLog("Processing Spawn Fish response");
-    ws.send(JSON.stringify(response));
+    // this.debugLog("Processing Spawn Fish response");
+    const modified = this.modifyFishGameResponse(ws, response);
+    ws.send(JSON.stringify(modified));
   }
   private async handleRemoveFishResponse(
     ws: ServerWebSocket<WebSocketData>,
     response: FishGameResponse,
   ): Promise<void> {
-    this.debugLog("Processing Remove fish response");
-    ws.send(JSON.stringify(response));
+    // this.debugLog("Processing Remove fish response");
+    const modified = this.modifyFishGameResponse(ws, response);
+    ws.send(JSON.stringify(modified));
   }
   private async handleStartBonusResponse(
     ws: ServerWebSocket<WebSocketData>,
     response: FishGameResponse,
   ): Promise<void> {
     this.debugLog("Processing Start bonus response");
-    ws.send(JSON.stringify(response));
+    const modified = this.modifyFishGameResponse(ws, response);
+    ws.send(JSON.stringify(modified));
   }
   private async handleCollectWinResponse(
     ws: ServerWebSocket<WebSocketData>,
     response: FishGameResponse,
   ): Promise<void> {
     this.debugLog("Processing Collect win response");
-    ws.send(JSON.stringify(response));
+    const modified = this.modifyFishGameResponse(ws, response);
+    ws.send(JSON.stringify(modified));
   }
   private async handleStartTimeLineResponse(
     ws: ServerWebSocket<WebSocketData>,
     response: FishGameResponse,
   ): Promise<void> {
     this.debugLog("Processing Start timeline response");
-    ws.send(JSON.stringify(response));
+    const modified = this.modifyFishGameResponse(ws, response);
+    ws.send(JSON.stringify(modified));
   }
   private async handleBonusQuantitiesResponse(
     ws: ServerWebSocket<WebSocketData>,
@@ -198,24 +308,8 @@ class NetGameHandler {
     response: FishGameResponse,
   ): Promise<void> {
     this.debugLog("Processing Player Info response");
-    const playersInfo = response.data?.players_info;
-    const serverBalance = response.data?.balance;
-    if (serverBalance !== undefined) {
-      const state = this.serverBalanceStates.get(ws.data.userId);
-      if (state) {
-        state.lastServerBalance = serverBalance;
-      }
-    }
-    if (playersInfo && playersInfo.length > 0) {
-      const clientBalance = serverBalance !== undefined
-        ? this.calculateClientBalance(ws, serverBalance)
-        : ws.data.activeWallet.creditBalance;
-      const player = playersInfo[0]!;
-      player.balance = clientBalance.toFixed(2);
-      player.credits = Math.round(clientBalance * 100);
-    }
-
-    ws.send(JSON.stringify(response));
+    const modified = this.modifyFishGameResponse(ws, response);
+    ws.send(JSON.stringify(modified));
   }
 
   private async handleActiveBulletResponse(
@@ -229,15 +323,16 @@ class NetGameHandler {
     ws: ServerWebSocket<WebSocketData>,
     response: FishGameResponse,
   ): Promise<void> {
-    this.debugLog("Processing Pingresponse ", response);
+    // this.debugLog("Processing Pingresponse ", response);
     ws.send(JSON.stringify(response));
   }
   private async handleFireResponse(
     ws: ServerWebSocket<WebSocketData>,
-    response: unknown,
+    response: FishGameResponse,
   ): Promise<void> {
     this.debugLog("Processing Fire response", response);
-    ws.send(JSON.stringify(response));
+    const modified = this.modifyFishGameResponse(ws, response);
+    ws.send(JSON.stringify(modified));
   }
   private async handleHitResponse(
     ws: ServerWebSocket<WebSocketData>,
@@ -268,36 +363,23 @@ class NetGameHandler {
           betAmount,
           winAmount,
         );
-        this.debugLog(`Logged NetGame spin: bet=${betAmount}, win=${winAmount}`);
+        this.debugLog(
+          `Logged NetGame spin: bet=${betAmount}, win=${winAmount}`,
+        );
       }
       this.pendingBets.delete(ws.data.userId);
     }
 
-    ws.send(JSON.stringify(response));
+    const modified = this.modifyFishGameResponse(ws, response);
+    ws.send(JSON.stringify(modified));
   }
   private async handleJoinTableResponse(
     ws: ServerWebSocket<WebSocketData>,
     response: FishGameResponse,
   ): Promise<void> {
     this.debugLog("Processing Join Table response");
-    const playersInfo = response.data?.players_info;
-    const serverBalance = response.data?.balance;
-    if (serverBalance !== undefined) {
-      const state = this.serverBalanceStates.get(ws.data.userId);
-      if (state) {
-        state.lastServerBalance = serverBalance;
-      }
-    }
-    if (playersInfo && playersInfo.length > 0) {
-      const clientBalance = serverBalance !== undefined
-        ? this.calculateClientBalance(ws, serverBalance)
-        : ws.data.activeWallet.creditBalance;
-      const player = playersInfo[0]!;
-      player.balance = clientBalance.toFixed(2);
-      player.credits = Math.round(clientBalance * 100);
-    }
-
-    ws.send(JSON.stringify(response));
+    const modified = this.modifyFishGameResponse(ws, response);
+    ws.send(JSON.stringify(modified));
   }
 
   /**
@@ -332,15 +414,22 @@ class NetGameHandler {
     this.debugLog(`Server balance initialized: ${serverBalance}`);
 
     const balance = ws.data.activeWallet.creditBalance;
-    console.log("Balance:", balance);
-    const modified = this.modifyAuthResponse(response, balance, serverBalance, ws);
-    console.log("Modified:", modified);
+    this.debugLog(`Balance: ${balance}`);
+    const modified = this.modifyAuthResponse(
+      response,
+      balance,
+      serverBalance,
+      ws,
+    );
+    this.debugLog(`Modified: ${JSON.stringify(modified)}`);
     if (balance === 0) {
       this.debugLog("Zero balance detected");
       this.sendError(ws, "ZERO_BALANCE", "Your balance is zero");
     }
 
-    this.debugLog(`Auth response balance: ${modified.data.accountData.balance}`);
+    this.debugLog(
+      `Auth response balance: ${modified.data.accountData.balance}`,
+    );
 
     ws.send(JSON.stringify(modified));
   }
@@ -425,13 +514,14 @@ class NetGameHandler {
 
       // Flush queued messages
       for (const msg of messageQueue) {
-        if (typeof msg !== "string") {
-          this.debugError("Invalid queued message type");
-          continue;
+        const msgStr = typeof msg === "string" ? msg : msg.toString();
+        try {
+          const parsed = JSON.parse(msgStr) as NetGameRequest;
+          this.debugLog(`Sending queued message to backend: ${parsed.action}`);
+          backendSocket.send(msg);
+        } catch (e) {
+          this.debugError("Failed to parse/send queued message", e);
         }
-        const parsed = JSON.parse(msg) as NetGameRequest;
-        this.debugLog("Sending queued message to backend:", parsed.action);
-        backendSocket.send(msg);
       }
 
       ws.data.messageQueue = [];
@@ -444,10 +534,16 @@ class NetGameHandler {
         // Route to appropriate handler based on action
         switch (parsed.action) {
           case "APIVersionResponse":
-            await this.handleAPIVersionResponse(ws, parsed as APIVersionResponse);
+            await this.handleAPIVersionResponse(
+              ws,
+              parsed as APIVersionResponse,
+            );
             break;
           case "CheckBrokenGameResponse":
-            await this.handleCheckBrokenGameResponse(ws, parsed as CheckBrokenGameResponse);
+            await this.handleCheckBrokenGameResponse(
+              ws,
+              parsed as CheckBrokenGameResponse,
+            );
             break;
           case "AuthResponse":
             await this.handleAuthResponse(ws, parsed as AuthResponse);
@@ -503,13 +599,11 @@ class NetGameHandler {
           case "PingResponse":
             await this.handlePingResponse(ws, parsed);
             break;
-          default:
-            // this.debugLog(`Backend response: ${parsed.action}`);
-
-            // Handle bet/spin responses or other game actions
-            console.log(parsed);
-            console.error("handler not found!!");
+          default: {
+            const action = (parsed as { action: string }).action;
+            this.debugLog(`Unhandled backend response action: ${action}`);
             break;
+          }
         }
       } catch (error: unknown) {
         const err = error as Error;
@@ -518,7 +612,9 @@ class NetGameHandler {
     };
 
     backendSocket.onclose = (event: CloseEvent) => {
-      this.debugLog(`Backend connection closed: ${event.code} - ${event.reason}`);
+      this.debugLog(
+        `Backend connection closed: ${event.code} - ${event.reason}`,
+      );
     };
 
     backendSocket.onerror = (_error: Event) => {
@@ -529,13 +625,28 @@ class NetGameHandler {
   /**
    * Called when client sends a message
    */
-  async message(ws: ServerWebSocket<WebSocketData>, message: string | Buffer): Promise<void> {
-    console.log("message", message);
+  async message(
+    ws: ServerWebSocket<WebSocketData>,
+    message: string | Buffer,
+  ): Promise<void> {
     const { messageQueue } = ws.data;
     const backendSocket = ws.data.backendSocket as WebSocket | undefined;
 
     const msgStr = typeof message === "string" ? message : message.toString();
-    const parsed = JSON.parse(msgStr) as NetGameRequest;
+    let parsed: NetGameRequest;
+    try {
+      parsed = JSON.parse(msgStr) as NetGameRequest;
+    } catch {
+      this.debugError("Failed to parse client message as JSON");
+      return;
+    }
+
+    if (!isValidNetGameRequest(parsed)) {
+      this.debugError(`Invalid NetGame request: ${JSON.stringify(parsed)}`);
+      return;
+    }
+
+    this.debugLog(`Client message: ${parsed.action}`);
 
     this.debugLog(`Client message: ${parsed.action}`);
 
@@ -572,29 +683,27 @@ class NetGameHandler {
       case "FishGameStartBonus":
       case "FishGameRequestTableList":
         // Pass through to backend
-        console.log(parsed);
+        // console.log(parsed);
         backendSocket.send(message);
         break;
       case "FishGameFire":
-        // Capture bet amount before forwarding
         if (parsed.data?.bullet?.bet) {
           this.pendingBets.set(ws.data.userId, Number(parsed.data.bullet.bet));
-          this.debugLog(`Captured bet: ${parsed.data.bullet.bet} for user ${ws.data.userId}`);
+          this.debugLog(
+            `Captured bet: ${parsed.data.bullet.bet} for user ${ws.data.userId}`,
+          );
         }
-        console.log(parsed);
         backendSocket.send(message);
         break;
       case "FishGameHit":
-        // Pass through but will be logged when response comes back
-        console.log(parsed);
         backendSocket.send(message);
         break;
 
-      default:
-        // Handle bet/spin requests
-        console.log(parsed);
-        console.error("no handler found");
+      default: {
+        const action = (parsed as { action: string }).action;
+        this.debugLog(`Unhandled client request action: ${action}`);
         break;
+      }
     }
   }
 
