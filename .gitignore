@@ -14,3 +14,10 @@ packages/taiko/.auth-token
 *.keystore
 *.jks
 .worktrees/
+
+# Environment files
+.env
+.env.*
+.env.local
+.env.*.local
+!.env.example
