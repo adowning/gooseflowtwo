@@ -48,7 +48,7 @@ export const useStreamStore = defineStore("stream", () => {
             console.log("[Stream] Event:", event.type, event.data);
 
             // Re-emit to client-side EventManager for global availability
-            eventManager.emit(event.type as any, event.data);
+            eventManager.emit(event.type as keyof EventPayloads, event.data as EventPayloads[keyof EventPayloads]);
 
             switch (event.type) {
               case "gameplay.bet": {
@@ -183,7 +183,7 @@ export const useStreamStore = defineStore("stream", () => {
 
             const mappedType = eventTypeMap[typedEvent.type];
             if (mappedType) {
-              eventManager.emit(mappedType, typedEvent.data as any);
+              eventManager.emit(mappedType, typedEvent.data as EventPayloads[keyof EventPayloads]);
             }
           }
         } catch (err) {

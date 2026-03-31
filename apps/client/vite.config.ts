@@ -3,21 +3,21 @@ import vue from "@vitejs/plugin-vue";
 import path from "path";
 import AutoImport from "unplugin-auto-import/vite";
 import Components from "unplugin-vue-components/vite";
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import { nodePolyfills } from "vite-plugin-node-polyfills";
 
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [
-    nodePolyfills() as any,
+    nodePolyfills() as Plugin,
     vue({
       template: {
         compilerOptions: {
           isCustomElement: (tag) => tag === "iconify-icon",
         },
       },
-    }) as any,
-    tailwindcss() as any,
+    }) as Plugin,
+    tailwindcss() as Plugin,
 
     AutoImport({
       imports: ["vue", "vue-router", "pinia"],
@@ -45,7 +45,7 @@ export default defineConfig({
       //   },
       //   // ...
       // ],
-    }) as any,
+    }) as Plugin,
     // AppLoading('loading.html'),
 
     // 自动按需导入组件
@@ -58,7 +58,7 @@ export default defineConfig({
         //   prefix: '' // use the prefix option to add Prefix to the imported components
         // })
       ],
-    }) as any,
+    }) as Plugin,
   ],
   resolve: {
     alias: {
