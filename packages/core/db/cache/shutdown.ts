@@ -142,13 +142,13 @@ export class ShutdownManager {
     // we attempt to call it.
     try {
       const { useDatabase } = await import("../connection");
-      const db = useDatabase() as any;
-      // BunSQLDatabase may have an end() method or close() method
-      if (typeof db.end === "function") {
-        await db.end();
+      const db = useDatabase();
+      const dbAny = db as { end?: () => Promise<void>; close?: () => Promise<void> };
+      if (typeof dbAny.end === "function") {
+        await dbAny.end();
         console.log("[Shutdown] Database connection closed");
-      } else if (typeof db.close === "function") {
-        await db.close();
+      } else if (typeof dbAny.close === "function") {
+        await dbAny.close();
         console.log("[Shutdown] Database connection closed");
       } else {
         console.log("[Shutdown] Database connection (auto-managed by Bun)");
