@@ -8,7 +8,7 @@ import type { Context } from 'hono';
 import { dashboardRouter } from './modules/admin/dashboard.routes';
 import { dashboardActionsRouter } from './modules/admin/dashboard-actions.routes';
 import { dashboardStreamRouter } from './modules/admin/dashboard-stream.routes';
-import { affiliatesRouter } from './modules/affiliates/affiliates';
+import { affiliatesRouter } from './modules/affiliates/affiliates.routes';
 import { chatRouter } from './modules/chat/chat.routes';
 import { eventsRouter } from './modules/events/events.router';
 import { favoritesRouter } from './modules/favorites/favorites.routes';
@@ -19,7 +19,6 @@ import { operatorsRouter } from './modules/operators/operators.routes';
 import { providerRouter } from './modules/providers/providers.router';
 import { testRouter } from './modules/test/test';
 import { updaterRouter } from './modules/updater/updater.router';
-import { botsRouter } from './modules/users/bots.routes';
 import { usersRouter } from './modules/users/user.routes';
 import { bonusRouter } from './modules/vip/bonus.routes';
 import { vipRouter } from './modules/vip/vip.routes';
@@ -66,7 +65,6 @@ export const appRouter = o.router({
 	dashboard: dashboardRouter,
 	dashboardStream: dashboardStreamRouter,
 	dashboardActions: dashboardActionsRouter,
-	bots: botsRouter,
 	affiliates: affiliatesRouter,
 	operators: operatorsRouter,
 	cashier: cashierRouter,

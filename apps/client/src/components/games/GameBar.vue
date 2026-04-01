@@ -55,7 +55,6 @@ const currentExp = ref(0)
 const maxExp = ref(100)
 const balanceChange = ref<number | null>(null)
 const balanceChangeKey = ref(0)
-const target = ref<HTMLElement | null>(null)
 const nolimitSpinCompleted = ref(false)
 const pendingPayload = ref()
 

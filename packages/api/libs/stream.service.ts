@@ -1,6 +1,6 @@
-import type { TypedEvent } from '@cashflow/api/modules/events/events.router';
-import { presenceService } from '@cashflow/api/modules/users/presence.service';
-import { logger } from '@cashflow/api/utils/logger';
+import type { TypedEvent } from '../modules/events/events.router';
+import { presenceService } from '../modules/users/presence.service';
+import { logger } from '../utils/logger';
 import { eventBus } from '@cashflow/core';
 import { EventPublisher } from '@orpc/server';
 import {

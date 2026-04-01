@@ -4,19 +4,15 @@
 // Core operator operations: entity lookups, products, batch processing
 
 import {
-	betLogs,
 	type Database,
 	db,
-	games,
 	type OperatorWithProducts,
 	operatorDailyStats,
 	operators,
 	products,
 	repositories,
-	users,
-	wallets,
 } from '@cashflow/core';
-import { and, desc, eq, gte, lt, sql, sum } from 'drizzle-orm';
+import { eq, sql, } from 'drizzle-orm';
 import { logger } from '../../utils/logger';
 import type { LogEntry } from '../../utils/logging';
 
@@ -27,7 +23,7 @@ import type { LogEntry } from '../../utils/logging';
 class OperatorCoreService {
 	private static instance: OperatorCoreService;
 
-	private constructor() {}
+	private constructor() { }
 
 	static getInstance(): OperatorCoreService {
 		if (!OperatorCoreService.instance) {
@@ -142,8 +138,8 @@ class OperatorCoreService {
 						.returning({
 							currentBankCreditBalance: operators.currentBankCreditBalance,
 						})) as {
-						currentBankCreditBalance: number;
-					}[];
+							currentBankCreditBalance: number;
+						}[];
 
 					if (!updatedOp) continue;
 
@@ -221,7 +217,7 @@ class OperatorCoreService {
 		} catch (err) {
 			logger.error(
 				'[Operator] Batch update failed: ' +
-					(err instanceof Error ? err.message : err)
+				(err instanceof Error ? err.message : err)
 			);
 			// Re-throw so the caller (LoggingService) knows it failed!
 			throw err;

@@ -5,21 +5,14 @@
 
 import {
 	betLogs,
-	type Database,
 	db,
 	depositLogs,
 	games,
-	type OperatorWithProducts,
-	operatorDailyStats,
-	operators,
-	products,
-	repositories,
 	users,
 	wallets,
 	withdrawalLogs,
 } from '@cashflow/core';
 import { and, desc, eq, gte, lt, sql, sum } from 'drizzle-orm';
-import { logger } from '../../utils/logger';
 
 // =============================================================================
 // OPERATOR REPORTS SERVICE
@@ -28,7 +21,7 @@ import { logger } from '../../utils/logger';
 class OperatorReportsService {
 	private static instance: OperatorReportsService;
 
-	private constructor() {}
+	private constructor() { }
 
 	static getInstance(): OperatorReportsService {
 		if (!OperatorReportsService.instance) {
@@ -168,9 +161,9 @@ class OperatorReportsService {
       FROM bet_logs
       WHERE created_at >= ${twentyFourHoursAgo.toISOString()}
         AND operator_id IN (${sql.join(
-					opIds.map((id) => sql`${id}`),
-					sql`, `
-				)})
+			opIds.map((id) => sql`${id}`),
+			sql`, `
+		)})
     `);
 		const activePlayers = Number(activePlayersResult[0]?.count || 0);
 
@@ -305,9 +298,9 @@ class OperatorReportsService {
       FROM bet_logs
       WHERE created_at >= ${twentyFourHoursAgo.toISOString()}
         AND operator_id IN (${sql.join(
-					opIds.map((id) => sql`${id}`),
-					sql`, `
-				)})
+			opIds.map((id) => sql`${id}`),
+			sql`, `
+		)})
       GROUP BY 1
       ORDER BY 1 ASC
     `;
@@ -341,9 +334,9 @@ class OperatorReportsService {
       FROM bet_logs
       WHERE created_at >= ${twentyFourHoursAgo.toISOString()}
         AND operator_id IN (${sql.join(
-					opIds.map((id) => sql`${id}`),
-					sql`, `
-				)})
+			opIds.map((id) => sql`${id}`),
+			sql`, `
+		)})
       GROUP BY 1
       ORDER BY 1 ASC
     `;
@@ -504,9 +497,9 @@ class OperatorReportsService {
           WHERE game_id = ${g.id}
             AND created_at >= ${twentyFourHoursAgo.toISOString()}
             AND operator_id IN (${sql.join(
-							opIds.map((id) => sql`${id}`),
-							sql`, `
-						)})
+					opIds.map((id) => sql`${id}`),
+					sql`, `
+				)})
           GROUP BY 1
           ORDER BY 1 ASC
         `;
@@ -531,9 +524,9 @@ class OperatorReportsService {
           WHERE game_id = ${g.id}
             AND created_at >= ${thirtyMinsAgo.toISOString()}
             AND operator_id IN (${sql.join(
-							opIds.map((id) => sql`${id}`),
-							sql`, `
-						)})
+					opIds.map((id) => sql`${id}`),
+					sql`, `
+				)})
         `);
 				const activeCount = Number(activeResult[0]?.count || 0);
 
@@ -567,6 +560,7 @@ class OperatorReportsService {
 					},
 				];
 				const colorIndex = index % colors.length;
+				// biome-ignore lint/style/noNonNullAssertion: fixme
 				const theme = colors[colorIndex]!;
 
 				return {
@@ -592,9 +586,9 @@ class OperatorReportsService {
 			opIds.length === 1
 				? sql`${users.activeOperatorId} = ${opIds[0]}`
 				: sql`${users.activeOperatorId} IN (${sql.join(
-						opIds.map((id) => sql`${id}`),
-						sql`, `
-					)})`;
+					opIds.map((id) => sql`${id}`),
+					sql`, `
+				)})`;
 		const liveUsersResult = await db
 			.select({
 				count: sql<number>`count(*)::int`,
@@ -608,9 +602,9 @@ class OperatorReportsService {
 			opIds.length === 1
 				? sql`${wallets.operatorId} = ${opIds[0]}`
 				: sql`${wallets.operatorId} IN (${sql.join(
-						opIds.map((id) => sql`${id}`),
-						sql`, `
-					)})`;
+					opIds.map((id) => sql`${id}`),
+					sql`, `
+				)})`;
 		const recentPlayers = await db
 			.select({
 				id: users.id,

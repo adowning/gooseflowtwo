@@ -1,5 +1,5 @@
 import type { User, Wallet } from '@cashflow/core';
-import type { ServerWebSocket } from 'bun';
+import type { PrefixHandler } from '@cashflow/core/events/types';
 import type { AbstractPlayer } from '../modules/arcade/services/players/AbstractPlayer';
 
 export interface WebSocketData {
@@ -14,5 +14,5 @@ export interface WebSocketData {
 	messageQueue: Array<string | Buffer>;
 	backendSocket?: WebSocket;
 	pendingBet?: number;
-	eventHandler?: (event: unknown) => void;
+	eventHandler?: PrefixHandler;
 }

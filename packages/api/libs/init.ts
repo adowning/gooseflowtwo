@@ -1,4 +1,4 @@
-import { logger } from '@cashflow/api/utils/logger';
+import { logger } from '../utils/logger';
 import { registerSessionHook } from '@cashflow/core';
 import { eventBus } from '@cashflow/core/events';
 import { streamService } from './stream.service';

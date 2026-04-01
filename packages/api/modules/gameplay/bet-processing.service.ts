@@ -1,13 +1,14 @@
-import type { GameSession, Wallet } from '@cashflow/api';
 import { emitValidated, eventBus } from '@cashflow/core';
 import { repositories } from '@cashflow/core/db';
+import type { GameSession, Wallet } from '@cashflow/core/db/tables/types';
 import { createId } from '@paralleldrive/cuid2';
 import { logger } from '../../utils/logger';
 import { loggingService } from '../../utils/logging';
 import type { ActiveSession } from '../gameSession';
 import { gameSessionService } from '../gameSession';
 import { vipService } from '../vip/vip.service';
-import { walletService } from '../wallet/wallet.service';
+import { balanceService } from '../wallet/wallet-balance';
+import { walletCoreService } from '../wallet/wallet-core';
 import type { BatchBetLogMeta, BetProcessResult } from './types';
 
 class BetProcessingService {
@@ -158,7 +159,7 @@ class BetProcessingService {
 
 		let updatedWallet: Wallet;
 		try {
-			updatedWallet = await walletService.processBatch(
+			updatedWallet = await balanceService.processBatch(
 				userId,
 				totalWager,
 				totalWin,
@@ -194,7 +195,7 @@ class BetProcessingService {
 				String(err).includes('insufficient') ||
 				String(err).includes('Insufficient')
 			) {
-				const wallet = await walletService.getWalletByUserId(userId);
+				const wallet = await walletCoreService.getWalletByUserId(userId);
 				eventBus.emit('wallet.insufficient_funds', {
 					userId,
 					requiredAmount: totalWager,

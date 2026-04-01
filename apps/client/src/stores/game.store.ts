@@ -1,4 +1,4 @@
-import type { BetLog, GameSessionWithRelations, GameSummary } from "@cashflow/core/db";
+import type { GameSessionWithRelations, GameSummary } from "@cashflow/core/db";
 import { defineStore } from "pinia";
 import { ref } from "vue";
 import { apiClient } from "../libs/orpc";
@@ -6,6 +6,14 @@ import { useAuthStore } from "./auth.store";
 import { useModalsStore } from "./modal.store";
 
 type dialogType = "login" | "signup";
+
+export interface BigWin {
+  id: string;
+  gameName: string;
+  playerName?: string;
+  creditsWon: number;
+  createdAt: Date;
+}
 
 export const useGameStore = defineStore(
   "game",
@@ -18,7 +26,7 @@ export const useGameStore = defineStore(
     const isGameLoaderReady = ref<boolean>(false);
     const isPortrait = ref<boolean>(true);
     const gameCategories = ref<Array<string>>([]);
-    const bigWinSpins = ref<Array<BetLog>>([]);
+    const bigWinSpins = ref<Array<BigWin>>([]);
     const gamedevelopers = ref<Array<string>>([]);
 
     const gameSearchList = ref<{
@@ -168,7 +176,7 @@ export const useGameStore = defineStore(
       modalsStore.setOverlayScrimShow(false);
     }
 
-    function setGameBigWins(_bigWinSpins: BetLog[]) {
+    function setGameBigWins(_bigWinSpins: BigWin[]) {
       bigWinSpins.value = _bigWinSpins;
     }
 
@@ -309,7 +317,7 @@ export const useGameStore = defineStore(
       setSuccess(false);
       try {
         const response = await apiClient.games.topWins({ limit: 20 });
-        setGameBigWins(response as BetLog[]);
+        setGameBigWins(response as BigWin[]);
         setSuccess(true);
       } catch (error: any) {
         setErrorMessage(error.message || "Failed to fetch top wins");

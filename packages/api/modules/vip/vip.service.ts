@@ -8,12 +8,16 @@ import {
 	desc,
 	eq,
 	inArray,
+} from '../../db';
+import {
 	type VipLevel,
 	type VipRank,
 	type VipRewardLog,
+} from '@cashflow/core/db/tables/types';
+import {
 	vipRanks,
 	vipRewardLogs,
-} from '@cashflow/api';
+} from '@cashflow/core/db/schema';
 import { eventBus, type VipInfo } from '@cashflow/core';
 import { repositories } from '@cashflow/core/db';
 import { ErrorCodes, throwError } from '@cashflow/core/errors';

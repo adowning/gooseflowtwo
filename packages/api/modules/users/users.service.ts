@@ -15,6 +15,7 @@ import {
 	db,
 	depositLogs,
 	desc,
+	emitValidated,
 	eq,
 	sql,
 	sum,
@@ -23,7 +24,7 @@ import {
 	wallets,
 	withdrawalLogs,
 } from '@cashflow/core';
-import { repositories, type SQL } from '@cashflow/core/db';
+import { repositories, type SQL, type User } from '@cashflow/core/db';
 import { ORPCError } from '@orpc/server';
 import { logger } from '../../utils/logger';
 
@@ -131,11 +132,23 @@ export interface AllUserNamesResponse {
 	data: UserNameEntry[];
 }
 
+export interface OnlineUserSnaphot {
+	id: string;
+	username: string;
+	avatar: string | null;
+	operatorId: string;
+}
+
+
 // ---------------------------------------------------------------------------
 // Service
 // ---------------------------------------------------------------------------
 
 class UsersService {
+	// Maps userId -> Set of unique connection IDs
+	private activeConnections = new Map<string, Set<string>>();
+	// Caches the snapshot
+	private onlineUsers = new Map<string, OnlineUserSnaphot>();
 	/**
 	 * Gets total completed deposits and approved withdrawals for a user.
 	 * Amounts returned in cents.
@@ -697,6 +710,62 @@ class UsersService {
 			message: 'Phone number verified successfully.',
 			phoneVerified: true,
 		};
+	}
+	handleConnect(connectionId: string, user: User) {
+		const userId = user.id;
+
+		if (!this.activeConnections.has(userId)) {
+			this.activeConnections.set(userId, new Set());
+		}
+
+		// biome-ignore lint/style/noNonNullAssertion: fixme
+		const userConnections = this.activeConnections.get(userId)!;
+		userConnections.add(connectionId);
+
+		// Transition: 0 -> 1 (First tab opened)
+		if (userConnections.size === 1) {
+			const snapshot: OnlineUserSnaphot = {
+				id: user.id,
+				username: user.displayUsername || user.username || 'Unknown',
+				avatar: user.avatar,
+				operatorId: user.activeOperatorId,
+			};
+
+			this.onlineUsers.set(userId, snapshot);
+
+			// Emitting to eventBus automatically pipes this down the SSE streams
+			emitValidated('user.online', {
+				userId: snapshot.id,
+				operatorId: snapshot.operatorId,
+				avatar: snapshot.avatar || '',
+				username: snapshot.username,
+				activeGameSessionId: '',
+			});
+		}
+	}
+
+	handleDisconnect(connectionId: string, user: User) {
+		const userId = user.id;
+		const userConnections = this.activeConnections.get(userId);
+
+		if (userConnections) {
+			userConnections.delete(connectionId);
+
+			// Transition: 1 -> 0 (All tabs closed)
+			if (userConnections.size === 0) {
+				this.activeConnections.delete(userId);
+				this.onlineUsers.delete(userId);
+
+				emitValidated('user.offline', {
+					userId: user.id,
+					operatorId: user.activeOperatorId,
+				});
+			}
+		}
+	}
+
+	getOnlineUsersSnapshot(): OnlineUserSnaphot[] {
+		return Array.from(this.onlineUsers.values());
 	}
 }
 

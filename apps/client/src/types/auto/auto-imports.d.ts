@@ -154,6 +154,9 @@ declare global {
   export type { FavoriteGame, GameSummary } from '../../stores/favorites.store'
   import('../../stores/favorites.store')
   // @ts-ignore
+  export type { BigWin } from '../../stores/game.store'
+  import('../../stores/game.store')
+  // @ts-ignore
   export type { ModalName, OverlayScrimState } from '../../stores/modal.store'
   import('../../stores/modal.store')
   // @ts-ignore

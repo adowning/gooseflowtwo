@@ -1,4 +1,4 @@
-import { ORPCError, onStart } from '@orpc/server';
+import { ORPCError } from '@orpc/server';
 import { z } from 'zod';
 import { authed, o } from '../../../libs/context';
 import { processSpin } from '../../gameplay';

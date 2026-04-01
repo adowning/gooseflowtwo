@@ -5,14 +5,14 @@
  * to eliminate duplicated code patterns across ~800 lines of provider routers.
  */
 
-import { authed, o } from '@cashflow/api/libs/context';
-import { logger } from '@cashflow/api/utils/logger';
+import { authed, o } from '../../libs/context';
+import { logger } from '../../utils/logger';
 import { emitValidated } from '@cashflow/core/events';
 import { ORPCError } from '@orpc/server';
 import type { ZodSchema } from 'zod';
 import { z } from 'zod';
-import { gameSessionService } from '@cashflow/api/modules/gameSession/gameSession.service';
-import type { ActiveSession } from '@cashflow/api/modules/gameSession/session-types';
+import { gameSessionService } from '../gameSession/gameSession.service';
+import type { ActiveSession } from '../gameSession/session-types';
 
 // ============================================================
 // Types
@@ -341,7 +341,7 @@ export function buildRedTigerGameUrl(): (
 // Re-exports
 // ============================================================
 
-export { gameSessionService } from '@cashflow/api/modules/gameSession/gameSession.service';
+export { gameSessionService } from '../gameSession/gameSession.service';
 export type {
   ActiveSession,
   CreateSessionOptions,

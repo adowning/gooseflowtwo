@@ -101,10 +101,6 @@ const displayPrize = computed(() => {
   return "$0.00";
 });
 
-const resultTier = computed(() => {
-  return currentResult.value?.tier ?? "common";
-});
-
 // Calculate segment positions (12 segments = 30 degrees each)
 const segmentAngle = 30;
 const segmentPositions = computed(() => {
@@ -124,15 +120,6 @@ const segmentPositions = computed(() => {
 });
 
 // Find which segment index corresponds to a rotation angle
-function findWinningSegmentIndex(rotation: number): number {
-  // Normalize rotation to 0-360
-  const normalizedRotation = ((rotation % 360) + 360) % 360;
-  // The pointer is at the top (0 degrees), segments start at -15 degrees
-  // Each segment is 30 degrees
-  const adjustedRotation = (360 - normalizedRotation + 15) % 360;
-  return Math.floor(adjustedRotation / segmentAngle);
-}
-
 async function close() {
   if (target.value) {
     target.value.classList.add("animate__animated", "animate__fadeOut");
@@ -198,19 +185,7 @@ function onWheelTransitionEnd() {
   }
 }
 
-function getSegmentTierClasses(tier: PrizeTier, index: number): string {
-  const style = tierStyles[tier];
-  const isWinner = winningSegmentIndex.value === index;
-  const baseClass = `${style.bg} ${style.text} border ${style.border}`;
-
-  if (isWinner) {
-    return `${baseClass} ring-4 ring-yellow-400 ring-opacity-80 scale-110`;
-  }
-  return baseClass;
-}
-
 function getSegmentGlowClasses(tier: PrizeTier, index: number): string {
-  const style = tierStyles[tier];
   const isWinner = winningSegmentIndex.value === index;
 
   if (tier === "legendary") {

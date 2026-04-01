@@ -1,4 +1,5 @@
-import { db, eq, operators } from '@cashflow/api';
+import { db, eq } from '../../db';
+import { operators } from '@cashflow/core/db/schema';
 import { ORPCError } from '@orpc/server';
 import { z } from 'zod';
 import { authed } from '../..';

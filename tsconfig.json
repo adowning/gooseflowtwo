@@ -33,6 +33,7 @@
     "temp",
     "infra",
     "docs",
-    "docs/conductor"
+    "docs/conductor",
+    "_archive"
   ]
 }

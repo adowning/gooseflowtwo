@@ -1,4 +1,4 @@
-import type { HacksawEvent } from '@cashflow/api';
+import type { HacksawEvent } from '@cashflow/core/db/tables/types';
 
 /**
  * Round to 2 decimal places to avoid floating-point precision errors

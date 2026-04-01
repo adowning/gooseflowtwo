@@ -48,6 +48,9 @@ export type WalletDraft = InferInsertModel<typeof wallets.wallets>;
 export type BetLog = InferSelectModel<typeof betLogs.betLogs>;
 export type BetLogDraft = InferInsertModel<typeof betLogs.betLogs>;
 
+export type GameSession = InferSelectModel<typeof gameSessions.gameSessions>;
+export type GameSessionDraft = InferInsertModel<typeof gameSessions.gameSessions>;
+
 export type WithdrawalLog = InferSelectModel<typeof withdrawalLogs.withdrawalLogs>;
 export type WithdrawalLogDraft = InferInsertModel<typeof withdrawalLogs.withdrawalLogs>;
 
@@ -109,7 +112,7 @@ export type UserContext = {
 };
 export type UserWithRelations = InferSelectModel<typeof users.users> & {
   activeWallet: Wallet;
-  activeGameSession: gameSessions.GameSession | undefined | null;
+  activeGameSession: GameSession | undefined | null;
 };
 
 /**
@@ -121,13 +124,13 @@ export type UserWithWallet = User & {
   activeWallet: Wallet;
 };
 
-export type GameSessionWithRelations = gameSessions.GameSession & {
+export type GameSessionWithRelations = GameSession & {
   user: UserWithRelations;
   game: games.Game;
   activeWallet?: Wallet;
   operator?: OperatorWithProducts;
 };
-export type GameSessionWithGame = gameSessions.GameSession & {
+export type GameSessionWithGame = GameSession & {
   game: games.Game;
 };
 export type VipLevel = {

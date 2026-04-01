@@ -9,6 +9,9 @@ export {};
 
 declare global {
   const useModalsStore: () => any;
+  interface Window {
+    __gameCleanup?: () => void;
+  }
 }
 
 // Re-export common env/shared types when available

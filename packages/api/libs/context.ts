@@ -1,5 +1,5 @@
-import type { AbstractPlayer } from '@cashflow/api/modules/arcade/services/players/AbstractPlayer';
-import { logger } from '@cashflow/api/utils/logger';
+import type { AbstractPlayer } from '../modules/arcade/services/players/AbstractPlayer';
+import { logger } from '../utils/logger';
 import type { UserContext } from '@cashflow/core';
 import { ORPCError, os } from '@orpc/server';
 import type {

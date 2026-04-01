@@ -34,7 +34,7 @@ export interface AuthCredentials {
 export interface HydrationData {
   user: User & { activeWallet?: Wallet };
   operator?: Partial<Operator>;
-  vipInfo?: Partial<VipInfo>;
+  vipInfo?: Partial<VipInfo> | null;
   session?: {
     token?: string;
   };

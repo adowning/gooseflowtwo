@@ -11,14 +11,13 @@ import type {
 } from '@cashflow/core';
 import {
 	db,
-	operators,
 	repositories,
 	users,
 	vipRewardLogs,
 } from '@cashflow/core';
 import { ORPCError } from '@orpc/server';
 import { createId } from '@paralleldrive/cuid2';
-import { desc, eq, sql } from 'drizzle-orm';
+import { desc, eq } from 'drizzle-orm';
 
 // =============================================================================
 // TYPES

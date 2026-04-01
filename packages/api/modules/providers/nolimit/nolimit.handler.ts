@@ -18,7 +18,6 @@ import { env } from '@cashflow/core/config/server.env';
 import type { ServerWebSocket } from 'bun';
 import { destr } from 'destr';
 import type { WebSocketData } from '../../../types/websocket';
-import { logger } from '../../../utils/logger';
 import { loggingService } from '../../../utils/logging';
 import { betProcessingService } from '../../gameplay';
 import { gameSessionService } from '../../gameSession/gameSession.service';

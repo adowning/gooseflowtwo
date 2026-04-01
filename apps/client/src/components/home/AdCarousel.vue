@@ -1,9 +1,8 @@
 <script setup lang="ts">
-import { useWindowSize } from "@vueuse/core";
 import Autoplay from "embla-carousel-autoplay";
 import emblaCarouselVue from "embla-carousel-vue";
 import { onMounted } from "vue";
-import { useMonitor } from "@/composables/useMonitor";
+import { useWindowSize } from "@vueuse/core";
 
 const [emblaRef, emblaApi] = emblaCarouselVue({ loop: false }, [Autoplay()]);
 void emblaRef;
@@ -15,7 +14,6 @@ let tweenNodes: HTMLElement[] = [];
 const { height } = useWindowSize();
 const numberWithinRange = (number: number, min: number, max: number) =>
   Math.min(Math.max(number, min), max);
-const { isMobile } = useMonitor();
 
 function setTweenNodes(api: any) {
   if (api) {
@@ -96,21 +94,16 @@ onMounted(() => {
 </script>
 
 <template>
-  <div
-    style="
+  <div style="
       width: 100%;
       max-width: 432px;
       height: 13vh;
       max-height: 112px;
       margin: 0 auto;
-    "
-    class="justify-center items-center flex grow-1"
-  >
+    " class="justify-center items-center flex grow-1">
     <div v-if="height > 700" id="AdCarousel" class="adcarousel max-w-[700px]">
       <div ref="emblaRef" class="embla">
-        <div
-          class="embla__container justify-center items-center flex h-[100%] m-auto max-w-[500px]"
-        >
+        <div class="embla__container justify-center items-center flex h-[100%] m-auto max-w-[500px]">
           <div class="embla__slide">
             <img src="/images/ads/dailyrewards.png" style="height: 100%" />
           </div>

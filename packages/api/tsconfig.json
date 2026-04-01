@@ -1,6 +1,9 @@
 {
 	"extends": "../core/config/tsconfig.base.json",
-	"include": ["./**/*"],
+	"include": [
+		"./**/*",
+		"../../_archive/daily-login-config.ts"
+	],
 	"compilerOptions": {
 		"composite": true,
 		"rootDir": ".",
@@ -9,8 +12,12 @@
 		"sourceMap": true,
 		"strict": true,
 		"paths": {
-			"@cashflow/api": ["./index.ts"],
-			"@cashflow/api/*": ["./*"]
+			"@cashflow/api": [
+				"./index.ts"
+			],
+			"@cashflow/api/*": [
+				"./*"
+			]
 		}
 	}
 }

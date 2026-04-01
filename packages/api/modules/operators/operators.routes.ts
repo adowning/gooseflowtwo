@@ -10,7 +10,6 @@ import z from 'zod';
 import { authed } from '../../index';
 import { streamService } from '../../libs/stream.service';
 import { logger } from '../../utils/logger';
-import { dailyLoginBonusConfigService } from './daily-login-config';
 import { operatorService } from './operator.service';
 
 const getOverview = authed.handler(async ({ context }) => {
@@ -18,8 +17,9 @@ const getOverview = authed.handler(async ({ context }) => {
 	return operatorService.getOverview(operatorId);
 });
 
-const getFinancialSummary = authed.handler(async () => {
-	return operatorService.getFinancialSummary();
+const getFinancialSummary = authed.handler(async ({ context }) => {
+	const operatorId = context.userContext.user.activeOperatorId;
+	return operatorService.getFinancialSummary(operatorId);
 });
 const getOperatorInfo = authed.handler(async ({ context }) => {
 	const operatorId = context.userContext.user.activeOperatorId;
@@ -27,20 +27,26 @@ const getOperatorInfo = authed.handler(async ({ context }) => {
 	return operatorService.getOperatorInfo(operatorId);
 });
 
-const getWithdrawals = authed.handler(async () => {
-	return operatorService.getWithdrawals();
+const getWithdrawals = authed.handler(async ({ context }) => {
+	const operatorId = context.userContext.user.activeOperatorId;
+
+	return operatorService.getWithdrawals(operatorId);
 });
 
-const getDeposits = authed.handler(async () => {
-	return operatorService.getDeposits();
+const getDeposits = authed.handler(async ({ context }) => {
+	const operatorId = context.userContext.user.activeOperatorId;
+
+	return operatorService.getDeposits(operatorId);
 });
 
-const getBiggestWins = authed.handler(async () => {
-	return operatorService.getBiggestWins();
+const getBiggestWins = authed.handler(async ({ context }) => {
+	const operatorId = context.userContext.user.activeOperatorId;
+	return operatorService.getBiggestWins(operatorId);
 });
 
-const getLuckiestWins = authed.handler(async () => {
-	return operatorService.getLuckiestWins();
+const getLuckiestWins = authed.handler(async ({ context }) => {
+	const operatorId = context.userContext.user.activeOperatorId;
+	return operatorService.getLuckiestWins(operatorId);
 });
 
 const upsertProduct = authed.handler(async ({ context, input }) => {
@@ -113,7 +119,7 @@ const stream = authed
 		} catch (err) {
 			logger.error(
 				'[OperatorsStream] Failed to look up BOT_OP operator: ' +
-					(err instanceof Error ? err.message : err)
+				(err instanceof Error ? err.message : err)
 			);
 		}
 
@@ -121,6 +127,7 @@ const stream = authed
 			while (!signal?.aborted) {
 				// Drain everything queued up from both pumps.
 				while (queue.length > 0) {
+					// biome-ignore lint/style/noNonNullAssertion: fuckit
 					yield queue.shift()!;
 				}
 
@@ -153,105 +160,105 @@ const getOperator = authed.handler(async ({ context }) => {
 	}
 	return result;
 });
-const getAdminConfig = authed.handler(async ({ context }) => {
-	const operatorId = context.userContext.user.activeOperatorId;
+// const getAdminConfig = authed.handler(async ({ context }) => {
+// 	const operatorId = context.userContext.user.activeOperatorId;
 
-	const config =
-		await dailyLoginBonusConfigService.getOperatorConfigForAdmin(operatorId);
+// 	const config =
+// 		await dailyLoginBonusConfigService.getOperatorConfigForAdmin(operatorId);
 
-	if (!config) {
-		return {
-			exists: false,
-			config: null,
-		};
-	}
+// 	if (!config) {
+// 		return {
+// 			exists: false,
+// 			config: null,
+// 		};
+// 	}
 
-	return {
-		exists: true,
-		config: {
-			isEnabled: config.isEnabled,
-			day1Config: config.day1Config,
-			day2Config: config.day2Config,
-			day3Config: config.day3Config,
-			day4Config: config.day4Config,
-			day5Config: config.day5Config,
-			lastValidatedAt: config.lastValidatedAt,
-			validationErrors: config.validationErrors,
-		},
-	};
-});
+// 	return {
+// 		exists: true,
+// 		config: {
+// 			isEnabled: config.isEnabled,
+// 			day1Config: config.day1Config,
+// 			day2Config: config.day2Config,
+// 			day3Config: config.day3Config,
+// 			day4Config: config.day4Config,
+// 			day5Config: config.day5Config,
+// 			lastValidatedAt: config.lastValidatedAt,
+// 			validationErrors: config.validationErrors,
+// 		},
+// 	};
+// });
 
-const updateAdminConfig = authed
-	.input(
-		z.object({
-			isEnabled: z.boolean().optional(),
-			day1Config: z
-				.array(
-					z.object({
-						segmentId: z.string(),
-						label: z.string(),
-						rewardType: z.enum(['cash', 'free_spins']),
-						rewardAmount: z.number().positive(),
-						probability: z.number().min(0).max(1),
-					})
-				)
-				.optional(),
-			day2Config: z
-				.array(
-					z.object({
-						segmentId: z.string(),
-						label: z.string(),
-						rewardType: z.enum(['cash', 'free_spins']),
-						rewardAmount: z.number().positive(),
-						probability: z.number().min(0).max(1),
-					})
-				)
-				.optional(),
-			day3Config: z
-				.array(
-					z.object({
-						segmentId: z.string(),
-						label: z.string(),
-						rewardType: z.enum(['cash', 'free_spins']),
-						rewardAmount: z.number().positive(),
-						probability: z.number().min(0).max(1),
-					})
-				)
-				.optional(),
-			day4Config: z
-				.array(
-					z.object({
-						segmentId: z.string(),
-						label: z.string(),
-						rewardType: z.enum(['cash', 'free_spins']),
-						rewardAmount: z.number().positive(),
-						probability: z.number().min(0).max(1),
-					})
-				)
-				.optional(),
-			day5Config: z
-				.array(
-					z.object({
-						segmentId: z.string(),
-						label: z.string(),
-						rewardType: z.enum(['cash', 'free_spins']),
-						rewardAmount: z.number().positive(),
-						probability: z.number().min(0).max(1),
-					})
-				)
-				.optional(),
-		})
-	)
-	.handler(async ({ context, input }) => {
-		const operatorId = context.userContext.user.activeOperatorId;
+// const updateAdminConfig = authed
+// 	.input(
+// 		z.object({
+// 			isEnabled: z.boolean().optional(),
+// 			day1Config: z
+// 				.array(
+// 					z.object({
+// 						segmentId: z.string(),
+// 						label: z.string(),
+// 						rewardType: z.enum(['cash', 'free_spins']),
+// 						rewardAmount: z.number().positive(),
+// 						probability: z.number().min(0).max(1),
+// 					})
+// 				)
+// 				.optional(),
+// 			day2Config: z
+// 				.array(
+// 					z.object({
+// 						segmentId: z.string(),
+// 						label: z.string(),
+// 						rewardType: z.enum(['cash', 'free_spins']),
+// 						rewardAmount: z.number().positive(),
+// 						probability: z.number().min(0).max(1),
+// 					})
+// 				)
+// 				.optional(),
+// 			day3Config: z
+// 				.array(
+// 					z.object({
+// 						segmentId: z.string(),
+// 						label: z.string(),
+// 						rewardType: z.enum(['cash', 'free_spins']),
+// 						rewardAmount: z.number().positive(),
+// 						probability: z.number().min(0).max(1),
+// 					})
+// 				)
+// 				.optional(),
+// 			day4Config: z
+// 				.array(
+// 					z.object({
+// 						segmentId: z.string(),
+// 						label: z.string(),
+// 						rewardType: z.enum(['cash', 'free_spins']),
+// 						rewardAmount: z.number().positive(),
+// 						probability: z.number().min(0).max(1),
+// 					})
+// 				)
+// 				.optional(),
+// 			day5Config: z
+// 				.array(
+// 					z.object({
+// 						segmentId: z.string(),
+// 						label: z.string(),
+// 						rewardType: z.enum(['cash', 'free_spins']),
+// 						rewardAmount: z.number().positive(),
+// 						probability: z.number().min(0).max(1),
+// 					})
+// 				)
+// 				.optional(),
+// 		})
+// 	)
+// 	.handler(async ({ context, input }) => {
+// 		const operatorId = context.userContext.user.activeOperatorId;
 
-		const result = await dailyLoginBonusConfigService.updateOperatorConfig(
-			operatorId,
-			input
-		);
+// 		const result = await dailyLoginBonusConfigService.updateOperatorConfig(
+// 			operatorId,
+// 			input
+// 		);
 
-		return result;
-	});
+// 		return result;
+// 	});
 
 export const operatorsRouter = {
 	getFinancialSummary,
@@ -264,6 +271,6 @@ export const operatorsRouter = {
 	getLuckiestWins,
 	upsertProduct,
 	stream,
-	getAdminConfig,
-	updateAdminConfig,
+	// getAdminConfig,
+	// updateAdminConfig,
 };

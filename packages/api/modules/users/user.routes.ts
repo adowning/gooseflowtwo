@@ -1,9 +1,17 @@
 import type { UserContext, UserWithRelations } from '@cashflow/core';
+import {
+	and,
+	db,
+	desc,
+	eq,
+	gameSessions,
+	games,
+	sql,
+	userFavorites,
+} from '@cashflow/core';
 import z from 'zod';
 import { authed } from '../../libs/context';
 import { logger } from '../../utils/logger';
-import { affiliateService } from '../affiliates/affiliate.service';
-import { presenceService } from './presence.service';
 import { usersService } from './users.service';
 
 const UserIdSchema = z.object({
@@ -17,22 +25,14 @@ const PaginationSchema = z.object({
 
 const UserIdWithPaginationSchema = UserIdSchema.merge(PaginationSchema);
 
-/**
- * GET /rpc/users/getMe
- * Returns the current authenticated user details
- */
 const getMe = authed.handler(async ({ context }): Promise<UserContext> => {
 	return context.userContext;
 });
 
 const getOnline = authed.handler(async () => {
-	return presenceService.getOnlineUsersSnapshot();
+	return usersService.getOnlineUsersSnapshot();
 });
 
-/**
- * GET /api/users/:id/deposit-logs
- * Gets paginated deposit logs for a user
- */
 const getDepositLogs = authed
 	.input(UserIdWithPaginationSchema)
 	.handler(async ({ input }) => {
@@ -86,11 +86,6 @@ const getRecentGames = authed
 		return usersService.getRecentGames(input.id, input.page, input.limit);
 	});
 
-/**
- * POST /rpc/users/updateBot
- * Updates a user's bot properties (isBot, image, emailVerified)
- * Used by the bot system to configure newly registered bot accounts
- */
 const updateBot = authed
 	.input(
 		z.object({
@@ -104,10 +99,6 @@ const updateBot = authed
 		return usersService.updateBotProperties(userId, input);
 	});
 
-/**
- * POST /rpc/users/phone/sendCode
- * Sends a phone verification code via SMS
- */
 const sendPhoneCode = authed
 	.input(
 		z.object({
@@ -121,10 +112,6 @@ const sendPhoneCode = authed
 		});
 	});
 
-/**
- * POST /rpc/users/phone/verify
- * Verifies a phone number with the provided code
- */
 const verifyPhoneCode = authed
 	.input(
 		z.object({
@@ -136,10 +123,6 @@ const verifyPhoneCode = authed
 		return usersService.verifyPhoneCode(userId, { code: input.code });
 	});
 
-/**
- * GET /rpc/users/listUsers
- * Lists all users with pagination and sorting
- */
 const listUsers = authed
 	.input(
 		z.object({
@@ -167,10 +150,6 @@ const listUsers = authed
 		};
 	});
 
-/**
- * GET /rpc/users/allUserNames
- * Returns a list of all user IDs and display names
- */
 const allUserNames = authed.handler(async () => {
 	return usersService.getAllUserNames();
 });
@@ -193,34 +172,133 @@ const search = authed
 	});
 
 // ============================================================================
-// Referrals Sub-Router
+// Favorites Sub-Router
 // ============================================================================
 
-const ReferralsListSchema = PaginationSchema;
+const AddFavoriteSchema = z.object({
+	gameId: z.string().min(1, 'Game ID is required'),
+});
 
-/**
- * GET /rpc/users/referrals/list
- * Returns list of users referred by this agent
- * Delegated to affiliateService.getReferralList
- */
-const referralsList = authed
-	.input(ReferralsListSchema)
+const RemoveFavoriteSchema = z.object({
+	gameId: z.string().min(1, 'Game ID is required'),
+});
+
+const addFavorite = authed
+	.input(AddFavoriteSchema)
 	.handler(async ({ context, input }) => {
-		return affiliateService.getReferralList(
-			context.userContext.user.id,
-			input.page,
-			input.perPage
-		);
+		const userId = context.userContext.user.id;
+
+		await db
+			.insert(userFavorites)
+			.values({
+				userId,
+				gameId: input.gameId,
+			})
+			.onConflictDoNothing();
+
+		return { success: true };
 	});
 
-/**
- * GET /rpc/users/referrals/stats
- * Returns referral statistics for the current agent
- * Delegated to affiliateService.getReferralStats
- */
-const referralsStats = authed.handler(async ({ context }) => {
-	return affiliateService.getReferralStats(context.userContext.user.id);
+const removeFavorite = authed
+	.input(RemoveFavoriteSchema)
+	.handler(async ({ context, input }) => {
+		const userId = context.userContext.user.id;
+
+		await db
+			.delete(userFavorites)
+			.where(
+				and(
+					eq(userFavorites.userId, userId),
+					eq(userFavorites.gameId, input.gameId)
+				)
+			);
+
+		return { success: true };
+	});
+
+const listFavorites = authed
+	.input(PaginationSchema)
+	.handler(async ({ context, input }) => {
+		const userId = context.userContext.user.id;
+		const { page, perPage } = input;
+
+		const favoritesSubquery = db
+			.select({
+				id: userFavorites.id,
+				gameId: userFavorites.gameId,
+				createdAt: userFavorites.createdAt,
+			})
+			.from(userFavorites)
+			.where(eq(userFavorites.userId, userId))
+			.orderBy(desc(userFavorites.createdAt))
+			.as('favorites_subquery');
+
+		const countResult = await db
+			.select({ count: sql`count(*)`.as('count') })
+			.from(favoritesSubquery);
+
+		const total = Number(countResult[0]?.count ?? 0);
+
+		const items = await db
+			.select({
+				id: favoritesSubquery.id,
+				gameId: favoritesSubquery.gameId,
+				createdAt: favoritesSubquery.createdAt,
+				gameName: games.name,
+				gameTitle: games.title,
+				gameThumbnailUrl: games.thumbnailUrl,
+				gameDeveloper: games.developer,
+				gameCategory: games.category,
+				gameIsActive: games.isActive,
+			})
+			.from(favoritesSubquery)
+			.leftJoin(games, eq(favoritesSubquery.gameId, games.id))
+			.orderBy(desc(favoritesSubquery.createdAt))
+			.limit(perPage)
+			.offset((page - 1) * perPage);
+
+		return {
+			items,
+			total,
+			page,
+			perPage,
+			totalPages: Math.ceil(total / perPage),
+		};
+	});
+
+const getMostPlayed = authed.handler(async ({ context }) => {
+	const userId = context.userContext.user.id;
+
+	const mostPlayed = await db
+		.select({
+			gameId: gameSessions.gameId,
+			gameName: games.name,
+			gameTitle: games.title,
+			gameThumbnailUrl: games.thumbnailUrl,
+			gameDeveloper: games.developer,
+			totalDuration: sql`SUM(${gameSessions.durationSeconds})`.as(
+				'total_duration'
+			),
+		})
+		.from(gameSessions)
+		.leftJoin(games, eq(gameSessions.gameId, games.id))
+		.where(eq(gameSessions.userId, userId))
+		.groupBy(
+			gameSessions.gameId,
+			games.name,
+			games.title,
+			games.thumbnailUrl,
+			games.developer
+		)
+		.orderBy(desc(sql`SUM(${gameSessions.durationSeconds})`))
+		.limit(5);
+
+	return mostPlayed;
 });
+
+// ============================================================================
+// Bots Sub-Router
+// ============================================================================
 
 export const usersRouter = {
 	getMe,
@@ -236,12 +314,10 @@ export const usersRouter = {
 	search,
 	getRecentGames,
 	getOnline,
-	referrals: {
-		list: referralsList,
-		stats: referralsStats,
-	},
-	phone: {
-		sendCode: sendPhoneCode,
-		verify: verifyPhoneCode,
-	},
+	addFavorite,
+	removeFavorite,
+	listFavorites,
+	getMostPlayed,
+	sendPhoneCode,
+	verifyPhoneCode,
 };

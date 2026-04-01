@@ -21,3 +21,4 @@ packages/taiko/.auth-token
 .env.local
 .env.*.local
 !.env.example
+_archive

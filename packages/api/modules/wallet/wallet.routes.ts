@@ -5,6 +5,9 @@ import { authed } from '../../libs/context';
 import { logger } from '../../utils/logger';
 import { luckyReelsService } from '../vip/lucky-reels.service';
 import { walletService } from './wallet.service';
+import { walletCoreService } from './wallet-core';
+import { walletDepositsService } from './wallet-deposits';
+import { walletWithdrawalsService } from './wallet-withdrawals';
 
 const PaginationSchema = z.object({
 	page: z.number().min(1),
@@ -69,7 +72,7 @@ const initiateDeposit = authed
 	.input(InitiateDepositSchema)
 	.handler(async ({ context, input }) => {
 		const userId = context.userContext.user.id;
-		const wallet = await walletService.getWalletByUserId(userId);
+		const wallet = await walletCoreService.getWalletByUserId(userId);
 		if (!wallet)
 			throw new ORPCError('NOT_FOUND', { message: 'Wallet not found' });
 
@@ -109,7 +112,7 @@ const requestWithdrawal = authed
 	.input(RequestWithdrawalSchema)
 	.handler(async ({ context, input }) => {
 		const userId = context.userContext.user.id;
-		const wallet = await walletService.getWalletByUserId(userId);
+		const wallet = await walletCoreService.getWalletByUserId(userId);
 		if (!wallet)
 			throw new ORPCError('NOT_FOUND', { message: 'Wallet not found' });
 
@@ -138,7 +141,7 @@ const requestWithdrawal = authed
 
 const getMyHistory = authed.handler(async ({ context }) => {
 	const userId = context.userContext.user.id;
-	return walletService.getTransactionHistory(userId);
+	return walletCoreService.getTransactionHistory(userId);
 });
 
 const getBalance = authed.handler(async ({ context }) => {
@@ -158,29 +161,29 @@ const getBalance = authed.handler(async ({ context }) => {
 const listDeposits = authed
 	.input(PaginationSchema)
 	.handler(async ({ input }) => {
-		return walletService.listDeposits(input.page, input.perPage);
+		return walletDepositsService.listDeposits(input.page, input.perPage);
 	});
 
 const listWithdrawals = authed
 	.input(PaginationSchema)
 	.handler(async ({ input }) => {
-		return walletService.listWithdrawals(input.page, input.perPage);
+		return walletWithdrawalsService.listWithdrawals(input.page, input.perPage);
 	});
 
 const cancelPendingDeposit = authed
 	.input(z.object({ depositId: z.string() }))
 	.handler(async ({ input }) => {
-		return walletService.cancelPendingDeposit(input.depositId);
+		return walletDepositsService.cancelPendingDeposit(input.depositId);
 	});
 
 const cancelPendingWithdrawal = authed
 	.input(z.object({ withdrawalId: z.string() }))
 	.handler(async ({ input }) => {
-		return walletService.cancelPendingWithdrawal(input.withdrawalId);
+		return walletWithdrawalsService.cancelPendingWithdrawal(input.withdrawalId);
 	});
 
 const getDepositMethods = authed.handler(async () => {
-	return walletService.getDepositMethods();
+	return walletDepositsService.getDepositMethods();
 });
 
 export const walletRouter = {

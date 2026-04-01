@@ -8,22 +8,24 @@
 
 import {
 	and,
-	betLogs,
 	count,
 	db,
-	depositLogs,
 	desc,
 	eq,
-	games,
 	gte,
 	ne,
-	operators,
 	sql,
 	sum,
+} from '../../db';
+import {
+	betLogs,
+	depositLogs,
+	games,
+	operators,
 	users,
 	wallets,
 	withdrawalLogs,
-} from '@cashflow/api';
+} from '@cashflow/core/db/schema';
 import { ORPCError } from '@orpc/client';
 import { vipService } from '../vip/vip.service';
 

@@ -361,7 +361,15 @@ export const useVipStore = defineStore(
     async function fetchDailyWheelHistory(limit = 10) {
       try {
         const response = await apiClient.bonus.getDailyWheelHistory({ limit });
-        dailyWheelHistory.value = response.history as unknown as DailyWheelHistoryEntry[];
+        dailyWheelHistory.value = response.spins.map((s) => ({
+          id: s.id,
+          segmentId: s.prize.id || "",
+          label: s.prize.label,
+          amount: s.prize.amount,
+          tier: s.prize.tier as PrizeTier,
+          vipMultiplier: 1,
+          createdAt: s.spunAt.toISOString(),
+        }));
       } catch (error) {
         console.error("Failed to fetch Daily Wheel history:", error);
       }

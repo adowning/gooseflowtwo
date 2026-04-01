@@ -1,10 +1,9 @@
-import type { InferInsertModel, InferSelectModel } from "drizzle-orm";
+import { createId } from "@paralleldrive/cuid2";
 import { boolean, integer, jsonb, pgTable, text, timestamp } from "drizzle-orm/pg-core";
 import { wallets } from "../financial/wallets";
 import { operators } from "../operators/operators";
 import type { GameSessionStatus } from "../types";
 import { users } from "../users/users";
-import { createId } from "@paralleldrive/cuid2";
 import { games } from "./games";
 
 export const gameSessions = pgTable("game_sessions", {
@@ -42,5 +41,3 @@ export const gameSessions = pgTable("game_sessions", {
   updatedAt: timestamp("updated_at").notNull().defaultNow(),
 });
 
-export type GameSession = InferSelectModel<typeof gameSessions>;
-export type GameSessionDraft = InferInsertModel<typeof gameSessions>;

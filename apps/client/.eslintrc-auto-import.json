@@ -4,6 +4,7 @@
     "AuthCredentials": true,
     "AuthErrorState": true,
     "Ban": true,
+    "BigWin": true,
     "BlockedUser": true,
     "CashierBundle": true,
     "CashierPlayer": true,

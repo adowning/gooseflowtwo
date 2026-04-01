@@ -24,7 +24,7 @@ import type {
 	OutboundSceneSwitch,
 	OutboundSpawn,
 	OutboundTide,
-} from '@cashflow/api/modules/arcade/engine/types';
+} from '../modules/arcade/engine/types';
 import type {
 	BalanceUpdateData,
 	BlackjackOutboundMessage,
@@ -38,7 +38,7 @@ import type {
 	NolimitServerMessage,
 	WebSocketInboundMessage,
 	WebSocketOutboundMessage,
-} from '@cashflow/api/types/websocket-messages';
+} from '../types/websocket-messages';
 
 // ============================================================================
 // OUTBOUND MESSAGE TYPE GUARDS
@@ -365,7 +365,7 @@ import type {
 	NormalizedJoinRoom,
 	NormalizedLeaveRoom,
 	NormalizedPing,
-} from '@cashflow/api/modules/arcade/engine/types';
+} from '../modules/arcade/engine/types';
 
 /**
  * Guard for fish_game auth message.
@@ -606,7 +606,7 @@ export function isBlackjackGetData(msg: {
 // INBOUND MESSAGE TYPE GUARDS - NetGame
 // ============================================================================
 
-import type { NetGameRequest } from '@cashflow/api/modules/providers/netgame/netgame.types';
+import type { NetGameRequest } from '../modules/providers/netgame/netgame.types';
 
 /**
  * Guard for NetGame APIVersionRequest.

@@ -3,7 +3,7 @@
  * @author Davood Najafi <davood@najafi.cc>
  */
 
-import { auth, type CustomSessionData, eventBus } from '@cashflow/core';
+import { auth, type CustomSessionData, eventBus, type PrefixHandler } from '@cashflow/core';
 import type { Server, ServerWebSocket } from 'bun';
 import type { AbstractPlayer } from './modules/arcade/services/players/AbstractPlayer';
 import { BlackjackPlayer } from './modules/arcade/services/players/BlackjackPlayer';
@@ -63,15 +63,15 @@ export class WebSocketRouter {
 		let gameSession = this.gameSessionService.getActiveSessionByUserId(
 			csession.user.id
 		);
-		logger.debug(req.url.split('://')[1]!.split(':')[1]!.split('?')[0]);
+		const parsedGameName = req.url.split('://')[1]?.split(':')[1]?.split('?')[0];
+		logger.debug(`[WS] Parsed gameName from URL: ${parsedGameName ?? 'FAILED - using unknown'}`);
 		if (!gameSession) {
 			// return new Response("Game Session not found", { status: 409 });
+				const gameNameFromUrl = req.url
+				.split('://')[1]?.split(':')[1]?.split('?')[0];
 			const opts: CreateSessionOptions = {
 				userId: csession.user.id,
-				gameName: req.url
-					.split('://')[1]!
-					.split(':')[1]!
-					.split('?')[0] as string,
+				gameName: gameNameFromUrl ?? 'unknown',
 				walletId: csession.user.activeWallet.id,
 				token: csession.session.token as string,
 				authSessionId: csession.session.id as string,
@@ -186,9 +186,9 @@ export class WebSocketRouter {
 						nolimitService.open(ws);
 						svc.attachWs(gameSessionId, ws);
 					} else {
-						const handler = (event: any) => {
+						const handler: PrefixHandler = (_eventType: string, payload: unknown) => {
 							try {
-								ws.send(JSON.stringify(event));
+								ws.send(JSON.stringify(payload));
 							} catch {
 								// Ignore send errors
 							}

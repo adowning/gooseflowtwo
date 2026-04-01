@@ -4,7 +4,6 @@ import {
 	desc,
 	ErrorCodes,
 	eq,
-	eventBus,
 	type HacksawSpinResponse,
 	providerResponses,
 	type RedtigerSpinResponse,
@@ -21,11 +20,8 @@ import type {
 	RedTigerSettingsRequest,
 	RedTigerSpinRequest,
 } from '../providers/redtiger/schema';
-import type {
-	RedTigerRequest,
-	RelaxSpinRequest,
-} from '../providers/relax/schema';
-import { walletService } from '../wallet/wallet.service';
+import type { RelaxSpinRequest } from '../providers/relax/schema';
+import { walletCoreService } from '../wallet/wallet-core';
 import { betProcessingService } from './bet-processing.service';
 import { providerIntegrationService } from './provider-integration.service';
 import type { SpinResponse } from './types';
@@ -143,13 +139,15 @@ async function handleFundsValidation(
 		throwError(ErrorCodes.USER_WALLET_MISSING);
 	}
 
-	const hasFunds = await walletService.hasSufficientFunds(
+	const hasFunds = await walletCoreService.hasSufficientFunds(
 		gameSession.userId,
 		wager
 	);
 
 	if (!hasFunds) {
-		const wallet = await walletService.getWalletByUserId(gameSession.userId);
+		const wallet = await walletCoreService.getWalletByUserId(
+			gameSession.userId
+		);
 		const currentBalance = wallet ? Number(wallet.creditBalance) : 0;
 
 		logger.warn(

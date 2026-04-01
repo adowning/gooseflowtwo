@@ -140,9 +140,6 @@ const isLoading = ref(false)
 const isRGLoading = ref(false)
 const limit = 8
 const scrollContainer = ref<HTMLElement>()
-const vipStore = useVipStore()
-const { vipInfo } = storeToRefs(vipStore)
-const vipLevel = computed(() => vipInfo.value?.level)
 const activeTab = ref('recent')
 const showProfileEditor = ref(false)
 

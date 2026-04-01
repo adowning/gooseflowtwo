@@ -1,3 +1,4 @@
+import { betLogs, games, providerResponses } from '@cashflow/core/db/schema';
 import type {
 	GameProviderResponse,
 	HacksawSpinResponse,
@@ -5,10 +6,10 @@ import type {
 	NolimitSpinResponse,
 	RedtigerSpinResponse,
 	RelaxGamingResponse,
-} from '@cashflow/api';
-import { betLogs, db, eq, games, providerResponses, sql } from '@cashflow/api';
-import { operatorService } from '@cashflow/api/modules/operators/operator.service';
-import type { NetGameRequest } from '@cashflow/api/modules/providers/netgame/netgame.types';
+} from '@cashflow/core/db/tables/types';
+import { db, eq, sql } from '../db';
+import { operatorService } from '../modules/operators/operator.service';
+import type { NetGameRequest } from '../modules/providers/netgame/netgame.types';
 import { logger } from './logger';
 
 // // Define Raw Types for incoming payloads
@@ -49,12 +50,6 @@ interface RedTigerRawResponse {
 	success?: boolean;
 }
 
-// interface RelaxRawResponse extends Partial<RelaxGamingResponse> {
-//   sessionid?: string;
-//   sid?: string;
-//   // Overriding specific fields if necessary, but Partial<RelaxGamingResponse> covers most
-// }
-
 // Red Tiger persistence entry types
 export interface RedTigerSettingsEntry {
 	gameName: string;
@@ -72,14 +67,6 @@ export interface RelaxSettingsEntry {
 	gameName: string;
 	data: unknown;
 }
-
-// export interface RelaxSpinEntry {
-//   gameId: string;
-//   gameName: string;
-//   userId?: string;
-//   sessionId?: string;
-//   data: RelaxSpinResponse;
-// }
 
 export interface LogEntry {
 	userId: string;
@@ -137,10 +124,7 @@ export class LoggingService {
 	private timer: Timer | null = null;
 
 	private activeFlushes: Promise<void>[] = [];
-
-	constructor() {
-		// Shutdown handled centrally in server app
-	}
+	private isFlushing = false;
 
 	async shutdown(): Promise<void> {
 		// Wait for any ongoing flushes to complete
@@ -168,7 +152,8 @@ export class LoggingService {
 		this.statsBuffer.set(b.gameId, current);
 
 		if (this.buffer.length >= this.BATCH_SIZE) {
-			await this.flush();
+			// Do not await - flush in background to keep response time fast
+			this.flush();
 		} else if (!this.timer) {
 			this.timer = setTimeout(() => this.flush(), this.FLUSH_INTERVAL);
 		}
@@ -212,7 +197,9 @@ export class LoggingService {
 			betAmountOverride
 		);
 		this.providerResponsesBuffer.push(mapped);
-		if (!this.timer) {
+		if (this.providerResponsesBuffer.length >= this.BATCH_SIZE) {
+			this.flush();
+		} else if (!this.timer) {
 			this.timer = setTimeout(() => this.flush(), this.FLUSH_INTERVAL);
 		}
 	}
@@ -236,7 +223,9 @@ export class LoggingService {
 			betAmountOverride
 		);
 		this.providerResponsesBuffer.push(mapped);
-		if (!this.timer) {
+		if (this.providerResponsesBuffer.length >= this.BATCH_SIZE) {
+			this.flush();
+		} else if (!this.timer) {
 			this.timer = setTimeout(() => this.flush(), this.FLUSH_INTERVAL);
 		}
 	}
@@ -249,7 +238,9 @@ export class LoggingService {
 	): void {
 		const mapped = this.mapNolimitSpinToSpinLog(userId, gameId, gameName, data);
 		this.providerResponsesBuffer.push(mapped);
-		if (!this.timer) {
+		if (this.providerResponsesBuffer.length >= this.BATCH_SIZE) {
+			this.flush();
+		} else if (!this.timer) {
 			this.timer = setTimeout(() => this.flush(), this.FLUSH_INTERVAL);
 		}
 	}
@@ -273,12 +264,18 @@ export class LoggingService {
 			betAmountOverride
 		);
 		this.providerResponsesBuffer.push(mapped);
-		if (!this.timer) {
+		if (this.providerResponsesBuffer.length >= this.BATCH_SIZE) {
+			this.flush();
+		} else if (!this.timer) {
 			this.timer = setTimeout(() => this.flush(), this.FLUSH_INTERVAL);
 		}
 	}
 
 	private async flush() {
+		// Prevent overlapping flush attempts
+		if (this.isFlushing) return;
+		this.isFlushing = true;
+
 		const flushPromise = this._executeFlush();
 		this.activeFlushes.push(flushPromise);
 		try {
@@ -288,6 +285,7 @@ export class LoggingService {
 			if (index > -1) {
 				this.activeFlushes.splice(index, 1);
 			}
+			this.isFlushing = false;
 		}
 	}
 
@@ -303,10 +301,12 @@ export class LoggingService {
 			this.timer = null;
 		}
 
+		// Snapshot current buffers
 		const batch = [...this.buffer];
 		const statsBatch = new Map(this.statsBuffer);
 		const providerResponsesBatch = [...this.providerResponsesBuffer];
 
+		// Clear buffers to allow new logs while this flush is in progress
 		this.buffer = [];
 		this.statsBuffer.clear();
 		this.providerResponsesBuffer = [];
@@ -383,7 +383,30 @@ export class LoggingService {
 				'[LoggingService] Batch Flush Failed: ' +
 					(err instanceof Error ? err.message : err)
 			);
-			// Re-throw to alert shutdown process
+
+			// RECOVERY LOGIC: Prepend batch back to buffers so data isn't lost
+			this.buffer = [...batch, ...this.buffer];
+
+			for (const [gameId, s] of statsBatch.entries()) {
+				const current = this.statsBuffer.get(gameId) || {
+					wager: 0,
+					win: 0,
+					bets: 0,
+					wins: 0,
+				};
+				current.wager += s.wager;
+				current.win += s.win;
+				current.bets += s.bets;
+				current.wins += s.wins;
+				this.statsBuffer.set(gameId, current);
+			}
+
+			this.providerResponsesBuffer = [
+				...providerResponsesBatch,
+				...this.providerResponsesBuffer,
+			];
+
+			// Re-throw so the caller (e.g. shutdown) knows it failed
 			throw err;
 		}
 	}

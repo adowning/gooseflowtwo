@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type { PropType } from 'vue'
 import { getDeveloperFromName } from '@/utils/name-developer'
-import UiMapper from './UiMapper.vue'
 
 interface UniversalLaunchOptions {
   gameName: string
@@ -163,7 +162,7 @@ onMounted(() => {
     document.documentElement.style.overflow = 'hidden'
 
     // Store cleanup function
-    ;(window as Record<string, unknown>).__gameCleanup = () => {
+    window.__gameCleanup = () => {
       document.removeEventListener('touchmove', preventScrollOnOverlay)
     }
   }
@@ -173,7 +172,7 @@ onUnmounted(() => {
   window.removeEventListener('message', handleMessage)
   // Restore body scrolling
   if (isMobile.value) {
-    const cleanup = (window as Record<string, unknown>).__gameCleanup as (() => void) | undefined
+    const cleanup = window.__gameCleanup
     if (cleanup) cleanup()
     document.body.style.overflow = ''
     document.body.style.position = ''

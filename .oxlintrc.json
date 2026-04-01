@@ -1,5 +1,9 @@
 {
-  "plugins": ["unicorn", "typescript", "oxc"],
+  "plugins": [
+    "unicorn",
+    "typescript",
+    "oxc"
+  ],
   "categories": {},
   "rules": {
     "constructor-super": "error",
@@ -8,7 +12,10 @@
     "no-caller": "error",
     "no-class-assign": "error",
     "no-compare-neg-zero": "error",
-    "no-cond-assign": ["error", "always"],
+    "no-cond-assign": [
+      "error",
+      "always"
+    ],
     "no-const-assign": "error",
     "no-constant-binary-expression": "error",
     "no-constant-condition": "error",
@@ -101,7 +108,10 @@
     "no-console": [
       "off",
       {
-        "allow": ["off", "error"]
+        "allow": [
+          "off",
+          "error"
+        ]
       }
     ],
     "no-throw-literal": "error",
@@ -202,6 +212,7 @@
     "apps/server/public/casino",
     "apps/server/public",
     "apps/client/public",
-    "./.trash"
+    "./.trash",
+    "./_archive"
   ]
 }
