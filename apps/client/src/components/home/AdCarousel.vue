@@ -103,12 +103,9 @@ onMounted(() => {
       height: 13vh;
       max-height: 112px;
       margin: 0 auto;
-      padding-top: 20px;
     "
     class="justify-center items-center flex grow-1"
-    :class="isMobile ? '' : 'pt-[10vh]'"
   >
-    <div v-if="isMobile" class="h-[2.75vh] flex grow-1" />
     <div v-if="height > 700" id="AdCarousel" class="adcarousel max-w-[700px]">
       <div ref="emblaRef" class="embla">
         <div
@@ -160,10 +157,10 @@ onMounted(() => {
   align-items: center;
   justify-content: center;
   background-image: url("/images/ads/promo-dock.webp");
-  background-size: 90% 50%;
+  background-size: 90% 25%;
   background-repeat: no-repeat;
   background-position-x: center;
-  background-position-y: 65px;
+  background-position-y: 80px;
   overflow: hidden;
 }
 

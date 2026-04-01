@@ -1,0 +1,1 @@
+ALTER TABLE "users" ALTER COLUMN "location" SET DEFAULT 'Earth, Somewhere';

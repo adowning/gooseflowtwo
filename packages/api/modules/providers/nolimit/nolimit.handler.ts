@@ -16,8 +16,10 @@
 import { env } from "@cashflow/core/config/server.env";
 import type { ServerWebSocket } from "bun";
 import { destr } from "destr";
-import { db, eventBus, type WebSocketData } from "../../..";
+import { db, eventBus } from "@cashflow/core";
+import type { WebSocketData } from "../../../types/websocket";
 import { loggingService } from "../../../utils/logging";
+import { logger } from "../../../utils/logger";
 import { betProcessingService } from "../../gameplay";
 import { gameSessionService } from "../../gameSession/gameSession.service";
 import type { GameUrlParams, GameUrlResult } from "../shared/provider-shared";
@@ -33,6 +35,30 @@ import type {
 } from "./nolimit.types";
 
 const TARGET_WS_URL = "wss://demo.nolimitcity.com/EjsGameWeb/ws/game?data=";
+
+/**
+ * Validates and narrows Nolimit backend messages to their proper types
+ */
+function validateNolimitMessage(msg: Record<string, unknown>): {
+  init?: NolimitInitResponse;
+  spin?: NolimitServerMessage;
+  refresh?: NolimitRefreshResponse;
+  error?: { message: string; code: number };
+} {
+  if (typeof msg.replayBaseUrl === "string") {
+    return { init: msg as unknown as NolimitInitResponse };
+  }
+  if (msg.refresh === true) {
+    return { refresh: msg as unknown as NolimitRefreshResponse };
+  }
+  if (typeof msg.game === "object" && msg.game !== null && "mode" in msg.game) {
+    return { spin: msg as unknown as NolimitServerMessage };
+  }
+  if (typeof msg.error === "object" && msg.error !== null) {
+    return { error: msg.error as { message: string; code: number } };
+  }
+  return {};
+}
 
 /**
  * Build URL for Nolimit provider
@@ -458,7 +484,6 @@ class NolimitService {
     backendSocket.onmessage = async (event: MessageEvent) => {
       try {
         let parsed: Record<string, unknown>;
-        // Decompress if LZW encoded
         if (typeof event.data === "string" && event.data.startsWith("lzw")) {
           const decompressed = lzwDecode(event.data);
           parsed = destr(decompressed) as Record<string, unknown>;
@@ -466,30 +491,26 @@ class NolimitService {
           parsed = destr(event.data) as Record<string, unknown>;
         }
 
-        // Determine message type by checking for init-specific fields
-        if (parsed.replayBaseUrl) {
+        const validated = validateNolimitMessage(parsed);
+
+        if (validated.init) {
           console.log("[BackendSocket OnMessage] Init response received parsed:", parsed);
-          await this.handleInitResponse(ws, parsed as unknown as NolimitInitResponse);
-        } else if (
-          parsed.game &&
-          typeof parsed.game === "object" &&
-          (parsed.game as Record<string, unknown>).mode
-        ) {
+          await this.handleInitResponse(ws, validated.init);
+        } else if (validated.spin) {
           console.log(
             "[BackendSocket OnMessage] Spin response received parsed balance:",
             parsed.balance,
           );
-          await this.handleSpinResponse(ws, parsed as unknown as NolimitServerMessage);
-        } else if (parsed.refresh === true) {
+          await this.handleSpinResponse(ws, validated.spin);
+        } else if (validated.refresh) {
           console.log(
             "[BackendSocket OnMessage] Refresh response received parsed:",
             parsed.balance,
           );
-          await this.handleRefreshResponse(ws, parsed as unknown as NolimitRefreshResponse);
-        } else if (parsed.error) {
-          const error = parsed.error as { message: string; code: number };
-          console.log("[BackendSocket OnMessage] Error: ", error.message, " code: ", error.code);
-          if (error.code === 1007) {
+          await this.handleRefreshResponse(ws, validated.refresh);
+        } else if (validated.error) {
+          console.log("[BackendSocket OnMessage] Error: ", validated.error.message, " code: ", validated.error.code);
+          if (validated.error.code === 1007) {
             eventBus.emit("error.session_expired", {});
             return ws.send(
               JSON.stringify({
@@ -498,16 +519,14 @@ class NolimitService {
               }),
             );
           }
-          if (error.code === 403) {
+          if (validated.error.code === 403) {
             console.log(" kill client");
             ws.close(undefined, "double client");
             return;
           }
-          // Forward unhandled error response back to game client
           ws.send(event.data);
         } else {
           console.log("[BackendSocket OnMessage] Unknown message type received:");
-          // Forward unknown response back to game client
           ws.send(event.data);
         }
       } catch (error: unknown) {

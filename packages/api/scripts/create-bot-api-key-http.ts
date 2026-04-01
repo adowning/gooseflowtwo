@@ -4,6 +4,7 @@
  */
 
 import { env } from "@cashflow/core/config/server.env";
+import { logger } from "../utils/logger";
 
 interface ApiKeyResponse {
   id: string;
@@ -19,11 +20,11 @@ const ADMIN_EMAIL = "admin@cashflow.com";
 const ADMIN_PASSWORD = "admin123";
 
 async function createBotApiKey() {
-  console.log("🔑 Creating API key for bot server via HTTP...\n");
-  console.log(`API URL: ${API_URL}`);
+  logger.info("🔑 Creating API key for bot server via HTTP...\n");
+  logger.info(`API URL: ${API_URL}`);
 
   // Step 1: Sign in as admin to get a session cookie
-  console.log("\n1. Signing in as admin...");
+  logger.info("\n1. Signing in as admin...");
 
   const signInResponse = await fetch(`${API_URL}/api/auth/sign-in/email`, {
     method: "POST",
@@ -38,15 +39,15 @@ async function createBotApiKey() {
 
   if (!signInResponse.ok) {
     const error = await signInResponse.text();
-    console.error("❌ Sign in failed:", error);
+    logger.error("❌ Sign in failed: " + error);
     throw new Error(`Sign in failed: ${error}`);
   }
 
   const cookies = signInResponse.headers.get("set-cookie");
-  console.log("✅ Signed in successfully");
+  logger.info("✅ Signed in successfully");
 
   // Step 2: Create API key using the session cookie
-  console.log("\n2. Creating API key...");
+  logger.info("\n2. Creating API key...");
 
   const createKeyResponse = await fetch(`${API_URL}/api-key/create`, {
     method: "POST",
@@ -69,35 +70,35 @@ async function createBotApiKey() {
 
   if (!createKeyResponse.ok) {
     const error = await createKeyResponse.text();
-    console.error("❌ Failed to create API key:", error);
+    logger.error("❌ Failed to create API key: " + error);
     throw new Error(`Failed to create API key: ${error}`);
   }
 
   const apiKey = (await createKeyResponse.json()) as ApiKeyResponse;
-  console.log("\n✅ API Key created successfully!");
-  console.log("\n📋 API Key Details:");
-  console.log(`   ID: ${apiKey.id}`);
-  console.log(`   Name: ${apiKey.name}`);
-  console.log(`   Key: ${apiKey.key}`);
-  console.log(`   Prefix: ${apiKey.prefix}`);
-  console.log(`   Created: ${apiKey.createdAt}`);
-  console.log(`   Expires: ${apiKey.expiresAt || "Never"}`);
+  logger.info("\n✅ API Key created successfully!");
+  logger.info("\n📋 API Key Details:");
+  logger.info(`   ID: ${apiKey.id}`);
+  logger.info(`   Name: ${apiKey.name}`);
+  logger.info(`   Key: ${apiKey.key}`);
+  logger.info(`   Prefix: ${apiKey.prefix}`);
+  logger.info(`   Created: ${apiKey.createdAt}`);
+  logger.info(`   Expires: ${apiKey.expiresAt || "Never"}`);
 
-  console.log("\n📝 Add this to your bots/.env file:");
-  console.log(`API_KEY=${apiKey.key}`);
+  logger.info("\n📝 Add this to your bots/.env file:");
+  logger.info(`API_KEY=${apiKey.key}`);
 
-  console.log("\n⚠️  IMPORTANT: Store this key securely!");
-  console.log("   The key is only shown once and cannot be retrieved later.");
+  logger.info("\n⚠️  IMPORTANT: Store this key securely!");
+  logger.info("   The key is only shown once and cannot be retrieved later.");
 
   return apiKey;
 }
 
 createBotApiKey()
   .then(() => {
-    console.log("\n✨ Done!");
+    logger.info("\n✨ Done!");
     process.exit(0);
   })
   .catch((error) => {
-    console.error("\n💥 Error:", error);
+    logger.error("\n💥 Error: " + (error instanceof Error ? error.message : error));
     process.exit(1);
   });

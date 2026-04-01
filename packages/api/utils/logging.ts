@@ -9,6 +9,7 @@ import type {
 import { betLogs, db, eq, games, providerResponses, sql } from "../";
 import { operatorService } from "../modules/operators/operator.service";
 import type { NetGameRequest } from "../modules/providers/netgame/netgame.types";
+import { logger } from "./logger";
 
 // // Define Raw Types for incoming payloads
 interface RedTigerRawResponse {
@@ -181,10 +182,10 @@ export class LoggingService {
   }
 
   /**
-   * Buffers Red Tiger settings - No-op as per new requirement to use spinLogs
+   * Buffers Red Tiger settings - No-op as per new requirement to use providerResponses
    */
   saveRedTigerSettings(_gameName: string, _data: unknown): void {
-    // Settings are not logged to spinLogs
+    // Settings are not logged to providerResponses
   }
 
   /**
@@ -205,7 +206,7 @@ export class LoggingService {
   }
 
   saveHacksawSettings(_data: unknown): void {
-    // Settings are not logged to spinLogs
+    // Settings are not logged to providerResponses
   }
 
   saveHacksawSpin(
@@ -236,7 +237,7 @@ export class LoggingService {
   }
 
   saveRelaxSettings(_gameId: string, _gameName: string, _data: unknown): void {
-    // Settings are not logged to spinLogs
+    // Settings are not logged to providerResponses
   }
 
   saveRelaxSpin(
@@ -352,7 +353,7 @@ export class LoggingService {
         }
       });
     } catch (err) {
-      console.error("[LoggingService] Batch Flush Failed:", err);
+      logger.error("[LoggingService] Batch Flush Failed: " + (err instanceof Error ? err.message : err));
       // Re-throw to alert shutdown process
       throw err;
     }
@@ -565,10 +566,11 @@ export class LoggingService {
     winAmountOverride?: number,
   ): SpinLogEntry {
     // Extract bet and win amounts from NetGame response (use overrides if provided)
-    const betAmount = betAmountOverride ?? Number(data.data?.betAmount || 0);
-    const winAmount = winAmountOverride ?? Number(data.data?.winAmount || 0);
+    const responseData = data.data as Record<string, unknown> | undefined;
+    const betAmount = betAmountOverride ?? Number(responseData?.betAmount || 0);
+    const winAmount = winAmountOverride ?? Number(responseData?.winAmount || 0);
     const multiplier = betAmount > 0 ? winAmount / betAmount : 0;
-    const roundId = String(data.data?.roundId || "");
+    const roundId = String(responseData?.roundId || "");
 
     const response: NetGameResponse = data;
 

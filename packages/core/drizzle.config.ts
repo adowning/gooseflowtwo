@@ -1,22 +1,29 @@
-import { defineConfig } from "drizzle-kit";
+import { defineConfig } from 'drizzle-kit';
 
-// Use Bun.env if available (Bun runtime), otherwise fall back to process.env
-const getDatabaseUrl = (): string => {
-  if (typeof Bun !== "undefined" && Bun.env?.DATABASE_URL) {
-    return Bun.env.DATABASE_URL;
-  }
-  const envUrl = process.env.DATABASE_URL;
-  if (!envUrl) {
-    throw new Error("DATABASE_URL environment variable is not set");
-  }
-  return envUrl;
-};
+const devMode = process.env.DEV_MODE || 'core';
+const databaseUrl = process.env.DATABASE_URL || '';
+// Use admin URL for Drizzle Studio/push so it bypasses RLS (admin_role has BYPASSRLS)
 
+const extendConfig = devMode === 'basic' ? { driver: 'pglite' as const } : {};
+
+/**
+ * Drizzle configuration.
+ * @link https://orm.drizzle.team/docs/drizzle-config-file
+ */
 export default defineConfig({
-  schema: "./db/schema.ts",
-  out: "./db/migrations",
-  dialect: "postgresql",
+  schema: './db/schema.ts',
+  out: './db/migrations',
+  dialect: 'postgresql',
+  casing: 'snake_case',
+  migrations: {
+    table: '_drizzle_migrations',
+    schema: 'public',
+  },
+  entities: {
+    roles: false,
+  },
+  ...extendConfig,
   dbCredentials: {
-    url: getDatabaseUrl(),
+    url: databaseUrl
   },
 });

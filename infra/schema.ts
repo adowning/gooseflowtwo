@@ -8,7 +8,7 @@ import * as blackjackMessage from "./tables/gameplay/blackjack_message";
 import * as gameSessions from "./tables/gameplay/game_sessions";
 import * as games from "./tables/gameplay/games";
 import * as redtigerSettings from "./tables/gameplay/redtiger_settings";
-import * as spinLogs from "./tables/gameplay/spin_logs";
+import * as providerResponses from "./tables/gameplay/provider_responses";
 import * as operatorDailyStats from "./tables/operators/operator_daily_stats";
 import * as operators from "./tables/operators/operators";
 import * as products from "./tables/operators/products";
@@ -36,7 +36,7 @@ export const schema = {
   ...withdrawalLogs,
   ...depositLogs,
   ...products,
-  ...spinLogs,
+  ...providerResponses,
   ...blackjackGames,
   ...blackjackMessage,
   ...games,
@@ -61,7 +61,7 @@ export * from "./tables/gameplay/blackjack_message";
 export * from "./tables/gameplay/game_sessions";
 export * from "./tables/gameplay/games";
 export * from "./tables/gameplay/redtiger_settings";
-export * from "./tables/gameplay/spin_logs";
+export * from "./tables/gameplay/provider_responses";
 export * from "./tables/operators/operator_daily_stats";
 export * from "./tables/operators/operators";
 export * from "./tables/operators/products";

@@ -10,7 +10,6 @@ import {
   authSessions,
   db,
   eq,
-  HOUSE_ID,
   type OperatorWithProducts,
   apiKeys as schemaApiKey,
   type UserWithWallet,
@@ -19,6 +18,7 @@ import {
   verifications,
   type Wallet,
   wallets,
+  operators,
 } from "../db";
 import { executeSessionHooks } from "./hooks";
 import { logger } from "../utils/logger";
@@ -27,7 +27,7 @@ export { executeSessionHooks };
 
 import { createAuthMiddleware } from "better-auth/api";
 import { repositories } from "../db/cache";
-import { eventBus } from "../events";
+import { emitValidated } from "../events";
 
 export type { Session } from "better-auth";
 
@@ -52,7 +52,12 @@ export const auth = betterAuth({
       create: {
         before: async (user) => {
           const walletId = createId();
-          if (!user.activeOperatorId) user.activeOperatorId = HOUSE_ID;
+          const _houseId = await db.select({ id: operators.id }).from(operators).where(eq(operators.name, "BOT_OP")).limit(1)
+          if (!_houseId || !_houseId[0])
+            throw new Error('no default operator')
+          console.log(_houseId[0].id)
+          if (!user.activeOperatorId) user.activeOperatorId = _houseId[0].id;
+
           const wallet = await db
             .insert(wallets)
             .values({
@@ -183,7 +188,7 @@ export const auth = betterAuth({
             .where(eq(users.id, session.userId));
 
           // Emit user.online event
-          eventBus.emit("user.online", {
+          emitValidated("user.online", {
             userId: session.userId,
             operatorId: user?.activeOperatorId || "",
             avatar: user?.avatar || "",
@@ -201,14 +206,14 @@ export const auth = betterAuth({
             .where(eq(users.id, session.userId))
             .limit(1);
 
-          eventBus.emit("session.invalidated", {
+          emitValidated("session.invalidated", {
             sessionId: session.id,
             userId: session.userId,
             operatorId: user?.activeOperatorId || "",
             reason: "deleted",
           });
           // Emit user.offline event for operator dashboard
-          eventBus.emit("user.offline", {
+          emitValidated("user.offline", {
             userId: session.userId,
             operatorId: user?.activeOperatorId || "",
           });

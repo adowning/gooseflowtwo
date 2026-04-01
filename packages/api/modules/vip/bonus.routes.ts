@@ -8,6 +8,7 @@ import { z } from "zod";
 import { authed } from "../../libs/context";
 import { walletService } from "../wallet/wallet.service";
 import { dailyLoginBonusService } from "./daily-login.service";
+import { dailyWheelService } from "./daily-wheel.service";
 import { luckyReelsService } from "./lucky-reels.service";
 import { rewardsService } from "./rewards.service";
 import { GetRewardsDataInputSchema } from "./vip.schema";
@@ -178,6 +179,84 @@ const spinLuckyReels = authed
   });
 
 // =============================================================================
+// DAILY WHEEL ENDPOINTS
+// =============================================================================
+
+/**
+ * GET /api/bonus/daily-wheel/status
+ * Returns the current user's Daily Wheel eligibility status
+ */
+const getDailyWheelStatus = authed.handler(async ({ context }) => {
+  const userId = context.userContext.user.id;
+  const operatorId = context.userContext.user.activeOperatorId || "";
+
+  const status = await dailyWheelService.getWheelStatus(userId, operatorId);
+
+  return {
+    canSpin: status.canSpin,
+    timeUntilNextSpin: status.timeUntilNextSpin,
+    lastSpinAt: status.lastSpinAt,
+    wheelConfig: status.wheelConfig,
+    vipLevel: status.vipLevel,
+    meetsMinVipLevel: status.meetsMinVipLevel,
+  };
+});
+
+/**
+ * GET /api/bonus/daily-wheel/config
+ * Returns the wheel configuration for the current operator
+ */
+const getDailyWheelConfig = authed.handler(async ({ context }) => {
+  const operatorId = context.userContext.user.activeOperatorId || "";
+
+  const config = await dailyWheelService.getWheelConfig(operatorId);
+
+  return {
+    segmentCount: config.segmentCount,
+    cooldownHours: config.cooldownHours,
+    minVipLevel: config.minVipLevel,
+    prizes: config.prizes,
+  };
+});
+
+/**
+ * POST /api/bonus/daily-wheel/spin
+ * Spin the Daily Wheel
+ */
+const spinDailyWheel = authed.handler(async ({ context }) => {
+  const userId = context.userContext.user.id;
+  const operatorId = context.userContext.user.activeOperatorId || "";
+
+  const result = await dailyWheelService.spinWheel(userId, operatorId);
+
+  return result;
+});
+
+/**
+ * GET /api/bonus/daily-wheel/history
+ * Get the user's wheel spin history
+ */
+const getDailyWheelHistory = authed
+  .input(
+    z.object({
+      limit: z.number().default(10).optional(),
+    }),
+  )
+  .handler(async ({ context, input }) => {
+    const userId = context.userContext.user.id;
+
+    const history = await dailyWheelService.getSpinHistory(userId, input.limit);
+
+    return {
+      spins: history.map((entry) => ({
+        id: entry.id,
+        prize: entry.prize,
+        spunAt: entry.spunAt,
+      })),
+    };
+  });
+
+// =============================================================================
 // ADMIN ENDPOINTS
 // =============================================================================
 
@@ -195,6 +274,11 @@ export const bonusRouter = {
   // Lucky Reels endpoints
   getLuckyReelsStatus,
   spinLuckyReels,
+  // Daily Wheel endpoints
+  getDailyWheelStatus,
+  getDailyWheelConfig,
+  spinDailyWheel,
+  getDailyWheelHistory,
   // Admin endpoints
   getDashboard: authed.input(GetRewardsDataInputSchema).handler(async ({ context }) => {
     const userId = context.userContext.user.id;

@@ -1,28 +1,3 @@
-import type { GameSessionWithGame, Session } from "@cashflow/core";
-import type { ServerWebSocket } from "bun";
-import type { Context } from "hono";
-import type { User } from "../";
-import type { KAPlayer } from "../modules/arcade/services/players/KAPlayer";
-
-export interface WebSocketData {
-  user: User;
-  authSession: Session;
-  topic: string;
-  subtopic?: string;
-  gameController?: unknown;
-  backendSocket?: ServerWebSocket<WebSocketData>;
-  messageQueue: (string | Buffer | ArrayBuffer)[];
-  data?: Record<string, unknown>;
-  context: Context;
-  token?: string;
-  gameName?: string;
-  player?: KAPlayer;
-  nolimitSessionKey?: string;
-  pendingBet?: number;
-  wallet?: { balance: number };
-  gameSession?: GameSessionWithGame;
-}
-
 export interface GameData {
   action:
     | "BalanceRequest"

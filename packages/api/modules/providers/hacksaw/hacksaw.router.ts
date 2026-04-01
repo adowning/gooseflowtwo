@@ -15,8 +15,10 @@ import {
 
 const HACKSAW_API_URL_BET = `${env.HACKSAW_API_BASE_URL}/play/bet`;
 const HACKSAW_API_URL_AUTHENTICATE = `${env.HACKSAW_API_BASE_URL}/play/authenticate`;
-const HACKSAW_API_URL_GAME_INFO = "https://rgs-demo.hacksawgaming.com/api/meta/gameInfo";
-const HACKSAW_API_URL_GAME_LAUNCH = "https://rgs-demo.hacksawgaming.com/api/play/gameLaunch";
+const HACKSAW_API_URL_GAME_INFO =
+  "https://rgs-demo.hacksawgaming.com/api/meta/gameInfo";
+const HACKSAW_API_URL_GAME_LAUNCH =
+  "https://rgs-demo.hacksawgaming.com/api/play/gameLaunch";
 // Re-use schemas here since they are not in schema.ts
 const GameInfoQuerySchema = z.object({
   gameId: z.string(),
@@ -82,7 +84,9 @@ export const hacksawRouter = o.router({
         }
 
         if (result.betLevels.length > 0) {
-          const lowestBet = [...result.betLevels].sort((a, b) => Number(a) - Number(b))[0];
+          const lowestBet = [...result.betLevels].sort(
+            (a, b) => Number(a) - Number(b),
+          )[0];
           if (lowestBet) {
             result.defaultBetLevel = lowestBet;
           }
@@ -144,7 +148,12 @@ export const hacksawRouter = o.router({
           "hacksaw",
         );
       } else {
-        result = await processSpin(input, activeSession, "hacksaw", HACKSAW_API_URL_BET) as Record<string, unknown>;
+        result = (await processSpin(
+          input,
+          activeSession,
+          "hacksaw",
+          HACKSAW_API_URL_BET,
+        )) as Record<string, unknown>;
       }
 
       const totalTime = performance.now() - totalStart;
@@ -234,7 +243,8 @@ export const hacksawRouter = o.router({
       const finalGameId = splitGameId || input.gameId;
       const finalVersion = splitVersion || input.version || "1.0.0";
 
-      const gameUrl = `/hacksaw/${finalGameId}/${finalVersion}/index.html?language=en&channel=mobile&gameid=${finalGameId}&mode=2&lobbyurl=&env=https://api.cashflowcasino.com/&alwaysredirect=true&token=${token}&gameName=${gameName}&version=${finalVersion}`;
+      // const gameUrl = `https://api.cashflowcasino.com/public/hacksaw/${finalGameId}/${finalVersion}/index.html?language=en&channel=mobile&gameid=${finalGameId}&mode=2&lobbyurl=&env=https://api.cashflowcasino.com/&alwaysredirect=true&token=${token}&gameName=${gameName}&version=${finalVersion}`;
+      const gameUrl = `https://api.cashflowcasino.com/public/hacksaw/index.html?language=en&channel=mobile&gameid=${finalGameId}&mode=2&lobbyurl=&env=https://api.cashflowcasino.com/&alwaysredirect=true&token=${token}&gameName=${gameName}&version=${finalVersion}`;
       return {
         gameUrl,
         session: gameSession,

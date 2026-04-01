@@ -1,8 +1,8 @@
 {
-  "turn_count": 14,
-  "last_session_id": "f173d1ce-54cf-41a8-9143-7b68e18c9ddd",
+  "turn_count": 1,
+  "last_session_id": "9a4e330e-66e0-4dfa-813e-2b629c5a8133",
   "last_model": "gemini-3-flash-preview",
-  "last_turn_total_tokens": 470484,
-  "last_session_total_tokens": 27402809,
-  "updated_at": "2026-03-23T10:17:38.050Z"
+  "last_turn_total_tokens": 116247,
+  "last_session_total_tokens": 2347999,
+  "updated_at": "2026-03-31T16:38:07.515Z"
 }

@@ -48,41 +48,19 @@ const handleSignIn = async () => {
 <template>
   <ShowToasts />
   <div class="login-form-content animate__animated animate__bounceIn">
-    <form class="flip-card__form flex flex-col gap-4 mt-4 onacona" @submit.prevent="handleSignIn">
-      <input
-        v-model="formData.username"
-        type="text"
-        placeholder="Username"
-        required
-        class="flip-card__input"
-        :disabled="isAuthLoading || showError"
-      />
-      <div class="password-input-wrapper onacona">
-        <input
-          v-model="formData.password"
-          :type="showPassword ? 'text' : 'password'"
-          placeholder="Password"
-          required
-          autocomplete="current-password"
-          class="flip-card__input"
-          :disabled="isAuthLoading || showError"
-        />
-        <button
-          type="button"
-          class="password-toggle-btn"
-          tabindex="-1"
-          @click="showPassword = !showPassword"
-        >
+    <form class="flip-card__form flex flex-col gap-4 mt-4" @submit.prevent="handleSignIn">
+      <input v-model="formData.username" type="text" placeholder="Username" required class="flip-card__input"
+        :disabled="isAuthLoading || showError" />
+      <div class="password-input-wrapper">
+        <input v-model="formData.password" :type="showPassword ? 'text' : 'password'" placeholder="Password" required
+          autocomplete="current-password" class="flip-card__input" :disabled="isAuthLoading || showError" />
+        <button type="button" class="password-toggle-btn" tabindex="-1" @click="showPassword = !showPassword">
           <Eye v-if="!showPassword" :size="20" />
           <EyeOff v-else :size="20" />
         </button>
       </div>
-      <GlassButton
-        type="submit"
-        class="flip-card__btn w-50 mt-8 pt-4 pb-4 mb-4"
-        :disabled="isAuthLoading || showError"
-        @click="handleSignIn"
-      >
+      <GlassButton type="submit" class="flip-card__btn w-50 mt-8 pt-4 pb-4 mb-4" :disabled="isAuthLoading || showError"
+        @click="handleSignIn">
         Let's Go!
       </GlassButton>
     </form>
@@ -137,8 +115,9 @@ const handleSignIn = async () => {
   border-radius: 8px;
   border: 1px solid rgba(254, 252, 255, 0.3);
   background-color: rgba(0, 0, 0, 0.2);
-  font-size: 22px;
-  font-weight: 500;
+  font-family: "Onacona", sans-serif !important;
+  font-size: 26px !important;
+  font-weight: 900 !important;
   color: #fff;
   padding: 0 16px;
   outline: none;

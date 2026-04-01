@@ -10,6 +10,7 @@ import {
 
 import { env } from "@cashflow/core/config/server.env";
 import type { AppVersion, Metadata, UpdateType } from "./updater.schema";
+import { logger } from "../../utils/logger";
 
 const isProduction = env.NODE_ENV === "production";
 const UPDATES_DIR = join(process.cwd(), "updates");
@@ -39,7 +40,7 @@ export async function loadMetadata(): Promise<Metadata> {
       return JSON.parse(content) as Metadata;
     }
   } catch (error) {
-    console.error("Failed to load metadata:", error);
+    logger.error("Failed to load metadata: " + (error instanceof Error ? error.message : error));
   }
   return {};
 }
@@ -48,7 +49,7 @@ export async function saveMetadata(metadata: Metadata): Promise<void> {
   try {
     await writeFile(METADATA_FILE, JSON.stringify(metadata, null, 2));
   } catch (error) {
-    console.error("Failed to save metadata:", error);
+    logger.error("Failed to save metadata: " + (error instanceof Error ? error.message : error));
   }
 }
 
@@ -91,7 +92,7 @@ export function generateDownloadUrl(
 ): string {
   if (isProduction) {
     if (!env.R2_PUBLIC_URL) {
-      console.warn("R2_PUBLIC_URL is not set. Download links may be incorrect.");
+      logger.warn("R2_PUBLIC_URL is not set. Download links may be incorrect.");
       return "";
     }
     const key = generateR2Key(appId, platform, type, version);
@@ -112,7 +113,7 @@ export async function saveUpdateFile(
 ): Promise<{ buffer: ArrayBuffer }> {
   const buffer = await file.arrayBuffer();
   const body = new Uint8Array(buffer);
-  console.log("Saving update file for app:", appId);
+  logger.info("Saving update file for app: " + appId);
 
   if (isProduction) {
     if (!R2_BUCKET_NAME) {
@@ -131,9 +132,9 @@ export async function saveUpdateFile(
             type === "BINARY" ? "application/vnd.android.package-archive" : "application/zip",
         }),
       );
-      console.log("R2 upload successful:", key);
+      logger.info("R2 upload successful: " + key);
     } catch (error) {
-      console.error("R2 upload failed:", error);
+      logger.error("R2 upload failed: " + (error instanceof Error ? error.message : error));
       throw new Error("Failed to upload file to R2 storage.");
     }
   } else {
@@ -202,7 +203,7 @@ export async function listBuildsFromR2(): Promise<BuildInfo[]> {
 
     return builds.sort((a, b) => compareVersions(b.version, a.version));
   } catch (error) {
-    console.error("Failed to list builds from R2:", error);
+    logger.error("Failed to list builds from R2: " + (error instanceof Error ? error.message : error));
     return [];
   }
 }

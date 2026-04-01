@@ -3,7 +3,11 @@ import { z } from "zod";
 import { authed, o } from "../../../libs/context";
 import { processSpin } from "../../gameplay";
 import { gameSessionService } from "../../gameSession/gameSession.service";
-import { RedTigerRequestSchema } from "./schema";
+import {
+  RedTigerSpinInputSchema,
+  RedTigerSettingsRequestSchema,
+} from "./schema";
+import { onStart } from "@orpc/server";
 
 const RTG_API_BASE =
   "https://goodproxy.andrews.workers.dev/fetch?url=https://gserver-rtg.redtiger.com/rtg/platform";
@@ -15,19 +19,16 @@ const RedTigerEnterSchema = z.object({
   gameName: z.string(),
 });
 
-// Using a record ensures oRPC parses the JSON body
-const RedTigerGenericaRequestSchema = z.object({}).passthrough();
-
 export const redtigerRouter = o.router({
   authenticate: authed
     .route({ method: "POST", path: "/redtiger/platform/game/settings" })
-    .input(RedTigerRequestSchema)
+    .input(RedTigerSettingsRequestSchema)
     .handler(async ({ input, context }) => {
       console.log("hit redtiger settings", input);
       const userId = context.userContext.user.id;
-
+      const args = input.data;
       const result = await gameSessionService.initialize(
-        input,
+        args,
         userId,
         REDTIGER_API_URL_SETTINGS,
         "redtiger",
@@ -37,22 +38,29 @@ export const redtigerRouter = o.router({
 
   spin: authed
     .route({ method: "POST", path: "/redtiger/platform/game/spin" })
-    .input(RedTigerGenericaRequestSchema)
+    .input(RedTigerSpinInputSchema)
     .handler(async ({ input, context }) => {
       const userId = context.userContext.user.id;
-      const activeSession = await gameSessionService.getActiveSessionByUserId(userId);
+      const activeSession =
+        await gameSessionService.getActiveSessionByUserId(userId);
 
       if (!activeSession) {
         throw new ORPCError("BAD_REQUEST", {
           message: "No active game session",
         });
       }
+      const args = input.data;
 
-      if (!input?.gameId) {
+      if (!args?.gameId) {
         throw new ORPCError("BAD_REQUEST", { message: "No gameId in request" });
       }
 
-      const result = await processSpin(input, activeSession, "redtiger", REDTIGER_API_URL_SPIN);
+      const result = await processSpin(
+        input.data,
+        activeSession,
+        "redtiger",
+        REDTIGER_API_URL_SPIN,
+      );
 
       return result;
     }),

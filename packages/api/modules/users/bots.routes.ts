@@ -13,6 +13,7 @@ import {
   wallets,
 } from "../..";
 import { o, publicProcedure } from "../../index";
+import { logger } from "../../utils/logger";
 
 // Initialize auth instance
 
@@ -95,7 +96,7 @@ export const botsRouter = o.router({
             createdBots.push(result.user);
           }
         } catch (e) {
-          console.error(`[Bots Router] Failed to create bot ${i}:`, e);
+          logger.error(`[Bots Router] Failed to create bot ${i}: ` + (e instanceof Error ? e.message : e));
         }
       }
       return { success: true, count: createdBots.length, bots: createdBots };

@@ -1,7 +1,9 @@
 import { EventEmitter } from "node:events";
 
 import type { EventHandler, EventPayloads, PrefixHandler } from "./types";
+import { EventSchemas } from "./schemas";
 import { logger } from "../utils/logger";
+import { env } from "../config/server.env";
 
 export class EventBus {
   private emitter: EventEmitter;
@@ -69,6 +71,34 @@ export class EventBus {
     }
 
     return hasListeners;
+  }
+
+  /**
+   * Emit an event with Zod schema validation.
+   * Validates the payload against the schema defined in EventSchemas before emitting.
+   * Logs a warning in development if validation fails, throws in production.
+   */
+  emitValidated<K extends keyof EventPayloads>(
+    event: K,
+    payload: EventPayloads[K],
+  ): boolean {
+    const schema = EventSchemas[event];
+
+    if (schema) {
+      const result = schema.safeParse(payload);
+
+      if (!result.success) {
+        const errorMsg = `[EventBus] Validation failed for event "${String(event)}": ${result.error.message}`;
+
+        if (env.NODE_ENV === "production") {
+          throw new Error(errorMsg);
+        } else {
+          logger.warn(errorMsg);
+        }
+      }
+    }
+
+    return this.emit(event, payload);
   }
 
   async emitAsync<K extends keyof EventPayloads>(

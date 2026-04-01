@@ -168,37 +168,6 @@ export type GameSessionStatus =
 
 export type LeaderboardState = "active" | "ended" | "cancelled";
 
-export type {
-  BalanceDetail,
-  GameProviderResponse,
-  HacksawAccountBalance,
-  HacksawAction,
-  HacksawC,
-  HacksawData,
-  HacksawEvent,
-  HacksawRound,
-  HacksawSpinResponse,
-  InstantWin,
-  NetGameResponse,
-  NolimitBalances,
-  NolimitGame,
-  NolimitRealityCheck,
-  NolimitSpinResponse,
-  RedtigerSpinResponse,
-  RelaxBigSymbol,
-  RelaxCoordinate,
-  RelaxGamingResponse,
-  RelaxGeneration,
-  RelaxStats,
-  SpinBalance,
-  SpinGame,
-  SpinResult,
-  SpinTransactions,
-  SpinUser,
-  VaultWin,
-  WinDetails,
-} from "../types/providers";
-
 export interface VipInfo {
   userId: string;
   xp: number;
@@ -220,3 +189,301 @@ export interface VipInfo {
     maxBetUnlock: number;
   };
 }
+// Provider Response Types
+
+// --- Nolimit Types ---
+export interface NolimitBalances {
+  TOTAL_BALANCE: string | number;
+}
+
+export interface NolimitRealityCheck {
+  winnings: number;
+}
+
+export interface NolimitGame {
+  reels: Array<string[]>;
+  evaluatedArea: Array<string[]>;
+  betWayWins: unknown[];
+  totalSpinWinnings: number;
+  accumulatedRoundWin: number;
+  playedBetValue: number;
+  mode: string;
+  nextMode: string;
+  wasFeatureBuy: boolean;
+  brokeTheBank: boolean;
+  freespinsTriggeredThisSpin: boolean;
+  freespinsPlayed: number;
+  freespinsLeft: number;
+  boostedBet: boolean;
+  serverTestInfo: unknown;
+  totalSpinsPlayed: number;
+  symbolSizes: Array<number[]>;
+  removedSymbols: Array<string[]>;
+  multiplier: number;
+  coinValuesPreviousSpin: Array<number[]>;
+  coinValues: Array<number[]>;
+  upgradeColumn: boolean[];
+  accumulatedFSRoundWin: number;
+  dynamiteHitCoordinates: unknown[];
+  necromancerHitCoordinates: unknown[];
+  waysWonTotalRound: number;
+  beforeFreespinsArea: unknown[];
+  scatterCount: number;
+  reelsAfterCollapse: unknown[];
+  wildMiningTriggered: boolean;
+}
+
+export interface NolimitSpinResponse {
+  messages: unknown[];
+  game: NolimitGame;
+  features: { available: unknown[] };
+  remainingFreeSpins: number;
+  balances: NolimitBalances;
+  balance: string;
+  realityCheck: NolimitRealityCheck;
+  id: string;
+  extPlayerKey: string;
+}
+
+// --- Hacksaw Types ---
+export interface HacksawSpinResponse {
+  round: HacksawRound;
+  promotionNoLongerAvailable: boolean;
+  promotionWin: number | null;
+  offer: unknown | null;
+  freeRoundOffer: unknown | null;
+  statusCode: number;
+  statusMessage: string;
+  accountBalance: HacksawAccountBalance;
+  statusData: unknown | null;
+  dialog: unknown | null;
+  customData: unknown | null;
+  serverTime: string;
+}
+
+export type HacksawAccountBalance = {
+  currencyCode: string;
+  balance: string;
+  realBalance: string | null;
+  bonusBalance: string | null;
+};
+
+export type HacksawRound = {
+  status: string;
+  jackpotWin: number | null;
+  roundId: string;
+  possibleActions: string[];
+  events: HacksawEvent[];
+};
+
+export type HacksawEvent = {
+  et: number;
+  etn: string;
+  en: string;
+  ba: string;
+  bc: string;
+  wa: string;
+  wc: string;
+  awa: string;
+  awc: string;
+  c: HacksawC;
+};
+
+export type HacksawC = {
+  actions?: HacksawAction[];
+  reelSet: string;
+  stops?: string[];
+  grid: string;
+};
+
+export type HacksawAction = {
+  at: string;
+  data: HacksawData;
+};
+
+export type HacksawData = {
+  winAmount?: string;
+  symbol?: string;
+  mask: string;
+  count?: string;
+};
+
+// --- Redtiger Types ---
+export interface RedtigerSpinResponse {
+  success: boolean;
+  result: SpinResult;
+}
+
+export type SpinResult = {
+  transactions: SpinTransactions;
+  user: SpinUser;
+  game: SpinGame;
+  jackpots: unknown | null;
+  bonusChance: unknown | null;
+};
+
+export type SpinTransactions = {
+  roundId: number;
+};
+
+export type SpinUser = {
+  balance: SpinBalance;
+  canGamble: boolean;
+  userId: number;
+  sessionId: string;
+  sessionNetPosition: string;
+  token: string;
+  bonuses: unknown[];
+  tournaments: unknown[];
+  vouchers: unknown[];
+  messages: unknown[];
+  limits: { betThresholdTime: number };
+  serverTime: string;
+};
+
+export type SpinBalance = {
+  cash: BalanceDetail;
+  freeBets: BalanceDetail;
+  bonus: BalanceDetail;
+  sessionCash: BalanceDetail;
+  sessionFreeBets: BalanceDetail;
+};
+
+export type BalanceDetail = {
+  atStart: string;
+  afterBet: string;
+  atEnd: string;
+};
+
+export type SpinGame = {
+  win: WinDetails;
+  winsMultipliers: WinDetails;
+  stake: string;
+  multiplier: number;
+  winLines: unknown[];
+  spinMode: string;
+  instantWin: InstantWin;
+  scatters: unknown[];
+  vaultWin: VaultWin;
+  reelsBuffer: number[][][];
+  features: unknown[];
+  gameMode: number;
+  rngResults: number[];
+  hasState: boolean;
+};
+
+export type WinDetails = {
+  instantWin: string;
+  lines: string;
+  total: string;
+};
+
+export type InstantWin = {
+  count: string;
+  amount: string;
+  multiplier: string;
+  options: unknown[];
+};
+
+export type VaultWin = {
+  multiplier: string;
+  amount: string;
+  tiles: number[];
+};
+
+// --- Relax Gaming ---
+export interface RelaxGamingResponse {
+  correspondingBa: number;
+  generations: RelaxGeneration[];
+  winCapReached: boolean;
+  superFreespins: boolean;
+  stats: RelaxStats;
+  betMode: number;
+  payTokens: boolean;
+  ended: boolean;
+  subgameTriggered: boolean;
+  roundType: string;
+  buyFeature: boolean;
+  buyFeatureMode: number;
+  roundId: number;
+  win: number;
+  ba: number;
+}
+
+export type RelaxGeneration = {
+  multiplierAfter: number;
+  symbolsAfter: string[][];
+  removedSymbols: RelaxCoordinate[];
+  multiplier: number;
+  reelHeight: number;
+  winnings: unknown[];
+  symbols: string[][];
+  bigSymbols: RelaxBigSymbol[];
+  runningTotal: number;
+  initialRemove: RelaxCoordinate[];
+  ways: number;
+  superFreespins: boolean;
+  freespins_triggered: boolean;
+  fullSymbols: string[][];
+  bigSymbolsAfter: RelaxBigSymbol[];
+  fullSymbolsAfter: string[][];
+  reelHeightsAfter: number;
+};
+
+export type RelaxStats = {
+  b: number;
+  fm: number;
+  currency: string;
+  realityCheck: {
+    result: number;
+    sessionMinutes: number;
+    lossLimit: null;
+    winSum: number;
+    resetedResult: number;
+    hardErrors: boolean;
+    totalSessionMinutes: number;
+    sessionLimitSeconds: null;
+    betSum: number;
+    containedRoundBetSum: number;
+    containedRoundWinSum: number;
+    status: string;
+  };
+};
+
+export type RelaxBigSymbol = {
+  dropedCoordinates: RelaxCoordinate;
+  symbol: string;
+  multiplierIncrement: number;
+  size: number;
+  coordinates: RelaxCoordinate;
+  symbolsBefore?: string[][];
+  wildTransformations?: RelaxWildTransformation[];
+  remove?: RelaxCoordinate[];
+};
+
+export type RelaxWildTransformation = {
+  coordinate: RelaxCoordinate;
+  symbolAfter: string;
+  symbolBefore?: string;
+  multiplier?: number;
+};
+
+export type RelaxCoordinate = {
+  x: number;
+  y: number;
+};
+
+// --- NetGame Types ---
+export interface NetGameResponse {
+  action: string;
+  result?: boolean;
+  sesId?: string | false;
+  data?: unknown;
+}
+
+export type GameProviderResponse =
+  | HacksawSpinResponse
+  | RedtigerSpinResponse
+  | RelaxGamingResponse
+  | NolimitSpinResponse
+  | NetGameResponse;

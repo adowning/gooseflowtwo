@@ -2,6 +2,7 @@ import { HOUSE_ID, type WithdrawalMethod } from "@cashflow/core/db";
 import { ORPCError } from "@orpc/server";
 import z from "zod";
 import { authed } from "../../libs/context";
+import { logger } from "../../utils/logger";
 import { luckyReelsService } from "../vip/lucky-reels.service";
 import { walletService } from "./wallet.service";
 
@@ -31,7 +32,7 @@ const ProcessDepositSchema = z.object({
 
 const processDeposit = authed.input(ProcessDepositSchema).handler(async ({ input }) => {
   try {
-    console.log("processDepositAndGrantBonus");
+    logger.debug("processDepositAndGrantBonus");
     const success = await walletService.processDepositAndGrantBonus(input.depositId);
 
     if (!success) {
@@ -126,7 +127,7 @@ const getMyHistory = authed.handler(async ({ context }) => {
 });
 
 const getBalance = authed.handler(async ({ context }) => {
-  console.log(context.userContext.user.id);
+  logger.debug(context.userContext.user.id);
   if (!context.userContext.user.id)
     throw new ORPCError("NO_User_Context", {
       message: "User Context not found",

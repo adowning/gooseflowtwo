@@ -1,22 +1,19 @@
 <script setup lang="ts">
 const props = withDefaults(
   defineProps<{
-    bet: string;
-    win: string;
-    height?: string;
-    showContent?: boolean;
+    bet: string
+    win: string
+    height?: string
+    showContent?: boolean
   }>(),
   {
-    height: "36px",
-    showContent: true,
-  },
-);
+    height: '36px',
+    showContent: true
+  }
+)
 </script>
 <template>
-  <div
-    class="bottom-bar-game"
-    :style="{ height: `calc(${height} + env(safe-area-inset-bottom, 0px))` }"
-  >
+  <div class="bottom-bar-game" :style="{ height: `calc(${height} + env(safe-area-inset-bottom, 0px))` }">
     <template v-if="showContent">
       <div class="flex flex-col gap-0 items-center justify-end pb-0">
         <div class="text-[12px] leading-tight bottom-bar-values font-thin fugazone">
@@ -43,7 +40,7 @@ const props = withDefaults(
   left: 0;
   right: 0;
   z-index: 999;
-  background-image: url("/images/games/bottom_slice.webp");
+  background-image: url('/images/games/bottom_slice.webp');
   background-repeat: repeat;
   background-size: contain;
   display: flex;

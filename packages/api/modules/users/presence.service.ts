@@ -1,4 +1,5 @@
-import { eventBus, type User } from "@cashflow/core";
+import { type User } from "@cashflow/core";
+import { emitValidated } from "@cashflow/core/events";
 
 export interface OnlineUserSnapshot {
   id: string;
@@ -35,7 +36,7 @@ class PresenceService {
       this.onlineUsers.set(userId, snapshot);
 
       // Emitting to eventBus automatically pipes this down the SSE streams
-      eventBus.emit("user.online", {
+      emitValidated("user.online", {
         userId: snapshot.id,
         operatorId: snapshot.operatorId,
         avatar: snapshot.avatar || "",
@@ -57,7 +58,7 @@ class PresenceService {
         this.activeConnections.delete(userId);
         this.onlineUsers.delete(userId);
 
-        eventBus.emit("user.offline", {
+        emitValidated("user.offline", {
           userId: user.id,
           operatorId: user.activeOperatorId,
         });

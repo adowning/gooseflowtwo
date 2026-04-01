@@ -25,6 +25,7 @@ import {
 } from "@cashflow/core";
 import { repositories, type SQL } from "@cashflow/core/db";
 import { ORPCError } from "@orpc/server";
+import { logger } from "../../utils/logger";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -603,7 +604,7 @@ class UsersService {
       );
 
       if (!response.ok) {
-        console.error("Failed to send SMS:", await response.text());
+        logger.error("Failed to send SMS: " + await response.text());
         throw new ORPCError("INTERNAL_SERVER_ERROR", {
           message: "Failed to send verification SMS. Please try again.",
         });
@@ -614,7 +615,7 @@ class UsersService {
         message: "Verification code sent successfully.",
       };
     } catch (error) {
-      console.error("Error sending SMS:", error);
+      logger.error("Error sending SMS: " + (error instanceof Error ? error.message : error));
       throw new ORPCError("INTERNAL_SERVER_ERROR", {
         message: "Failed to send verification SMS. Please try again.",
       });

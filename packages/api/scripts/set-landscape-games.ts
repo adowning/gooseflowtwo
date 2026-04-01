@@ -1,7 +1,8 @@
 import { db, eq, games, or } from "@cashflow/core";
+import { logger } from "../utils/logger";
 
 async function main() {
-  console.log("Setting orientation = 'landscape' for CandyHeroesNG and LuckyFishingNG...");
+  logger.info("Setting orientation = 'landscape' for CandyHeroesNG and LuckyFishingNG...");
 
   const result = await db
     .update(games)
@@ -13,11 +14,11 @@ async function main() {
       orientation: games.orientation,
     });
 
-  console.log("Updated games:", JSON.stringify(result, null, 2));
+  logger.info("Updated games: " + JSON.stringify(result, null, 2));
   process.exit(0);
 }
 
 main().catch((err) => {
-  console.error(err);
+  logger.error("Error: " + err);
   process.exit(1);
 });

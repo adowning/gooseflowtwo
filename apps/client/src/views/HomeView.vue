@@ -39,13 +39,10 @@ onMounted(async () => {
       </div>
 
       <div
-        class="flex flex-col grow"
-        :class="`${isMobile ? 'justify-center' : 'mt-2 justify-start'}`"
+        class="flex flex-col grow justify-center"
+        :class="isMobile ? 'min-h-[30vh]' : 'min-h-[25vh]'"
       >
-        <!-- <div v-if="isMobile" class="flex flex-col min-h-[8vh] justify center"></div> -->
         <AdCarousel style="margin-top: 0px" />
-        <!-- <div v-if="!isMobile" class="h-[4vh]" /> -->
-        <!-- <div v-if="isMobile" class="h-[1vh] flex grow-1" /> -->
       </div>
     </div>
   </div>

@@ -84,6 +84,7 @@ declare global {
   const useCssModule: typeof import('vue')['useCssModule']
   const useCssVars: typeof import('vue')['useCssVars']
   const useEventManager: typeof import('../../composables/useEventManager')['useEventManager']
+  const useFavoritesStore: typeof import('../../stores/favorites.store')['useFavoritesStore']
   const useGameSocket: typeof import('../../composables/useGameSocket')['useGameSocket']
   const useGameStore: typeof import('../../stores/game.store')['useGameStore']
   const useId: typeof import('vue')['useId']
@@ -149,6 +150,9 @@ declare global {
   // @ts-ignore
   export type { ChatTab, TabItem, ChatSender, ChatMessage, ChatChannel, DMListItem, BlockedUser, Ban, MOTD, PaginationState } from '../../stores/chat.store'
   import('../../stores/chat.store')
+  // @ts-ignore
+  export type { FavoriteGame, GameSummary } from '../../stores/favorites.store'
+  import('../../stores/favorites.store')
   // @ts-ignore
   export type { ModalName, OverlayScrimState } from '../../stores/modal.store'
   import('../../stores/modal.store')

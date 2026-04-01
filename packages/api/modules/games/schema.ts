@@ -13,19 +13,19 @@ type BetLogWithUser = {
   avatar: string | null;
 };
 
-type SpinLogWithUser = {
+type ProviderResponseWithUser = {
   id: string;
   gameName: string;
   betAmount: string;
   winAmount: string;
-  multiplier: number;
+  multiplier: string;
   createdAt: string;
 };
 
 export type GetGameDetailsResponse = {
   game: Game;
   betLogs: BetLogWithUser[];
-  spinLogs: SpinLogWithUser[];
+  providerResponses: ProviderResponseWithUser[];
 };
 
 export const BASE_URL = "https://api.cashflowcasino.com";

@@ -57,3 +57,23 @@ export type Provider = "hacksaw" | "redtiger" | "nolimit" | "relaxg" | "netgame"
 
 export type BlackjackGameTypeDb = "single_player" | "multi_player" | "tournament";
 export type BlackjackGameStateDb = "waiting" | "playing" | "completed" | "cancelled";
+
+// Daily Wheel types
+export type DailyWheelPrizeType = "cash" | "free_spins" | "bonus";
+export type DailyWheelPrizeTier = "common" | "rare" | "epic" | "legendary";
+
+export type DailyWheelPrize = {
+  id: string;
+  label: string;
+  type: DailyWheelPrizeType;
+  amount: number;
+  probability: number;
+  tier: DailyWheelPrizeTier;
+};
+
+export type DailyWheelConfig = {
+  segmentCount: number;
+  cooldownHours: number;
+  minVipLevel: number;
+  prizes: DailyWheelPrize[];
+};

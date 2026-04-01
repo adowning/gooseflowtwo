@@ -1,23 +1,14 @@
 <template>
-  <!-- <UniversalGameLoader
-    v-if="gameLaunchOptions"
-    :gameName="gameName"
-    :token="authStore.accessToken"
-    :provider="gameDeveloper"
-    :gameSession="gameStore.gameSession"
-    :version="gameVersion"
-    :class="[{ 'pointer-events-none': isGameInteractionBlocked }, !isMobile ? 'max-h-[85vh]; height: 85%' : '']"
-  /> -->
   <GameLoader
     v-if="gameLaunchOptions"
-    :options="{ gameName, accessToken: authStore.accessToken || '', gameUrl: gameUrl!, isPortrait }"
+    :options="{ gameName, accessToken: authStore.accessToken || '', gameUrl: gameUrl!, isPortrait: isPortrait }"
     :game-name="gameName"
     :token="authStore.accessToken"
     :provider="gameDeveloper"
     :game-session="gameStore.gameSession"
     :version="gameVersion"
     :class="{ 'pointer-events-none': isGameInteractionBlocked }"
-    style="height: 100%; width: 100%"
+    class="game-view-container"
   />
 </template>
 
@@ -164,3 +155,11 @@ onUnmounted(async () => {
   }
 });
 </script>
+
+<style scoped>
+/* Game container fills parent */
+.game-view-container {
+  width: 100%;
+  height: 100%;
+}
+</style>

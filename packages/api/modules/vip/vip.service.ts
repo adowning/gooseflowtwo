@@ -18,6 +18,7 @@ import {
   vipRanks,
   vipRewardLogs,
 } from "../../";
+import { logger } from "../../utils/logger";
 import { gameSessionService } from "../gameSession/gameSession.service";
 
 // =============================================================================
@@ -115,7 +116,7 @@ class VipService {
     }
   }
   private async initRanks(): Promise<void> {
-    console.log("\x1b[38;5;208m[VIP]\x1b[0m Service initialized");
+    logger.info("\x1b[38;5;208m[VIP]\x1b[0m Service initialized");
 
     const ranks = await this.getRanksAsync();
     this.ranksCache = ranks;
@@ -145,7 +146,7 @@ class VipService {
       return ranks;
     }
 
-    console.log(`\x1b[38;5;208m[VIP]\x1b[0m No ranks found in database`);
+    logger.warn(`\x1b[38;5;208m[VIP]\x1b[0m No ranks found in database`);
     return [];
   }
 
@@ -546,7 +547,7 @@ class VipService {
         statusAfter.thisLevel,
         currentEntry,
         newEntry,
-      ).catch((err) => console.error("\x1b[38;5;208m[VIP]\x1b[0m Level-up log error:", err));
+      ).catch((err) => logger.error("\x1b[38;5;208m[VIP]\x1b[0m Level-up log error: " + (err instanceof Error ? err.message : err)));
     }
 
     // 9. Resolve new max bet from level config
@@ -625,18 +626,18 @@ class VipService {
     if (currentConfig && nextConfig) {
       const range = nextConfig.level.xp - currentConfig.level.xp;
       const progress = newXp - currentConfig.level.xp;
-      console.log(
-        "currentConfig and nextConfig ",
-        currentConfig.level.xp,
-        " ",
+      logger.debug(
+        "currentConfig and nextConfig " +
+        currentConfig.level.xp +
+        " " +
         nextConfig.level.xp,
       );
-      console.log("newXp and progress and range ", newXp, " ", progress, " ", range);
-      console.log("range and progress ", (progress / range) * 100);
+      logger.debug("newXp and progress and range " + newXp + " " + progress + " " + range);
+      logger.debug("range and progress " + ((progress / range) * 100));
       progressPercent = range > 0 ? Math.min(100, Math.max(0, (progress / range) * 100)) : 100;
     }
 
-    console.log("\x1b[38;5;208m[Vip]\x1b[0m Sending XpIncrease Message:");
+    logger.debug("\x1b[38;5;208m[Vip]\x1b[0m Sending XpIncrease Message:");
     eventBus.emit("vip.xp_increase", {
       userId,
       oldXp: currentXp,
@@ -664,17 +665,17 @@ class VipService {
     depositAmount: number,
   ): Promise<VipProgressionResult | null> {
     if (depositAmount <= 0) {
-      console.warn(`\x1b[38;5;208m[VIP]\x1b[0m Invalid deposit amount: ${depositAmount}`);
+      logger.warn(`\x1b[38;5;208m[VIP]\x1b[0m Invalid deposit amount: ${depositAmount}`);
       return null;
     }
 
     const user = await repositories.user.findById(userId);
     if (!user) {
-      console.error(`\x1b[38;5;208m[VIP]\x1b[0m User not found: ${userId}`);
+      logger.error(`\x1b[38;5;208m[VIP]\x1b[0m User not found: ${userId}`);
       return null;
     }
 
-    console.log(
+    logger.info(
       `\x1b[38;5;208m[VIP]\x1b[0m Adding deposit XP: ${depositAmount} for user ${userId}`,
     );
 
@@ -705,7 +706,7 @@ class VipService {
       },
     });
 
-    console.log(
+    logger.info(
       `\x1b[38;5;208m[VIP]\x1b[0m ${userId} ${type}: ${oldConfig?.level.levelName || "Start"} -> ${newConfig.level.levelName}`,
     );
 
@@ -854,7 +855,7 @@ class VipService {
 
   async shutdown(): Promise<void> {
     if (this.activeTasks.size > 0) {
-      console.log(
+      logger.info(
         `\x1b[38;5;208m[VIP]\x1b[0m Waiting for ${this.activeTasks.size} pending XP tasks...`,
       );
       await Promise.all(this.activeTasks);

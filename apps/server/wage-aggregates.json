@@ -1,0 +1,25 @@
+[
+  {
+    "weekStart": "2026-03-30T00:00:00.000Z",
+    "weekEnd": "2026-04-06T00:00:00.000Z",
+    "totalUsers": 2,
+    "activeUsers": 2,
+    "totalStartingDepositWR": 0,
+    "totalStartingBonusWR": 0,
+    "totalDepositWRAdded": 940,
+    "totalBonusWRAdded": 0,
+    "totalDepositWRCompleted": 0,
+    "totalBonusWRCompleted": 0,
+    "totalEndingDepositWR": 0,
+    "totalEndingBonusWR": 0,
+    "totalBetsPlaced": 940,
+    "totalWins": 559,
+    "totalDepositAmount": 4800,
+    "totalWithdrawalAmount": 0,
+    "avgDepositWRPerUser": 0,
+    "avgBonusWRPerUser": 0,
+    "avgBetsPerUser": 470,
+    "avgWinsPerUser": 279.5,
+    "wageringCompletionRate": 0
+  }
+]

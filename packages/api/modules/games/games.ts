@@ -7,15 +7,20 @@ import {
   eq,
   games,
   ne,
-  providerResponses as spinLogs,
+  providerResponses,
   sql,
   users,
 } from "@cashflow/core";
 import { ORPCError } from "@orpc/server";
 import z from "zod";
 import { authed } from "../../libs/context";
+import { logger } from "../../utils/logger";
 import { gameSessionService } from "../gameSession/gameSession.service";
-import { type GetGameDetailsResponse, PaginationSchema, SearchSchema } from "./schema";
+import {
+  type GetGameDetailsResponse,
+  PaginationSchema,
+  SearchSchema,
+} from "./schema";
 
 /**
  * Sort order for developers as requested by user
@@ -28,7 +33,6 @@ const DEVELOPER_ORDER = [
   "nolimit",
   "hacksaw",
   "redtiger",
-  "relaxg",
 ] as const;
 
 /**
@@ -45,7 +49,9 @@ const list = authed.input(SearchSchema).handler(async ({ input }) => {
       sql`, `,
     )})`,
     input.developer ? sql`${games.developer} = ${input.developer}` : undefined,
-    input.isFeatured !== undefined ? eq(games.isFeatured, input.isFeatured) : undefined,
+    input.isFeatured !== undefined
+      ? eq(games.isFeatured, input.isFeatured)
+      : undefined,
     input.query ? sql`${games.title} ILIKE ${`%${input.query}%`}` : undefined,
   );
 
@@ -102,13 +108,12 @@ const list = authed.input(SearchSchema).handler(async ({ input }) => {
     .orderBy(
       subQuery.rowNumber,
       sql`CASE 
-        WHEN ${subQuery.developer} = 'pragmatic' THEN 8
-        WHEN ${subQuery.developer} = 'kickass' THEN 7
+        WHEN ${subQuery.developer} = 'pragmatic' THEN 7
+        WHEN ${subQuery.developer} = 'kickass' THEN 6
         WHEN ${subQuery.developer} = 'cq9' THEN 2
         WHEN ${subQuery.developer} = 'nolimit' THEN 3
         WHEN ${subQuery.developer} = 'hacksaw' THEN 4
         WHEN ${subQuery.developer} = 'redtiger' THEN 5
-        WHEN ${subQuery.developer} = 'relaxg' THEN 6
         WHEN ${subQuery.developer} = 'netgame' THEN 1
         ELSE 8
       END`,
@@ -189,7 +194,8 @@ const topWins = authed
         const card = {
           id: win.id,
           gameName: win.gameName,
-          playerName: BOT_USERNAMES[Math.floor(Math.random() * BOT_USERNAMES.length)],
+          playerName:
+            BOT_USERNAMES[Math.floor(Math.random() * BOT_USERNAMES.length)],
           creditsWon: win.creditsWon,
           createdAt: win.createdAt,
         };
@@ -293,8 +299,10 @@ const topWins = authed
 // });
 
 const leave = authed.handler(async ({ context }) => {
-  console.log("Leaving game");
-  const activeSession = gameSessionService.getActiveSessionByUserId(context.userId);
+  logger.debug("Leaving game");
+  const activeSession = gameSessionService.getActiveSessionByUserId(
+    context.userId,
+  );
   if (!activeSession) {
     throw new ORPCError("NOT_FOUND", { message: "Game session not found" });
   }
@@ -302,19 +310,24 @@ const leave = authed.handler(async ({ context }) => {
   return { success: true };
 });
 
-const history = authed.input(PaginationSchema).handler(async ({ context, input }) => {
-  const records = await db.query.gameSessions.findMany({
-    where: { userId: context.userContext.user.id },
-    limit: input.perPage,
-    offset: (input.page - 1) * input.perPage,
-    orderBy: (fields) => desc(fields.createdAt),
+const history = authed
+  .input(PaginationSchema)
+  .handler(async ({ context, input }) => {
+    const records = await db.query.gameSessions.findMany({
+      where: { userId: context.userContext.user.id },
+      limit: input.perPage,
+      offset: (input.page - 1) * input.perPage,
+      orderBy: (fields) => desc(fields.createdAt),
+    });
+
+    return { record: records };
   });
 
-  return { record: records };
-});
-
 const categories = authed.handler(async () => {
-  return await db.select({ category: games.category }).from(games).groupBy(games.category);
+  return await db
+    .select({ category: games.category })
+    .from(games)
+    .groupBy(games.category);
 });
 
 const developers = authed.handler(async () => {
@@ -357,26 +370,27 @@ const getGameDetails = authed
       .orderBy(desc(betLogs.createdAt))
       .limit(5);
 
-    // Fetch last 5 spin logs (no userId in spin_logs table)
-    // Fetch last 5 provider responses (mapped to spin logs)
-    const spinLogsData = await db
+    // Fetch last 5 provider responses
+    const providerResponsesData = await db
       .select({
-        id: spinLogs.id,
-        gameName: spinLogs.gameName,
-        betAmount: spinLogs.betAmount,
-        winAmount: spinLogs.winAmount,
-        multiplier: sql<number>`CAST(${spinLogs.multiplier} AS FLOAT)`,
-        createdAt: sql<string>`CAST(${spinLogs.createdAt} AS TEXT)`,
+        id: providerResponses.id,
+        gameName: providerResponses.gameName,
+        betAmount: providerResponses.betAmount,
+        winAmount: providerResponses.winAmount,
+        multiplier: sql<string>`CAST(${providerResponses.multiplier} AS TEXT)`,
+        createdAt: sql<string>`CAST(${providerResponses.createdAt} AS TEXT)`,
       })
-      .from(spinLogs)
-      .where(and(eq(spinLogs.gameId, input.gameId), eq(spinLogs.action, "spin")))
-      .orderBy(desc(spinLogs.createdAt))
+      .from(providerResponses)
+      .where(
+        and(eq(providerResponses.gameId, input.gameId), eq(providerResponses.action, "spin")),
+      )
+      .orderBy(desc(providerResponses.createdAt))
       .limit(5);
 
     return {
       game,
       betLogs: betLogsWithUsers!,
-      spinLogs: spinLogsData!,
+      providerResponses: providerResponsesData!,
     };
   });
 

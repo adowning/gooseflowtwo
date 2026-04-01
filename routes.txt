@@ -1,0 +1,13 @@
+=== api.cashflowcasino.com ===
+HACKSAW: https://api.cashflowcasino.com/public/hacksaw/index.html?language=en&channel=mobile&gameid=${finalGameId}&mode=2&lobbyurl=&env=https://api.cashflowcasino.com/&alwaysredirect=true&token=${token}&gameName=${gameName}&version=${finalVersion}
+NETGAME (default): https://api.cashflowcasino.com/netgameV2.html?gameName=${input.gameName}&token=${token}&gameSessionId=${gameSession.gameSessionId}
+PRAGMATIC: https://api.cashflowcasino.com/public/pragmatic/${gameName}/gs2c/html5Game.html?extGame=1&symbol=${symbol}&gname=${encodeURIComponent(gameName)}&jurisdictionID=99&mgckey=stylename@generic~SESSION@${token}&token=${token}
+RELAX: https://api.cashflowcasino.com/casino/index.html?token=${token}&jurisdiction=MT&channel=web&moneymode=fun&partnerid=1&fullscreen=false&gameSessionId=${sessionId}&gameid=${gameSession.gameName.replace("RG", "").toLowerCase()}
+
+=== Other ===
+CQ9: https://r2-workernew.cashflowcasino.com/${input.gameName}.html?token=${token}
+KICKASS: https://r2kickass.cashflowcasino.com/kickass/${input.gameName}/index.html?token=${token}&g=${gameName}&p=x&u=237558600&t=${token}&ak=accessKey&cr=USD&loc=en&rlv=0&api_exit=/home&gameSessionId=${sessionId}
+NETGAME (arcade): https://arcadefiles.cashflowcasino.com/${input.gameName}/index.html?gameName=${input.gameName}&token=${token}&gameSessionId=${gameSession.gameSessionId}from=https%3A%2F%2Fnetgamenv.com%2F&game=${gameId}&userId=18075132040&wshost=wss://api.cashflowcasino.com/ws/netgame:${input.gameName}?token=${token}&quality=hd&lang=en&noframe=yes
+NOLIMIT: /nolimit/index.html?game=${input.gameName.replace("NLC", "")}&version=${gameSession.gameVersion}&token=${token}&gameSessionId=${gameSession.gameSessionId}&apiUrl=wss://api.cashflowcasino.com/ws/nolimit:${gameSession.gameName}
+REDTIGER: https://r2-workernew.cashflowcasino.com/rtg/${gameSession.gameName.replace("RTG", "")}.html?token=${context.token}
+SKYWIND: /skywind/${input.gameName}/index.html?token=${token}

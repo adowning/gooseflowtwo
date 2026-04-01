@@ -3,7 +3,7 @@ import { repositories } from "@cashflow/core/db";
 import type { Server, ServerWebSocket } from "bun";
 import type { Logger } from "../../utils/logger";
 import { logger } from "../../utils/logger";
-import type { WebSocketData } from "../../ws.router";
+import type { WebSocketData } from "../../types/websocket";
 import type { AbstractPlayer } from "../arcade/services/players/AbstractPlayer";
 import type { RedTigerSettingsRequest } from "../providers/redtiger/schema";
 import { vipService } from "../vip/vip.service";
@@ -124,7 +124,7 @@ export class GameSessionService {
     if (existingSession) {
       if (opts.gameName === existingSession.gameName) {
         const vipInfo = await vipService.getVipInfo(opts.userId);
-        console.log(
+        this._logger.info(
           `[GameSessionService] existing session found for ${opts.userId} for game ${game.name}`,
         );
 
@@ -168,7 +168,7 @@ export class GameSessionService {
 
     // Fetch VIP info
     const vipInfo = await vipService.getVipInfo(opts.userId);
-    console.log(
+    this._logger.info(
       `[GameSessionService] creating session ${opts.userId} for game ${game.name}`,
     );
     // Build the ActiveSession (in-process runtime object)
@@ -195,7 +195,7 @@ export class GameSessionService {
 
     this.sessions.set(opts.userId, activeSession);
     this.broadcastPresence(user, activeSession);
-    console.log(
+    this._logger.info(
       `[GameSessionService] created session ${opts.userId} for game ${game.name}`,
     );
     return activeSession;

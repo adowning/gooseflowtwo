@@ -22,6 +22,7 @@
     "@orpc/zod": "catalog:",
     "@paralleldrive/cuid2": "catalog:",
     "@scalar/hono-api-reference": "^0.9.40",
+    "@types/bun": "^1.3.11",
     "bun": "^1.3.10",
     "drizzle-orm": "catalog:",
     "hono": "^4.12.0",

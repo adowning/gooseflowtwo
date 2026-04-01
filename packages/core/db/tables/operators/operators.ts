@@ -1,5 +1,7 @@
-import { boolean, integer, numeric, pgTable, text, timestamp } from "drizzle-orm/pg-core";
+import { boolean, integer, jsonb, numeric, pgTable, text, timestamp } from "drizzle-orm/pg-core";
 import { createId } from "@paralleldrive/cuid2";
+
+import type * as entities from "../base-types";
 
 export const operators = pgTable("operators", {
   id: text("id")
@@ -32,6 +34,7 @@ export const operators = pgTable("operators", {
   balance: numeric("balance").notNull().default("0"),
   isActive: boolean("is_active").notNull().default(true),
   city: text("city"),
+  dailyWheel: jsonb("daily_wheel").$type<entities.DailyWheelConfig>(),
 
   createdAt: timestamp("created_at").notNull().defaultNow(),
   updatedAt: timestamp("updated_at").notNull().defaultNow(),

@@ -8,7 +8,7 @@ export interface AnimationFrameData {
 }
 
 export interface SpriteData {
-  frames: AnimationFrameData[];
+  frames: Record<string, AnimationFrameData>;
   meta?: {
     app?: string;
     version?: string;

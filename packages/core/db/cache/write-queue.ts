@@ -12,6 +12,7 @@ export class WriteQueue {
   private prefix: string;
   private timer: Timer | null = null;
   private isFlushing = false;
+  private stopped = false;
 
   constructor(redis: RedisClient, config: WriteBackConfig, prefix: string) {
     this.redis = redis;
@@ -24,6 +25,9 @@ export class WriteQueue {
    * @param entry The entry to enqueue
    */
   async enqueue(entry: WriteQueueEntry): Promise<void> {
+    if (this.stopped) {
+      return;
+    }
     const key = `${this.prefix}write-queue`;
     await this.redis.rpush(key, JSON.stringify(entry));
   }
@@ -32,7 +36,7 @@ export class WriteQueue {
    * Starts the background flushing worker.
    */
   start(): void {
-    if (this.timer) return;
+    if (this.timer || this.stopped) return;
     this.timer = setInterval(() => this.flush(), this.config.flushIntervalMs);
   }
 
@@ -51,7 +55,7 @@ export class WriteQueue {
    * Drains up to `maxBatchSize` items and persists them.
    */
   async flush(): Promise<void> {
-    if (this.isFlushing) {
+    if (this.isFlushing || this.stopped) {
       return;
     }
     this.isFlushing = true;
@@ -87,6 +91,12 @@ export class WriteQueue {
       await this.redis.ltrim(key, items.length, -1);
     } catch (error) {
       console.error("[WriteQueue] Failed to flush write queue:", error);
+      this.stopped = true;
+      if (this.timer) {
+        clearInterval(this.timer);
+        this.timer = null;
+      }
+      throw error;
     } finally {
       this.isFlushing = false;
     }
@@ -97,5 +107,13 @@ export class WriteQueue {
    */
   async getSize(): Promise<number> {
     return await this.redis.llen(`${this.prefix}write-queue`);
+  }
+
+  /**
+   * Clears all entries from the write queue.
+   */
+  async clear(): Promise<void> {
+    const key = `${this.prefix}write-queue`;
+    await this.redis.del(key);
   }
 }

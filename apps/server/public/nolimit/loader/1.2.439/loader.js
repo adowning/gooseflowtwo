@@ -133,7 +133,7 @@
 		}
 		if (skinData.logo !== undefined) {
 			const request = new XMLHttpRequest();
-			request.open("GET", `1.2.439/${skinData.logo}`);
+			request.open("GET", "1.2.439/" + skinData.logo);
 			request.responseType = "blob";
 			request.onload = () => {
 				if (request.status === 200) {

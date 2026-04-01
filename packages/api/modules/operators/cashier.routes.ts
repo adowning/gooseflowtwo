@@ -8,6 +8,7 @@
 import { ORPCError } from "@orpc/server";
 import z from "zod";
 import { authed } from "../../index";
+import { logger } from "../../utils/logger";
 import { usersService } from "../users/users.service";
 import { luckyReelsService } from "../vip/lucky-reels.service";
 import { walletService } from "../wallet/wallet.service";
@@ -125,7 +126,7 @@ const processDeposit = authed.input(ProcessDepositSchema).handler(async ({ conte
       newBalance: (balance ?? 0) / 100,
     };
   } catch (error) {
-    console.error("[Cashier] Process deposit error:", error);
+    logger.error("[Cashier] Process deposit error: " + (error instanceof Error ? error.message : error));
     throw new ORPCError("INTERNAL_SERVER_ERROR", {
       message: error instanceof Error ? error.message : "Failed to process deposit",
     });

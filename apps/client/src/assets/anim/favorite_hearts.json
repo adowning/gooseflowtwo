@@ -1,0 +1,315 @@
+{
+  "frames": {
+    "glint": {
+      "frame": {
+        "x": 2,
+        "y": 122,
+        "w": 206,
+        "h": 208
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 206,
+        "h": 208
+      },
+      "sourceSize": {
+        "w": 206,
+        "h": 208
+      }
+    },
+    "heart_off@4x": {
+      "frame": {
+        "x": 210,
+        "y": 126,
+        "w": 103,
+        "h": 94
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 9,
+        "y": 13,
+        "w": 103,
+        "h": 94
+      },
+      "sourceSize": {
+        "w": 120,
+        "h": 120
+      }
+    },
+    "heart_on_glow": {
+      "frame": {
+        "x": 210,
+        "y": 222,
+        "w": 117,
+        "h": 108
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 2,
+        "y": 6,
+        "w": 117,
+        "h": 108
+      },
+      "sourceSize": {
+        "w": 120,
+        "h": 120
+      }
+    },
+    "heart_on_purple@4x": {
+      "frame": {
+        "x": 2,
+        "y": 10,
+        "w": 119,
+        "h": 110
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 1,
+        "y": 5,
+        "w": 119,
+        "h": 110
+      },
+      "sourceSize": {
+        "w": 120,
+        "h": 120
+      }
+    },
+    "sheen/sheen10001": {
+      "frame": {
+        "x": 315,
+        "y": 189,
+        "w": 12,
+        "h": 15
+      },
+      "rotated": true,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 2,
+        "y": 3,
+        "w": 12,
+        "h": 15
+      },
+      "sourceSize": {
+        "w": 34,
+        "h": 32
+      }
+    },
+    "sheen/sheen10002": {
+      "frame": {
+        "x": 315,
+        "y": 203,
+        "w": 15,
+        "h": 17
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 1,
+        "y": 2,
+        "w": 15,
+        "h": 17
+      },
+      "sourceSize": {
+        "w": 34,
+        "h": 32
+      }
+    },
+    "sheen/sheen10003": {
+      "frame": {
+        "x": 123,
+        "y": 2,
+        "w": 22,
+        "h": 27
+      },
+      "rotated": true,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 1,
+        "y": 1,
+        "w": 22,
+        "h": 27
+      },
+      "sourceSize": {
+        "w": 34,
+        "h": 32
+      }
+    },
+    "sheen/sheen10004": {
+      "frame": {
+        "x": 123,
+        "y": 26,
+        "w": 26,
+        "h": 30
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 1,
+        "y": 1,
+        "w": 26,
+        "h": 30
+      },
+      "sourceSize": {
+        "w": 34,
+        "h": 32
+      }
+    },
+    "sheen/sheen10005": {
+      "frame": {
+        "x": 123,
+        "y": 58,
+        "w": 31,
+        "h": 30
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 1,
+        "y": 1,
+        "w": 31,
+        "h": 30
+      },
+      "sourceSize": {
+        "w": 34,
+        "h": 32
+      }
+    },
+    "sheen/sheen10006": {
+      "frame": {
+        "x": 123,
+        "y": 90,
+        "w": 32,
+        "h": 30
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 1,
+        "y": 1,
+        "w": 32,
+        "h": 30
+      },
+      "sourceSize": {
+        "w": 34,
+        "h": 32
+      }
+    },
+    "sheen/sheen10007": {
+      "frame": {
+        "x": 157,
+        "y": 94,
+        "w": 32,
+        "h": 26
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 1,
+        "y": 5,
+        "w": 32,
+        "h": 26
+      },
+      "sourceSize": {
+        "w": 34,
+        "h": 32
+      }
+    },
+    "sheen/sheen10008": {
+      "frame": {
+        "x": 191,
+        "y": 89,
+        "w": 31,
+        "h": 18
+      },
+      "rotated": true,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 2,
+        "y": 13,
+        "w": 31,
+        "h": 18
+      },
+      "sourceSize": {
+        "w": 34,
+        "h": 32
+      }
+    },
+    "sheen/sheen10009": {
+      "frame": {
+        "x": 211,
+        "y": 107,
+        "w": 29,
+        "h": 17
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 4,
+        "y": 14,
+        "w": 29,
+        "h": 17
+      },
+      "sourceSize": {
+        "w": 34,
+        "h": 32
+      }
+    },
+    "sheen/sheen10010": {
+      "frame": {
+        "x": 211,
+        "y": 93,
+        "w": 23,
+        "h": 12
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 10,
+        "y": 19,
+        "w": 23,
+        "h": 12
+      },
+      "sourceSize": {
+        "w": 34,
+        "h": 32
+      }
+    },
+    "sheen/sheen10011": {
+      "frame": {
+        "x": 242,
+        "y": 113,
+        "w": 23,
+        "h": 11
+      },
+      "rotated": false,
+      "trimmed": true,
+      "spriteSourceSize": {
+        "x": 10,
+        "y": 20,
+        "w": 23,
+        "h": 11
+      },
+      "sourceSize": {
+        "w": 34,
+        "h": 32
+      }
+    }
+  },
+  "meta": {
+    "app": "spine-conversion",
+    "version": "1.0",
+    "image": "/images/games/favorite_hearts.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 332,
+      "h": 332
+    },
+    "scale": "1"
+  }
+}

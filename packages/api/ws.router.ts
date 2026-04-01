@@ -3,7 +3,7 @@
  * @author Davood Najafi <davood@najafi.cc>
  */
 
-import { type CustomSessionData, eventBus, type User, type Wallet } from "@cashflow/core";
+import { auth, type CustomSessionData, eventBus } from "@cashflow/core";
 import type { Server, ServerWebSocket } from "bun";
 import type { AbstractPlayer } from "./modules/arcade/services/players/AbstractPlayer";
 import { BlackjackPlayer } from "./modules/arcade/services/players/BlackjackPlayer";
@@ -15,21 +15,8 @@ import type { GameSessionService } from "./modules/gameSession/gameSession.servi
 import { gameSessionService } from "./modules/gameSession/gameSession.service";
 import { netgameHandler, netgameLocalHandler, nolimitService } from "./modules/providers";
 import { type Logger, logger } from "./utils/logger";
-
-export interface WebSocketData {
-  userId: string;
-  user: User;
-  activeWallet: Wallet;
-  gameSessionId: string;
-  gameName: string;
-  token: string;
-  player?: AbstractPlayer;
-  nolimitSessionKey?: string;
-  messageQueue: Array<string | Buffer>;
-  backendSocket?: WebSocket;
-  pendingBet?: number;
-  eventHandler?: (event: any) => void;
-}
+import type { WebSocketData } from "./types/websocket";
+export type { WebSocketData } from "./types/websocket";
 
 interface WebSocketRouterDeps {
   gameSessionService: GameSessionService;
@@ -60,16 +47,16 @@ export class WebSocketRouter {
   ): Promise<true | false | Response> {
     const url = new URL(req.url);
     // 1. Auth check
-    // const result = await auth.api.getSession({
-    //   headers: req.headers,
-    //   returnHeaders: true,
-    // })
+    const result = await auth.api.getSession({
+      headers: req.headers,
+      returnHeaders: true,
+    })
 
-    // if (!result.response) {
-    //   return new Response('Unauthorized', { status: 401 })
-    // }
+    if (!result.response) {
+      return new Response('Unauthorized', { status: 401 })
+    }
     let gameSession = this.gameSessionService.getActiveSessionByUserId(csession.user.id);
-    console.log(req.url.split("://")[1]!.split(":")[1]!.split("?")[0]);
+    logger.debug(req.url.split("://")[1]!.split(":")[1]!.split("?")[0]);
     if (!gameSession) {
       // return new Response("Game Session not found", { status: 409 });
       const opts: CreateSessionOptions = {
@@ -82,9 +69,9 @@ export class WebSocketRouter {
       };
       gameSession = await this.gameSessionService.createGameSession(opts);
     }
-    const rawReq = (req as any).raw || req;
-    const nolimitSessionKey = url.searchParams.get("data");
-    const success = server.upgrade(rawReq, {
+	// Bun's server.upgrade() accepts standard Request directly
+	const nolimitSessionKey = url.searchParams.get("data");
+	const success = server.upgrade(req, {
       data: {
         userId: gameSession.user.id,
         user: gameSession.user,
@@ -191,11 +178,9 @@ export class WebSocketRouter {
     //   if (nolimitSessionKey == null) nolimitSessionKey = undefined;
     //   // 7. Upgrade
 
-    //   try {
+    // try {
 
-    //     const rawReq = (req as any).raw || req;
-
-    //     let success = false;
+      // let success = false;
     //     try {
     //       success = server.upgrade(rawReq, {
     //         data: {
@@ -335,13 +320,12 @@ export class WebSocketRouter {
         if (gameName.endsWith("KA") || gameName === "Blackjack") {
           ws.data.player?.handleMessage(message as ArrayBuffer | string);
         }
-        if (gameName.endsWith("NLC")) {
-          nolimitService.message(ws, message as any);
-        }
-        if (gameName === "CandyHeroesNG") {
-          netgameHandler.message(ws as any, message as any);
-          //netgameLocalHandler.message(ws as any, message as any);
-        }
+	if (gameName.endsWith("NLC")) {
+			nolimitService.message(ws, message as string | Buffer);
+		}
+		if (gameName.endsWith("NG")) {
+			netgameHandler.message(ws, message as string | Buffer);
+		}
       },
 
       close(ws, code, reason) {
@@ -360,10 +344,9 @@ export class WebSocketRouter {
         if (gameName.endsWith("NLC")) {
           nolimitService.close(ws, code, reason);
         }
-        if (gameName === "CandyHeroesNG") {
-          netgameHandler.close(ws as any);
-          //netgameLocalHandler.close(ws as any);
-        }
+	if (gameName.endsWith("NG")) {
+			netgameHandler.close(ws);
+		}
         if (ws.data.eventHandler) {
           eventBus.offAny(ws.data.eventHandler);
         }
@@ -379,6 +362,7 @@ export class WebSocketRouter {
 }
 
 let _wsRouter: WebSocketRouter | null = null;
+
 export const wsRouter = {
   get instance() {
     if (!_wsRouter) {

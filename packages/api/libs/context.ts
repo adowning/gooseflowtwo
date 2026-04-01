@@ -5,6 +5,7 @@ import type {
   ResponseHeadersPluginContext,
 } from "@orpc/server/plugins";
 import type { AbstractPlayer } from "../modules/arcade/services/players/AbstractPlayer";
+import { logger } from "../utils/logger";
 
 interface ORPCContext extends RequestHeadersPluginContext, ResponseHeadersPluginContext {}
 
@@ -35,7 +36,7 @@ const errorLogger = o.middleware(async ({ path, next }) => {
   try {
     return await next();
   } catch (err) {
-    console.error(`❌ [ORPC Error] at ${path.join("/")}:`, err);
+    logger.error(`❌ [ORPC Error] at ${path.join("/")}: ${err}`);
     throw err;
   }
 });

@@ -1,39 +1,22 @@
 <script setup lang="ts">
-import RewardsToast from "@/components/rewards/RewardsToast.vue";
-import { useLayoutVisibility } from "@/composables/useLayoutVisibility";
-import { useMonitor } from "@/composables/useMonitor";
-import { useGameStore } from "@/stores/game.store";
-import ChatView from "@/views/chat/ChatView.vue";
+import RewardsToast from '@/components/rewards/RewardsToast.vue'
+import { useLayoutVisibility } from '@/composables/useLayoutVisibility'
+import { useMonitor } from '@/composables/useMonitor'
+import { useGameStore } from '@/stores/game.store'
+import ChatView from '@/views/chat/ChatView.vue'
 
-const { isMobile } = useMonitor();
-const { shouldShowNavigation, isFullscreenRoute } = useLayoutVisibility();
-const gameStore = useGameStore();
+const { isMobile } = useMonitor()
+const { shouldShowNavigation, isFullscreenRoute } = useLayoutVisibility()
+const gameStore = useGameStore()
 </script>
 
 <template>
   <!-- Desktop Layout - Centered container with decorative wrapper -->
-  <div
-    v-if="!isMobile"
-    class="desktop-wrapper"
-    :class="{ 'landscape-mode': !gameStore.isPortrait && (gameStore.isGameLoading || gameStore.isPlaying) }"
-  >
-    <div
-      class="if-wrapper"
-      :class="{ 'landscape-mode': !gameStore.isPortrait && (gameStore.isGameLoading || gameStore.isPlaying) }"
-    >
-      <div style="
-          display: inline-block;
-          width: auto;
-          margin: 0 auto;
-          position: relative;
-          border: 0px solid black;
-          border-radius: 10px;
-        ">
+  <div v-if="!isMobile" class="desktop-wrapper" :class="{ 'landscape-mode': !gameStore.isPortrait && (gameStore.isGameLoading || gameStore.isPlaying) }">
+    <div class="if-wrapper" :class="{ 'landscape-mode': !gameStore.isPortrait && (gameStore.isGameLoading || gameStore.isPlaying) }">
+      <div style="display: inline-block; width: auto; margin: 0 auto; position: relative; border: 0px solid black; border-radius: 10px">
         <div class="scale-container">
-          <div
-            class="app-content"
-            :class="{ 'landscape-mode': !gameStore.isPortrait && (gameStore.isGameLoading || gameStore.isPlaying) }"
-          >
+          <div class="app-content" :class="{ 'landscape-mode': !gameStore.isPortrait && (gameStore.isGameLoading || gameStore.isPlaying) }">
             <ShowToasts />
             <RewardsToast />
             <TopBar v-if="shouldShowNavigation && !isFullscreenRoute" />
@@ -47,14 +30,16 @@ const gameStore = useGameStore();
   </div>
 
   <!-- Mobile Layout - Full viewport, no decorative wrapper -->
-  <div v-else class="mobile-section">
+  <div v-else class="mobile-section" :class="{ 'fullscreen-mode': isFullscreenRoute }">
     <ShowToasts />
     <RewardsToast />
     <TopBar v-if="shouldShowNavigation && !isFullscreenRoute" />
     <div v-if="!isFullscreenRoute" class="nav-spacer" />
-    <slot />
+    <div class="slot-container" :class="{ 'fullscreen-slot': isFullscreenRoute }">
+      <slot />
+    </div>
     <div v-if="!isFullscreenRoute" class="footer-spacer" />
-    <ChatView />
+    <ChatView v-if="!isFullscreenRoute" />
 
     <FooterBar v-if="shouldShowNavigation && !isFullscreenRoute" />
   </div>
@@ -62,16 +47,14 @@ const gameStore = useGameStore();
 
 <style scoped>
 /* Import Roboto font */
-@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap');
 
 /*
  * Desktop Wrapper - Full width, full screen background
  */
 .desktop-wrapper {
   background-color: #06064f;
-  background-image:
-    url("https://www.bigfishcasino.com/_next/static/media/skyline.ca46c0a5.jpeg"),
-    linear-gradient(rgb(0, 0, 60), rgb(7, 7, 84));
+  background-image: url('https://www.bigfishcasino.com/_next/static/media/skyline.ca46c0a5.jpeg'), linear-gradient(rgb(0, 0, 60), rgb(7, 7, 84));
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -81,7 +64,7 @@ const gameStore = useGameStore();
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: "Roboto", sans-serif;
+  font-family: 'Roboto', sans-serif;
   display: flex;
   align-items: flex-start;
   justify-content: center;
@@ -98,7 +81,7 @@ const gameStore = useGameStore();
  * Contains the centered app/iframe
  */
 .if-wrapper {
-  background-image: url("/images/frosted_glass.webp");
+  background-image: url('/images/frosted_glass.webp');
   height: 75vh;
   width: 47.81vh;
   display: flex;
@@ -148,7 +131,7 @@ const gameStore = useGameStore();
   aspect-ratio: 480/720;
   overflow: hidden;
   height: 75vh;
-  background-image: url("/images/starsbg.webp");
+  background-image: url('/images/starsbg.webp');
   background-size: 100% 100%;
   background-origin: border-box;
   background-position: center;
@@ -169,8 +152,8 @@ const gameStore = useGameStore();
 
 .mobile-viewport {
   /* 1. Force Height */
-  height: 85vh;
-  background-image: url("/images/starsbg.webp");
+  /* height: 85vh; */
+  background-image: url('/images/starsbg.webp');
   background-size: cover;
   background-position: center;
   /* 2. Force Width explicitly based on height (85 * 9/16 = ~47.8) */
@@ -193,11 +176,11 @@ const gameStore = useGameStore();
  * Mobile Section - Full viewport layout
  */
 .mobile-section {
-  background-image: url("/images/starsbg.webp");
+  background-image: url('/images/starsbg.webp');
   background-size: cover;
   background-position: center;
-  min-height: 100vh;
-  font-family: "Roboto", sans-serif;
+  min-height: 100dvh;
+  font-family: 'Roboto', sans-serif;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -206,7 +189,7 @@ const gameStore = useGameStore();
   padding: 0;
   position: relative;
   width: 100vw;
-  height: 100vh;
+  height: 100dvh;
   overflow: hidden;
 }
 
@@ -218,5 +201,23 @@ const gameStore = useGameStore();
 /* Spacer for FooterBar height on mobile */
 .footer-spacer {
   min-height: 40px;
+}
+
+/* Slot container */
+.slot-container {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+/* Fullscreen mode - no scroll */
+.slot-container.fullscreen-slot {
+  overflow: hidden;
+}
+
+/* Fullscreen mode for mobile section */
+.mobile-section.fullscreen-mode {
+  overflow: hidden;
 }
 </style>

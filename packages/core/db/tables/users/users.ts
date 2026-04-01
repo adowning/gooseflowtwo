@@ -35,7 +35,7 @@ export const users = pgTable("users", {
     .references(() => wallets.id),
   lastActivity: timestamp("last_activity"),
   age: integer().default(18).notNull(),
-  location: text().default("Earth, MiddleNowhere").notNull(),
+  location: text().default("Earth, Somewhere").notNull(),
   xp: integer().default(0).notNull(),
   vipLevel: integer("vip_level").default(0).notNull(),
   activeOperatorId: text("active_operator_id")
@@ -55,5 +55,5 @@ export const users = pgTable("users", {
   referralCode: text("referral_code").unique(),
   cashtag: text("cashtag"),
   cashtagName: text("cashtag_name"),
-  // lastDailySpin: timestamp("last_daily_spin"),
+  lastWheelSpin: timestamp("last_wheel_spin"),
 });

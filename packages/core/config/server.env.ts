@@ -7,9 +7,9 @@ export const ServerEnvSchema = z.object({
   LOG_LEVEL: z.enum(["trace", "debug", "info", "warn", "error", "fatal"]).optional(),
   LOG_FORMAT: z.enum(["json", "pretty"]).optional(),
 
-  HOUSE_ID: z.string().min(1).default("hg54fir8m8a0fxvbppkjfom4"),
+  HOUSE_ID: z.string().min(1),
 
-  CASHAPP_WEBHOOK_SECRET: z.string().optional().default("jk4kl43jkl4hl3jk4rjnjkfdnlgnjdsdddd"),
+  CASHAPP_WEBHOOK_SECRET: z.string().optional(),
 
   // Game Provider API URLs
   HACKSAW_API_BASE_URL: z.string().url().default("https://rgs-demo.hacksawgaming.com/api/play"),

@@ -1,6 +1,6 @@
 import type { GameSessionWithGame, User, VipInfo, Wallet } from "@cashflow/core";
 import type { ServerWebSocket } from "bun";
-import type { WebSocketData } from "../../ws.router";
+import type { WebSocketData } from "../../types/websocket";
 import type { AbstractPlayer } from "../arcade/services/players/AbstractPlayer";
 
 /**

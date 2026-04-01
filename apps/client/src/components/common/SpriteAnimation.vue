@@ -1,10 +1,12 @@
 <template>
-  <div ref="spriteElement" class="sprite-animation" :style="spriteStyle"></div>
+  <div ref="spriteElement" class="sprite-animation" :style="containerStyle">
+    <div class="sprite-animation-inner" :style="innerStyle"></div>
+  </div>
 </template>
 
 <script setup lang="ts">
 import { useRafFn } from "@vueuse/core";
-import { computed, onMounted, onUnmounted, ref, watch } from "vue";
+import { computed, onMounted, onUnmounted, ref, watch, type CSSProperties } from "vue";
 import type { AnimationFrameData, SpriteData } from "@/types/interfaces/animation";
 // Adjust path if needed
 import { useEventManager } from "../../composables/useEventManager";
@@ -22,6 +24,8 @@ interface Props {
   width?: number; // Override width from sprite data
   height?: number; // Override height from sprite data
   customClass?: string | Record<string, boolean> | (string | Record<string, boolean>)[];
+  loopDelay?: number; // Delay between loops in ms
+  frameName?: string; // Show a specific frame by name instead of animating
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -33,6 +37,8 @@ const props = withDefaults(defineProps<Props>(), {
   width: undefined,
   height: undefined,
   customClass: "",
+  loopDelay: 0,
+  frameName: undefined,
 });
 
 const emit = defineEmits<{
@@ -75,10 +81,17 @@ async function fetchSpriteData() {
 }
 
 const frames = computed<AnimationFrameData[]>(() => {
-  return localSpriteData.value?.frames || [];
+  const framesObj = localSpriteData.value?.frames;
+  if (!framesObj) return [];
+  return Object.values(framesObj);
 });
 
+// When frameName is provided, find that specific frame directly from the frames object
 const currentFrame = computed<AnimationFrameData | null>(() => {
+  if (props.frameName && localSpriteData.value?.frames) {
+    const namedFrame = localSpriteData.value.frames[props.frameName];
+    if (namedFrame) return namedFrame;
+  }
   if (frames.value.length > 0 && currentFrameIndex.value < frames.value.length) {
     return frames.value[currentFrameIndex.value] || null;
   }
@@ -94,27 +107,51 @@ const displayHeight = computed(() => {
   return props.height ?? currentFrame.value?.sourceSize.h ?? currentFrame.value?.frame.h ?? 0;
 });
 
-const spriteStyle = computed(() => {
+const containerStyle = computed<CSSProperties>(() => {
   if (!currentFrame.value || !props.spritesheetUrl) {
     return { display: "none" }; // Hide if no data or frame
   }
-  const frame = currentFrame.value.frame;
-  // const sourceSize = currentFrame.value.sourceSize;
-  // const spriteSourceSize = currentFrame.value.spriteSourceSize;
-
-  // If trimmed, spriteSourceSize gives the actual content dimensions and offset within sourceSize
-  // For now, assuming we use frame.w, frame.h for the visible part and displayWidth/Height for the element size.
-  // A more complex handling might be needed for trimmed sprites to position them correctly within the element.
-
   return {
     width: `${displayWidth.value}px`,
-    // width: `90px`,
     height: `${displayHeight.value}px`,
+    position: "relative"
+  };
+});
+
+const innerStyle = computed<CSSProperties>(() => {
+  if (!currentFrame.value || !props.spritesheetUrl) return {};
+  
+  const frame = currentFrame.value.frame;
+  const isRotated = currentFrame.value.rotated;
+  const sss = currentFrame.value.spriteSourceSize;
+  const trimX = sss?.x || 0;
+  const trimY = sss?.y || 0;
+
+  // The size of the extracted rectangle in the spritesheet
+  const innerW = isRotated ? frame.h : frame.w;
+  const innerH = isRotated ? frame.w : frame.h;
+
+  // Center of the logical bounding box
+  const centerX = trimX + frame.w / 2;
+  const centerY = trimY + frame.h / 2;
+
+  let transform = 'translate(-50%, -50%)';
+  if (isRotated) {
+    transform += ' rotate(-90deg)';
+  }
+
+  return {
+    position: 'absolute',
+    width: `${innerW}px`,
+    height: `${innerH}px`,
+    left: `${centerX}px`,
+    top: `${centerY}px`,
     backgroundImage: `url(${props.spritesheetUrl})`,
     backgroundPosition: `-${frame.x}px -${frame.y}px`,
     backgroundRepeat: "no-repeat",
-    // If sprites are scaled in the sheet (meta.scale), adjust backgroundSize or transform. For now, assume 1:1.
-    // backgroundSize: localSpriteData.value?.meta?.size ? `${localSpriteData.value.meta.size.w}px ${localSpriteData.value.meta.size.h}px` : 'auto',
+    transform: transform,
+    transformOrigin: "50% 50%",
+    willChange: "transform, background-position"
   };
 });
 
@@ -138,7 +175,16 @@ const {
 
       if (currentFrameIndex.value >= frames.value.length) {
         if (props.loop) {
-          currentFrameIndex.value = 0;
+          if (props.loopDelay > 0) {
+            pauseRaf(); // Pause immediately
+            setTimeout(() => {
+              currentFrameIndex.value = 0;
+              lastFrameTime.value = performance.now();
+              resumeRaf(); // Resume after delay
+            }, props.loopDelay);
+          } else {
+            currentFrameIndex.value = 0;
+          }
         } else {
           currentFrameIndex.value = frames.value.length - 1; // Stay on last frame
           stop(); // Stop the animation

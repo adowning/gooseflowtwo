@@ -29,12 +29,10 @@ import {
   gameSessions,
   inArray,
   initRedis,
-  initRepositories,
   operatorDailyStats,
   operators,
   products,
   providerResponses,
-  shutdownManager,
   users,
   vipRewardLogs,
   wallets,
@@ -204,16 +202,31 @@ async function createUsersAndWallets(
     walletMap.set(w.userId, w.id);
   }
 
-  logger.info("  Inserting wallets...");
+  // FIX: Circular FK dependency analysis:
+  // - users.active_wallet_id → wallets.id (FK, NOT NULL) - user NEEDS wallet to exist first
+  // - wallets.user_id → users.id (NO FK constraint!) - wallet does NOT need user to exist first
+  //
+  // Solution: Insert wallets FIRST (userId has no FK constraint), then insert users with activeWalletId set
+  
+  logger.info("  Inserting wallets first (wallets.userId has no FK constraint)...");
   const walletRows = generatedWallets.map((w) => ({
     ...w,
     createdAt: w.createdAt,
     updatedAt: w.updatedAt,
   }));
 
+  // Validate wallet rows have valid data before inserting
+  for (const row of walletRows) {
+    if (!row.id) throw new Error(`CRITICAL: Wallet row missing id`);
+    if (!row.userId) throw new Error(`CRITICAL: Wallet ${row.id} missing userId`);
+    if (!row.operatorId) throw new Error(`CRITICAL: Wallet ${row.id} missing operatorId`);
+  }
+  
+  logger.info(`  Validated ${walletRows.length} wallet rows, FK refs: operatorId=${operatorId}`);
   await batchInsert(wallets, walletRows, "wallets");
+  logger.info(`  ✅ Inserted ${walletRows.length} wallets`);
 
-  logger.info("  Inserting users...");
+  logger.info("  Inserting users (with activeWalletId set to existing wallet)...");
   const userRows = generatedUsers.map((u) => ({
     id: u.id,
     username: u.username,
@@ -227,14 +240,23 @@ async function createUsersAndWallets(
     xp: u.xp,
     vipLevel: u.vipLevel,
     activeOperatorId: operatorId,
-    activeWalletId: walletMap.get(u.id)!,
+    activeWalletId: walletMap.get(u.id)!, // NOW we have the walletId from the map
     isBot: true,
     roles: ["player"],
     createdAt: u.joinedAt,
     updatedAt: u.joinedAt,
   }));
 
+  // Validate user rows have valid FK references before inserting
+  for (const row of userRows) {
+    if (!row.id) throw new Error(`CRITICAL: User row missing id`);
+    if (!row.activeOperatorId) throw new Error(`CRITICAL: User ${row.id} missing activeOperatorId`);
+    if (!row.activeWalletId) throw new Error(`CRITICAL: User ${row.id} missing activeWalletId`);
+  }
+  
+  logger.info(`  Validated ${userRows.length} user rows, FK refs: operatorId=${operatorId}, activeWalletId=SET`);
   await batchInsert(users, userRows, "users");
+  logger.info(`  ✅ Inserted ${userRows.length} users`);
 
   // Insert fake auth sessions
   logger.info("  Inserting auth sessions...");
@@ -357,6 +379,59 @@ async function simulateDays(
         // Pick a random game
         const game = games[Math.floor(Math.random() * games.length)]!;
 
+        // CRITICAL: Validate FK references before creating game session
+        // user.id must reference a valid users.id
+        // walletId must reference a valid wallets.id
+        // operatorId must reference a valid operators.id
+        if (!user.id || user.id.length === 0) {
+          throw new Error(`CRITICAL: Invalid user.id for game session: ${JSON.stringify(user)}`);
+        }
+        if (!walletId || walletId.length === 0) {
+          throw new Error(`CRITICAL: Invalid walletId for user ${user.id}`);
+        }
+        if (!operatorId || operatorId.length === 0) {
+          throw new Error(`CRITICAL: Invalid operatorId for user ${user.id}`);
+        }
+
+        // CRITICAL FIX: Verify user exists in DB RIGHT BEFORE creating game session
+        // This catches cases where user was deleted or became invisible after initial checks
+        const userExistsCheck = await db
+          .select({ id: users.id, activeOperatorId: users.activeOperatorId })
+          .from(users)
+          .where(eq(users.id, user.id))
+          .limit(1);
+        
+        if (userExistsCheck.length === 0) {
+          // User doesn't exist - this is the root cause!
+          logger.error(`[CRITICAL] User ${user.id} does NOT exist in DB!`);
+          logger.error(`[CRITICAL] This user was supposedly created earlier but is now missing.`);
+          logger.error(`[CRITICAL] Possible causes:`);
+          logger.error(`  1. User was deleted by cleanup (operatorId mismatch?)`);
+          logger.error(`  2. Transaction was rolled back`);
+          logger.error(`  3. Database connection issue`);
+          
+          // Let's check if any users exist for this operator
+          const usersForOperator = await db
+            .select({ id: users.id })
+            .from(users)
+            .where(eq(users.activeOperatorId, operatorId))
+            .limit(5);
+          logger.error(`[CRITICAL] Users for operator ${operatorId}: ${usersForOperator.length}`);
+          for (const u of usersForOperator) {
+            logger.error(`  [CRITICAL] Existing user: ${u.id}`);
+          }
+          
+          throw new Error(`CRITICAL: User ${user.id} does not exist in DB - FK constraint will fail`);
+        }
+        
+        if (userExistsCheck[0]!.activeOperatorId !== operatorId) {
+          // User exists but has wrong operatorId - this would cause cleanup issues!
+          logger.error(`[CRITICAL] User ${user.id} exists but has WRONG operatorId!`);
+          logger.error(`[CRITICAL] Expected operatorId: ${operatorId}`);
+          logger.error(`[CRITICAL] Actual operatorId: ${userExistsCheck[0]!.activeOperatorId}`);
+          throw new Error(`CRITICAL: User ${user.id} has mismatched operatorId`);
+        }
+        
         // Create game session
         const session = createGameSession(
           user.id,
@@ -367,7 +442,21 @@ async function simulateDays(
           game.provider,
           sessionTime,
         );
-        await sessionBuffer.addAndFlush(session);
+        
+        // Validate session has valid FK references
+        if (!session.id || !session.userId || !session.walletId || !session.operatorId) {
+          throw new Error(`CRITICAL: Game session created with invalid FKs: ${JSON.stringify(session)}`);
+        }
+        
+        // DIAGNOSTIC: Log session creation
+        logger.info(`[DIAGNOSTIC] Creating game_session: userId=${session.userId}, gameId=${session.gameId}, walletId=${session.walletId}`);
+        
+        try {
+          await sessionBuffer.addAndFlush(session);
+        } catch (sessionError) {
+          logger.error(`[DIAGNOSTIC] FAILED to insert game_session for userId=${session.userId}: ${sessionError}`);
+          throw sessionError;
+        }
 
         // Generate spins
         let spins = config.spinsPerSession;
@@ -500,121 +589,227 @@ export async function runHistorical(options: HistoricalOptions): Promise<void> {
   );
 
   // Initialize infrastructure
+  // NOTE: We only init Redis, NOT repositories.
+  // The seeder uses direct Drizzle batch inserts (via batchInsert), NOT the repository layer.
+  // The repository layer has write-back caching which runs a write queue in the background.
+  // This write queue can conflict with the seeder's cleanup operations.
+  // Since the seeder doesn't use repositories, we don't need initRepositories().
+  logger.info("🔧 Initializing infrastructure...");
   initRedis(env.REDIS_URL);
-  initRepositories({ redisUrl: env.REDIS_URL, debug: false });
+  logger.info("  ✅ Redis initialized");
 
   // Clear any stale write queue entries from previous failed runs
   // This prevents FK violation errors when stale entries retry with deleted IDs
+  logger.info("🗑️  Clearing write-queue...");
   await Bun.redis.del("write-queue");
+  logger.info("  ✅ Write-queue cleared");
 
-  const endDate = new Date();
-  const startDate = new Date();
-  startDate.setDate(endDate.getDate() - config.days);
+  logger.info("▶️  Entering main try block...");
+  try {
+    const endDate = new Date();
+    const startDate = new Date();
+    startDate.setDate(endDate.getDate() - config.days);
 
-  // Step 1: Wipe all demo data
-  await cleanupDemoData();
+    // Step 1: Wipe all demo data
+    await cleanupDemoData();
 
-  // Step 2: Create demo operator + products
-  const { operator } = await createDemoOperator();
+    // Step 2: Create demo operator + products
+    const { operator, products: operatorProducts } = await createDemoOperator();
+    
+    // Validate operator was created successfully
+    if (!operator?.id) {
+      throw new Error("CRITICAL: createDemoOperator returned operator without id");
+    }
+    if (!operatorProducts || !Array.isArray(operatorProducts)) {
+      throw new Error("CRITICAL: createDemoOperator returned invalid products array");
+    }
+    
+    // Log operator details for debugging FK issues
+    logger.info(`  Operator details:`);
+    logger.info(`    - id: ${operator.id}`);
+    logger.info(`    - name: ${operator.name}`);
+    logger.info(`    - slug: ${operator.slug}`);
+    logger.info(`    - products count: ${operatorProducts.length}`);
+    
+    // Verify operator exists in DB before proceeding
+    const verifyOperator = await db
+      .select({ id: operators.id })
+      .from(operators)
+      .where(eq(operators.id, operator.id))
+      .limit(1);
+    
+    if (verifyOperator.length === 0) {
+      throw new Error(`CRITICAL: Operator ${operator.id} not found in database after creation`);
+    }
+    logger.info(`  ✅ Operator verified in database`);
+    
+    logger.info(`  Created operator ${operator.id} with ${operatorProducts.length} products`);
 
-  // Step 3: Fetch games from DB
-  const allGames = await db.query.games.findMany();
-  if (allGames.length === 0) {
-    throw new Error("No games found in database. Run the main seed first to populate games.");
+    // Step 3: Fetch games from DB
+    const allGames = await db.query.games.findMany();
+    if (allGames.length === 0) {
+      throw new Error("No games found in database. Run the main seed first to populate games.");
+    }
+
+    const games = allGames.map((g) => ({
+      id: g.id,
+      name: g.name,
+      provider: g.developer,
+      minBet: g.minBet || 20,
+      maxBet: g.maxBet || 500,
+    }));
+
+    logger.info(`  Found ${games.length} games available\n`);
+
+    // Step 4: Generate users + wallets
+    const { generatedUsers, walletMap } = await createUsersAndWallets(
+      operator.id,
+      config,
+      startDate,
+      endDate,
+    );
+
+    // Verify users were created with valid operator_id
+    logger.info("  Verifying users exist in database...");
+    const verifyUsers = await db
+      .select({ id: users.id, activeOperatorId: users.activeOperatorId })
+      .from(users)
+      .where(eq(users.activeOperatorId, operator.id))
+      .limit(10); // Just check first 10
+    
+    if (verifyUsers.length === 0) {
+      throw new Error(`CRITICAL: No users found with operator_id ${operator.id} after creation`);
+    }
+    
+    // Verify user IDs match what we generated
+    for (const user of verifyUsers) {
+      if (!user.id) {
+        throw new Error(`CRITICAL: User record has null/undefined id`);
+      }
+      if (!user.activeOperatorId) {
+        throw new Error(`CRITICAL: User ${user.id} has null/undefined activeOperatorId`);
+      }
+      if (user.activeOperatorId !== operator.id) {
+        throw new Error(`CRITICAL: User ${user.id} has wrong activeOperatorId: ${user.activeOperatorId} !== ${operator.id}`);
+      }
+    }
+    logger.info(`  ✅ Verified ${verifyUsers.length} users exist with correct operator_id`);
+
+    // Step 5: Run daily simulation
+    // DIAGNOSTIC: Verify users exist in DB before starting simulation
+    logger.info("🔍 [DIAGNOSTIC] Verifying users exist in DB before simulation...");
+    const diagnosticUsers = await db
+      .select({ id: users.id, activeOperatorId: users.activeOperatorId })
+      .from(users)
+      .where(eq(users.activeOperatorId, operator.id))
+      .limit(5);
+    
+    logger.info(`  [DIAGNOSTIC] Found ${diagnosticUsers.length} users for operator ${operator.id}`);
+    for (const u of diagnosticUsers) {
+      logger.info(`    [DIAGNOSTIC] User: ${u.id} (operator: ${u.activeOperatorId})`);
+    }
+    
+    if (diagnosticUsers.length === 0) {
+      throw new Error(`CRITICAL: [DIAGNOSTIC] No users found in DB for operator ${operator.id} before simulation!`);
+    }
+    logger.info("  [DIAGNOSTIC] ✅ Users verified in DB");
+    
+    logger.info("");
+    const simResults = await simulateDays(
+      operator.id,
+      generatedUsers,
+      walletMap,
+      config,
+      startDate,
+      games,
+    );
+
+    // Step 6: Validate
+    const ledgerResult = validateLedgers(simResults.ledgers);
+
+    // Step 7: Update wallet balances in DB
+    logger.info("💰 Updating final wallet balances...");
+    for (const user of generatedUsers) {
+      const ledger = simResults.ledgers.get(user.id)!;
+      const snapshot = ledger.getSnapshot();
+      const walletId = walletMap.get(user.id)!;
+
+      await db
+        .update(wallets)
+        .set({
+          creditBalance: snapshot.balance,
+          totalCreditsBet: snapshot.totalBet,
+          totalCreditsWon: snapshot.totalWon,
+          betCount: snapshot.betCount,
+          totalFiatDeposited: snapshot.totalDeposited,
+          totalFiatCashedOut: snapshot.totalWithdrawn,
+          updatedAt: new Date(),
+        })
+        .where(eq(wallets.id, walletId));
+    }
+
+    // Step 8: The seeder uses direct Drizzle batch inserts, NOT the repository write-back cache.
+    // The write queue is only relevant for repository operations, which the seeder doesn't use.
+    // We simply clear the write queue to be safe, but don't call shutdownManager.flushRepositories().
+    logger.info("🗑️  Clearing write-queue before exit...");
+    await Bun.redis.del("write-queue");
+    logger.info("  ✅ Write-queue cleared");
+
+    // Step 9: Report
+    const personaDistribution: Record<string, number> = {};
+    for (const user of generatedUsers) {
+      personaDistribution[user.persona] = (personaDistribution[user.persona] || 0) + 1;
+    }
+
+    const rowsInserted: Record<string, number> = {
+      users: generatedUsers.length,
+      wallets: generatedUsers.length,
+      auth_sessions: generatedUsers.length,
+      ...Object.fromEntries(
+        Object.entries({
+          deposit_logs: simResults.totalDeposits,
+          withdrawal_logs: simResults.totalWithdrawals,
+          bet_logs: simResults.totalBets > 0 ? "see batch" : 0,
+          provider_responses: simResults.totalBets > 0 ? "see batch" : 0,
+          game_sessions: simResults.totalBets > 0 ? "see batch" : 0,
+        }).map(([k, v]) => [k, typeof v === "string" ? 0 : v]),
+      ),
+    };
+
+    printHistoricalReport({
+      mode: modeLabel,
+      durationMs: Date.now() - startTime,
+      operatorId: operator.id,
+      operatorName: operator.name,
+      totalUsers: generatedUsers.length,
+      totalDeposits: simResults.totalDeposits,
+      totalWithdrawals: simResults.totalWithdrawals,
+      totalBets: simResults.totalBets,
+      totalWins: simResults.totalWins,
+      rowsInserted,
+      personaDistribution,
+      ledgerValid: ledgerResult.valid,
+      ledgerErrors: ledgerResult.errors,
+    });
+
+    logger.info("\n✅ Historical simulation complete!");
+  } catch (error) {
+    logger.error(`❌ Historical seeder failed: ${error instanceof Error ? error.message : error}`);
+    if (error instanceof Error && error.stack) {
+      logger.error(error.stack);
+    }
+    // CRITICAL: Clear write queue to prevent stale entries from causing FK errors
+    // We do NOT call shutdownManager.flushRepositories() because:
+    // 1. The seeder uses direct batch inserts, not the write queue
+    // 2. The write queue may contain stale entries from a running server
+    // 3. Flushing it would cause FK errors on deleted users/wallets
+    try {
+      logger.info("🗑️  Clearing write-queue before exit...");
+      await Bun.redis.del("write-queue");
+      logger.info("  ✅ Write-queue cleared");
+    } catch (clearError) {
+      logger.error(`❌ Failed to clear write-queue: ${clearError instanceof Error ? clearError.message : clearError}`);
+    }
+    process.exit(1);
   }
-
-  const games = allGames.map((g) => ({
-    id: g.id,
-    name: g.name,
-    provider: g.developer,
-    minBet: g.minBet || 20,
-    maxBet: g.maxBet || 500,
-  }));
-
-  logger.info(`  Found ${games.length} games available\n`);
-
-  // Step 4: Generate users + wallets
-  const { generatedUsers, walletMap } = await createUsersAndWallets(
-    operator.id,
-    config,
-    startDate,
-    endDate,
-  );
-
-  // Step 5: Run daily simulation
-  logger.info("");
-  const simResults = await simulateDays(
-    operator.id,
-    generatedUsers,
-    walletMap,
-    config,
-    startDate,
-    games,
-  );
-
-  // Step 6: Validate
-  const ledgerResult = validateLedgers(simResults.ledgers);
-
-  // Step 7: Update wallet balances in DB
-  logger.info("💰 Updating final wallet balances...");
-  for (const user of generatedUsers) {
-    const ledger = simResults.ledgers.get(user.id)!;
-    const snapshot = ledger.getSnapshot();
-    const walletId = walletMap.get(user.id)!;
-
-    await db
-      .update(wallets)
-      .set({
-        creditBalance: snapshot.balance,
-        totalCreditsBet: snapshot.totalBet,
-        totalCreditsWon: snapshot.totalWon,
-        betCount: snapshot.betCount,
-        totalFiatDeposited: snapshot.totalDeposited,
-        totalFiatCashedOut: snapshot.totalWithdrawn,
-        updatedAt: new Date(),
-      })
-      .where(eq(wallets.id, walletId));
-  }
-
-  // Step 8: Shutdown
-  await shutdownManager.flushRepositories(10000);
-
-  // Step 9: Report
-  const personaDistribution: Record<string, number> = {};
-  for (const user of generatedUsers) {
-    personaDistribution[user.persona] = (personaDistribution[user.persona] || 0) + 1;
-  }
-
-  const rowsInserted: Record<string, number> = {
-    users: generatedUsers.length,
-    wallets: generatedUsers.length,
-    auth_sessions: generatedUsers.length,
-    ...Object.fromEntries(
-      Object.entries({
-        deposit_logs: simResults.totalDeposits,
-        withdrawal_logs: simResults.totalWithdrawals,
-        bet_logs: simResults.totalBets > 0 ? "see batch" : 0,
-        provider_responses: simResults.totalBets > 0 ? "see batch" : 0,
-        game_sessions: simResults.totalBets > 0 ? "see batch" : 0,
-      }).map(([k, v]) => [k, typeof v === "string" ? 0 : v]),
-    ),
-  };
-
-  printHistoricalReport({
-    mode: modeLabel,
-    durationMs: Date.now() - startTime,
-    operatorId: operator.id,
-    operatorName: operator.name,
-    totalUsers: generatedUsers.length,
-    totalDeposits: simResults.totalDeposits,
-    totalWithdrawals: simResults.totalWithdrawals,
-    totalBets: simResults.totalBets,
-    totalWins: simResults.totalWins,
-    rowsInserted,
-    personaDistribution,
-    ledgerValid: ledgerResult.valid,
-    ledgerErrors: ledgerResult.errors,
-  });
-
-  logger.info("\n✅ Historical simulation complete!");
 }

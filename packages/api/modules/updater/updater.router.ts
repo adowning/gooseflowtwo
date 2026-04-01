@@ -9,6 +9,7 @@ import {
   DownloadLocalFileParamsSchema,
 } from "./updater.schema";
 import * as service from "./updater.service";
+import { logger } from "../../utils/logger";
 
 function compareVersions(v1: string, v2: string): number {
   const parts1 = v1.split(".").map(Number);
@@ -57,7 +58,7 @@ const checkUpdate = publicProcedure
         checksum: latestVersion.checksum,
       };
     } catch (error) {
-      console.error("Error checking for updates:", error);
+      logger.error("Error checking for updates: " + (error instanceof Error ? error.message : error));
       throw new ORPCError("INTERNAL_SERVER_ERROR", {
         message: "Failed to check for updates",
       });
@@ -98,7 +99,7 @@ const uploadUpdate = authed
           changelog = parsed.filter((item: unknown): item is string => typeof item === "string");
         }
       } catch {
-        console.warn("Failed to parse changelog, using empty array");
+        logger.warn("Failed to parse changelog, using empty array");
       }
 
       const { buffer } = await service.saveUpdateFile(file, appId, platform, updateType, version);
@@ -135,7 +136,7 @@ const uploadUpdate = authed
         version: newVersion,
       };
     } catch (error) {
-      console.error("Error uploading update:", error);
+      logger.error("Error uploading update: " + (error instanceof Error ? error.message : error));
       if (error instanceof ORPCError) throw error;
       throw new ORPCError("INTERNAL_SERVER_ERROR", {
         message: error instanceof Error ? error.message : "Failed to upload update",
@@ -167,7 +168,7 @@ const downloadLocalUpdate = publicProcedure
         },
       });
     } catch (error) {
-      console.error("Error downloading update:", error);
+      logger.error("Error downloading update: " + (error instanceof Error ? error.message : error));
       if (error instanceof ORPCError) throw error;
       throw new ORPCError("INTERNAL_SERVER_ERROR", {
         message: "Failed to download file",
@@ -186,7 +187,7 @@ const bundlesLatest = publicProcedure
       try {
         latestBuild = await service.getLatestBuildFromR2();
       } catch (r2Error) {
-        console.warn("R2 lookup failed, falling back to metadata:", r2Error);
+        logger.warn("R2 lookup failed, falling back to metadata: " + (r2Error instanceof Error ? r2Error.message : r2Error));
       }
       if (latestBuild) {
         const versionParts = latestBuild.version.split(".").map(Number);
@@ -209,7 +210,7 @@ const bundlesLatest = publicProcedure
         bundleId: null,
       };
     } catch (error) {
-      console.error("Error checking for bundle update:", error);
+      logger.error("Error checking for bundle update: " + (error instanceof Error ? error.message : error));
       return {
         artifactType: "zip" as const,
         bundleId: null,

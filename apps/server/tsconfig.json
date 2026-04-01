@@ -1,14 +1,23 @@
 {
   "extends": "../../packages/core/config/tsconfig.base.json",
-  "include": ["src/**/*", "scripts/**/*", "../../packages/api/**/*"],
+  "include": [
+    "src/**/*",
+    "scripts/**/*",
+    "../../packages/api/**/*"
+  ],
   "compilerOptions": {
     "rootDir": "../../",
     "composite": true,
     "outDir": "dist",
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": [
+        "./src/*"
+      ]
     },
-    "jsx": "react-jsx"
+    "jsx": "react-jsx",
+    "types": [
+      "bun"
+    ]
   },
   "exclude": [
     "node_modules",

@@ -9,7 +9,7 @@ import VaultJson from "@/assets/anim/vault.json";
 
 // Composables
 import { useEventManager } from "@/composables/useEventManager";
-import { useMonitor } from "@/composables/useMonitor";
+import { transformRawSpriteJsonToSpriteData } from "@/components/common/transformSpriteData";
 
 // Stores
 
@@ -36,6 +36,10 @@ const { userWithRelations } = storeToRefs(authStore);
 
 const showBottomBar = ref(true);
 const pressed = ref(false);
+
+const rewardsSpriteData = computed(() => {
+  return transformRawSpriteJsonToSpriteData(RewardsJson, "/images/bottom/rewards.webp");
+});
 
 // Event Handlers
 function handleHideBottomBar() {
@@ -128,16 +132,17 @@ onUnmounted(() => {
 
         <!-- Battles/Leaderboard Button -->
         <div class="wn-btn-item" @click="changeLeaderBoardOpen">
-          <VGSprite
+          <SpriteAnimation
             id="leader"
+            animation-name="leader"
             class="flex"
-            image-src="/images/bottom/leadernew.webp"
-            :sprite-sheet-data="LeaderJson"
+            spritesheet-url="/images/bottom/leadernew.webp"
+            :sprite-data="transformRawSpriteJsonToSpriteData(LeaderJson)"
             style="background-repeat: no-repeat; z-index: 10; margin-top: -58px; margin-right: 5px"
             :speed="30"
-            :delay="3500"
-            :offset="12000"
+            :loop-delay="12000"
             :autoplay="true"
+            :loop="true"
           />
           <span class="glow rounded-lg px-1" style="font-size: 16px; line-height: 1.3"
             >Battles</span
@@ -175,11 +180,12 @@ onUnmounted(() => {
         <div :class="isMobile ? 'flex w-3' : 'flex w-5'" />
         <!-- Rewards Button (Mobile only as inline button) -->
         <div class="wn-btn-item pt-1" style="margin-top: 20px" @click="toggleVipOpen">
-          <VGSprite
+          <SpriteAnimation
             id="RewardsIcon"
+            animation-name="rewards"
             class="flex"
-            image-src="/images/bottom/rewards.webp"
-            :sprite-sheet-data="RewardsJson"
+            spritesheet-url="/images/bottom/rewards.webp"
+            :sprite-data="rewardsSpriteData"
             style="
               background-repeat: no-repeat;
               z-index: 10;
@@ -188,10 +194,10 @@ onUnmounted(() => {
               margin-left: 40px;
               transform: scale(0.8) translateY(35px) translateX(20px);
             "
-            :speed="60"
-            :delay="9000"
-            :offset="2000"
+            :speed="20"
+            :loop-delay="9000"
             :autoplay="true"
+            :loop="true"
           />
           <span
             class="glow align-center justify-center rounded-lg pr-2"

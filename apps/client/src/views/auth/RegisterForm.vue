@@ -45,7 +45,7 @@ const handleSignUp = async () => {
 
 <template>
   <div class="register-form-content">
-    <form class="flip-card__form flex flex-col gap-2 mt-4 onacona" @submit.prevent="handleSignUp">
+    <form class="flip-card__form flex flex-col gap-2 mt-4" @submit.prevent="handleSignUp">
       <input
         v-model="formData.username"
         type="text"
@@ -55,7 +55,7 @@ const handleSignUp = async () => {
         :disabled="isAuthLoading"
       />
 
-      <div class="password-input-wrapper onacona">
+      <div class="password-input-wrapper">
         <input
           v-model="formData.password"
           :type="showPassword ? 'text' : 'password'"
@@ -152,8 +152,9 @@ const handleSignUp = async () => {
   border-radius: 8px;
   border: 1px solid rgba(231, 188, 252, 0.3);
   background: rgba(8, 1, 8, 0.6);
-  font-size: 22px;
-  font-weight: 800;
+  font-family: "Onacona", sans-serif !important;
+  font-size: 26px !important;
+  font-weight: 900 !important;
   color: #fff;
   padding: 0 16px;
   outline: none;

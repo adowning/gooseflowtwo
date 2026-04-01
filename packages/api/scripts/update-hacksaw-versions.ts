@@ -1,10 +1,11 @@
 import { db, games, sql } from "@cashflow/core";
-import gameNumbers from "../../../apps/client/src/components/games/hacksaw/config/game-numbers.json";
+import gameNumbers from "./game-numbers.json";
+import { logger } from "../utils/logger";
 
 async function main() {
   const hacksawGames = gameNumbers.hacksaw;
 
-  console.log("🚀 Starting Hacksaw game versions update...");
+  logger.info("🚀 Starting Hacksaw game versions update...");
   let totalUpdated = 0;
 
   for (const [key, data] of Object.entries(hacksawGames)) {
@@ -27,19 +28,19 @@ async function main() {
     if (result.length > 0) {
       const firstResult = result[0];
       if (firstResult) {
-        console.log(`✅ Updated ${key} (${firstResult.id}) -> ${newVersion}`);
+        logger.info(`✅ Updated ${key} (${firstResult.id}) -> ${newVersion}`);
       }
       totalUpdated += result.length;
     } else {
-      console.log(`⚠️  Could not find game: ${key} (ID: ${id})`);
+      logger.warn(`⚠️  Could not find game: ${key} (ID: ${id})`);
     }
   }
 
-  console.log(`\n✨ Update complete! Total rows updated: ${totalUpdated}`);
+  logger.info(`\n✨ Update complete! Total rows updated: ${totalUpdated}`);
   process.exit(0);
 }
 
 main().catch((err) => {
-  console.error("❌ Update failed:", err);
+  logger.error("❌ Update failed: " + err);
   process.exit(1);
 });

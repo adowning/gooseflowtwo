@@ -3,6 +3,7 @@ import { EventPublisher } from "@orpc/server";
 import { type Channel, createChannel, createSession, type Session } from "better-sse";
 import type { TypedEvent } from "../modules/events/events.router";
 import { presenceService } from "../modules/users/presence.service";
+import { logger } from "../utils/logger";
 
 /**
  * StreamService
@@ -61,7 +62,7 @@ export class StreamService {
   private initListeners(): void {
     // Listen for ALL events on the internal eventBus and fan them out.
     eventBus.onAny((event, payload: unknown) => {
-      console.log(`[StreamService] Received event: ${event as string}`, payload);
+      logger.debug(`[StreamService] Received event: ${event as string} ${JSON.stringify(payload)}`);
 
       const eventName = event as string;
       const payloadObj = payload as Record<string, unknown> | null | undefined;
@@ -127,7 +128,7 @@ export class StreamService {
         // Global broadcast for oRPC subscribers:
         // Iterate over all online users and publish to their specific channels.
         const onlineUsers = presenceService.getOnlineUsersSnapshot();
-        console.log(
+        logger.debug(
           `[StreamService] Global broadcast of ${eventName} to ${onlineUsers.length} users`,
         );
         for (const u of onlineUsers) {

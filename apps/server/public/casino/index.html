@@ -8,7 +8,7 @@
       content="width=device-width,height=device-height,minimum-scale=1,maximum-scale=1,user-scalable=no,minimal-ui"
     />
     <title>Casino Game</title>
-    <script src="/relaxPatch.js"></script>
+    <script src="/public/relaxPatch.js"></script>
     <script
       defer
       src="https://cloud.umami.is/script.js"
@@ -38,13 +38,10 @@
           .then((gameHtml) => {
             // 1. Inject the patch script immediately after <head>
             // 2. Inject a <base> tag so the game's relative assets (images/css) load from the correct folder
-            const modifiedHtml = gameHtml
-              .replace("<head>", `<head><base href="${gameFolder}">`)
-              .replace(
-                "<head>",
-                `<head><script src="/relaxPatch.js"></script>`,
-              );
-
+            const modifiedHtml = gameHtml.replace(
+              /<head>/i,
+              `<head><base href="${gameFolder}"><script src="/public/relaxPatch.js"><\/script>`,
+            );
             // 3. Overwrite the current page with the patched game
             document.open();
             document.write(modifiedHtml);

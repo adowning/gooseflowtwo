@@ -31,7 +31,6 @@
     "**/.turbo",
     "apps/dashboard",
     "temp",
-    "packages/core/db/_archive",
     "infra",
     "docs",
     "docs/conductor"

@@ -27,7 +27,7 @@ export const nolimitRouter = o.router({
       console.log("gameSession", gameSession);
       const token = gameSession.token;
 
-      const gameUrl = `/nolimit/index.html?game=${input.gameName.replace("NLC", "")}&version=${gameSession.gameVersion}&token=${token}&gameSessionId=${gameSession.gameSessionId}&apiUrl=wss://api.cashflowcasino.com/ws/nolimit:${gameSession.gameName}`;
+      const gameUrl = `https://api.cashflowcasino.com/public/nolimit/index.html?game=${input.gameName.replace("NLC", "")}&version=${gameSession.gameVersion}&token=${token}&gameSessionId=${gameSession.gameSessionId}&apiUrl=wss://api.cashflowcasino.com/ws/nolimit:${gameSession.gameName}`;
 
       return {
         gameUrl,

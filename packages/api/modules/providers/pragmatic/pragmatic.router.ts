@@ -54,7 +54,7 @@ export const pragmaticRouter = o.router({
       };
       const symbol = gameSymbolMap[gameName] || "vs20olympgate";
 
-      const gameUrl = `${BASE_URL}/pragmatic/${gameName}/gs2c/html5Game.html?extGame=1&symbol=${symbol}&gname=${encodeURIComponent(gameName)}&jurisdictionID=99&mgckey=stylename@generic~SESSION@${token}&token=${token}`;
+      const gameUrl = `https://api.cashflowcasino.com/public/pragmatic/${gameName}/gs2c/html5Game.html?extGame=1&symbol=${symbol}&gname=${encodeURIComponent(gameName)}&jurisdictionID=99&mgckey=stylename@generic~SESSION@${token}&token=${token}`;
 
       console.log("🚀 ~ pragmatic.router.ts:31 gameUrl", gameUrl);
 

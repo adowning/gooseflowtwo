@@ -11,6 +11,7 @@ import { authed } from "../../index";
 import { streamService } from "../../libs/stream.service";
 import { dailyLoginBonusConfigService } from "./daily-login-config";
 import { operatorService } from "./operator.service";
+import { logger } from "../../utils/logger";
 
 const getOverview = authed.handler(async ({ context }) => {
   const operatorId = context.userContext.user.activeOperatorId;
@@ -91,7 +92,7 @@ const stream = authed.output(eventIterator(OperatorEventSchema)).handler(async f
     for await (const event of streamService.operatorPublisher.subscribe(id, {
       signal,
     })) {
-      console.log(`[OperatorsStream] Relaying event to operator ${operatorId}: ${event.type}`);
+      logger.debug(`[OperatorsStream] Relaying event to operator ${operatorId}: ${event.type}`);
       enqueue({ type: event.type, data: event.data });
     }
   };
@@ -109,7 +110,7 @@ const stream = authed.output(eventIterator(OperatorEventSchema)).handler(async f
       botPump = pumpOperator(botOp.id);
     }
   } catch (err) {
-    console.error("[OperatorsStream] Failed to look up BOT_OP operator:", err);
+    logger.error("[OperatorsStream] Failed to look up BOT_OP operator: " + (err instanceof Error ? err.message : err));
   }
 
   try {

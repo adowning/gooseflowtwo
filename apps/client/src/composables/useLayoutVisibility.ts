@@ -84,20 +84,25 @@ export function useLayoutVisibility() {
    *
    * Special case: On game overlay routes, navigation is shown once NLC_LOADER_READY is received.
    */
-  const shouldShowNavigation = computed(() => {
-    // For game overlay routes, show TopBar once the game loader signals readiness
-    if (isGameOverlayRoute.value && isGameLoaderReady.value) {
-      return hasValidUserContext.value && activeModal.value === null && !isChatOpen.value;
-    }
+const shouldShowNavigation = computed(() => {
+  // Always show navigation on home route
+  if (route.path === "/home" || route.path === "/") {
+    return hasValidUserContext.value;
+  }
 
-    // Standard logic for other routes
-    return (
-      hasValidUserContext.value &&
-      !isFullscreenRoute.value &&
-      activeModal.value === null &&
-      !isChatOpen.value
-    );
-  });
+  // for game overlay routes, show TopBar once the game loader signals readiness
+  if (isGameOverlayRoute.value && isGameLoaderReady.value) {
+    return hasValidUserContext.value && activeModal.value === null && !isChatOpen.value;
+  }
+
+  // Standard logic for other routes
+  return (
+    hasValidUserContext.value &&
+    !isFullscreenRoute.value &&
+    activeModal.value === null &&
+    !isChatOpen.value
+  );
+});
   const shouldShowBottomBarGame = computed(() => {
     return isGameLoaderReady.value;
   });

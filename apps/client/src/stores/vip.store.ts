@@ -272,6 +272,124 @@ export const useVipStore = defineStore(
       spinResult.value = null;
     }
 
+    // Daily Wheel types
+    type PrizeTier = "common" | "rare" | "epic" | "legendary";
+
+    type WheelSegment = {
+      id: string;
+      label: string;
+      amount: number;
+      tier: PrizeTier;
+      probability: number;
+    };
+
+    type DailyWheelConfig = {
+      segments: WheelSegment[];
+      vipMultipliers: Record<string, number>;
+      minVipLevel: number;
+    };
+
+    type DailyWheelStatus = {
+      canSpin: boolean;
+      timeUntilNextSpin: number; // milliseconds
+      lastSpinAt: string | null; // ISO timestamp
+      spinsRemaining: number;
+      vipLevel: number;
+    };
+
+    type SpinWheelResult = {
+      segmentId: string;
+      label: string;
+      amount: number;
+      tier: PrizeTier;
+      newBalance: number;
+      vipMultiplier: number;
+    };
+
+    type DailyWheelHistoryEntry = {
+      id: string;
+      segmentId: string;
+      label: string;
+      amount: number;
+      tier: PrizeTier;
+      vipMultiplier: number;
+      createdAt: string;
+    };
+
+    // Daily Wheel state
+    const dailyWheelStatus = ref<DailyWheelStatus | null>(null);
+    const dailyWheelConfig = ref<DailyWheelConfig | null>(null);
+    const dailyWheelHistory = ref<DailyWheelHistoryEntry[]>([]);
+    const isDailyWheelSpinning = ref(false);
+    const dailyWheelResult = ref<SpinWheelResult | null>(null);
+
+    // Daily Wheel actions
+    async function fetchDailyWheelStatus() {
+      try {
+        const response = await apiClient.bonus.getDailyWheelStatus({});
+        dailyWheelStatus.value = response as unknown as DailyWheelStatus;
+      } catch (error) {
+        console.error("Failed to fetch Daily Wheel status:", error);
+      }
+    }
+
+    async function fetchDailyWheelConfig() {
+      try {
+        const response = await apiClient.bonus.getDailyWheelConfig({});
+        dailyWheelConfig.value = response as unknown as DailyWheelConfig;
+      } catch (error) {
+        console.error("Failed to fetch Daily Wheel config:", error);
+      }
+    }
+
+    async function spinDailyWheel(): Promise<SpinWheelResult> {
+      isDailyWheelSpinning.value = true;
+      try {
+        const result = await apiClient.bonus.spinDailyWheel({});
+        dailyWheelResult.value = result as unknown as SpinWheelResult;
+        // Refresh status after spin
+        await fetchDailyWheelStatus();
+        return dailyWheelResult.value;
+      } catch (error) {
+        console.error("Daily Wheel spin failed:", error);
+        throw error;
+      } finally {
+        isDailyWheelSpinning.value = false;
+      }
+    }
+
+    async function fetchDailyWheelHistory(limit = 10) {
+      try {
+        const response = await apiClient.bonus.getDailyWheelHistory({ limit });
+        dailyWheelHistory.value = response.history as unknown as DailyWheelHistoryEntry[];
+      } catch (error) {
+        console.error("Failed to fetch Daily Wheel history:", error);
+      }
+    }
+
+    function clearDailyWheelResult() {
+      dailyWheelResult.value = null;
+    }
+
+    // Format time until next spin as readable string
+    function getTimeUntilNextSpin(): string {
+      if (!dailyWheelStatus.value) return "";
+      const ms = dailyWheelStatus.value.timeUntilNextSpin;
+      if (ms <= 0) return "Ready!";
+
+      const hours = Math.floor(ms / (1000 * 60 * 60));
+      const minutes = Math.floor((ms % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((ms % (1000 * 60)) / 1000);
+
+      if (hours > 0) {
+        return `${hours}h ${minutes}m`;
+      }
+      if (minutes > 0) {
+        return `${minutes}m ${seconds}s`;
+      }
+      return `${seconds}s`;
+    }
+
     return {
       // State
       vipInfo,
@@ -323,6 +441,21 @@ export const useVipStore = defineStore(
       sendPhoneVerification,
       verifyPhoneCode,
       setPhoneVerified,
+
+      // Daily Wheel state
+      dailyWheelStatus,
+      dailyWheelConfig,
+      dailyWheelHistory,
+      isDailyWheelSpinning,
+      dailyWheelResult,
+
+      // Daily Wheel actions
+      fetchDailyWheelStatus,
+      fetchDailyWheelConfig,
+      spinDailyWheel,
+      fetchDailyWheelHistory,
+      clearDailyWheelResult,
+      getTimeUntilNextSpin,
     };
   },
   {

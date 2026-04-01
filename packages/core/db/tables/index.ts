@@ -1,6 +1,5 @@
 // Barrel export for all table modules
 
-export * from "../types/providers";
 export * from "./bonus/daily_login";
 export * from "./chat/chat_bans";
 export * from "./chat/chat_blocks";
@@ -17,7 +16,6 @@ export * from "./gameplay/blackjack_games";
 export * from "./gameplay/game_sessions";
 export * from "./gameplay/games";
 export * from "./gameplay/provider_responses";
-export * from "./gameplay/spin_logs";
 export * from "./gameplay/user_favorites";
 export * from "./operators/operator_daily_stats";
 // export * from "./users/sessions"

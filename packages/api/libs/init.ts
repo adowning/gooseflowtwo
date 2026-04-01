@@ -1,6 +1,7 @@
 import { registerSessionHook } from "@cashflow/core";
 import { eventBus } from "@cashflow/core/events";
 import { streamService } from "./stream.service";
+import { logger } from "../utils/logger";
 
 /**
  * Initialize API services and register session enrichment hooks.
@@ -24,7 +25,7 @@ import { streamService } from "./stream.service";
  * ```
  */
 export async function initializeApiServices(): Promise<void> {
-  console.log("[API Services] Initializing API services...");
+  logger.info("[API Services] Initializing API services...");
 
   // Start relay services to handle event -> transport translations
   // socketRelayService;
@@ -45,9 +46,8 @@ export async function initializeApiServices(): Promise<void> {
         const vipInfo = await vipService.getVipInfo(userId);
         return { vipInfo: vipInfo ?? undefined };
       } catch (error) {
-        console.error(
-          "[VIP Hook] Failed to enrich session:",
-          error instanceof Error ? error.message : error,
+        logger.error(
+          "[VIP Hook] Failed to enrich session: " + (error instanceof Error ? error.message : error),
         );
         // Fail open - return undefined VIP info instead of blocking auth
         return { vipInfo: undefined };
@@ -69,7 +69,7 @@ export async function initializeApiServices(): Promise<void> {
     // console.debug(`[Activity Event] ${eventType}: ${JSON.stringify(payload)}`)
   });
 
-  console.log("[API Services] Initialization complete");
+  logger.info("[API Services] Initialization complete");
 }
 
 /**

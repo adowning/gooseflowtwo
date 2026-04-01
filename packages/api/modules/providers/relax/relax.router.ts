@@ -6,9 +6,9 @@ import { processSpin } from "../../gameplay";
 import { gameSessionService } from "../../gameSession/gameSession.service";
 import {
   mapRelaxToUnified,
-  type RedTigerRequest,
   RelaxInitRequestSchema,
   type RelaxInitResponse,
+  type RelaxSpinRequest,
 } from "./schema";
 
 const RELAXG_API_URL = env.RELAXG_API_BASE_URL;
@@ -82,7 +82,7 @@ export const relaxRouter = o.router({
 
       try {
         const result = await processSpin(
-          input as RedTigerRequest,
+          input as RelaxSpinRequest,
           activeSession,
           "relax",
           RELAXG_API_URL_PLAY,

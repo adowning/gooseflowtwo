@@ -12,6 +12,7 @@
 
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { logger } from "./logger";
 
 // Parse command line args for custom URL
 const args = process.argv.slice(2);
@@ -65,7 +66,7 @@ function parseNgdataFile(
         }
       }
     } catch (error) {
-      console.error(`Failed to parse line ${i + 1}:`, error);
+      logger.error(`Failed to parse line ${i + 1}: ${error}`);
     }
   }
 
@@ -96,7 +97,7 @@ function sendAndWait(
           resolve(response);
         }
       } catch (error) {
-        console.error("Failed to parse response:", error);
+        logger.error("Failed to parse response: " + error);
       }
     };
 
@@ -109,15 +110,15 @@ function sendAndWait(
  * Main test function
  */
 async function runTest(): Promise<void> {
-  console.log("[NetGame Test Rig] Starting...");
-  console.log(`[NetGame Test Rig] Target URL: ${TARGET_WS_URL}`);
-  console.log("[NetGame Test Rig] Connecting...");
+  logger.info("[NetGame Test Rig] Starting...");
+  logger.info(`[NetGame Test Rig] Target URL: ${TARGET_WS_URL}`);
+  logger.info("[NetGame Test Rig] Connecting...");
 
   // Read and parse ngdata.json
   const ngdataContent = readFileSync(NGDATA_PATH, "utf-8");
   const messages = parseNgdataFile(ngdataContent);
 
-  console.log(
+  logger.info(
     `[NetGame Test Rig] Parsed ${messages.length} request/response pairs from ngdata.json`,
   );
 
@@ -126,12 +127,12 @@ async function runTest(): Promise<void> {
 
   await new Promise<void>((resolve, reject) => {
     ws.addEventListener("open", () => {
-      console.log("[NetGame Test Rig] Connected!");
+      logger.info("[NetGame Test Rig] Connected!");
       resolve();
     });
 
     ws.addEventListener("error", (error) => {
-      console.error("[NetGame Test Rig] Connection error:", error);
+      logger.error("[NetGame Test Rig] Connection error: " + error);
       reject(error);
     });
   });
@@ -142,13 +143,13 @@ async function runTest(): Promise<void> {
   for (let i = 0; i < messages.length; i++) {
     const { request, response: expectedResponse } = messages[i]!;
 
-    console.log(`\n[NetGame Test Rig] Step ${i + 1}/${messages.length}`);
-    console.log(`[NetGame Test Rig] Sending: ${request.action}`);
+    logger.info(`\n[NetGame Test Rig] Step ${i + 1}/${messages.length}`);
+    logger.info(`[NetGame Test Rig] Sending: ${request.action}`);
 
     // Replace sessionId if we have one
     if (sessionId && request.sesId === "") {
       request.sesId = sessionId;
-      console.log(`[NetGame Test Rig] Using sessionId: ${sessionId}`);
+      logger.info(`[NetGame Test Rig] Using sessionId: ${sessionId}`);
     }
 
     try {
@@ -156,35 +157,35 @@ async function runTest(): Promise<void> {
         expectedResponse?.action || request.action.replace("Request", "Response");
       const response = await sendAndWait(ws, request, expectedAction);
 
-      console.log(`[NetGame Test Rig] Received: ${response.action}`);
+      logger.info(`[NetGame Test Rig] Received: ${response.action}`);
 
       // Extract sessionId from CheckBrokenGameResponse
       if (response.action === "CheckBrokenGameResponse" && response.sesId) {
         sessionId = response.sesId;
-        console.log(`[NetGame Test Rig] Extracted sessionId: ${sessionId}`);
+        logger.info(`[NetGame Test Rig] Extracted sessionId: ${sessionId}`);
       }
 
       // Log response data (truncated for large responses)
       if (response.data) {
         const dataStr = JSON.stringify(response.data);
         if (dataStr.length > 200) {
-          console.log(`[NetGame Test Rig] Response data: ${dataStr.substring(0, 200)}...`);
+          logger.info(`[NetGame Test Rig] Response data: ${dataStr.substring(0, 200)}...`);
         } else {
-          console.log(`[NetGame Test Rig] Response data: ${dataStr}`);
+          logger.info(`[NetGame Test Rig] Response data: ${dataStr}`);
         }
       }
     } catch (error) {
-      console.error(`[NetGame Test Rig] Error at step ${i + 1}:`, error);
+      logger.error(`[NetGame Test Rig] Error at step ${i + 1}: ${error}`);
       break;
     }
   }
 
-  console.log("\n[NetGame Test Rig] Test complete!");
+  logger.info("\n[NetGame Test Rig] Test complete!");
   ws.close();
 }
 
 // Run the test
 runTest().catch((error) => {
-  console.error("[NetGame Test Rig] Fatal error:", error);
+  logger.error("[NetGame Test Rig] Fatal error: " + error);
   process.exit(1);
 });

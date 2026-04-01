@@ -1,6 +1,7 @@
 import { eventBus } from "@cashflow/core";
 import { z } from "zod";
 import { authed } from "../../libs/context";
+import { logger } from "../../utils/logger";
 
 /**
  * Test Router
@@ -13,7 +14,7 @@ export const testRouter = {
     .handler(async ({ context, input }) => {
       const userId = context.userContext.user.id;
 
-      console.log(`[Test] Firing test win for user ${userId}: ${input.amount}`);
+      logger.info(`[Test] Firing test win for user ${userId}: ${input.amount}`);
 
       eventBus.emit("wallet.balance_updated", {
         userId,
@@ -31,7 +32,7 @@ export const testRouter = {
     .handler(async ({ context, input }) => {
       const userId = context.userContext.user.id;
 
-      console.log(`[Test] Firing test XP for user ${userId}: ${input.amount}`);
+      logger.info(`[Test] Firing test XP for user ${userId}: ${input.amount}`);
 
       eventBus.emit("vip.xp_increase", {
         userId,

@@ -150,6 +150,33 @@ export const RelaxInitRequestSchema = z
     immediatePayouts: z.boolean().nullish(),
     clientversion: z.string().nullish(),
     jurisdiction: z.string().nullish(),
+    // RedTiger-specific fields for play requests
+    token: z.string().nullable().optional(),
+    sessionId: z.string().optional(),
+    playMode: z.string().optional(),
+    gameId: z.string().optional(),
+    stake: z.number().optional(),
+    bonusId: z.string().optional(),
+    extras: z.string().optional(),
+    gameMode: z.number().optional(),
+    userData: z
+      .object({
+        userId: z.union([z.string(), z.number()]),
+        hash: z.string(),
+        affiliate: z.string(),
+        lang: z.string(),
+        channel: z.string(),
+        userType: z.string(),
+        fingerprint: z.string(),
+      })
+      .optional(),
+    custom: z
+      .object({
+        siteId: z.string().optional(),
+        extras: z.string().optional(),
+        context: z.unknown().optional(),
+      })
+      .optional(),
   })
   .passthrough();
 
@@ -222,7 +249,7 @@ export const RedTigerRequestSchema = z
     playMode: z.string(),
     gameId: z.string(),
     userData: z.object({
-      userId: z.string().or(z.number()),
+      userId: z.number(),
       hash: z.string(),
       affiliate: z.string(),
       lang: z.string(),
@@ -232,9 +259,11 @@ export const RedTigerRequestSchema = z
     }),
     custom: z.object({
       siteId: z.string(),
-      extras: z.string().optional(),
+      extras: z.string(),
       context: z.unknown().optional(),
     }),
+    bonusId: z.string(),
+    gameMode: z.number(),
     temporary: z
       .object({
         _rtgFullUrl: z.string().optional(),

@@ -8,7 +8,7 @@ export * as blackjackMessage from "./tables/gameplay/blackjack_message";
 export * as gameSessions from "./tables/gameplay/game_sessions";
 export * as games from "./tables/gameplay/games";
 export * as redtigerSettings from "./tables/gameplay/redtiger_settings";
-export * as spinLogs from "./tables/gameplay/spin_logs";
+export * as providerResponses from "./tables/gameplay/provider_responses";
 export * as operatorDailyStats from "./tables/operators/operator_daily_stats";
 export * as operators from "./tables/operators/operators";
 export * as products from "./tables/operators/products";

@@ -1,6 +1,7 @@
 import type { UserContext, UserWithRelations } from "@cashflow/core";
 import z from "zod";
 import { authed } from "../../libs/context";
+import { logger } from "../../utils/logger";
 import { affiliateService } from "../affiliates/affiliate.service";
 import { presenceService } from "./presence.service";
 import { usersService } from "./users.service";
@@ -75,7 +76,7 @@ const getMyGameStats = authed.handler(async ({ context }) => {
 const getRecentGames = authed
   .input(z.object({ id: z.string(), page: z.number(), limit: z.number() }))
   .handler(async ({ input }) => {
-    console.log("getrecnet games called");
+    logger.debug("getrecnet games called");
     return usersService.getRecentGames(input.id, input.page, input.limit);
   });
 

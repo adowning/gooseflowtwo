@@ -1,5 +1,6 @@
 import { and, betLogs, db, eq, gte, sql } from "@cashflow/core";
 import { env } from "@cashflow/core/config/server.env";
+import { logger } from "../../utils/logger";
 
 /**
  * ReconciliationService
@@ -37,12 +38,12 @@ export class ReconciliationService {
     const isDev = env.NODE_ENV === "development";
     const initialDelayMs = isDev ? 5 * 60 * 1000 : 0; // 5 min in dev, immediate in prod
 
-    console.log(
+    logger.info(
       `[ReconciliationService] Starting ${isDev ? "(dev mode: 5min delay)" : "(production)"} reconciliation checks`,
     );
 
     if (isDev) {
-      console.log("[ReconciliationService] Dev mode: First reconciliation in 5 minutes...");
+      logger.info("[ReconciliationService] Dev mode: First reconciliation in 5 minutes...");
     }
 
     // Schedule first run with delay (5min in dev, immediate in prod)
@@ -63,7 +64,7 @@ export class ReconciliationService {
     if (this.timer) {
       clearInterval(this.timer);
       this.timer = null;
-      console.log("[ReconciliationService] Stopped");
+      logger.info("[ReconciliationService] Stopped");
     }
   }
 
@@ -72,7 +73,7 @@ export class ReconciliationService {
    */
   private async runReconciliation(): Promise<void> {
     const startTime = Date.now();
-    console.log(`[ReconciliationService] Starting reconciliation at ${new Date().toISOString()}`);
+    logger.info(`[ReconciliationService] Starting reconciliation at ${new Date().toISOString()}`);
 
     try {
       const allOperators = await db.query.operators.findMany({
@@ -99,11 +100,11 @@ export class ReconciliationService {
       this.lastReconciliationAt = new Date();
       const duration = Date.now() - startTime;
 
-      console.log(
+      logger.info(
         `[ReconciliationService] Completed in ${duration}ms. Checked: ${totalChecked}, Discrepancies: ${discrepanciesFound}`,
       );
     } catch (err) {
-      console.error("[ReconciliationService] Reconciliation failed:", err);
+      logger.error("[ReconciliationService] Reconciliation failed: " + (err instanceof Error ? err.message : err));
     }
   }
 
@@ -159,7 +160,7 @@ export class ReconciliationService {
         recentNetChange: expectedNetChange,
       };
     } catch (err) {
-      console.error(`[ReconciliationService] Failed to reconcile operator ${operator.id}:`, err);
+      logger.error(`[ReconciliationService] Failed to reconcile operator ${operator.id}: ` + (err instanceof Error ? err.message : err));
       return {
         operatorId: operator.id,
         operatorName: operator.name,
@@ -185,19 +186,19 @@ export class ReconciliationService {
     const expectedDollars = (result.expectedNetChange / 100).toFixed(2);
     const actualDollars = (result.actualNetChange / 100).toFixed(2);
 
-    console.error("╔══════════════════════════════════════════════════════════════╗");
-    console.error("║           OPERATOR BALANCE DISCREPANCY DETECTED              ║");
-    console.error("╚══════════════════════════════════════════════════════════════╝");
-    console.error(`Operator:        ${operator.name} (${operator.id})`);
-    console.error(`Discrepancy:       $${discrepancyDollars}`);
-    console.error(`Expected Balance:  $${expectedDollars}`);
-    console.error(`Actual Balance:    $${actualDollars}`);
-    console.error(`Recent Bets:       ${result.recentBetCount}`);
-    console.error(`Timestamp:         ${new Date().toISOString()}`);
-    console.error("═══════════════════════════════════════════════════════════════");
-    console.error("ACTION REQUIRED: Manual investigation needed.");
-    console.error("Auto-correction is DISABLED for safety.");
-    console.error("═══════════════════════════════════════════════════════════════");
+    logger.error("╔══════════════════════════════════════════════════════════════╗");
+    logger.error("║           OPERATOR BALANCE DISCREPANCY DETECTED              ║");
+    logger.error("╚══════════════════════════════════════════════════════════════╝");
+    logger.error(`Operator:        ${operator.name} (${operator.id})`);
+    logger.error(`Discrepancy:       $${discrepancyDollars}`);
+    logger.error(`Expected Balance:  $${expectedDollars}`);
+    logger.error(`Actual Balance:    $${actualDollars}`);
+    logger.error(`Recent Bets:       ${result.recentBetCount}`);
+    logger.error(`Timestamp:         ${new Date().toISOString()}`);
+    logger.error("═══════════════════════════════════════════════════════════════");
+    logger.error("ACTION REQUIRED: Manual investigation needed.");
+    logger.error("Auto-correction is DISABLED for safety.");
+    logger.error("═══════════════════════════════════════════════════════════════");
 
     // TODO: Integrate with your alerting system (Discord, Slack, PagerDuty, etc.)
     // Example: await sendAlert({ type: 'BALANCE_DISCREPANCY', ...result });

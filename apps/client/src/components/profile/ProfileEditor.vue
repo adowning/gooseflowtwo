@@ -2,12 +2,24 @@
 import type { UserWithRelations } from "@cashflow/core/db";
 import { ChevronLeft, Pencil } from "lucide-vue-next";
 import { storeToRefs } from "pinia";
-import { computed, ref } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { useMonitor } from "@/composables/useMonitor";
 import { useAuthStore } from "@/stores/auth.store";
+import { useUserStore } from "@/stores/user.store";
 
 const authStore = useAuthStore();
 const { userWithRelations } = storeToRefs(authStore);
 const userStore = useUserStore();
+const { isMobile } = useMonitor();
+
+const thumbWidth = ref("20%");
+const thumbLeft = ref("0%");
+const isDraggingThumb = ref(false);
+const thumbStartX = ref(0);
+const thumbStartLeft = ref(0);
+const isScrollable = ref(false);
+const scrollbarTrack = ref<HTMLElement | null>(null);
+let dragRafId: number | null = null;
 
 const user = computed(() => userWithRelations.value || ({} as UserWithRelations));
 
@@ -61,6 +73,7 @@ async function openAvatarModal() {
     const index = avatars.indexOf(currentAvatar);
     if (index !== -1) {
       const itemWidth = 150; // Item width (120) + gap (30)
+      // On mount/open, centering the current avatar
       carouselRef.value.scrollLeft = index * itemWidth;
     }
   }
@@ -85,7 +98,153 @@ function handleScroll(e: Event) {
   if (index >= 0 && index < avatars.length) {
     selectedAvatar.value = avatars[index]!;
   }
+  updateScrollbar();
 }
+
+function updateScrollbar() {
+  if (!carouselRef.value || !scrollbarTrack.value) return;
+
+  const { scrollLeft, scrollWidth, clientWidth } = carouselRef.value;
+  isScrollable.value = scrollWidth > clientWidth;
+
+  if (!isScrollable.value) {
+    thumbWidth.value = "0px";
+    thumbLeft.value = "0px";
+    return;
+  }
+
+  const trackWidth = scrollbarTrack.value.clientWidth;
+  const minThumbWidth = 40;
+  const coverage = clientWidth / scrollWidth;
+  let calculatedThumbWidth = coverage * trackWidth;
+
+  if (calculatedThumbWidth < minThumbWidth) calculatedThumbWidth = minThumbWidth;
+
+  thumbWidth.value = `${calculatedThumbWidth}px`;
+
+  if (!isDraggingThumb.value) {
+    const maxScroll = scrollWidth - clientWidth;
+    const maxThumbLeft = trackWidth - calculatedThumbWidth;
+    const scrollRatio = maxScroll > 0 ? scrollLeft / maxScroll : 0;
+    const left = scrollRatio * maxThumbLeft;
+    thumbLeft.value = `${left}px`;
+  }
+}
+
+function handleThumbMouseDown(e: MouseEvent) {
+  isDraggingThumb.value = true;
+  thumbStartX.value = e.clientX;
+  thumbStartLeft.value = parseFloat(thumbLeft.value) || 0;
+
+  if (carouselRef.value) {
+    carouselRef.value.style.scrollSnapType = "none";
+    carouselRef.value.style.scrollBehavior = "auto";
+  }
+
+  document.addEventListener("mousemove", handleThumbMouseMoveGlobal);
+  document.addEventListener("mouseup", handleThumbMouseUpGlobal);
+  e.preventDefault();
+  e.stopPropagation();
+}
+
+function handleThumbMouseUpGlobal() {
+  if (dragRafId) {
+    cancelAnimationFrame(dragRafId);
+    dragRafId = null;
+  }
+
+  document.removeEventListener("mousemove", handleThumbMouseMoveGlobal);
+  document.removeEventListener("mouseup", handleThumbMouseUpGlobal);
+
+  if (carouselRef.value) {
+    carouselRef.value.style.scrollBehavior = "smooth";
+    carouselRef.value.style.scrollSnapType = "x mandatory";
+  }
+
+  setTimeout(() => {
+    isDraggingThumb.value = false;
+    updateScrollbar();
+  }, 100);
+}
+
+function handleThumbMouseMoveGlobal(e: MouseEvent) {
+  if (!isDraggingThumb.value || !carouselRef.value || !scrollbarTrack.value) return;
+
+  if (dragRafId) cancelAnimationFrame(dragRafId);
+
+  dragRafId = requestAnimationFrame(() => {
+    const deltaX = e.clientX - thumbStartX.value;
+    const trackWidth = scrollbarTrack.value!.clientWidth;
+    const tWidth = parseFloat(thumbWidth.value);
+
+    let newLeft = thumbStartLeft.value + deltaX;
+    const maxThumbLeft = trackWidth - tWidth;
+
+    if (newLeft < 0) newLeft = 0;
+    if (newLeft > maxThumbLeft) newLeft = maxThumbLeft;
+
+    thumbLeft.value = `${newLeft}px`;
+
+    const ratio = newLeft / maxThumbLeft;
+    const { scrollWidth, clientWidth } = carouselRef.value!;
+    const maxScroll = scrollWidth - clientWidth;
+
+    if (maxScroll > 0) {
+      carouselRef.value!.scrollTo({
+        left: ratio * maxScroll,
+        behavior: "auto",
+      });
+    }
+  });
+}
+
+function handleTrackClick(e: MouseEvent) {
+  if (!carouselRef.value || !scrollbarTrack.value) return;
+  if ((e.target as HTMLElement).closest(".scrollbar-thumb")) return;
+
+  const trackRect = scrollbarTrack.value.getBoundingClientRect();
+  const clickX = e.clientX - trackRect.left;
+  const tWidth = parseFloat(thumbWidth.value);
+
+  let newLeft = clickX - tWidth / 2;
+  const trackWidth = scrollbarTrack.value.clientWidth;
+  const maxThumbLeft = trackWidth - tWidth;
+
+  if (newLeft < 0) newLeft = 0;
+  if (newLeft > maxThumbLeft) newLeft = maxThumbLeft;
+
+  const ratio = newLeft / maxThumbLeft;
+  const { scrollWidth, clientWidth } = carouselRef.value;
+  const maxScroll = scrollWidth - clientWidth;
+
+  if (maxScroll > 0) {
+    carouselRef.value.scrollBy({
+      left: ratio * maxScroll - carouselRef.value.scrollLeft,
+      behavior: "smooth",
+    });
+  }
+}
+
+onMounted(() => {
+  window.addEventListener("resize", updateScrollbar);
+});
+
+onBeforeUnmount(() => {
+  window.removeEventListener("resize", updateScrollbar);
+  document.removeEventListener("mousemove", handleThumbMouseMoveGlobal);
+  document.removeEventListener("mouseup", handleThumbMouseUpGlobal);
+});
+
+watch(isAvatarModalOpen, (val) => {
+  if (val) {
+    nextTick(() => {
+      updateScrollbar();
+      // Also check after a small delay for transitions
+      setTimeout(updateScrollbar, 100);
+      setTimeout(updateScrollbar, 300);
+    });
+  }
+});
 
 const emit = defineEmits(["close"]);
 
@@ -248,7 +407,21 @@ function handleBack() {
                 </div>
               </div>
             </div>
-            <div class="carousel-hint">Scroll to select</div>
+            <div v-if="!isMobile" class="custom-scrollbar-container mx-auto flex w-4/5 max-w-[400px] pt-6 self-center" :class="{ 'opacity-0': !isScrollable }" @click.stop>
+              <div ref="scrollbarTrack" class="scrollbar-track" @click="handleTrackClick"></div>
+              <div
+                v-if="isScrollable"
+                class="scrollbar-thumb"
+                :style="{
+                  width: thumbWidth,
+                  transform: `translateX(${thumbLeft})`,
+                  cursor: isDraggingThumb ? 'grabbing' : 'grab',
+                  transition: isDraggingThumb ? 'none' : 'transform 0.1s linear',
+                }"
+                @mousedown="handleThumbMouseDown"
+              ></div>
+            </div>
+            <div class="carousel-hint">{{ isMobile ? 'Swipe to select' : 'Scroll to select' }}</div>
           </div>
 
           <div class="modal-footer">
@@ -471,19 +644,27 @@ function handleBack() {
   padding: 40px 0;
   position: relative;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .avatar-carousel {
+  width: 100%;
   height: 200px;
   display: flex;
   align-items: center;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   gap: 30px;
-  padding: 0 150px;
-  /* Center padding */
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
+}
+
+.avatar-carousel::before,
+.avatar-carousel::after {
+  content: '';
+  flex: 0 0 calc(50% - 75px);
 }
 
 .avatar-carousel::-webkit-scrollbar {
@@ -531,6 +712,40 @@ function handleBack() {
   font-size: 12px;
   margin-top: 15px;
   opacity: 0.6;
+}
+
+.custom-scrollbar-container {
+  height: 12px;
+  z-index: 50;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.scrollbar-track {
+  width: 100%;
+  height: 15px;
+  position: relative;
+  top: 50%;
+  transform: translateY(-50%);
+  border: white;
+  border-width: 2px;
+  border-style: solid;
+  border-radius: 10px;
+  background: rgba(82, 7, 77, 0.623);
+}
+
+.scrollbar-thumb {
+  position: absolute;
+  top: 50%;
+  height: 24px;
+  margin-top: -8px;
+  z-index: 100;
+  background-image: url("/images/common/scroll_thumb.webp");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  touch-action: none;
 }
 
 .modal-footer {

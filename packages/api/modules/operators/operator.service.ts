@@ -20,6 +20,7 @@ import {
 } from "@cashflow/core";
 import { and, desc, eq, gte, lt, sql, sum } from "drizzle-orm";
 import type { LogEntry } from "../../utils/logging";
+import { logger } from "../../utils/logger";
 
 // =============================================================================
 // OPERATOR SERVICE
@@ -33,7 +34,7 @@ export class OperatorService {
   async processBatchOutcome(entries: LogEntry[], txOrDb?: Database): Promise<void> {
     if (entries.length === 0) return;
 
-    console.log(`Processing batch outcome for ${entries.length} entries`);
+    logger.info(`Processing batch outcome for ${entries.length} entries`);
 
     // Group entries by operator AND date (using entry timestamp for accurate daily stats)
     // This ensures logs from different virtual days get correct daily stats
@@ -193,7 +194,7 @@ export class OperatorService {
         });
       }
     } catch (err) {
-      console.error("[Operator] Batch update failed:", err);
+      logger.error("[Operator] Batch update failed: " + (err instanceof Error ? err.message : err));
       // Re-throw so the caller (LoggingService) knows it failed!
       throw err;
     }
@@ -212,7 +213,7 @@ export class OperatorService {
   async processSpinOutcome(_operatorId: string, _netChange: number): Promise<void> {
     // Update operator balance through direct DB update
     // The cache will be invalidated in processBatchOutcome
-    console.warn(
+    logger.warn(
       "[OperatorService] processSpinOutcome is deprecated, use processBatchOutcome instead",
     );
   }

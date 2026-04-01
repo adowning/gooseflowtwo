@@ -13,7 +13,7 @@
 
 import { eventBus } from "@cashflow/core";
 import type { ServerWebSocket } from "bun";
-import type { WebSocketData } from "../../..";
+import type { WebSocketData } from "../../../types/websocket";
 import { loggingService } from "../../../utils/logging";
 import type { NormalizedInbound, NormalizedOutbound } from "../../arcade/engine/types";
 import {

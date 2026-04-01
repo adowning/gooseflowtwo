@@ -105,7 +105,9 @@ async function fetchSpriteData() {
 // ── Computed ─────────────────────────────────────────────────────────────────
 
 const frames = computed<AnimationFrameData[]>(() => {
-  return localSpriteData.value?.frames || [];
+  const framesObj = localSpriteData.value?.frames;
+  if (!framesObj) return [];
+  return Object.values(framesObj);
 });
 
 const currentFrame = computed<AnimationFrameData | null>(() => {

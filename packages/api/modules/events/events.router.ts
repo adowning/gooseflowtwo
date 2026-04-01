@@ -3,6 +3,7 @@ import { eventIterator } from "@orpc/server";
 import { z } from "zod";
 import { authed } from "../../libs/context";
 import { streamService } from "../../libs/stream.service";
+import { logger } from "../../utils/logger";
 import { presenceService } from "../users/presence.service";
 
 /**
@@ -33,20 +34,20 @@ export const eventsRouter = {
 
     // 1. Register Connection
     presenceService.handleConnect(connectionId, user);
-    console.log(`[EventsRouter] User ${userId} subscribed to event stream`);
+    logger.debug(`[EventsRouter] User ${userId} subscribed to event stream`);
 
     try {
       // The for await loop inherently pauses here until streamService pushes an event.
       // If the client disconnects, the signal aborts and breaks this loop automatically.
       for await (const event of streamService.userPublisher.subscribe(userId, { signal })) {
-        console.log(`[EventsRouter] Relaying event to user ${userId}: ${event.type}`);
+        logger.debug(`[EventsRouter] Relaying event to user ${userId}: ${event.type}`);
 
         // Just yield the event directly.
         yield event;
       }
     } finally {
       // 2. Unregister Connection
-      console.log(`[EventsRouter] User ${userId} unsubscribed from event stream`);
+      logger.debug(`[EventsRouter] User ${userId} unsubscribed from event stream`);
       presenceService.handleDisconnect(connectionId, user);
     }
   }),

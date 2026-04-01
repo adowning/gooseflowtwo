@@ -8,6 +8,7 @@ import { auth } from "@cashflow/core";
 import type { Context, ErrorHandler } from "hono";
 import { createMiddleware } from "hono/factory";
 import { ZodError } from "zod";
+import { logger } from "../../../utils/logger";
 import type { ActiveSession } from "../../gameSession";
 import { gameSessionService } from "../../gameSession/gameSession.service";
 import type { GameUrlParams, GameUrlResult } from "./types";
@@ -73,7 +74,7 @@ export function formatProviderError(code: string, message: string): ProviderErro
  * - Sets session on Hono context
  */
 export const providerAuthMiddleware = createMiddleware<ProviderEnv>(async (c, next) => {
-  console.log(`[${c.req.method}] ${c.req.url}`);
+  logger.debug(`[${c.req.method}] ${c.req.url}`);
   const session = await auth.api.getSession({ headers: c.req.raw.headers });
   if (!session) {
     throw new Error("no auth session");
@@ -98,7 +99,7 @@ export const providerAuthMiddleware = createMiddleware<ProviderEnv>(async (c, ne
  */
 export function createProviderErrorHandler(providerName: string): ErrorHandler<ProviderEnv> {
   return (err, c) => {
-    console.error(`❌ [${providerName} Error] at ${c.req.path}:`, err);
+    logger.error(`❌ [${providerName} Error] at ${c.req.path}: ${err.message}`);
 
     if (err.message === "INSUFFICIENT_FUNDS" || err.message.includes("INSUFFICIENT_FUNDS")) {
       return c.json(formatProviderError("INSUFFICIENT_FUNDS", err.message), 200);
@@ -116,7 +117,7 @@ export async function getActiveSessionFromContext(c: Context<ProviderEnv>): Prom
     throw new Error("no auth session");
   }
   const userId = session.user.id;
-  console.log("[bet] session", session.user.id);
+  logger.debug("[bet] session " + session.user.id);
   const activeSession = gameSessionService.getActiveSessionByUserId(userId);
   if (!activeSession) {
     throw new Error("No active game session");

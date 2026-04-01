@@ -2,771 +2,654 @@
   "frames": [
     {
       "filename": "GiftCenterAnimation_0000.webp",
-      "frame": { "x": 233, "y": 526, "w": 114, "h": 96 },
+      "frame": {
+        "x": 233,
+        "y": 526,
+        "w": 114,
+        "h": 96
+      },
       "rotated": false,
       "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 14, "w": 114, "h": 96 },
-      "sourceSize": { "w": 114, "h": 96 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0001.webp",
-      "frame": { "x": 233, "y": 526, "w": 114, "h": 96 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 14, "w": 114, "h": 96 },
-      "sourceSize": { "w": 114, "h": 96 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0002.webp",
-      "frame": { "x": 233, "y": 526, "w": 114, "h": 96 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 14, "w": 114, "h": 96 },
-      "sourceSize": { "w": 114, "h": 96 }
+      "spriteSourceSize": {
+        "x": 9,
+        "y": 14,
+        "w": 114,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 96
+      }
     },
     {
       "filename": "GiftCenterAnimation_0003.webp",
-      "frame": { "x": 349, "y": 527, "w": 114, "h": 96 },
+      "frame": {
+        "x": 349,
+        "y": 527,
+        "w": 114,
+        "h": 96
+      },
       "rotated": false,
       "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 14, "w": 114, "h": 96 },
-      "sourceSize": { "w": 114, "h": 96 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0004.webp",
-      "frame": { "x": 349, "y": 527, "w": 114, "h": 96 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 14, "w": 114, "h": 96 },
-      "sourceSize": { "w": 114, "h": 96 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0005.webp",
-      "frame": { "x": 349, "y": 527, "w": 114, "h": 96 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 14, "w": 114, "h": 96 },
-      "sourceSize": { "w": 114, "h": 96 }
+      "spriteSourceSize": {
+        "x": 9,
+        "y": 14,
+        "w": 114,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 96
+      }
     },
     {
       "filename": "GiftCenterAnimation_0006.webp",
-      "frame": { "x": 1, "y": 431, "w": 114, "h": 97 },
+      "frame": {
+        "x": 1,
+        "y": 431,
+        "w": 114,
+        "h": 97
+      },
       "rotated": false,
       "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 13, "w": 114, "h": 97 },
-      "sourceSize": { "w": 114, "h": 97 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0007.webp",
-      "frame": { "x": 1, "y": 431, "w": 114, "h": 97 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 13, "w": 114, "h": 97 },
-      "sourceSize": { "w": 114, "h": 97 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0008.webp",
-      "frame": { "x": 1, "y": 431, "w": 114, "h": 97 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 13, "w": 114, "h": 97 },
-      "sourceSize": { "w": 114, "h": 97 }
+      "spriteSourceSize": {
+        "x": 9,
+        "y": 13,
+        "w": 114,
+        "h": 97
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 97
+      }
     },
     {
       "filename": "GiftCenterAnimation_0009.webp",
-      "frame": { "x": 349, "y": 329, "w": 114, "h": 97 },
+      "frame": {
+        "x": 349,
+        "y": 329,
+        "w": 114,
+        "h": 97
+      },
       "rotated": false,
       "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 13, "w": 114, "h": 97 },
-      "sourceSize": { "w": 114, "h": 97 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0010.webp",
-      "frame": { "x": 349, "y": 329, "w": 114, "h": 97 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 13, "w": 114, "h": 97 },
-      "sourceSize": { "w": 114, "h": 97 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0011.webp",
-      "frame": { "x": 349, "y": 329, "w": 114, "h": 97 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 13, "w": 114, "h": 97 },
-      "sourceSize": { "w": 114, "h": 97 }
+      "spriteSourceSize": {
+        "x": 9,
+        "y": 13,
+        "w": 114,
+        "h": 97
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 97
+      }
     },
     {
       "filename": "GiftCenterAnimation_0012.webp",
-      "frame": { "x": 117, "y": 326, "w": 114, "h": 98 },
+      "frame": {
+        "x": 117,
+        "y": 326,
+        "w": 114,
+        "h": 98
+      },
       "rotated": false,
       "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 12, "w": 114, "h": 98 },
-      "sourceSize": { "w": 114, "h": 98 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0013.webp",
-      "frame": { "x": 117, "y": 326, "w": 114, "h": 98 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 12, "w": 114, "h": 98 },
-      "sourceSize": { "w": 114, "h": 98 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0014.webp",
-      "frame": { "x": 117, "y": 326, "w": 114, "h": 98 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 12, "w": 114, "h": 98 },
-      "sourceSize": { "w": 114, "h": 98 }
+      "spriteSourceSize": {
+        "x": 9,
+        "y": 12,
+        "w": 114,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 98
+      }
     },
     {
       "filename": "GiftCenterAnimation_0015.webp",
-      "frame": { "x": 1, "y": 331, "w": 114, "h": 98 },
+      "frame": {
+        "x": 1,
+        "y": 331,
+        "w": 114,
+        "h": 98
+      },
       "rotated": false,
       "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 12, "w": 114, "h": 98 },
-      "sourceSize": { "w": 114, "h": 98 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0016.webp",
-      "frame": { "x": 1, "y": 331, "w": 114, "h": 98 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 12, "w": 114, "h": 98 },
-      "sourceSize": { "w": 114, "h": 98 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0017.webp",
-      "frame": { "x": 1, "y": 331, "w": 114, "h": 98 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 12, "w": 114, "h": 98 },
-      "sourceSize": { "w": 114, "h": 98 }
+      "spriteSourceSize": {
+        "x": 9,
+        "y": 12,
+        "w": 114,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 98
+      }
     },
     {
       "filename": "GiftCenterAnimation_0018.webp",
-      "frame": { "x": 117, "y": 426, "w": 114, "h": 98 },
+      "frame": {
+        "x": 117,
+        "y": 426,
+        "w": 114,
+        "h": 98
+      },
       "rotated": false,
       "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 12, "w": 114, "h": 98 },
-      "sourceSize": { "w": 114, "h": 98 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0019.webp",
-      "frame": { "x": 117, "y": 426, "w": 114, "h": 98 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 12, "w": 114, "h": 98 },
-      "sourceSize": { "w": 114, "h": 98 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0020.webp",
-      "frame": { "x": 117, "y": 426, "w": 114, "h": 98 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 12, "w": 114, "h": 98 },
-      "sourceSize": { "w": 114, "h": 98 }
+      "spriteSourceSize": {
+        "x": 9,
+        "y": 12,
+        "w": 114,
+        "h": 98
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 98
+      }
     },
     {
       "filename": "GiftCenterAnimation_0021.webp",
-      "frame": { "x": 233, "y": 427, "w": 114, "h": 97 },
+      "frame": {
+        "x": 233,
+        "y": 427,
+        "w": 114,
+        "h": 97
+      },
       "rotated": false,
       "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 13, "w": 114, "h": 97 },
-      "sourceSize": { "w": 114, "h": 97 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0022.webp",
-      "frame": { "x": 233, "y": 427, "w": 114, "h": 97 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 13, "w": 114, "h": 97 },
-      "sourceSize": { "w": 114, "h": 97 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0023.webp",
-      "frame": { "x": 233, "y": 427, "w": 114, "h": 97 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 13, "w": 114, "h": 97 },
-      "sourceSize": { "w": 114, "h": 97 }
+      "spriteSourceSize": {
+        "x": 9,
+        "y": 13,
+        "w": 114,
+        "h": 97
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 97
+      }
     },
     {
       "filename": "GiftCenterAnimation_0024.webp",
-      "frame": { "x": 233, "y": 624, "w": 114, "h": 96 },
+      "frame": {
+        "x": 233,
+        "y": 624,
+        "w": 114,
+        "h": 96
+      },
       "rotated": false,
       "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 14, "w": 114, "h": 96 },
-      "sourceSize": { "w": 114, "h": 96 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0025.webp",
-      "frame": { "x": 233, "y": 624, "w": 114, "h": 96 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 14, "w": 114, "h": 96 },
-      "sourceSize": { "w": 114, "h": 96 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0026.webp",
-      "frame": { "x": 233, "y": 624, "w": 114, "h": 96 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 14, "w": 114, "h": 96 },
-      "sourceSize": { "w": 114, "h": 96 }
+      "spriteSourceSize": {
+        "x": 9,
+        "y": 14,
+        "w": 114,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 96
+      }
     },
     {
       "filename": "GiftCenterAnimation_0027.webp",
-      "frame": { "x": 117, "y": 625, "w": 114, "h": 96 },
+      "frame": {
+        "x": 117,
+        "y": 625,
+        "w": 114,
+        "h": 96
+      },
       "rotated": false,
       "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 14, "w": 114, "h": 96 },
-      "sourceSize": { "w": 114, "h": 96 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0028.webp",
-      "frame": { "x": 117, "y": 625, "w": 114, "h": 96 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 14, "w": 114, "h": 96 },
-      "sourceSize": { "w": 114, "h": 96 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0029.webp",
-      "frame": { "x": 117, "y": 625, "w": 114, "h": 96 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 14, "w": 114, "h": 96 },
-      "sourceSize": { "w": 114, "h": 96 }
+      "spriteSourceSize": {
+        "x": 9,
+        "y": 14,
+        "w": 114,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 96
+      }
     },
     {
       "filename": "GiftCenterAnimation_0030.webp",
-      "frame": { "x": 1, "y": 629, "w": 114, "h": 96 },
+      "frame": {
+        "x": 1,
+        "y": 629,
+        "w": 114,
+        "h": 96
+      },
       "rotated": false,
       "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 14, "w": 114, "h": 96 },
-      "sourceSize": { "w": 114, "h": 96 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0031.webp",
-      "frame": { "x": 1, "y": 629, "w": 114, "h": 96 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 14, "w": 114, "h": 96 },
-      "sourceSize": { "w": 114, "h": 96 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0032.webp",
-      "frame": { "x": 1, "y": 629, "w": 114, "h": 96 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 14, "w": 114, "h": 96 },
-      "sourceSize": { "w": 114, "h": 96 }
+      "spriteSourceSize": {
+        "x": 9,
+        "y": 14,
+        "w": 114,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 96
+      }
     },
     {
       "filename": "GiftCenterAnimation_0033.webp",
-      "frame": { "x": 349, "y": 625, "w": 114, "h": 96 },
+      "frame": {
+        "x": 349,
+        "y": 625,
+        "w": 114,
+        "h": 96
+      },
       "rotated": false,
       "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 14, "w": 114, "h": 96 },
-      "sourceSize": { "w": 114, "h": 96 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0034.webp",
-      "frame": { "x": 349, "y": 625, "w": 114, "h": 96 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 14, "w": 114, "h": 96 },
-      "sourceSize": { "w": 114, "h": 96 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0035.webp",
-      "frame": { "x": 349, "y": 625, "w": 114, "h": 96 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 14, "w": 114, "h": 96 },
-      "sourceSize": { "w": 114, "h": 96 }
+      "spriteSourceSize": {
+        "x": 9,
+        "y": 14,
+        "w": 114,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 96
+      }
     },
     {
       "filename": "GiftCenterAnimation_0036.webp",
-      "frame": { "x": 233, "y": 722, "w": 114, "h": 96 },
+      "frame": {
+        "x": 233,
+        "y": 722,
+        "w": 114,
+        "h": 96
+      },
       "rotated": false,
       "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 14, "w": 114, "h": 96 },
-      "sourceSize": { "w": 114, "h": 96 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0037.webp",
-      "frame": { "x": 233, "y": 722, "w": 114, "h": 96 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 14, "w": 114, "h": 96 },
-      "sourceSize": { "w": 114, "h": 96 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0038.webp",
-      "frame": { "x": 233, "y": 722, "w": 114, "h": 96 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 14, "w": 114, "h": 96 },
-      "sourceSize": { "w": 114, "h": 96 }
+      "spriteSourceSize": {
+        "x": 9,
+        "y": 14,
+        "w": 114,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 96
+      }
     },
     {
       "filename": "GiftCenterAnimation_0039.webp",
-      "frame": { "x": 349, "y": 428, "w": 114, "h": 97 },
+      "frame": {
+        "x": 349,
+        "y": 428,
+        "w": 114,
+        "h": 97
+      },
       "rotated": false,
       "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 13, "w": 114, "h": 97 },
-      "sourceSize": { "w": 114, "h": 97 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0040.webp",
-      "frame": { "x": 349, "y": 428, "w": 114, "h": 97 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 13, "w": 114, "h": 97 },
-      "sourceSize": { "w": 114, "h": 97 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0041.webp",
-      "frame": { "x": 349, "y": 428, "w": 114, "h": 97 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 13, "w": 114, "h": 97 },
-      "sourceSize": { "w": 114, "h": 97 }
+      "spriteSourceSize": {
+        "x": 9,
+        "y": 13,
+        "w": 114,
+        "h": 97
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 97
+      }
     },
     {
       "filename": "GiftCenterAnimation_0042.webp",
-      "frame": { "x": 117, "y": 526, "w": 114, "h": 97 },
+      "frame": {
+        "x": 117,
+        "y": 526,
+        "w": 114,
+        "h": 97
+      },
       "rotated": false,
       "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 13, "w": 114, "h": 97 },
-      "sourceSize": { "w": 114, "h": 97 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0043.webp",
-      "frame": { "x": 117, "y": 526, "w": 114, "h": 97 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 13, "w": 114, "h": 97 },
-      "sourceSize": { "w": 114, "h": 97 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0044.webp",
-      "frame": { "x": 117, "y": 526, "w": 114, "h": 97 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 13, "w": 114, "h": 97 },
-      "sourceSize": { "w": 114, "h": 97 }
+      "spriteSourceSize": {
+        "x": 9,
+        "y": 13,
+        "w": 114,
+        "h": 97
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 97
+      }
     },
     {
       "filename": "GiftCenterAnimation_0045.webp",
-      "frame": { "x": 1, "y": 530, "w": 114, "h": 97 },
+      "frame": {
+        "x": 1,
+        "y": 530,
+        "w": 114,
+        "h": 97
+      },
       "rotated": false,
       "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 13, "w": 114, "h": 97 },
-      "sourceSize": { "w": 114, "h": 97 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0046.webp",
-      "frame": { "x": 1, "y": 530, "w": 114, "h": 97 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 13, "w": 114, "h": 97 },
-      "sourceSize": { "w": 114, "h": 97 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0047.webp",
-      "frame": { "x": 1, "y": 530, "w": 114, "h": 97 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 13, "w": 114, "h": 97 },
-      "sourceSize": { "w": 114, "h": 97 }
+      "spriteSourceSize": {
+        "x": 9,
+        "y": 13,
+        "w": 114,
+        "h": 97
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 97
+      }
     },
     {
       "filename": "GiftCenterAnimation_0048.webp",
-      "frame": { "x": 117, "y": 723, "w": 114, "h": 96 },
+      "frame": {
+        "x": 117,
+        "y": 723,
+        "w": 114,
+        "h": 96
+      },
       "rotated": false,
       "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 14, "w": 114, "h": 96 },
-      "sourceSize": { "w": 114, "h": 96 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0049.webp",
-      "frame": { "x": 117, "y": 723, "w": 114, "h": 96 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 14, "w": 114, "h": 96 },
-      "sourceSize": { "w": 114, "h": 96 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0050.webp",
-      "frame": { "x": 117, "y": 723, "w": 114, "h": 96 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 14, "w": 114, "h": 96 },
-      "sourceSize": { "w": 114, "h": 96 }
+      "spriteSourceSize": {
+        "x": 9,
+        "y": 14,
+        "w": 114,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 96
+      }
     },
     {
       "filename": "GiftCenterAnimation_0051.webp",
-      "frame": { "x": 233, "y": 325, "w": 114, "h": 100 },
+      "frame": {
+        "x": 233,
+        "y": 325,
+        "w": 114,
+        "h": 100
+      },
       "rotated": false,
       "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 10, "w": 114, "h": 100 },
-      "sourceSize": { "w": 114, "h": 100 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0052.webp",
-      "frame": { "x": 233, "y": 325, "w": 114, "h": 100 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 10, "w": 114, "h": 100 },
-      "sourceSize": { "w": 114, "h": 100 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0053.webp",
-      "frame": { "x": 233, "y": 325, "w": 114, "h": 100 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 10, "w": 114, "h": 100 },
-      "sourceSize": { "w": 114, "h": 100 }
+      "spriteSourceSize": {
+        "x": 9,
+        "y": 10,
+        "w": 114,
+        "h": 100
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 100
+      }
     },
     {
       "filename": "GiftCenterAnimation_0054.webp",
-      "frame": { "x": 349, "y": 226, "w": 114, "h": 101 },
+      "frame": {
+        "x": 349,
+        "y": 226,
+        "w": 114,
+        "h": 101
+      },
       "rotated": false,
       "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 9, "w": 114, "h": 101 },
-      "sourceSize": { "w": 114, "h": 101 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0055.webp",
-      "frame": { "x": 349, "y": 226, "w": 114, "h": 101 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 9, "w": 114, "h": 101 },
-      "sourceSize": { "w": 114, "h": 101 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0056.webp",
-      "frame": { "x": 349, "y": 226, "w": 114, "h": 101 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 9, "w": 114, "h": 101 },
-      "sourceSize": { "w": 114, "h": 101 }
+      "spriteSourceSize": {
+        "x": 9,
+        "y": 9,
+        "w": 114,
+        "h": 101
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 101
+      }
     },
     {
       "filename": "GiftCenterAnimation_0057.webp",
-      "frame": { "x": 117, "y": 113, "w": 116, "h": 104 },
+      "frame": {
+        "x": 117,
+        "y": 113,
+        "w": 116,
+        "h": 104
+      },
       "rotated": false,
       "trimmed": false,
-      "spriteSourceSize": { "x": 7, "y": 6, "w": 116, "h": 104 },
-      "sourceSize": { "w": 116, "h": 104 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0058.webp",
-      "frame": { "x": 117, "y": 113, "w": 116, "h": 104 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 7, "y": 6, "w": 116, "h": 104 },
-      "sourceSize": { "w": 116, "h": 104 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0059.webp",
-      "frame": { "x": 117, "y": 113, "w": 116, "h": 104 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 7, "y": 6, "w": 116, "h": 104 },
-      "sourceSize": { "w": 116, "h": 104 }
+      "spriteSourceSize": {
+        "x": 7,
+        "y": 6,
+        "w": 116,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 116,
+        "h": 104
+      }
     },
     {
       "filename": "GiftCenterAnimation_0060.webp",
-      "frame": { "x": 233, "y": 219, "w": 114, "h": 104 },
+      "frame": {
+        "x": 233,
+        "y": 219,
+        "w": 114,
+        "h": 104
+      },
       "rotated": false,
       "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 6, "w": 114, "h": 104 },
-      "sourceSize": { "w": 114, "h": 104 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0061.webp",
-      "frame": { "x": 233, "y": 219, "w": 114, "h": 104 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 6, "w": 114, "h": 104 },
-      "sourceSize": { "w": 114, "h": 104 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0062.webp",
-      "frame": { "x": 233, "y": 219, "w": 114, "h": 104 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 6, "w": 114, "h": 104 },
-      "sourceSize": { "w": 114, "h": 104 }
+      "spriteSourceSize": {
+        "x": 9,
+        "y": 6,
+        "w": 114,
+        "h": 104
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 104
+      }
     },
     {
       "filename": "GiftCenterAnimation_0063.webp",
-      "frame": { "x": 117, "y": 219, "w": 114, "h": 105 },
+      "frame": {
+        "x": 117,
+        "y": 219,
+        "w": 114,
+        "h": 105
+      },
       "rotated": false,
       "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 5, "w": 114, "h": 105 },
-      "sourceSize": { "w": 114, "h": 105 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0064.webp",
-      "frame": { "x": 117, "y": 219, "w": 114, "h": 105 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 5, "w": 114, "h": 105 },
-      "sourceSize": { "w": 114, "h": 105 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0065.webp",
-      "frame": { "x": 117, "y": 219, "w": 114, "h": 105 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 5, "w": 114, "h": 105 },
-      "sourceSize": { "w": 114, "h": 105 }
+      "spriteSourceSize": {
+        "x": 9,
+        "y": 5,
+        "w": 114,
+        "h": 105
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 105
+      }
     },
     {
       "filename": "GiftCenterAnimation_0066.webp",
-      "frame": { "x": 351, "y": 118, "w": 114, "h": 106 },
+      "frame": {
+        "x": 351,
+        "y": 118,
+        "w": 114,
+        "h": 106
+      },
       "rotated": false,
       "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 4, "w": 114, "h": 106 },
-      "sourceSize": { "w": 114, "h": 106 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0067.webp",
-      "frame": { "x": 351, "y": 118, "w": 114, "h": 106 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 4, "w": 114, "h": 106 },
-      "sourceSize": { "w": 114, "h": 106 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0068.webp",
-      "frame": { "x": 351, "y": 118, "w": 114, "h": 106 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 4, "w": 114, "h": 106 },
-      "sourceSize": { "w": 114, "h": 106 }
+      "spriteSourceSize": {
+        "x": 9,
+        "y": 4,
+        "w": 114,
+        "h": 106
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 106
+      }
     },
     {
       "filename": "GiftCenterAnimation_0069.webp",
-      "frame": { "x": 235, "y": 1, "w": 115, "h": 107 },
+      "frame": {
+        "x": 235,
+        "y": 1,
+        "w": 115,
+        "h": 107
+      },
       "rotated": false,
       "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 3, "w": 115, "h": 107 },
-      "sourceSize": { "w": 115, "h": 107 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0070.webp",
-      "frame": { "x": 235, "y": 1, "w": 115, "h": 107 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 3, "w": 115, "h": 107 },
-      "sourceSize": { "w": 115, "h": 107 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0071.webp",
-      "frame": { "x": 235, "y": 1, "w": 115, "h": 107 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 3, "w": 115, "h": 107 },
-      "sourceSize": { "w": 115, "h": 107 }
+      "spriteSourceSize": {
+        "x": 9,
+        "y": 3,
+        "w": 115,
+        "h": 107
+      },
+      "sourceSize": {
+        "w": 115,
+        "h": 107
+      }
     },
     {
       "filename": "GiftCenterAnimation_0072.webp",
-      "frame": { "x": 352, "y": 1, "w": 115, "h": 107 },
+      "frame": {
+        "x": 352,
+        "y": 1,
+        "w": 115,
+        "h": 107
+      },
       "rotated": true,
       "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 3, "w": 115, "h": 107 },
-      "sourceSize": { "w": 115, "h": 107 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0073.webp",
-      "frame": { "x": 352, "y": 1, "w": 115, "h": 107 },
-      "rotated": true,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 3, "w": 115, "h": 107 },
-      "sourceSize": { "w": 115, "h": 107 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0074.webp",
-      "frame": { "x": 352, "y": 1, "w": 115, "h": 107 },
-      "rotated": true,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 3, "w": 115, "h": 107 },
-      "sourceSize": { "w": 115, "h": 107 }
+      "spriteSourceSize": {
+        "x": 9,
+        "y": 3,
+        "w": 115,
+        "h": 107
+      },
+      "sourceSize": {
+        "w": 115,
+        "h": 107
+      }
     },
     {
       "filename": "GiftCenterAnimation_0075.webp",
-      "frame": { "x": 1, "y": 1, "w": 116, "h": 109 },
+      "frame": {
+        "x": 1,
+        "y": 1,
+        "w": 116,
+        "h": 109
+      },
       "rotated": false,
       "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 1, "w": 116, "h": 109 },
-      "sourceSize": { "w": 116, "h": 109 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0076.webp",
-      "frame": { "x": 1, "y": 1, "w": 116, "h": 109 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 1, "w": 116, "h": 109 },
-      "sourceSize": { "w": 116, "h": 109 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0077.webp",
-      "frame": { "x": 1, "y": 1, "w": 116, "h": 109 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 1, "w": 116, "h": 109 },
-      "sourceSize": { "w": 116, "h": 109 }
+      "spriteSourceSize": {
+        "x": 9,
+        "y": 1,
+        "w": 116,
+        "h": 109
+      },
+      "sourceSize": {
+        "w": 116,
+        "h": 109
+      }
     },
     {
       "filename": "GiftCenterAnimation_0078.webp",
-      "frame": { "x": 119, "y": 1, "w": 114, "h": 110 },
+      "frame": {
+        "x": 119,
+        "y": 1,
+        "w": 114,
+        "h": 110
+      },
       "rotated": false,
       "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 0, "w": 114, "h": 110 },
-      "sourceSize": { "w": 114, "h": 110 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0079.webp",
-      "frame": { "x": 119, "y": 1, "w": 114, "h": 110 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 0, "w": 114, "h": 110 },
-      "sourceSize": { "w": 114, "h": 110 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0080.webp",
-      "frame": { "x": 119, "y": 1, "w": 114, "h": 110 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 0, "w": 114, "h": 110 },
-      "sourceSize": { "w": 114, "h": 110 }
+      "spriteSourceSize": {
+        "x": 9,
+        "y": 0,
+        "w": 114,
+        "h": 110
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 110
+      }
     },
     {
       "filename": "GiftCenterAnimation_0081.webp",
-      "frame": { "x": 1, "y": 112, "w": 114, "h": 110 },
+      "frame": {
+        "x": 1,
+        "y": 112,
+        "w": 114,
+        "h": 110
+      },
       "rotated": false,
       "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 0, "w": 114, "h": 110 },
-      "sourceSize": { "w": 114, "h": 110 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0082.webp",
-      "frame": { "x": 1, "y": 112, "w": 114, "h": 110 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 0, "w": 114, "h": 110 },
-      "sourceSize": { "w": 114, "h": 110 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0083.webp",
-      "frame": { "x": 1, "y": 112, "w": 114, "h": 110 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 0, "w": 114, "h": 110 },
-      "sourceSize": { "w": 114, "h": 110 }
+      "spriteSourceSize": {
+        "x": 9,
+        "y": 0,
+        "w": 114,
+        "h": 110
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 110
+      }
     },
     {
       "filename": "GiftCenterAnimation_0084.webp",
-      "frame": { "x": 235, "y": 110, "w": 114, "h": 107 },
+      "frame": {
+        "x": 235,
+        "y": 110,
+        "w": 114,
+        "h": 107
+      },
       "rotated": false,
       "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 3, "w": 114, "h": 107 },
-      "sourceSize": { "w": 114, "h": 107 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0085.webp",
-      "frame": { "x": 235, "y": 110, "w": 114, "h": 107 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 3, "w": 114, "h": 107 },
-      "sourceSize": { "w": 114, "h": 107 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0086.webp",
-      "frame": { "x": 235, "y": 110, "w": 114, "h": 107 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 3, "w": 114, "h": 107 },
-      "sourceSize": { "w": 114, "h": 107 }
+      "spriteSourceSize": {
+        "x": 9,
+        "y": 3,
+        "w": 114,
+        "h": 107
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 107
+      }
     },
     {
       "filename": "GiftCenterAnimation_0087.webp",
-      "frame": { "x": 1, "y": 224, "w": 114, "h": 105 },
+      "frame": {
+        "x": 1,
+        "y": 224,
+        "w": 114,
+        "h": 105
+      },
       "rotated": false,
       "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 5, "w": 114, "h": 105 },
-      "sourceSize": { "w": 114, "h": 105 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0088.webp",
-      "frame": { "x": 1, "y": 224, "w": 114, "h": 105 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 5, "w": 114, "h": 105 },
-      "sourceSize": { "w": 114, "h": 105 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0089.webp",
-      "frame": { "x": 1, "y": 224, "w": 114, "h": 105 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 5, "w": 114, "h": 105 },
-      "sourceSize": { "w": 114, "h": 105 }
+      "spriteSourceSize": {
+        "x": 9,
+        "y": 5,
+        "w": 114,
+        "h": 105
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 105
+      }
     },
     {
       "filename": "GiftCenterAnimation_0090.webp",
-      "frame": { "x": 349, "y": 723, "w": 114, "h": 96 },
+      "frame": {
+        "x": 349,
+        "y": 723,
+        "w": 114,
+        "h": 96
+      },
       "rotated": false,
       "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 14, "w": 114, "h": 96 },
-      "sourceSize": { "w": 114, "h": 96 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0091.webp",
-      "frame": { "x": 349, "y": 723, "w": 114, "h": 96 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 14, "w": 114, "h": 96 },
-      "sourceSize": { "w": 114, "h": 96 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0092.webp",
-      "frame": { "x": 349, "y": 723, "w": 114, "h": 96 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 14, "w": 114, "h": 96 },
-      "sourceSize": { "w": 114, "h": 96 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0093.webp",
-      "frame": { "x": 349, "y": 723, "w": 114, "h": 96 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 14, "w": 114, "h": 96 },
-      "sourceSize": { "w": 114, "h": 96 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0094.webp",
-      "frame": { "x": 349, "y": 723, "w": 114, "h": 96 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 14, "w": 114, "h": 96 },
-      "sourceSize": { "w": 114, "h": 96 }
-    },
-    {
-      "filename": "GiftCenterAnimation_0095.webp",
-      "frame": { "x": 349, "y": 723, "w": 114, "h": 96 },
-      "rotated": false,
-      "trimmed": false,
-      "spriteSourceSize": { "x": 9, "y": 14, "w": 114, "h": 96 },
-      "sourceSize": { "w": 114, "h": 96 }
+      "spriteSourceSize": {
+        "x": 9,
+        "y": 14,
+        "w": 114,
+        "h": 96
+      },
+      "sourceSize": {
+        "w": 114,
+        "h": 96
+      }
     }
   ],
   "meta": {
@@ -774,7 +657,10 @@
     "version": "1.0",
     "image": "rewards.webp",
     "format": "RGBA8888",
-    "size": { "w": 466, "h": 820 },
+    "size": {
+      "w": 466,
+      "h": 820
+    },
     "scale": "1",
     "smartupdate": "$TexturePacker:SmartUpdate:9613dd134119f93046d5096446cbdc03:2880d321d04270c3db51e855c997aa71:4e549fd5f25429ef5063a975f7080ca0$"
   }

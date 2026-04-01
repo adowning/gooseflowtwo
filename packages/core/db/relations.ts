@@ -57,7 +57,10 @@ export const relations = defineRelations(schema, (r) => ({
     dailyLoginStreaks: r.many.dailyLoginStreaks(),
     dailyLoginRewards: r.many.dailyLoginRewards(),
     agentProfiles: r.many.agentProfiles(),
-    userFavorites: r.many.userFavorites(),
+    userFavorites: r.many.userFavorites({
+      from: r.users.id,
+      to: r.userFavorites.userId,
+    }),
   },
 
   // ============================================================================
@@ -184,7 +187,10 @@ export const relations = defineRelations(schema, (r) => ({
     arcadePlayers: r.many.arcadePlayers(),
     arcadeJackpots: r.many.arcadeJackpots(),
     arcadeSessions: r.many.arcadeSessions(),
-    userFavorites: r.many.userFavorites(),
+    userFavorites: r.many.userFavorites({
+      from: r.games.id,
+      to: r.userFavorites.gameId,
+    }),
   },
 
   // ============================================================================

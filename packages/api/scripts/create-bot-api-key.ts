@@ -5,9 +5,10 @@
 
 import { createId } from "@paralleldrive/cuid2";
 import { apiKeys, db } from "@cashflow/core/db";
+import { logger } from "../utils/logger";
 
 async function createBotApiKey() {
-  console.log("Creating API key for bot server...");
+  logger.info("Creating API key for bot server...");
 
   try {
     const keyId = createId();
@@ -31,24 +32,24 @@ async function createBotApiKey() {
       throw new Error("Failed to create API key - no result returned");
     }
 
-    console.log("API Key created successfully!");
-    console.log(`ID: ${result.id}`);
-    console.log(`Key: ${result.key}`);
-    console.log("\n⚠️  IMPORTANT: Store this key securely - it cannot be retrieved later.");
+    logger.info("API Key created successfully!");
+    logger.info(`ID: ${result.id}`);
+    logger.info(`Key: ${result.key}`);
+    logger.info("\n⚠️  IMPORTANT: Store this key securely - it cannot be retrieved later.");
 
     return result;
   } catch (error: unknown) {
-    console.error("Failed to create API key:", error);
+    logger.error("Failed to create API key: " + (error instanceof Error ? error.message : error));
     throw error;
   }
 }
 
 createBotApiKey()
   .then(() => {
-    console.log("Done!");
+    logger.info("Done!");
     process.exit(0);
   })
   .catch((error) => {
-    console.error("Error:", error);
+    logger.error("Error: " + (error instanceof Error ? error.message : error));
     process.exit(1);
   });

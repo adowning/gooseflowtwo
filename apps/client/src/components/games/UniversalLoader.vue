@@ -1,132 +1,206 @@
 <script setup lang="ts">
-import type { PropType } from "vue";
-import { getDeveloperFromName } from "@/utils/name-developer";
-import UiMapper from "./UiMapper.vue";
+import type { PropType } from 'vue'
+import { getDeveloperFromName } from '@/utils/name-developer'
+import UiMapper from './UiMapper.vue'
 
 interface UniversalLaunchOptions {
-  gameName: string;
-  accessToken: string;
-  gameUrl: string;
-  version?: string;
-  isPortrait: boolean;
+  gameName: string
+  accessToken: string
+  gameUrl: string
+  version?: string
+  isPortrait: boolean
 }
 
 const props = defineProps({
   options: {
     type: Object as PropType<UniversalLaunchOptions>,
-    required: true,
+    required: true
   },
   version: {
-    type: String,
-  },
-});
+    type: String
+  }
+})
 
-const { isMobile } = useMonitor();
-const eventManager = useEventManager();
+const { isMobile } = useMonitor()
+const eventManager = useEventManager()
 
-const gameIframe = ref<HTMLIFrameElement | null>(null);
-const isLoading = ref(true);
-const isIframeLoaded = ref(false);
-const loadError = ref(false);
-const gameUrl = props.options.gameUrl;
-const loadErrorMessage = ref("");
-const developer = ref(getDeveloperFromName(props.options.gameName));
+const gameIframe = ref<HTMLIFrameElement | null>(null)
+const isLoading = ref(true)
+const isIframeLoaded = ref(false)
+const loadError = ref(false)
+const gameUrl = props.options.gameUrl
+const loadErrorMessage = ref('')
+const developer = ref(getDeveloperFromName(props.options.gameName))
 // Event handlers
 function onIframeLoad(): void {
-  console.log("[GameLoader] Iframe loaded for ", props.options.gameName);
+  console.log('[GameLoader] Iframe loaded for ', props.options.gameName)
 
   try {
-    const iframe = gameIframe.value;
+    const iframe = gameIframe.value
     if (iframe) {
-      const doc = iframe.contentDocument || iframe.contentWindow?.document;
+      const doc = iframe.contentDocument || iframe.contentWindow?.document
       if (doc) {
-        const script = doc.createElement("script");
-        script.src = `/${developer.value}/patch.js`;
-        script.type = "text/javascript";
+        const script = doc.createElement('script')
+        script.src = `/${developer.value}/patch.js`
+        script.type = 'text/javascript'
 
-        const target = doc.head || doc.documentElement;
+        const target = doc.head || doc.documentElement
         if (target) {
-          target.prepend(script);
-          console.log(
-            `[${developer.value}GameLoader] Successfully injected patch script and console proxy`,
-          );
+          target.prepend(script)
+          console.log(`[${developer.value}GameLoader] Successfully injected patch script and console proxy`)
         } else {
-          console.log(`[${developer.value}GameLoader] Failed to inject patch script (CORS)`);
+          console.log(`[${developer.value}GameLoader] Failed to inject patch script (CORS)`)
         }
       } else {
-        console.log(`[${developer.value}GameLoader] Failed to inject patch script (CORS)`);
+        console.log(`[${developer.value}GameLoader] Failed to inject patch script (CORS)`)
       }
     } else {
-      console.log("[HacksawGameLoader] Failed to inject patch script (CORS)");
+      console.log('[HacksawGameLoader] Failed to inject patch script (CORS)')
     }
   } catch (e) {
-    console.warn("[HacksawGameLoader] Failed to inject patch script (CORS):", e);
+    console.warn('[HacksawGameLoader] Failed to inject patch script (CORS):', e)
   }
 
-  isIframeLoaded.value = true;
-  isLoading.value = false;
+  isIframeLoaded.value = true
+  isLoading.value = false
 }
 
 function onIframeError(event: Event): void {
-  console.error("[HacksawGameLoader] Iframe error:", event);
-  handleLoadError("Failed to load game iframe");
+  console.error('[HacksawGameLoader] Iframe error:', event)
+  handleLoadError('Failed to load game iframe')
 }
 
 function handleLoadError(message: string): void {
-  isLoading.value = false;
-  loadError.value = true;
-  loadErrorMessage.value = message;
-  console.log(message);
+  isLoading.value = false
+  loadError.value = true
+  loadErrorMessage.value = message
+  console.log(message)
   //   emit('error', new Error(message))
 }
 
 function retryLoad(): void {
-  isLoading.value = true;
-  loadError.value = false;
-  loadErrorMessage.value = "";
+  isLoading.value = true
+  loadError.value = false
+  loadErrorMessage.value = ''
   // Force iframe reload by clearing and resetting src
   if (gameIframe.value && gameUrl) {
-    gameIframe.value.src = "";
+    gameIframe.value.src = ''
     setTimeout(() => {
       if (gameIframe.value) {
-        gameIframe.value.src = gameUrl;
+        gameIframe.value.src = gameUrl
       }
-    }, 100);
+    }, 100)
   }
 }
 
 function handleMessage(event: MessageEvent): void {
-  if (event.data && event.data.type === "iframe_console") {
-    const { level, args } = event.data;
-    const logMethod = console[level as keyof Console] as (...data: any[]) => void;
-    if (typeof logMethod === "function") {
-      logMethod(`[UniversalLoader-${developer}] iframe ${level}:`, ...args);
+  if (!event.data) return
+
+  // Handle iframe console proxy
+  if (event.data.type === 'iframe_console') {
+    const { level, args } = event.data
+    const logMethod = console[level as keyof Console] as (...data: unknown[]) => void
+    if (typeof logMethod === 'function') {
+      logMethod(`[UniversalLoader-${developer.value}] iframe ${level}:`, ...args)
     }
-    return;
+    return
   }
-  if (event.data && event.data.type === "BALANCE_UPDATE") {
-    console.log(`[UniversalLoader-${developer}] msg`, event.data);
-    eventManager.emit("nolimit.spinCompleted", {});
+
+  // Handle Red Tiger bridge messages (forwarded from patch.js)
+  // Red Tiger games send {source: 'cjsd-debug', type: 'user_interaction', ...} via postMessage
+  if (event.data.source === 'cjsd-debug' || event.data.type === 'bridge') {
+    // Silently handle - these are normal game bridge messages
+    return
+  }
+
+  // Handle any message with type containing 'interaction' or 'BaseAdapter'
+  if (event.data.type && (event.data.type.includes('user_interaction') || event.data.type.includes('BaseAdapter'))) {
+    return
+  }
+
+  // Handle balance updates from various providers
+  if (event.data.type === 'BALANCE_UPDATE') {
+    console.log(`[UniversalLoader-${developer.value}] balance update`, event.data)
+    eventManager.emit('nolimit.spinCompleted', {})
+    return
+  }
+
+  // Handle Red Tiger specific messages
+  if (event.data.action === 'gameReady' || event.data.type === 'gameReady') {
+    console.log(`[UniversalLoader-${developer.value}] game ready`)
+    return
+  }
+
+  // Log unhandled messages at debug level
+  if (event.data.type || event.data.action) {
+    console.debug(`[UniversalLoader-${developer.value}] unhandled message:`, event.data)
   }
 }
 
 onMounted(() => {
-  window.addEventListener("message", handleMessage);
-  const script = document.createElement("script");
-  script.src = "/hacksawPatch.js";
-  script.onload = () => {
-    // The script is loaded, and any global variables/functions should now be available (e.g., window.externalFunction)
-    console.log("External script loaded");
-  };
-  document.head.appendChild(script);
-});
+  window.addEventListener('message', handleMessage)
+
+  // Prevent touch scrolling on mobile - scoped to overlay elements only, not the game iframe
+  if (isMobile.value) {
+    const preventScrollOnOverlay = (e: TouchEvent) => {
+      // Only prevent if touch is NOT on the game iframe
+      const target = e.target as HTMLElement
+      const gameIframeEl = gameIframe.value
+      if (gameIframeEl && target !== gameIframeEl && !gameIframeEl.contains(target)) {
+        // Touch is on an overlay element - prevent scroll
+        // But don't prevent if it's on the iframe itself (game needs touch events)
+        const isOnGameLoader = target.closest('.game-loader') && !target.closest('.loading-overlay, .error-overlay, .bottombar-overlay')
+        if (!isOnGameLoader) {
+          e.preventDefault()
+        }
+      }
+    }
+    document.addEventListener('touchmove', preventScrollOnOverlay, { passive: false })
+    document.body.style.overflow = 'hidden'
+    document.body.style.position = 'fixed'
+    document.body.style.width = '100%'
+    document.body.style.height = '100%'
+    document.documentElement.style.overflow = 'hidden'
+
+    // Store cleanup function
+    ;(window as Record<string, unknown>).__gameCleanup = () => {
+      document.removeEventListener('touchmove', preventScrollOnOverlay)
+    }
+  }
+})
 
 onUnmounted(() => {
-  window.removeEventListener("message", handleMessage);
-});
+  window.removeEventListener('message', handleMessage)
+  // Restore body scrolling
+  if (isMobile.value) {
+    const cleanup = (window as Record<string, unknown>).__gameCleanup as (() => void) | undefined
+    if (cleanup) cleanup()
+    document.body.style.overflow = ''
+    document.body.style.position = ''
+    document.body.style.width = ''
+    document.body.style.height = ''
+    document.documentElement.style.overflow = ''
+  }
+})
 </script>
 <template>
-  <div class="hacksaw-game-loader">
+  <div
+    class="game-loader"
+    :style="
+      isMobile
+        ? {
+            position: 'fixed',
+            top: '0',
+            left: '0',
+            width: '100vw',
+            height: '100dvh',
+            zIndex: '99999',
+            overflow: 'hidden',
+            background: '#000'
+          }
+        : {}
+    "
+  >
     <!-- Loading Overlay -->
     <div v-if="isLoading" class="loading-overlay">
       <div class="loading-content">
@@ -144,40 +218,42 @@ onUnmounted(() => {
       </div>
     </div>
 
-    <!-- <div class="flex min-h-[40px] w-full" /> -->
     <iframe
       v-show="!loadError && gameUrl"
       ref="gameIframe"
       :src="gameUrl"
       class="game-iframe"
+      :style="isMobile ? { width: '100%', height: 'calc(100dvh - 32px)', border: 'none', top: '32px', position: 'absolute' } : {}"
       frameborder="0"
       scrolling="no"
       allow="fullscreen accelerometer"
       allowfullscreen
-      sandbox="allow-scripts allow-same-origin  allow-forms"
-      :style="!isMobile ? 'max-height: 900px' : ''"
       @load="onIframeLoad"
       @error="onIframeError"
     />
     <GameBar class="topbar-overlay" :portrait="options.isPortrait" />
-    <BottomBarGame
-      v-if="isMobile && developer === 'hacksaw'"
-      class="bottombar-overlay"
-      bet="0"
-      win="0"
-      height="40px"
-      :show-content="false"
-    />
-    <UiMapper />
+    <!-- <BottomBarGame v-if="isMobile && developer === 'hacksaw'" class="bottombar-overlay" bet="0" win="0" height="40px" :show-content="false" /> -->
   </div>
 </template>
 
 <style scoped>
-.hacksaw-game-loader {
+.game-loader {
   position: relative;
   width: 100%;
   height: 100%;
   overflow: hidden;
+}
+
+/* Mobile game loader - fixed fullscreen */
+.mobile-game-loader {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  z-index: 89 !important;
+  overflow: hidden;
+  background: #000;
 }
 
 .topbar-overlay {
@@ -185,7 +261,7 @@ onUnmounted(() => {
   top: 0;
   left: 0;
   width: 100%;
-  z-index: 100;
+  z-index: 1000;
 }
 
 .bottombar-overlay {
@@ -292,17 +368,36 @@ onUnmounted(() => {
 }
 
 .game-iframe {
+  position: absolute;
   width: 100%;
-  /* padding-top: 18px; */
-  /* max-width: 516px; */
-  /* max-height: 870px; */
-  height: calc(100% - 0px);
+  height: calc(100% - 35px);
+  min-height: 0;
   border: none;
-  /* position: absolute; */
   overflow: hidden;
-  /* margin-top: -12px; */
-  top: 0;
+  top: 35px;
   left: 0;
-  z-index: 1;
+  z-index: 999;
+  touch-action: manipulation;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Mobile-specific iframe sizing */
+@media (max-width: 768px) {
+  .game-loader {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .game-iframe {
+    position: absolute;
+    width: 100%;
+    height: calc(100dvh - 35px);
+    top: 35px;
+    min-height: 0;
+    touch-action: manipulation;
+  }
 }
 </style>

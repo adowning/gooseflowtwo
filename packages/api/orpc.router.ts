@@ -1,5 +1,6 @@
 import { ORPCError, type RouterClient } from "@orpc/server";
 import { authed, o, publicProcedure } from "./libs/context";
+import { logger } from "./utils/logger";
 
 export { authed, o, publicProcedure };
 
@@ -8,6 +9,7 @@ import { dashboardRouter } from "./modules/admin/dashboard.routes";
 import { dashboardActionsRouter } from "./modules/admin/dashboard-actions.routes";
 import { dashboardStreamRouter } from "./modules/admin/dashboard-stream.routes";
 import { affiliatesRouter } from "./modules/affiliates/affiliates";
+import { favoritesRouter } from "./modules/favorites/favorites.routes";
 import { chatRouter } from "./modules/chat/chat.routes";
 import { eventsRouter } from "./modules/events/events.router";
 import { gameRouter } from "./modules/games/games";
@@ -26,9 +28,9 @@ import { walletRouter } from "./modules/wallet/wallet.routes";
 export type { Game } from "@cashflow/core";
 
 export const honoErrorHandler = (err: Error, c: Context) => {
-  console.error(`❌ [Hono Error] at ${c.req.path}:`, err);
+  logger.error(`❌ [Hono Error] at ${c.req.path}: ${err.message}`);
   if (err instanceof ORPCError) {
-    return c.json({ error: err.code, message: err.message }, (err as any).status || 500);
+    return c.json({ error: err.code, message: err.message }, (err.status ?? 500) as Parameters<typeof c.json>[1]);
   }
   return c.json({ error: "INTERNAL_ERROR", message: err.message }, 500);
 };
@@ -68,6 +70,7 @@ export const appRouter = o.router({
   bonus: bonusRouter,
   updater: updaterRouter,
   chat: chatRouter,
+  favorites: favoritesRouter,
 });
 
 export type AppRouter = typeof appRouter;
