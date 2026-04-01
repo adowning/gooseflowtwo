@@ -1,10 +1,10 @@
-import type { HacksawEvent } from "../../";
+import type { HacksawEvent } from '@cashflow/api';
 
 /**
  * Round to 2 decimal places to avoid floating-point precision errors
  */
 export function roundToCents(value: number): number {
-  return Math.round(value * 100) / 100;
+	return Math.round(value * 100) / 100;
 }
 
 /**
@@ -12,11 +12,11 @@ export function roundToCents(value: number): number {
  * Pure utility function - exported for use by callers
  */
 export function calculateWinFromEvents(events: HacksawEvent[]): number {
-  let winAmount = 0;
-  events.forEach((event) => {
-    if (event.wa) {
-      winAmount += Number(event.wa);
-    }
-  });
-  return winAmount;
+	let winAmount = 0;
+	events.forEach((event) => {
+		if (event.wa) {
+			winAmount += Number(event.wa);
+		}
+	});
+	return winAmount;
 }

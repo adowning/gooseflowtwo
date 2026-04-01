@@ -4,14 +4,14 @@
  * Player-facing and admin endpoints for daily login bonus
  */
 
-import { z } from "zod";
-import { authed } from "../../libs/context";
-import { walletService } from "../wallet/wallet.service";
-import { dailyLoginBonusService } from "./daily-login.service";
-import { dailyWheelService } from "./daily-wheel.service";
-import { luckyReelsService } from "./lucky-reels.service";
-import { rewardsService } from "./rewards.service";
-import { GetRewardsDataInputSchema } from "./vip.schema";
+import { z } from 'zod';
+import { authed } from '../../libs/context';
+import { walletService } from '../wallet/wallet.service';
+import { dailyLoginBonusService } from './daily-login.service';
+import { dailyWheelService } from './daily-wheel.service';
+import { luckyReelsService } from './lucky-reels.service';
+import { rewardsService } from './rewards.service';
+import { GetRewardsDataInputSchema } from './vip.schema';
 
 // =============================================================================
 // PLAYER-FACING ENDPOINTS
@@ -22,18 +22,21 @@ import { GetRewardsDataInputSchema } from "./vip.schema";
  * Returns the current user's streak status
  */
 const getStatus = authed.handler(async ({ context }) => {
-  const userId = context.userContext.user.id;
-  const operatorId = context.userContext.user.activeOperatorId;
+	const userId = context.userContext.user.id;
+	const operatorId = context.userContext.user.activeOperatorId;
 
-  const status = await dailyLoginBonusService.getStreakStatus(userId, operatorId);
+	const status = await dailyLoginBonusService.getStreakStatus(
+		userId,
+		operatorId
+	);
 
-  return {
-    currentDay: status.currentDay,
-    canSpin: status.canSpin,
-    timeUntilReset: status.timeUntilReset,
-    streakActive: status.streakActive,
-    nextRewardTier: status.nextRewardTier,
-  };
+	return {
+		currentDay: status.currentDay,
+		canSpin: status.canSpin,
+		timeUntilReset: status.timeUntilReset,
+		streakActive: status.streakActive,
+		nextRewardTier: status.nextRewardTier,
+	};
 });
 
 /**
@@ -41,23 +44,23 @@ const getStatus = authed.handler(async ({ context }) => {
  * Returns the prize configuration for the user's current day
  */
 const getPrize = authed.handler(async ({ context }) => {
-  const userId = context.userContext.user.id;
-  const operatorId = context.userContext.user.activeOperatorId;
+	const userId = context.userContext.user.id;
+	const operatorId = context.userContext.user.activeOperatorId;
 
-  const prize = await dailyLoginBonusService.getPrizeConfig(userId, operatorId);
+	const prize = await dailyLoginBonusService.getPrizeConfig(userId, operatorId);
 
-  if (!prize) {
-    return {
-      available: false,
-      message: "Daily bonus not available",
-    };
-  }
+	if (!prize) {
+		return {
+			available: false,
+			message: 'Daily bonus not available',
+		};
+	}
 
-  return {
-    available: true,
-    day: prize.day,
-    segments: prize.segments,
-  };
+	return {
+		available: true,
+		day: prize.day,
+		segments: prize.segments,
+	};
 });
 
 /**
@@ -65,15 +68,19 @@ const getPrize = authed.handler(async ({ context }) => {
  * Claim a prize for the current day
  */
 const spin = authed.handler(async ({ context }) => {
-  const userId = context.userContext.user.id;
-  const operatorId = context.userContext.user.activeOperatorId || "";
+	const userId = context.userContext.user.id;
+	const operatorId = context.userContext.user.activeOperatorId || '';
 
-  // Point spin to the same unified claim logic
-  const creditWallet = async (uid: string, amount: number) => {
-    await walletService.updateBalance(uid, amount, "bonus");
-  };
+	// Point spin to the same unified claim logic
+	const creditWallet = async (uid: string, amount: number) => {
+		await walletService.updateBalance(uid, amount, 'bonus');
+	};
 
-  return await dailyLoginBonusService.processDailyClaim(userId, operatorId, creditWallet);
+	return await dailyLoginBonusService.processDailyClaim(
+		userId,
+		operatorId,
+		creditWallet
+	);
 });
 
 /**
@@ -81,20 +88,20 @@ const spin = authed.handler(async ({ context }) => {
  * Get pending (unclaimed) rewards
  */
 const getPending = authed.handler(async ({ context }) => {
-  const userId = context.userContext.user.id;
+	const userId = context.userContext.user.id;
 
-  const rewards = await dailyLoginBonusService.getPendingRewards(userId);
+	const rewards = await dailyLoginBonusService.getPendingRewards(userId);
 
-  return {
-    rewards: rewards.map((r) => ({
-      id: r.id,
-      dayNumber: r.dayNumber,
-      rewardType: r.rewardType,
-      rewardAmount: r.rewardAmount,
-      expiresAt: r.expiresAt,
-      metadata: r.metadata,
-    })),
-  };
+	return {
+		rewards: rewards.map((r) => ({
+			id: r.id,
+			dayNumber: r.dayNumber,
+			rewardType: r.rewardType,
+			rewardAmount: r.rewardAmount,
+			expiresAt: r.expiresAt,
+			metadata: r.metadata,
+		})),
+	};
 });
 
 /**
@@ -102,29 +109,33 @@ const getPending = authed.handler(async ({ context }) => {
  * Claim a pending reward
  */
 const claimReward = authed
-  .input(
-    z.object({
-      rewardId: z.string().optional(),
-    }),
-  )
-  .handler(async ({ context }) => {
-    const userId = context.userContext.user.id;
-    const operatorId = context.userContext.user.activeOperatorId || "";
+	.input(
+		z.object({
+			rewardId: z.string().optional(),
+		})
+	)
+	.handler(async ({ context }) => {
+		const userId = context.userContext.user.id;
+		const operatorId = context.userContext.user.activeOperatorId || '';
 
-    // Wallet service for crediting
-    const creditWallet = async (
-      uid: string,
-      amount: number,
-      _type: "cash" | "bonus",
-      _note: string,
-    ) => {
-      await walletService.updateBalance(uid, amount, "bonus");
-    };
+		// Wallet service for crediting
+		const creditWallet = async (
+			uid: string,
+			amount: number,
+			_type: 'cash' | 'bonus',
+			_note: string
+		) => {
+			await walletService.updateBalance(uid, amount, 'bonus');
+		};
 
-    const result = await dailyLoginBonusService.processDailyClaim(userId, operatorId, creditWallet);
+		const result = await dailyLoginBonusService.processDailyClaim(
+			userId,
+			operatorId,
+			creditWallet
+		);
 
-    return result;
-  });
+		return result;
+	});
 
 // =============================================================================
 // LUCKY REELS ENDPOINTS
@@ -135,22 +146,22 @@ const claimReward = authed
  * Returns the current user's Lucky Reels status
  */
 const getLuckyReelsStatus = authed.handler(async ({ context }) => {
-  const userId = context.userContext.user.id;
+	const userId = context.userContext.user.id;
 
-  const status = await luckyReelsService.getStatus(userId);
-  const config = luckyReelsService.getLuckyReelsConfig();
+	const status = await luckyReelsService.getStatus(userId);
+	const config = luckyReelsService.getLuckyReelsConfig();
 
-  return {
-    hasEligibleSpin: status.hasEligibleSpin,
-    currentProgress: status.currentProgress,
-    eligibleClaimId: status.eligibleClaimId,
-    isBlocked: status.isBlocked,
-    config: {
-      progressTotal: config.progressTotal,
-      reelPercentages: config.reelPercentages,
-      infoSteps: config.infoSteps,
-    },
-  };
+	return {
+		hasEligibleSpin: status.hasEligibleSpin,
+		currentProgress: status.currentProgress,
+		eligibleClaimId: status.eligibleClaimId,
+		isBlocked: status.isBlocked,
+		config: {
+			progressTotal: config.progressTotal,
+			reelPercentages: config.reelPercentages,
+			infoSteps: config.infoSteps,
+		},
+	};
 });
 
 /**
@@ -158,25 +169,25 @@ const getLuckyReelsStatus = authed.handler(async ({ context }) => {
  * Execute a Lucky Reels spin
  */
 const spinLuckyReels = authed
-  .input(
-    z.object({
-      claimId: z.string(),
-    }),
-  )
-  .handler(async ({ context, input }) => {
-    const userId = context.userContext.user.id;
+	.input(
+		z.object({
+			claimId: z.string(),
+		})
+	)
+	.handler(async ({ context, input }) => {
+		const userId = context.userContext.user.id;
 
-    const result = await luckyReelsService.spin(userId, input.claimId);
+		const result = await luckyReelsService.spin(userId, input.claimId);
 
-    return {
-      claimId: result.claimId,
-      selectedDepositIndex: result.selectedDepositIndex,
-      selectedDepositAmount: result.selectedDepositAmount,
-      percentage: result.percentage,
-      amountWon: result.amountWon,
-      newBalance: result.newBalance,
-    };
-  });
+		return {
+			claimId: result.claimId,
+			selectedDepositIndex: result.selectedDepositIndex,
+			selectedDepositAmount: result.selectedDepositAmount,
+			percentage: result.percentage,
+			amountWon: result.amountWon,
+			newBalance: result.newBalance,
+		};
+	});
 
 // =============================================================================
 // DAILY WHEEL ENDPOINTS
@@ -187,19 +198,19 @@ const spinLuckyReels = authed
  * Returns the current user's Daily Wheel eligibility status
  */
 const getDailyWheelStatus = authed.handler(async ({ context }) => {
-  const userId = context.userContext.user.id;
-  const operatorId = context.userContext.user.activeOperatorId || "";
+	const userId = context.userContext.user.id;
+	const operatorId = context.userContext.user.activeOperatorId || '';
 
-  const status = await dailyWheelService.getWheelStatus(userId, operatorId);
+	const status = await dailyWheelService.getWheelStatus(userId, operatorId);
 
-  return {
-    canSpin: status.canSpin,
-    timeUntilNextSpin: status.timeUntilNextSpin,
-    lastSpinAt: status.lastSpinAt,
-    wheelConfig: status.wheelConfig,
-    vipLevel: status.vipLevel,
-    meetsMinVipLevel: status.meetsMinVipLevel,
-  };
+	return {
+		canSpin: status.canSpin,
+		timeUntilNextSpin: status.timeUntilNextSpin,
+		lastSpinAt: status.lastSpinAt,
+		wheelConfig: status.wheelConfig,
+		vipLevel: status.vipLevel,
+		meetsMinVipLevel: status.meetsMinVipLevel,
+	};
 });
 
 /**
@@ -207,16 +218,16 @@ const getDailyWheelStatus = authed.handler(async ({ context }) => {
  * Returns the wheel configuration for the current operator
  */
 const getDailyWheelConfig = authed.handler(async ({ context }) => {
-  const operatorId = context.userContext.user.activeOperatorId || "";
+	const operatorId = context.userContext.user.activeOperatorId || '';
 
-  const config = await dailyWheelService.getWheelConfig(operatorId);
+	const config = await dailyWheelService.getWheelConfig(operatorId);
 
-  return {
-    segmentCount: config.segmentCount,
-    cooldownHours: config.cooldownHours,
-    minVipLevel: config.minVipLevel,
-    prizes: config.prizes,
-  };
+	return {
+		segmentCount: config.segmentCount,
+		cooldownHours: config.cooldownHours,
+		minVipLevel: config.minVipLevel,
+		prizes: config.prizes,
+	};
 });
 
 /**
@@ -224,12 +235,12 @@ const getDailyWheelConfig = authed.handler(async ({ context }) => {
  * Spin the Daily Wheel
  */
 const spinDailyWheel = authed.handler(async ({ context }) => {
-  const userId = context.userContext.user.id;
-  const operatorId = context.userContext.user.activeOperatorId || "";
+	const userId = context.userContext.user.id;
+	const operatorId = context.userContext.user.activeOperatorId || '';
 
-  const result = await dailyWheelService.spinWheel(userId, operatorId);
+	const result = await dailyWheelService.spinWheel(userId, operatorId);
 
-  return result;
+	return result;
 });
 
 /**
@@ -237,24 +248,24 @@ const spinDailyWheel = authed.handler(async ({ context }) => {
  * Get the user's wheel spin history
  */
 const getDailyWheelHistory = authed
-  .input(
-    z.object({
-      limit: z.number().default(10).optional(),
-    }),
-  )
-  .handler(async ({ context, input }) => {
-    const userId = context.userContext.user.id;
+	.input(
+		z.object({
+			limit: z.number().default(10).optional(),
+		})
+	)
+	.handler(async ({ context, input }) => {
+		const userId = context.userContext.user.id;
 
-    const history = await dailyWheelService.getSpinHistory(userId, input.limit);
+		const history = await dailyWheelService.getSpinHistory(userId, input.limit);
 
-    return {
-      spins: history.map((entry) => ({
-        id: entry.id,
-        prize: entry.prize,
-        spunAt: entry.spunAt,
-      })),
-    };
-  });
+		return {
+			spins: history.map((entry) => ({
+				id: entry.id,
+				prize: entry.prize,
+				spunAt: entry.spunAt,
+			})),
+		};
+	});
 
 // =============================================================================
 // ADMIN ENDPOINTS
@@ -265,24 +276,26 @@ const getDailyWheelHistory = authed
 // =============================================================================
 
 export const bonusRouter = {
-  // Daily Login Bonus endpoints
-  getStatus,
-  getPrize,
-  spin,
-  getPending,
-  claimReward,
-  // Lucky Reels endpoints
-  getLuckyReelsStatus,
-  spinLuckyReels,
-  // Daily Wheel endpoints
-  getDailyWheelStatus,
-  getDailyWheelConfig,
-  spinDailyWheel,
-  getDailyWheelHistory,
-  // Admin endpoints
-  getDashboard: authed.input(GetRewardsDataInputSchema).handler(async ({ context }) => {
-    const userId = context.userContext.user.id;
-    const operatorId = context.userContext.user.activeOperatorId || "";
-    return await rewardsService.getRewardsDashboard(userId, operatorId);
-  }),
+	// Daily Login Bonus endpoints
+	getStatus,
+	getPrize,
+	spin,
+	getPending,
+	claimReward,
+	// Lucky Reels endpoints
+	getLuckyReelsStatus,
+	spinLuckyReels,
+	// Daily Wheel endpoints
+	getDailyWheelStatus,
+	getDailyWheelConfig,
+	spinDailyWheel,
+	getDailyWheelHistory,
+	// Admin endpoints
+	getDashboard: authed
+		.input(GetRewardsDataInputSchema)
+		.handler(async ({ context }) => {
+			const userId = context.userContext.user.id;
+			const operatorId = context.userContext.user.activeOperatorId || '';
+			return await rewardsService.getRewardsDashboard(userId, operatorId);
+		}),
 };

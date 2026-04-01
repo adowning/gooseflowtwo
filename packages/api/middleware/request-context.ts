@@ -16,14 +16,14 @@
  *   ctx.addHeadersToResponse(response);
  */
 
-import { createMiddleware } from "hono/factory";
-import { randomUUID } from "node:crypto";
+import { randomUUID } from 'node:crypto';
+import { createMiddleware } from 'hono/factory';
 
 /** Context variables set by the middleware */
 export type RequestContextVariables = {
-  requestId: string;
-  userId: string | undefined;
-  operation: string | undefined;
+	requestId: string;
+	userId: string | undefined;
+	operation: string | undefined;
 };
 
 /**
@@ -34,26 +34,26 @@ export type RequestContextVariables = {
  * - Stores operation name when provided
  * - Adds requestId to response headers
  */
-export const requestContextMiddleware = createMiddleware<{ Variables: RequestContextVariables }>(
-  async (c, next) => {
-    const requestId = c.req.header("x-request-id") || randomUUID();
-    const operation = c.req.header("x-operation");
+export const requestContextMiddleware = createMiddleware<{
+	Variables: RequestContextVariables;
+}>(async (c, next) => {
+	const requestId = c.req.header('x-request-id') || randomUUID();
+	const operation = c.req.header('x-operation');
 
-    // Try to get userId from existing context (set by auth middleware)
-    // The auth middleware sets userId on the context after authentication
-    const userId = c.get("userId") as string | undefined;
+	// Try to get userId from existing context (set by auth middleware)
+	// The auth middleware sets userId on the context after authentication
+	const userId = c.get('userId') as string | undefined;
 
-    // Store in context for access by other middleware/handlers
-    c.set("requestId", requestId);
-    c.set("userId", userId);
-    c.set("operation", operation);
+	// Store in context for access by other middleware/handlers
+	c.set('requestId', requestId);
+	c.set('userId', userId);
+	c.set('operation', operation);
 
-    // Add request ID to response headers
-    c.header("x-request-id", requestId);
+	// Add request ID to response headers
+	c.header('x-request-id', requestId);
 
-    await next();
-  },
-);
+	await next();
+});
 
 /**
  * Creates a request context for use outside of Hono apps (e.g., Bun.serve handlers).
@@ -62,48 +62,48 @@ export const requestContextMiddleware = createMiddleware<{ Variables: RequestCon
  * @returns Request context with requestId, userId, and methods to update/finalize
  */
 export function createRequestContext(request: Request): RequestContext {
-  const requestId = request.headers.get("x-request-id") || randomUUID();
-  let userId: string | undefined;
-  let operation: string | undefined;
+	const requestId = request.headers.get('x-request-id') || randomUUID();
+	let userId: string | undefined;
+	let operation: string | undefined;
 
-  return {
-    requestId,
-    get userId() {
-      return userId;
-    },
-    setUserId(id: string) {
-      userId = id;
-    },
-    get operation() {
-      return operation;
-    },
-    setOperation(op: string) {
-      operation = op;
-    },
-    /**
-     * Adds request context headers to a Response or ResponseInit.
-     * Call this before returning the response.
-     */
-    addHeadersToResponse(response: Response): Response {
-      const headers = new Headers(response.headers);
-      headers.set("x-request-id", requestId);
-      return new Response(response.body, {
-        status: response.status,
-        statusText: response.statusText,
-        headers,
-      });
-    },
-  };
+	return {
+		requestId,
+		get userId() {
+			return userId;
+		},
+		setUserId(id: string) {
+			userId = id;
+		},
+		get operation() {
+			return operation;
+		},
+		setOperation(op: string) {
+			operation = op;
+		},
+		/**
+		 * Adds request context headers to a Response or ResponseInit.
+		 * Call this before returning the response.
+		 */
+		addHeadersToResponse(response: Response): Response {
+			const headers = new Headers(response.headers);
+			headers.set('x-request-id', requestId);
+			return new Response(response.body, {
+				status: response.status,
+				statusText: response.statusText,
+				headers,
+			});
+		},
+	};
 }
 
 /**
  * Request context object returned by createRequestContext.
  */
 export interface RequestContext {
-  requestId: string;
-  userId: string | undefined;
-  setUserId: (id: string) => void;
-  operation: string | undefined;
-  setOperation: (op: string) => void;
-  addHeadersToResponse: (response: Response) => Response;
+	requestId: string;
+	userId: string | undefined;
+	setUserId: (id: string) => void;
+	operation: string | undefined;
+	setOperation: (op: string) => void;
+	addHeadersToResponse: (response: Response) => Response;
 }

@@ -6,37 +6,37 @@
 // ============================================================================
 
 export type NetGameAction =
-  | "APIVersionRequest"
-  | "APIVersionResponse"
-  | "CheckBrokenGameRequest"
-  | "CheckBrokenGameResponse"
-  | "AuthRequest"
-  | "AuthResponse"
-  | "BalanceRequest"
-  | "BalanceResponse"
-  | "SyncTime"
-  | "FishGameRequestTableList"
-  | "FishGameJoinTable"
-  | "FishGameCollectWin"
-  | "FishGameStartTimeLine"
-  | "FishGameFire"
-  | "FishGameHit"
-  | "FishGamePing"
-  | "FishGameActiveBullet"
-  | "FishGameBonusQuantities"
-  | "FishGameDropFromTable"
-  | "FishGameStartBonus"
-  | "FishGamePlayerInfo"
-  | "PingResponse"
-  | "FishGameSpawnFish"
-  | "FishGameRemoveFish";
+	| 'APIVersionRequest'
+	| 'APIVersionResponse'
+	| 'CheckBrokenGameRequest'
+	| 'CheckBrokenGameResponse'
+	| 'AuthRequest'
+	| 'AuthResponse'
+	| 'BalanceRequest'
+	| 'BalanceResponse'
+	| 'SyncTime'
+	| 'FishGameRequestTableList'
+	| 'FishGameJoinTable'
+	| 'FishGameCollectWin'
+	| 'FishGameStartTimeLine'
+	| 'FishGameFire'
+	| 'FishGameHit'
+	| 'FishGamePing'
+	| 'FishGameActiveBullet'
+	| 'FishGameBonusQuantities'
+	| 'FishGameDropFromTable'
+	| 'FishGameStartBonus'
+	| 'FishGamePlayerInfo'
+	| 'PingResponse'
+	| 'FishGameSpawnFish'
+	| 'FishGameRemoveFish';
 
 export type NetGameSessionId = string | false;
 
 export interface NetGameBaseMessage {
-  action: NetGameAction;
-  result?: boolean;
-  sesId?: NetGameSessionId;
+	action: NetGameAction;
+	result?: boolean;
+	sesId?: NetGameSessionId;
 }
 // export interface FishGameSpawnFish {
 //   data: string; // JSON string containing path data
@@ -51,32 +51,32 @@ export interface NetGameBaseMessage {
 // ============================================================================
 
 export interface APIVersionRequestData {
-  versionMajor: string;
-  versionMinor: string;
-  gameId: string;
+	versionMajor: string;
+	versionMinor: string;
+	gameId: string;
 }
 
 export interface APIVersionRequest extends NetGameBaseMessage {
-  action: "APIVersionRequest";
-  sesId: string;
-  data: APIVersionRequestData;
-  result: true;
+	action: 'APIVersionRequest';
+	sesId: string;
+	data: APIVersionRequestData;
+	result: true;
 }
 
 export interface TransportConfig {
-  reconnectTimeout: number;
+	reconnectTimeout: number;
 }
 
 export interface APIVersionResponseData {
-  router: string;
-  transportConfig: TransportConfig;
+	router: string;
+	transportConfig: TransportConfig;
 }
 
 export interface APIVersionResponse extends NetGameBaseMessage {
-  action: "APIVersionResponse";
-  result: true;
-  sesId: false;
-  data: APIVersionResponseData;
+	action: 'APIVersionResponse';
+	result: true;
+	sesId: false;
+	data: APIVersionResponseData;
 }
 
 // ============================================================================
@@ -84,28 +84,28 @@ export interface APIVersionResponse extends NetGameBaseMessage {
 // ============================================================================
 
 export interface CheckBrokenGameRequestData {
-  clientVersion: string;
-  platformType: string;
-  userAgent: string;
-  accessCode: number;
+	clientVersion: string;
+	platformType: string;
+	userAgent: string;
+	accessCode: number;
 }
 
 export interface CheckBrokenGameRequest extends NetGameBaseMessage {
-  action: "CheckBrokenGameRequest";
-  sesId: string;
-  data: CheckBrokenGameRequestData;
-  result: true;
+	action: 'CheckBrokenGameRequest';
+	sesId: string;
+	data: CheckBrokenGameRequestData;
+	result: true;
 }
 
 export interface CheckBrokenGameResponseData {
-  restoredGameId: number;
+	restoredGameId: number;
 }
 
 export interface CheckBrokenGameResponse extends NetGameBaseMessage {
-  action: "CheckBrokenGameResponse";
-  data: CheckBrokenGameResponseData;
-  result: true;
-  sesId: string;
+	action: 'CheckBrokenGameResponse';
+	data: CheckBrokenGameResponseData;
+	result: true;
+	sesId: string;
 }
 
 // ============================================================================
@@ -113,68 +113,68 @@ export interface CheckBrokenGameResponse extends NetGameBaseMessage {
 // ============================================================================
 
 export type SupportedFeature =
-  | "Offers"
-  | "Jackpots"
-  | "InstantJackpots"
-  | "SweepStakes"
-  | "PaidJackpots";
+	| 'Offers'
+	| 'Jackpots'
+	| 'InstantJackpots'
+	| 'SweepStakes'
+	| 'PaidJackpots';
 
 export interface AuthRequestData {
-  clientVersion: string;
-  gameId: number;
-  supported: SupportedFeature[];
-  accessCode: number;
+	clientVersion: string;
+	gameId: number;
+	supported: SupportedFeature[];
+	accessCode: number;
 }
 
 export interface AuthRequest extends NetGameBaseMessage {
-  action: "AuthRequest";
-  sesId: string;
-  data: AuthRequestData;
-  result: true;
+	action: 'AuthRequest';
+	sesId: string;
+	data: AuthRequestData;
+	result: true;
 }
 
 export interface ClientInfo {
-  maxWin: number;
+	maxWin: number;
 }
 
 export interface AccountData {
-  activeBet: number;
-  activeCoinValue: number;
-  activeLines: number;
-  availableBets: number[];
-  availableCoinValues: number[];
-  availableLines: number[];
-  balance: number;
-  betMultiplier: number;
-  clientInfo: ClientInfo;
-  credits: number;
-  currency: string;
-  defaultBetExists: string;
-  mathVersion: string;
-  rtp: string;
-  sweepMode: boolean;
+	activeBet: number;
+	activeCoinValue: number;
+	activeLines: number;
+	availableBets: number[];
+	availableCoinValues: number[];
+	availableLines: number[];
+	balance: number;
+	betMultiplier: number;
+	clientInfo: ClientInfo;
+	credits: number;
+	currency: string;
+	defaultBetExists: string;
+	mathVersion: string;
+	rtp: string;
+	sweepMode: boolean;
 }
 
 export interface FishCustomData {
-  data: string; // JSON string containing path data
-  id: number;
+	data: string; // JSON string containing path data
+	id: number;
 }
 
 export interface GameData {
-  fish_custom_data: FishCustomData[];
+	fish_custom_data: FishCustomData[];
 }
 
 export interface AuthResponseData {
-  accountData: AccountData;
-  buyItems: null;
-  gameData: GameData;
+	accountData: AccountData;
+	buyItems: null;
+	gameData: GameData;
 }
 
 export interface AuthResponse extends NetGameBaseMessage {
-  action: "AuthResponse";
-  data: AuthResponseData;
-  result: true;
-  sesId: string;
+	action: 'AuthResponse';
+	data: AuthResponseData;
+	result: true;
+	sesId: string;
 }
 
 // ============================================================================
@@ -182,22 +182,22 @@ export interface AuthResponse extends NetGameBaseMessage {
 // ============================================================================
 
 export interface BalanceRequest extends NetGameBaseMessage {
-  action: "BalanceRequest";
-  result: true;
-  sesId: string;
+	action: 'BalanceRequest';
+	result: true;
+	sesId: string;
 }
 
 export interface BalanceResponseData {
-  activeCoinValue: number;
-  balance: number;
-  credits: number;
+	activeCoinValue: number;
+	balance: number;
+	credits: number;
 }
 
 export interface BalanceResponse extends NetGameBaseMessage {
-  action: "BalanceResponse";
-  data: BalanceResponseData;
-  result: true;
-  sesId: string;
+	action: 'BalanceResponse';
+	data: BalanceResponseData;
+	result: true;
+	sesId: string;
 }
 
 // ============================================================================
@@ -205,26 +205,26 @@ export interface BalanceResponse extends NetGameBaseMessage {
 // ============================================================================
 
 export interface SyncTimeRequestData {
-  client_time: string;
+	client_time: string;
 }
 
 export interface SyncTimeRequest extends NetGameBaseMessage {
-  action: "SyncTime";
-  data: SyncTimeRequestData;
-  sesId: string;
-  result: true;
+	action: 'SyncTime';
+	data: SyncTimeRequestData;
+	sesId: string;
+	result: true;
 }
 
 export interface SyncTimeResponseData {
-  client_time: string;
-  server_time: string;
+	client_time: string;
+	server_time: string;
 }
 
 export interface SyncTimeResponse extends NetGameBaseMessage {
-  action: "SyncTime";
-  data: SyncTimeResponseData;
-  result: true;
-  sesId: string;
+	action: 'SyncTime';
+	data: SyncTimeResponseData;
+	result: true;
+	sesId: string;
 }
 
 // ============================================================================
@@ -232,25 +232,25 @@ export interface SyncTimeResponse extends NetGameBaseMessage {
 // ============================================================================
 
 export interface FishGameRequestTableListRequest extends NetGameBaseMessage {
-  action: "FishGameRequestTableList";
-  sesId: string;
-  result: true;
+	action: 'FishGameRequestTableList';
+	sesId: string;
+	result: true;
 }
 
 export interface Board {
-  board_id: number;
-  seats_status: number[];
+	board_id: number;
+	seats_status: number[];
 }
 
 export interface FishGameRequestTableListData {
-  boards: Board[];
+	boards: Board[];
 }
 
 export interface FishGameRequestTableListResponse extends NetGameBaseMessage {
-  action: "FishGameRequestTableList";
-  data: FishGameRequestTableListData;
-  sesId: string;
-  result: true;
+	action: 'FishGameRequestTableList';
+	data: FishGameRequestTableListData;
+	sesId: string;
+	result: true;
 }
 
 // ============================================================================
@@ -258,67 +258,67 @@ export interface FishGameRequestTableListResponse extends NetGameBaseMessage {
 // ============================================================================
 
 export interface FishGameBullet {
-  bet: number;
-  config_id?: number;
+	bet: number;
+	config_id?: number;
 }
 
 export interface FishGameRequestData {
-  bullet?: FishGameBullet;
-  [key: string]: unknown;
+	bullet?: FishGameBullet;
+	[key: string]: unknown;
 }
 
 export interface FishGameRequest extends NetGameBaseMessage {
-  action:
-    | "FishGameJoinTable"
-    | "FishGameFire"
-    | "FishGameHit"
-    | "FishGamePing"
-    | "FishGameActiveBullet"
-    | "PingResponse"
-    | "FishGameSpawnFish"
-    | "FishGameRemoveFish"
-    | "FishGameBonusQuantities"
-    | "FishGameDropFromTable"
-    | "FishGameStartBonus"
-    | "FishGamePlayerInfo";
-  data?: FishGameRequestData;
+	action:
+		| 'FishGameJoinTable'
+		| 'FishGameFire'
+		| 'FishGameHit'
+		| 'FishGamePing'
+		| 'FishGameActiveBullet'
+		| 'PingResponse'
+		| 'FishGameSpawnFish'
+		| 'FishGameRemoveFish'
+		| 'FishGameBonusQuantities'
+		| 'FishGameDropFromTable'
+		| 'FishGameStartBonus'
+		| 'FishGamePlayerInfo';
+	data?: FishGameRequestData;
 }
 
 export interface FishGameResponseData {
-  players_info?: PlayerInfo[];
-  winAmount?: number;
-  balance?: number;
-  response?: {
-    request?: {
-      targets?: Array<{
-        hit_point: unknown;
-      }>;
-    };
-  };
-  [key: string]: unknown;
+	players_info?: PlayerInfo[];
+	winAmount?: number;
+	balance?: number;
+	response?: {
+		request?: {
+			targets?: Array<{
+				hit_point: unknown;
+			}>;
+		};
+	};
+	[key: string]: unknown;
 }
 
 export interface FishGameResponse extends NetGameBaseMessage {
-  action:
-    | "FishGameJoinTable"
-    | "FishGameFire"
-    | "FishGameHit"
-    | "FishGamePing"
-    | "FishGameActiveBullet"
-    | "PingResponse"
-    | "FishGameStartBonus"
-    | "FishGameSpawnFish"
-    | "FishGameCollectWin"
-    | "FishGameStartTimeLine"
-    | "FishGameRemoveFish"
-    | "FishGameBonusQuantities"
-    | "FishGamePlayerInfo";
-  data?: FishGameResponseData;
+	action:
+		| 'FishGameJoinTable'
+		| 'FishGameFire'
+		| 'FishGameHit'
+		| 'FishGamePing'
+		| 'FishGameActiveBullet'
+		| 'PingResponse'
+		| 'FishGameStartBonus'
+		| 'FishGameSpawnFish'
+		| 'FishGameCollectWin'
+		| 'FishGameStartTimeLine'
+		| 'FishGameRemoveFish'
+		| 'FishGameBonusQuantities'
+		| 'FishGamePlayerInfo';
+	data?: FishGameResponseData;
 }
 
 export interface PlayerInfo {
-  balance: string | number;
-  credits: number;
+	balance: string | number;
+	credits: number;
 }
 
 // ============================================================================
@@ -326,21 +326,21 @@ export interface PlayerInfo {
 // ============================================================================
 
 export type NetGameRequest =
-  | APIVersionRequest
-  | CheckBrokenGameRequest
-  | AuthRequest
-  | BalanceRequest
-  | SyncTimeRequest
-  | FishGameRequestTableListRequest
-  | FishGameRequest;
+	| APIVersionRequest
+	| CheckBrokenGameRequest
+	| AuthRequest
+	| BalanceRequest
+	| SyncTimeRequest
+	| FishGameRequestTableListRequest
+	| FishGameRequest;
 
 export type NetGameResponse =
-  | APIVersionResponse
-  | CheckBrokenGameResponse
-  | AuthResponse
-  | BalanceResponse
-  | SyncTimeResponse
-  | FishGameRequestTableListResponse
-  | FishGameResponse;
+	| APIVersionResponse
+	| CheckBrokenGameResponse
+	| AuthResponse
+	| BalanceResponse
+	| SyncTimeResponse
+	| FishGameRequestTableListResponse
+	| FishGameResponse;
 
 export type NetGameMessage = NetGameRequest | NetGameResponse;

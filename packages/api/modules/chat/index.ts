@@ -1,1 +1,1 @@
-export { chatRouter } from "./chat.routes";
+export { chatRouter } from './chat.routes';

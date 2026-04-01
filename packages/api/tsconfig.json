@@ -1,16 +1,16 @@
 {
-  "extends": "../core/config/tsconfig.base.json",
-  "include": ["./**/*"],
-  "compilerOptions": {
-    "composite": true,
-    "rootDir": ".",
-    "declaration": true,
-    "declarationMap": true,
-    "sourceMap": true,
-    "strict": true,
-    "paths": {
-      "@cashflow/api": ["./index.ts"],
-      "@cashflow/api/*": ["./*"]
-    }
-  }
+	"extends": "../core/config/tsconfig.base.json",
+	"include": ["./**/*"],
+	"compilerOptions": {
+		"composite": true,
+		"rootDir": ".",
+		"declaration": true,
+		"declarationMap": true,
+		"sourceMap": true,
+		"strict": true,
+		"paths": {
+			"@cashflow/api": ["./index.ts"],
+			"@cashflow/api/*": ["./*"]
+		}
+	}
 }

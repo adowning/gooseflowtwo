@@ -9,7 +9,7 @@
  * Used by: AirCombatKA, SpaceCatKA
  */
 export interface FishPay {
-  [key: string]: number;
+	[key: string]: number;
 }
 
 /**
@@ -17,7 +17,7 @@ export interface FishPay {
  * Used by: KingOctopusKA
  */
 export interface FishPayArray {
-  [key: string]: number[];
+	[key: string]: number[];
 }
 
 /**
@@ -25,7 +25,7 @@ export interface FishPayArray {
  * Used by: FuFarmSW
  */
 export interface FishPayTuple {
-  [fishType: string]: [number, number];
+	[fishType: string]: [number, number];
 }
 
 /**
@@ -33,7 +33,7 @@ export interface FishPayTuple {
  * Used by: KingOctopusKA
  */
 export interface FishDamage {
-  [key: string]: number[];
+	[key: string]: number[];
 }
 
 /**
@@ -41,7 +41,7 @@ export interface FishDamage {
  * Used by: FuFarmSW
  */
 export interface FishDamageTuple {
-  [fishType: string]: [number, number];
+	[fishType: string]: [number, number];
 }
 
 /**
@@ -49,11 +49,11 @@ export interface FishDamageTuple {
  * Used by: FuFarmSW
  */
 export interface SceneFish {
-  [fishKey: string]: {
-    curFishUID: number;
-    fishId: number;
-    fishHealth: number;
-    fishPay: number;
-    fishTime: number;
-  };
+	[fishKey: string]: {
+		curFishUID: number;
+		fishId: number;
+		fishHealth: number;
+		fishPay: number;
+		fishTime: number;
+	};
 }

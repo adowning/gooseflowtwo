@@ -4,51 +4,51 @@
  * Thin handler — all operator dashboard logic lives in operator.service.ts
  */
 
-import { db } from "@cashflow/core";
-import { eventIterator, ORPCError } from "@orpc/server";
-import z from "zod";
-import { authed } from "../../index";
-import { streamService } from "../../libs/stream.service";
-import { dailyLoginBonusConfigService } from "./daily-login-config";
-import { operatorService } from "./operator.service";
-import { logger } from "../../utils/logger";
+import { db } from '@cashflow/core';
+import { eventIterator, ORPCError } from '@orpc/server';
+import z from 'zod';
+import { authed } from '../../index';
+import { streamService } from '../../libs/stream.service';
+import { logger } from '../../utils/logger';
+import { dailyLoginBonusConfigService } from './daily-login-config';
+import { operatorService } from './operator.service';
 
 const getOverview = authed.handler(async ({ context }) => {
-  const operatorId = context.userContext.user.activeOperatorId;
-  return operatorService.getOverview(operatorId);
+	const operatorId = context.userContext.user.activeOperatorId;
+	return operatorService.getOverview(operatorId);
 });
 
 const getFinancialSummary = authed.handler(async () => {
-  return operatorService.getFinancialSummary();
+	return operatorService.getFinancialSummary();
 });
 const getOperatorInfo = authed.handler(async ({ context }) => {
-  const operatorId = context.userContext.user.activeOperatorId;
+	const operatorId = context.userContext.user.activeOperatorId;
 
-  return operatorService.getOperatorInfo(operatorId);
+	return operatorService.getOperatorInfo(operatorId);
 });
 
 const getWithdrawals = authed.handler(async () => {
-  return operatorService.getWithdrawals();
+	return operatorService.getWithdrawals();
 });
 
 const getDeposits = authed.handler(async () => {
-  return operatorService.getDeposits();
+	return operatorService.getDeposits();
 });
 
 const getBiggestWins = authed.handler(async () => {
-  return operatorService.getBiggestWins();
+	return operatorService.getBiggestWins();
 });
 
 const getLuckiestWins = authed.handler(async () => {
-  return operatorService.getLuckiestWins();
+	return operatorService.getLuckiestWins();
 });
 
 const upsertProduct = authed.handler(async ({ context, input }) => {
-  const operatorId = context.userContext.user.activeOperatorId;
-  return operatorService.upsertProduct(
-    operatorId,
-    input as Parameters<typeof operatorService.upsertProduct>[1],
-  );
+	const operatorId = context.userContext.user.activeOperatorId;
+	return operatorService.upsertProduct(
+		operatorId,
+		input as Parameters<typeof operatorService.upsertProduct>[1]
+	);
 });
 
 /**
@@ -62,198 +62,208 @@ const upsertProduct = authed.handler(async ({ context, input }) => {
  * terminates both subscriptions through standard async-iterator cancellation.
  */
 const OperatorEventSchema = z.object({
-  type: z.string(),
-  data: z.unknown(),
+	type: z.string(),
+	data: z.unknown(),
 });
 
 type OperatorEvent = z.infer<typeof OperatorEventSchema>;
 
-const stream = authed.output(eventIterator(OperatorEventSchema)).handler(async function* ({
-  context,
-  signal,
-}) {
-  const operatorId = context.userContext.user.activeOperatorId;
+const stream = authed
+	.output(eventIterator(OperatorEventSchema))
+	.handler(async function* ({ context, signal }) {
+		const operatorId = context.userContext.user.activeOperatorId;
 
-  if (!operatorId) {
-    return;
-  }
+		if (!operatorId) {
+			return;
+		}
 
-  // Shared queue + resolver for merging two async iterables into one generator.
-  const queue: OperatorEvent[] = [];
-  let wakeUp: (() => void) | null = null;
+		// Shared queue + resolver for merging two async iterables into one generator.
+		const queue: OperatorEvent[] = [];
+		let wakeUp: (() => void) | null = null;
 
-  const enqueue = (event: OperatorEvent): void => {
-    queue.push(event);
-    wakeUp?.();
-  };
+		const enqueue = (event: OperatorEvent): void => {
+			queue.push(event);
+			wakeUp?.();
+		};
 
-  // Pump operator-specific events into the shared queue.
-  const pumpOperator = async (id: string): Promise<void> => {
-    for await (const event of streamService.operatorPublisher.subscribe(id, {
-      signal,
-    })) {
-      logger.debug(`[OperatorsStream] Relaying event to operator ${operatorId}: ${event.type}`);
-      enqueue({ type: event.type, data: event.data });
-    }
-  };
+		// Pump operator-specific events into the shared queue.
+		const pumpOperator = async (id: string): Promise<void> => {
+			for await (const event of streamService.operatorPublisher.subscribe(id, {
+				signal,
+			})) {
+				logger.debug(
+					`[OperatorsStream] Relaying event to operator ${operatorId}: ${event.type}`
+				);
+				enqueue({ type: event.type, data: event.data });
+			}
+		};
 
-  // Start pumping the primary operator channel immediately.
-  const primaryPump = pumpOperator(operatorId);
+		// Start pumping the primary operator channel immediately.
+		const primaryPump = pumpOperator(operatorId);
 
-  // Optionally start pumping the BOT_OP channel.
-  let botPump: Promise<void> = Promise.resolve();
-  try {
-    const botOp = await db.query.operators.findFirst({
-      where: { name: "BOT_OP" },
-    });
-    if (botOp) {
-      botPump = pumpOperator(botOp.id);
-    }
-  } catch (err) {
-    logger.error("[OperatorsStream] Failed to look up BOT_OP operator: " + (err instanceof Error ? err.message : err));
-  }
+		// Optionally start pumping the BOT_OP channel.
+		let botPump: Promise<void> = Promise.resolve();
+		try {
+			const botOp = await db.query.operators.findFirst({
+				where: { name: 'BOT_OP' },
+			});
+			if (botOp) {
+				botPump = pumpOperator(botOp.id);
+			}
+		} catch (err) {
+			logger.error(
+				'[OperatorsStream] Failed to look up BOT_OP operator: ' +
+					(err instanceof Error ? err.message : err)
+			);
+		}
 
-  try {
-    while (!signal?.aborted) {
-      // Drain everything queued up from both pumps.
-      while (queue.length > 0) {
-        yield queue.shift()!;
-      }
+		try {
+			while (!signal?.aborted) {
+				// Drain everything queued up from both pumps.
+				while (queue.length > 0) {
+					yield queue.shift()!;
+				}
 
-      // Wait for either pump to push something, or for the signal to abort.
-      await new Promise<void>((resolve, reject) => {
-        wakeUp = resolve;
-        signal?.addEventListener(
-          "abort",
-          () => {
-            wakeUp = null;
-            reject(new Error("Stream aborted"));
-          },
-          { once: true },
-        );
-      });
-    }
-  } catch {
-    // Signal aborted — fall through to cleanup.
-  } finally {
-    // Await both pumps so their finally blocks (internal to subscribe) can clean up.
-    await Promise.allSettled([primaryPump, botPump]);
-  }
-});
+				// Wait for either pump to push something, or for the signal to abort.
+				await new Promise<void>((resolve, reject) => {
+					wakeUp = resolve;
+					signal?.addEventListener(
+						'abort',
+						() => {
+							wakeUp = null;
+							reject(new Error('Stream aborted'));
+						},
+						{ once: true }
+					);
+				});
+			}
+		} catch {
+			// Signal aborted — fall through to cleanup.
+		} finally {
+			// Await both pumps so their finally blocks (internal to subscribe) can clean up.
+			await Promise.allSettled([primaryPump, botPump]);
+		}
+	});
 const getOperator = authed.handler(async ({ context }) => {
-  const result = await operatorService.getOperator(context.userContext.user.activeOperatorId);
-  if (!result) {
-    throw new ORPCError("NOT_FOUND", { message: "No operator found" });
-  }
-  return result;
+	const result = await operatorService.getOperator(
+		context.userContext.user.activeOperatorId
+	);
+	if (!result) {
+		throw new ORPCError('NOT_FOUND', { message: 'No operator found' });
+	}
+	return result;
 });
 const getAdminConfig = authed.handler(async ({ context }) => {
-  const operatorId = context.userContext.user.activeOperatorId;
+	const operatorId = context.userContext.user.activeOperatorId;
 
-  const config = await dailyLoginBonusConfigService.getOperatorConfigForAdmin(operatorId);
+	const config =
+		await dailyLoginBonusConfigService.getOperatorConfigForAdmin(operatorId);
 
-  if (!config) {
-    return {
-      exists: false,
-      config: null,
-    };
-  }
+	if (!config) {
+		return {
+			exists: false,
+			config: null,
+		};
+	}
 
-  return {
-    exists: true,
-    config: {
-      isEnabled: config.isEnabled,
-      day1Config: config.day1Config,
-      day2Config: config.day2Config,
-      day3Config: config.day3Config,
-      day4Config: config.day4Config,
-      day5Config: config.day5Config,
-      lastValidatedAt: config.lastValidatedAt,
-      validationErrors: config.validationErrors,
-    },
-  };
+	return {
+		exists: true,
+		config: {
+			isEnabled: config.isEnabled,
+			day1Config: config.day1Config,
+			day2Config: config.day2Config,
+			day3Config: config.day3Config,
+			day4Config: config.day4Config,
+			day5Config: config.day5Config,
+			lastValidatedAt: config.lastValidatedAt,
+			validationErrors: config.validationErrors,
+		},
+	};
 });
 
 const updateAdminConfig = authed
-  .input(
-    z.object({
-      isEnabled: z.boolean().optional(),
-      day1Config: z
-        .array(
-          z.object({
-            segmentId: z.string(),
-            label: z.string(),
-            rewardType: z.enum(["cash", "free_spins"]),
-            rewardAmount: z.number().positive(),
-            probability: z.number().min(0).max(1),
-          }),
-        )
-        .optional(),
-      day2Config: z
-        .array(
-          z.object({
-            segmentId: z.string(),
-            label: z.string(),
-            rewardType: z.enum(["cash", "free_spins"]),
-            rewardAmount: z.number().positive(),
-            probability: z.number().min(0).max(1),
-          }),
-        )
-        .optional(),
-      day3Config: z
-        .array(
-          z.object({
-            segmentId: z.string(),
-            label: z.string(),
-            rewardType: z.enum(["cash", "free_spins"]),
-            rewardAmount: z.number().positive(),
-            probability: z.number().min(0).max(1),
-          }),
-        )
-        .optional(),
-      day4Config: z
-        .array(
-          z.object({
-            segmentId: z.string(),
-            label: z.string(),
-            rewardType: z.enum(["cash", "free_spins"]),
-            rewardAmount: z.number().positive(),
-            probability: z.number().min(0).max(1),
-          }),
-        )
-        .optional(),
-      day5Config: z
-        .array(
-          z.object({
-            segmentId: z.string(),
-            label: z.string(),
-            rewardType: z.enum(["cash", "free_spins"]),
-            rewardAmount: z.number().positive(),
-            probability: z.number().min(0).max(1),
-          }),
-        )
-        .optional(),
-    }),
-  )
-  .handler(async ({ context, input }) => {
-    const operatorId = context.userContext.user.activeOperatorId;
+	.input(
+		z.object({
+			isEnabled: z.boolean().optional(),
+			day1Config: z
+				.array(
+					z.object({
+						segmentId: z.string(),
+						label: z.string(),
+						rewardType: z.enum(['cash', 'free_spins']),
+						rewardAmount: z.number().positive(),
+						probability: z.number().min(0).max(1),
+					})
+				)
+				.optional(),
+			day2Config: z
+				.array(
+					z.object({
+						segmentId: z.string(),
+						label: z.string(),
+						rewardType: z.enum(['cash', 'free_spins']),
+						rewardAmount: z.number().positive(),
+						probability: z.number().min(0).max(1),
+					})
+				)
+				.optional(),
+			day3Config: z
+				.array(
+					z.object({
+						segmentId: z.string(),
+						label: z.string(),
+						rewardType: z.enum(['cash', 'free_spins']),
+						rewardAmount: z.number().positive(),
+						probability: z.number().min(0).max(1),
+					})
+				)
+				.optional(),
+			day4Config: z
+				.array(
+					z.object({
+						segmentId: z.string(),
+						label: z.string(),
+						rewardType: z.enum(['cash', 'free_spins']),
+						rewardAmount: z.number().positive(),
+						probability: z.number().min(0).max(1),
+					})
+				)
+				.optional(),
+			day5Config: z
+				.array(
+					z.object({
+						segmentId: z.string(),
+						label: z.string(),
+						rewardType: z.enum(['cash', 'free_spins']),
+						rewardAmount: z.number().positive(),
+						probability: z.number().min(0).max(1),
+					})
+				)
+				.optional(),
+		})
+	)
+	.handler(async ({ context, input }) => {
+		const operatorId = context.userContext.user.activeOperatorId;
 
-    const result = await dailyLoginBonusConfigService.updateOperatorConfig(operatorId, input);
+		const result = await dailyLoginBonusConfigService.updateOperatorConfig(
+			operatorId,
+			input
+		);
 
-    return result;
-  });
+		return result;
+	});
 
 export const operatorsRouter = {
-  getFinancialSummary,
-  getOverview,
-  getOperator,
-  getOperatorInfo,
-  getWithdrawals,
-  getDeposits,
-  getBiggestWins,
-  getLuckiestWins,
-  upsertProduct,
-  stream,
-  getAdminConfig,
-  updateAdminConfig,
+	getFinancialSummary,
+	getOverview,
+	getOperator,
+	getOperatorInfo,
+	getWithdrawals,
+	getDeposits,
+	getBiggestWins,
+	getLuckiestWins,
+	upsertProduct,
+	stream,
+	getAdminConfig,
+	updateAdminConfig,
 };

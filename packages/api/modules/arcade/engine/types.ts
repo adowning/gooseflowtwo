@@ -11,266 +11,266 @@
 // ============================================================
 
 export interface NormalizedAuth {
-  type: "auth";
-  userId: string;
-  gameId: string;
+	type: 'auth';
+	userId: string;
+	gameId: string;
 }
 
 export interface NormalizedBalance {
-  type: "balance";
-  userId: string;
+	type: 'balance';
+	userId: string;
 }
 
 export interface NormalizedJoinRoom {
-  type: "join";
-  userId: string;
-  roomType: number;
-  pos?: number;
+	type: 'join';
+	userId: string;
+	roomType: number;
+	pos?: number;
 }
 
 export interface NormalizedLeaveRoom {
-  type: "leave";
-  userId: string;
+	type: 'leave';
+	userId: string;
 }
 
 export interface NormalizedFire {
-  type: "fire";
-  userId: string;
-  bulletId: number;
-  bet: number;
-  angle: number;
-  lockFishId?: number;
+	type: 'fire';
+	userId: string;
+	bulletId: number;
+	bet: number;
+	angle: number;
+	lockFishId?: number;
 }
 
 export interface NormalizedHit {
-  type: "hit";
-  userId: string;
-  bulletId: number;
-  fishSerials: string[];
+	type: 'hit';
+	userId: string;
+	bulletId: number;
+	fishSerials: string[];
 }
 
 export interface NormalizedBomb {
-  type: "bomb";
-  userId: string;
-  bombId: number;
-  fishSerials: string[];
+	type: 'bomb';
+	userId: string;
+	bombId: number;
+	fishSerials: string[];
 }
 
 export interface NormalizedPing {
-  type: "ping";
-  userId: string;
-  clientTime: number;
+	type: 'ping';
+	userId: string;
+	clientTime: number;
 }
 
 export interface NormalizedChangeBet {
-  type: "changeBet";
-  userId: string;
-  betLevel: number;
+	type: 'changeBet';
+	userId: string;
+	betLevel: number;
 }
 
 export interface NormalizedChangeWeapon {
-  type: "changeWeapon";
-  userId: string;
-  weaponIndex: number;
+	type: 'changeWeapon';
+	userId: string;
+	weaponIndex: number;
 }
 
 export type NormalizedInbound =
-  | NormalizedAuth
-  | NormalizedBalance
-  | NormalizedJoinRoom
-  | NormalizedLeaveRoom
-  | NormalizedFire
-  | NormalizedHit
-  | NormalizedBomb
-  | NormalizedPing
-  | NormalizedChangeBet
-  | NormalizedChangeWeapon;
+	| NormalizedAuth
+	| NormalizedBalance
+	| NormalizedJoinRoom
+	| NormalizedLeaveRoom
+	| NormalizedFire
+	| NormalizedHit
+	| NormalizedBomb
+	| NormalizedPing
+	| NormalizedChangeBet
+	| NormalizedChangeWeapon;
 
 // ============================================================
 // OUTBOUND: Engine → Player (or broadcast to room)
 // ============================================================
 
 export interface OutboundLogin {
-  type: "login";
-  userId: string;
-  balance: number;
-  credits: number;
-  currency: string;
-  betLevels: number[];
-  denom: number;
-  username?: string;
+	type: 'login';
+	userId: string;
+	balance: number;
+	credits: number;
+	currency: string;
+	betLevels: number[];
+	denom: number;
+	username?: string;
 }
 
 export interface OutboundBalance {
-  type: "balance";
-  userId: string;
-  balance: number;
-  credits: number;
+	type: 'balance';
+	userId: string;
+	balance: number;
+	credits: number;
 }
 
 export interface OutboundRoomInfo {
-  type: "roomInfo";
-  userId: string;
-  roomId: string;
-  roomType: number;
-  maxPlayers: number;
-  players: PlayerInfo[];
-  paths: PathInfo[];
-  fishes: SpawnedFish[];
-  goldPool: number;
+	type: 'roomInfo';
+	userId: string;
+	roomId: string;
+	roomType: number;
+	maxPlayers: number;
+	players: PlayerInfo[];
+	paths: PathInfo[];
+	fishes: SpawnedFish[];
+	goldPool: number;
 }
 
 export interface OutboundSpawn {
-  type: "spawn";
-  roomId: string;
-  fishes: SpawnedFish[];
+	type: 'spawn';
+	roomId: string;
+	fishes: SpawnedFish[];
 }
 
 export interface OutboundRemove {
-  type: "remove";
-  roomId: string;
-  serials: string[];
+	type: 'remove';
+	roomId: string;
+	serials: string[];
 }
 
 export interface OutboundFire {
-  type: "fire";
-  roomId: string;
-  pos: number;
-  bulletId: number;
-  bet: number;
-  angle: number;
+	type: 'fire';
+	roomId: string;
+	pos: number;
+	bulletId: number;
+	bet: number;
+	angle: number;
 }
 
 export interface OutboundCapture {
-  type: "capture";
-  roomId: string;
-  pos: number;
-  bulletId: number;
-  results: CaptureResult[];
-  totalWin: number;
-  newBalance: number;
+	type: 'capture';
+	roomId: string;
+	pos: number;
+	bulletId: number;
+	results: CaptureResult[];
+	totalWin: number;
+	newBalance: number;
 }
 
 export interface OutboundBomb {
-  type: "bomb";
-  roomId: string;
-  pos: number;
-  bombId: number;
-  results: CaptureResult[];
-  totalWin: number;
+	type: 'bomb';
+	roomId: string;
+	pos: number;
+	bombId: number;
+	results: CaptureResult[];
+	totalWin: number;
 }
 
 export interface OutboundPool {
-  type: "pool";
-  roomId: string;
-  goldPool: number;
+	type: 'pool';
+	roomId: string;
+	goldPool: number;
 }
 
 export interface OutboundPlayerJoin {
-  type: "playerJoin";
-  roomId: string;
-  pos: number;
-  player: PlayerInfo;
+	type: 'playerJoin';
+	roomId: string;
+	pos: number;
+	player: PlayerInfo;
 }
 
 export interface OutboundPlayerLeave {
-  type: "playerLeave";
-  roomId: string;
-  pos: number;
+	type: 'playerLeave';
+	roomId: string;
+	pos: number;
 }
 
 export interface OutboundSceneReady {
-  type: "sceneReady";
-  roomId: string;
-  secondsUntilSwitch: number;
+	type: 'sceneReady';
+	roomId: string;
+	secondsUntilSwitch: number;
 }
 
 export interface OutboundSceneSwitch {
-  type: "sceneSwitch";
-  roomId: string;
-  sceneId: number;
+	type: 'sceneSwitch';
+	roomId: string;
+	sceneId: number;
 }
 
 export interface OutboundTide {
-  type: "tide";
-  roomId: string;
-  paths: PathInfo[];
+	type: 'tide';
+	roomId: string;
+	paths: PathInfo[];
 }
 
 export interface OutboundPong {
-  type: "pong";
-  userId: string;
-  serverTime: number;
-  clientTime: number;
+	type: 'pong';
+	userId: string;
+	serverTime: number;
+	clientTime: number;
 }
 
 export interface OutboundError {
-  type: "error";
-  userId: string;
-  code: string;
-  message: string;
+	type: 'error';
+	userId: string;
+	code: string;
+	message: string;
 }
 
 export type NormalizedOutbound =
-  | OutboundLogin
-  | OutboundBalance
-  | OutboundRoomInfo
-  | OutboundSpawn
-  | OutboundRemove
-  | OutboundFire
-  | OutboundCapture
-  | OutboundBomb
-  | OutboundPool
-  | OutboundPlayerJoin
-  | OutboundPlayerLeave
-  | OutboundSceneReady
-  | OutboundSceneSwitch
-  | OutboundTide
-  | OutboundPong
-  | OutboundError;
+	| OutboundLogin
+	| OutboundBalance
+	| OutboundRoomInfo
+	| OutboundSpawn
+	| OutboundRemove
+	| OutboundFire
+	| OutboundCapture
+	| OutboundBomb
+	| OutboundPool
+	| OutboundPlayerJoin
+	| OutboundPlayerLeave
+	| OutboundSceneReady
+	| OutboundSceneSwitch
+	| OutboundTide
+	| OutboundPong
+	| OutboundError;
 
 // ============================================================
 // SHARED DATA TYPES
 // ============================================================
 
 export interface PlayerInfo {
-  pos: number;
-  userId: string;
-  username: string;
-  balance: number;
-  betLevel: number;
-  weaponIndex: number;
+	pos: number;
+	userId: string;
+	username: string;
+	balance: number;
+	betLevel: number;
+	weaponIndex: number;
 }
 
 export interface SpawnedFish {
-  serial: string;
-  type: number;
-  pathId: number;
-  pathKind: number;
-  startPoint: { x: number; y: number };
-  velocity: number;
-  lifeTime: number;
-  age?: number;
-  score: number;
-  isFrozen?: boolean;
-  groupId?: string;
+	serial: string;
+	type: number;
+	pathId: number;
+	pathKind: number;
+	startPoint: { x: number; y: number };
+	velocity: number;
+	lifeTime: number;
+	age?: number;
+	score: number;
+	isFrozen?: boolean;
+	groupId?: string;
 }
 
 export interface PathInfo {
-  id: number;
-  kind: number;
-  x: number[];
-  y: number[];
+	id: number;
+	kind: number;
+	x: number[];
+	y: number[];
 }
 
 export interface CaptureResult {
-  serial: string;
-  type: number;
-  killed: boolean;
-  winAmount: number;
-  score: number;
-  bombTriggered?: boolean;
-  freezeTriggered?: boolean;
+	serial: string;
+	type: number;
+	killed: boolean;
+	winAmount: number;
+	score: number;
+	bombTriggered?: boolean;
+	freezeTriggered?: boolean;
 }
 
 // ============================================================
@@ -278,19 +278,19 @@ export interface CaptureResult {
 // ============================================================
 
 export interface RoomConfig {
-  roomType: number;
-  minBet: number;
-  maxBet: number;
-  baseScore: number;
-  maxPlayers: number;
-  betLevels: number[];
-  maxFishCount: number;
-  sceneDuration: number;
-  goldPoolBase: number;
-  // Spawn intervals by fish type (ms)
-  spawnIntervals: Record<number, number>;
-  // Path kinds available for spawning
-  availablePaths: number[];
+	roomType: number;
+	minBet: number;
+	maxBet: number;
+	baseScore: number;
+	maxPlayers: number;
+	betLevels: number[];
+	maxFishCount: number;
+	sceneDuration: number;
+	goldPoolBase: number;
+	// Spawn intervals by fish type (ms)
+	spawnIntervals: Record<number, number>;
+	// Path kinds available for spawning
+	availablePaths: number[];
 }
 
 // ============================================================
@@ -298,12 +298,12 @@ export interface RoomConfig {
 // ============================================================
 
 export interface FishDefinition {
-  type: number;
-  name: string;
-  score: number;
-  maxScore?: number;
-  category: "normal" | "boss" | "bomb" | "lock" | "group" | "king" | "skill";
-  pathKinds: number[];
+	type: number;
+	name: string;
+	score: number;
+	maxScore?: number;
+	category: 'normal' | 'boss' | 'bomb' | 'lock' | 'group' | 'king' | 'skill';
+	pathKinds: number[];
 }
 
 // ============================================================
@@ -311,21 +311,21 @@ export interface FishDefinition {
 // ============================================================
 
 export interface CaptureConfig {
-  baseScore: number;
-  gameFee: number;
-  jackpotEnabled: boolean;
-  jackpotWinRate: number;
-  jackpotKillRate: number;
-  jackpotMinBet: number;
-  jackpotMinPool: number;
-  jackpotMaxPool: number;
-  winGoldRate: number;
-  loseGoldRate: number;
-  winGold: number;
-  loseGold: number;
+	baseScore: number;
+	gameFee: number;
+	jackpotEnabled: boolean;
+	jackpotWinRate: number;
+	jackpotKillRate: number;
+	jackpotMinBet: number;
+	jackpotMinPool: number;
+	jackpotMaxPool: number;
+	winGoldRate: number;
+	loseGoldRate: number;
+	winGold: number;
+	loseGold: number;
 }
 
 export interface CaptureDeps {
-  config: CaptureConfig;
-  fishDefinitions: Map<number, FishDefinition>;
+	config: CaptureConfig;
+	fishDefinitions: Map<number, FishDefinition>;
 }

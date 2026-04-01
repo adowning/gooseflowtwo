@@ -3,6 +3,6 @@
  * Add migration logic here as needed
  */
 
-import { logger } from "../utils/logger";
+import { logger } from '../utils/logger';
 
-logger.info("Migration script ready");
+logger.info('Migration script ready');

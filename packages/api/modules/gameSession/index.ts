@@ -10,16 +10,16 @@
  */
 
 // Service
-export * from "./gameSession.service";
+export * from './gameSession.service';
 // Core types
 export type {
-  ActiveSession,
-  CreateSessionOptions,
-  PresenceEntry,
-  SessionIdentity,
-  SessionMetadata,
-  SessionReferences,
-  SessionState,
-  TimeoutConfig,
-} from "./session-types";
-export { DEFAULT_TIMEOUT_CONFIG, PRESENCE_TOPIC } from "./session-types";
+	ActiveSession,
+	CreateSessionOptions,
+	PresenceEntry,
+	SessionIdentity,
+	SessionMetadata,
+	SessionReferences,
+	SessionState,
+	TimeoutConfig,
+} from './session-types';
+export { DEFAULT_TIMEOUT_CONFIG, PRESENCE_TOPIC } from './session-types';

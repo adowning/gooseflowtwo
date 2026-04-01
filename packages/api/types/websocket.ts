@@ -1,6 +1,6 @@
-import type { ServerWebSocket } from "bun";
-import type { User, Wallet } from "@cashflow/core";
-import type { AbstractPlayer } from "../modules/arcade/services/players/AbstractPlayer";
+import type { User, Wallet } from '@cashflow/core';
+import type { ServerWebSocket } from 'bun';
+import type { AbstractPlayer } from '../modules/arcade/services/players/AbstractPlayer';
 
 export interface WebSocketData {
 	userId: string;

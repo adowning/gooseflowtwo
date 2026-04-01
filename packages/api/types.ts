@@ -11,21 +11,21 @@
 
 // Re-export event types from @cashflow/core/events for client-safe usage
 export type {
-  ChatMessagePayload,
-  DepositCompletedPayload,
-  EventHandler,
-  EventPayloads,
-  PayloadFor,
-  PrefixHandler,
-  SessionEventType,
-  SessionExpiredPayload,
-  SessionInvalidatedPayload,
-  SessionUpdatePayload,
-  UserOfflinePayload,
-  UserOnlinePayload,
-  WalletBalanceUpdatedPayload,
-  WalletInsufficientFundsPayload,
-  WithdrawalCompletedPayload,
-  XpIncreasePayload,
-} from "@cashflow/core/events";
-export type { AppRouter, AppRouterClient } from "./orpc.router";
+	ChatMessagePayload,
+	DepositCompletedPayload,
+	EventHandler,
+	EventPayloads,
+	PayloadFor,
+	PrefixHandler,
+	SessionEventType,
+	SessionExpiredPayload,
+	SessionInvalidatedPayload,
+	SessionUpdatePayload,
+	UserOfflinePayload,
+	UserOnlinePayload,
+	WalletBalanceUpdatedPayload,
+	WalletInsufficientFundsPayload,
+	WithdrawalCompletedPayload,
+	XpIncreasePayload,
+} from '@cashflow/core/events';
+export type { AppRouter, AppRouterClient } from './orpc.router';
