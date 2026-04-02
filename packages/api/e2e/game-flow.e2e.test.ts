@@ -77,7 +77,7 @@ describe('E2E: Game Flow', () => {
 
 	beforeAll(async () => {
 		try {
-			const health = await fetch(`${API_URL}/health`);
+			const health = await fetch(`${API_URL}/rpc/healthCheck`);
 			if (!health.ok) {
 				throw new Error(`Health check failed: ${health.status}`);
 			}

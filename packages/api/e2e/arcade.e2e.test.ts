@@ -135,7 +135,7 @@ describe('E2E: Arcade Game Flow', () => {
 		}
 
 		try {
-			const health = await fetch(`${API_URL}/health`);
+			const health = await fetch(`${API_URL}/rpc/healthCheck`);
 			if (!health.ok) {
 				throw new Error(`Health check failed: ${health.status}`);
 			}

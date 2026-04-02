@@ -89,7 +89,7 @@ describe('E2E: Arcade Token-Based Runner', () => {
 			unlinkSync(SESSION_DATA_FILE);
 		}
 
-		const health = await fetch(`${API_URL}/health`);
+		const health = await fetch(`${API_URL}/rpc/healthCheck`);
 		if (!health.ok)
 			throw new Error(`Server health check failed: ${health.status}`);
 		console.log(`[Orchestrator] Server reachable at ${API_URL}`);
