@@ -7,10 +7,10 @@
 import { db } from '@cashflow/core';
 import { eventIterator, ORPCError } from '@orpc/server';
 import z from 'zod';
-import { dailyLoginBonusConfigService } from '../../../../_archive/daily-login-config';
 import { authed } from '../../index';
 import { streamService } from '../../libs/stream.service';
 import { logger } from '../../utils/logger';
+import { dailyLoginBonusConfigService } from '../vip/daily-login-config';
 import { operatorService } from './operator.service';
 
 const getOverview = authed
@@ -131,7 +131,7 @@ const stream = authed
 		} catch (err) {
 			logger.error(
 				'[OperatorsStream] Failed to look up BOT_OP operator: ' +
-				(err instanceof Error ? err.message : String(err))
+					(err instanceof Error ? err.message : String(err))
 			);
 		}
 

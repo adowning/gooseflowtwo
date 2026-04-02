@@ -11,13 +11,12 @@ import { dashboardStreamRouter } from './modules/admin/dashboard-stream.routes';
 import { affiliatesRouter } from './modules/affiliates/affiliates.routes';
 import { chatRouter } from './modules/chat/chat.routes';
 import { eventsRouter } from './modules/events/events.router';
-import { favoritesRouter } from './modules/favorites/favorites.routes';
 import { gameRouter } from './modules/games/games';
 import { tournamentsRouter } from './modules/games/tournaments';
 import { cashierRouter } from './modules/operators/cashier.routes';
 import { operatorsRouter } from './modules/operators/operators.routes';
 import { providerRouter } from './modules/providers/providers.router';
-import { testRouter } from './modules/test/test';
+
 import { updaterRouter } from './modules/updater/updater.router';
 import { usersRouter } from './modules/users/user.routes';
 import { bonusRouter } from './modules/vip/bonus.routes';
@@ -60,7 +59,6 @@ export const appRouter = o.router({
 	games: gameRouter,
 	wallet: walletRouter,
 	events: eventsRouter,
-	test: testRouter,
 	tournaments: tournamentsRouter,
 	dashboard: dashboardRouter,
 	dashboardStream: dashboardStreamRouter,
@@ -71,7 +69,6 @@ export const appRouter = o.router({
 	bonus: bonusRouter,
 	updater: updaterRouter,
 	chat: chatRouter,
-	favorites: favoritesRouter,
 });
 
 export type AppRouter = typeof appRouter;

@@ -22,7 +22,7 @@ import { createId } from '@paralleldrive/cuid2';
 import {
 	dailyLoginBonusConfigService,
 	getDayConfig,
-} from '../operators/daily-login-config';
+} from './daily-login-config';
 
 // =============================================================================
 // TYPES

@@ -1,6 +1,3 @@
-import type { TypedEvent } from '../modules/events/events.router';
-import { presenceService } from '../modules/users/presence.service';
-import { logger } from '../utils/logger';
 import { eventBus } from '@cashflow/core';
 import { EventPublisher } from '@orpc/server';
 import {
@@ -9,6 +6,9 @@ import {
 	createSession,
 	type Session,
 } from 'better-sse';
+import type { TypedEvent } from '../modules/events/events.router';
+import { usersService } from '../modules/users/users.service';
+import { logger } from '../utils/logger';
 
 /**
  * StreamService
@@ -123,7 +123,7 @@ export class StreamService {
 				const triggeringUserId = presencePayload?.userId;
 
 				if (eventOperatorId) {
-					const onlineUsers = presenceService.getOnlineUsersSnapshot();
+					const onlineUsers = usersService.getOnlineUsersSnapshot();
 					for (const u of onlineUsers) {
 						// Don't send to the user who triggered the event, and only send to same operator
 						if (u.id !== triggeringUserId && u.operatorId === eventOperatorId) {
@@ -139,7 +139,7 @@ export class StreamService {
 
 				// Global broadcast for oRPC subscribers:
 				// Iterate over all online users and publish to their specific channels.
-				const onlineUsers = presenceService.getOnlineUsersSnapshot();
+				const onlineUsers = usersService.getOnlineUsersSnapshot();
 				logger.debug(
 					`[StreamService] Global broadcast of ${eventName} to ${onlineUsers.length} users`
 				);

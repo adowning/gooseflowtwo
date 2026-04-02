@@ -4,7 +4,7 @@ import { z } from 'zod';
 import { authed } from '../../libs/context';
 import { streamService } from '../../libs/stream.service';
 import { logger } from '../../utils/logger';
-import { presenceService } from '../users/presence.service';
+import { usersService } from '../users/users.service';
 
 /**
  * Discriminated union of all possible typed events the server can push to a client.
@@ -32,7 +32,7 @@ export const eventsRouter = {
 			const connectionId = crypto.randomUUID();
 
 			// 1. Register Connection
-			presenceService.handleConnect(connectionId, user);
+			usersService.handleConnect(connectionId, user);
 			logger.debug(`[EventsRouter] User ${userId} subscribed to event stream`);
 
 			try {
@@ -54,7 +54,7 @@ export const eventsRouter = {
 				logger.debug(
 					`[EventsRouter] User ${userId} unsubscribed from event stream`
 				);
-				presenceService.handleDisconnect(connectionId, user);
+				usersService.handleDisconnect(connectionId, user);
 			}
 		}),
 };
