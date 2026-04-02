@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" style="background: black" translate="no" class="notranslate">
+
+<head>
+  <script src="./patch.js"></script>
+  <title>Red Tiger Game Loader</title>
+
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="google" content="notranslate" />
+  <meta name="format-detection" content="telephone=no" />
+
+  <link id="fav-apple" rel="apple-touch-icon" sizes="180x180" href="" />
+  <link id="fav-32" rel="icon" type="image/png" sizes="32x32" href="" />
+  <link id="fav-16" rel="icon" type="image/png" sizes="16x16" href="" />
+  <link id="fav-mask" rel="mask-icon" href="" color="#5bbad5" />
+  <link id="fav-ico" rel="shortcut icon" href="" />
+  <meta name="theme-color" content="#ffffff" />
+</head>
+
+<body>
+  <img id="loader-icon" class="loading-icon"
+    style="position: absolute; top: 0; bottom: 0; left: 0; right: 0; margin: auto" src="" />
+
+  <script type="text/javascript">
+    (async () => {
+      'use strict';
+      const params = new URLSearchParams(window.location.search);
+      const gameId = params.get('gameId') || params.get('gameName') || 'Atlantis';
+
+      let config = { category: 'slots', namespace: 'com.casino.game' };
+
+      try {
+        const response = await fetch('./games.json');
+        const gamesData = await response.json();
+        config = gamesData[gameId] || gamesData['default'] || config;
+      } catch (e) {
+        console.warn('[Game Loader] Could not load games.json, using defaults.', e);
+      }
+
+      const category = params.get('category') || config.category;
+      const namespace = params.get('namespace') || config.namespace;
+      const cdnBase = 'https://cdn-eu.cloudedge.info/all/games/';
+      const gameCdn = `${cdnBase}${category}/${gameId}/`;
+
+      // Update Favicons and Loader Icon
+      const favPath =
+        category === 'slots-nsg' ? `${cdnBase}assets/favicons/` : `${gameCdn}assets/default/page/favicons/`;
+
+      document.getElementById('fav-apple').href = `${favPath}apple-touch-icon.png`;
+      document.getElementById('fav-32').href = `${favPath}favicon-32x32.png`;
+      document.getElementById('fav-16').href = `${favPath}favicon-16x16.png`;
+      document.getElementById('fav-mask').href = `${favPath}safari-pinned-tab.svg`;
+      document.getElementById('fav-ico').href = `${favPath}favicon.ico`;
+      document.getElementById('loader-icon').src = `${cdnBase}assets/loading.svg`;
+
+      window.com = window.com || {};
+      window.com.casino = window.com.casino || {};
+      com.casino.cdn = gameCdn;
+      com.casino.baseCdn = cdnBase;
+      com.casino.barsPath = `${gameCdn}../../bars-next/`;
+      com.casino.bridgePath = `${gameCdn}../../bridge/`;
+
+      // Load Bridge Script
+      const bridgeScript = document.createElement('script');
+      bridgeScript.src = `${cdnBase}bridge/bridge.min.js?t=${new Date().getTime()}`;
+      bridgeScript.crossOrigin = '';
+      document.head.appendChild(bridgeScript);
+
+      const localPreconfig = {
+        bridge: {
+          postParams: [],
+          feedUrl: 'https://feed-rtg.redtiger.com/',
+          provider: 'kronos',
+          operator: 'redtiger',
+          timestamp: `?t=${new Date().getTime()}`,
+          notifications: {
+            inRealPlay: true,
+            inDemoPlay: false,
+            showUnfinishedWins: true,
+            showUnfinishedNoWins: false,
+          },
+          bridgeLaunch: true,
+        },
+        server: {
+          rgsApi: `https://api.cashflowcasino.com/redtiger/platform/`,
+          launchParams: {
+            gameId: gameId,
+          },
+        },
+        game: {
+          namespace: namespace,
+          preconfig: {
+            cdn: gameCdn,
+            delayedBalanceUpdate: false,
+            defaultLang: params.get('lang') || 'en',
+            splash: true,
+            hideCurrency: params.get('hideCurrency') === 'true',
+            disclaimer: '',
+            skin: 'next-name-payouts',
+            skinURL: params.get('skinURL'),
+            gameType: 'slot',
+            gameAppId: gameId,
+            responsive: true,
+            addedAnticipation: params.get('addedAnticipation') !== 'false',
+          },
+        },
+        bars: {
+          basePath: `${gameCdn}../../bars-next/`,
+          options: {
+            historySrc: `${gameCdn}../../history/`,
+            hasGamble: true,
+          },
+        },
+        bonusWheel: {
+          cdn: gameCdn,
+          basePath: '../../scenes/bonus-wheels/{skin}/',
+          skin: params.get('bonusWheelSkin') || 'base-wheel',
+          enabled: true,
+        },
+        analytics: {
+          gaTrackingIds: ['G-5YV4BNS2LW'],
+        },
+      };
+
+      window.addEventListener('message', function receiveAuthToken(event) {
+        if (event.data && event.data.type === 'SET_AUTH_TOKEN') {
+          window.removeEventListener('message', receiveAuthToken);
+          console.log('[Game Loader] Auth token received. Initializing bridge...');
+
+          localPreconfig.server.rgsApi = `https://dev.cashflowcasino.com/redtiger/${event.data.token}/${gameId}/`;
+          com.casino.preconfig = localPreconfig;
+
+          if (com.casino.bridge && com.casino.bridge.init) {
+            com.casino.bridge.init(com.casino.preconfig);
+          } else {
+            bridgeScript.onload = () => com.casino.bridge.init(com.casino.preconfig);
+          }
+        }
+      });
+
+      if (window.parent && window.parent !== window) {
+        console.log('[Game Loader] Loader ready, sending RTG_LOADER_READY to parent.');
+        window.parent.postMessage('RTG_LOADER_READY', '*');
+      }
+    })();
+  </script>
+</body>
+
+</html>

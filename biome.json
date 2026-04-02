@@ -5,6 +5,12 @@
                 "clientKind": "git",
                 "useIgnoreFile": true
         },
+        "files": {
+                "includes": [
+                        "**",
+                        "!**/*.vue"
+                ]
+        },
         "formatter": {
                 "enabled": true,
                 "indentStyle": "tab",

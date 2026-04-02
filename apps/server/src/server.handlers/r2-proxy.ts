@@ -1,6 +1,5 @@
 import { env } from '@cashflow/core/config/server.env';
-import { CORS_HEADERS } from '../server.config';
-import { corsResponse } from '../server.middleware';
+import { getCorsHeaders } from '../server.config';
 
 /**
  * Handles proxying requests to R2 buckets for game assets.
@@ -23,16 +22,19 @@ export async function handleR2Proxy(
 	const pathSegments = pathname.split('/').filter(Boolean);
 	const provider = pathSegments[1];
 	const filePath = pathSegments.slice(2).join('/');
+	const origin = req.headers.get('origin');
 
 	if (!provider) {
-		return corsResponse(400, JSON.stringify({ error: 'Invalid file path' }), {
-			'Content-Type': 'application/json',
+		return new Response(JSON.stringify({ error: 'Invalid file path' }), {
+			status: 400,
+			headers: { 'Content-Type': 'application/json', ...getCorsHeaders(origin) },
 		});
 	}
 
 	if (filePath.includes('..') || filePath.startsWith('/')) {
-		return corsResponse(400, JSON.stringify({ error: 'Invalid file path' }), {
-			'Content-Type': 'application/json',
+		return new Response(JSON.stringify({ error: 'Invalid file path' }), {
+			status: 400,
+			headers: { 'Content-Type': 'application/json', ...getCorsHeaders(origin) },
 		});
 	}
 
@@ -46,8 +48,9 @@ export async function handleR2Proxy(
 
 	const bucketBaseUrl = R2_BUCKETS[provider];
 	if (!bucketBaseUrl) {
-		return corsResponse(404, JSON.stringify({ error: 'Unknown R2 provider' }), {
-			'Content-Type': 'application/json',
+		return new Response(JSON.stringify({ error: 'Unknown R2 provider' }), {
+			status: 404,
+			headers: { 'Content-Type': 'application/json', ...getCorsHeaders(origin) },
 		});
 	}
 
@@ -72,7 +75,7 @@ export async function handleR2Proxy(
 			return new Response(body, {
 				status: r2Response.status,
 				headers: {
-					...CORS_HEADERS,
+					...getCorsHeaders(origin),
 					'Content-Type':
 						r2Response.headers.get('Content-Type') || 'text/plain',
 				},
@@ -83,21 +86,17 @@ export async function handleR2Proxy(
 		return new Response(r2Response.body, {
 			status: 200,
 			headers: {
-				...CORS_HEADERS,
+				...getCorsHeaders(origin),
 				'Content-Type':
 					r2Response.headers.get('Content-Type') || 'application/octet-stream',
 				'Cache-Control': 'public, max-age=31536000, immutable',
-				'Access-Control-Allow-Origin': '*',
 			},
 		});
 	} catch (error) {
 		console.error(`[R2Proxy] Error fetching ${r2Url}:`, error);
-		return corsResponse(
-			502,
-			JSON.stringify({ error: 'Bad Gateway connecting to R2' }),
-			{
-				'Content-Type': 'application/json',
-			}
-		);
+		return new Response(JSON.stringify({ error: 'Bad Gateway connecting to R2' }), {
+			status: 502,
+			headers: { 'Content-Type': 'application/json', ...getCorsHeaders(origin) },
+		});
 	}
 }

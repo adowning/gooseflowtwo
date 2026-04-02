@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "savedAt": "2026-04-01T12:29:52.843Z",
+  "teamName": "oh-my-gemini",
+  "task": "proceed to next phase: T013-T016",
+  "backend": "tmux",
+  "workers": 4,
+  "maxFixLoop": 3,
+  "cwd": "/home/ash/Documents/gooseflowtwo"
+}

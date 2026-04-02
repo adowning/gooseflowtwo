@@ -1,0 +1,9 @@
+{
+  "profile": "openai",
+  "env": {
+    "OPENAI_BASE_URL": "https://api.kimi.com/coding/",
+    "OPENAI_MODEL": "kimi-k2.5",
+    "OPENAI_API_KEY": "sk-kimi-PVCFRhhxIFdeq9oeauGTJaIzeoWY8uLQdTVaxIDgv4pa4UUeGOTA3rtVfTlzaacf"
+  },
+  "createdAt": "2026-04-02T14:20:04.730Z"
+}

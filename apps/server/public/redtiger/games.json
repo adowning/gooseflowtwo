@@ -1,0 +1,10 @@
+{
+  "AliBabasLuck": { "category": "slots-nsg", "namespace": "com.nsg.game" },
+  "ChristmasMultihops": { "category": "slots-nsg", "namespace": "com.nsg.game" },
+  "DesertLegendsSpins": { "category": "slots-nsg", "namespace": "com.nsg.game" },
+  "LeprechaunsMagic": { "category": "slots-nsg", "namespace": "com.nsg.game" },
+  "NightmareFamilyMegaWays": { "category": "slots-nsg", "namespace": "com.nsg.game" },
+  "SeaBoatAdventure": { "category": "slots-nsg", "namespace": "com.nsg.game" },
+  "WantedWildzExtreme": { "category": "slots-nsg", "namespace": "com.nsg.game" },
+  "default": { "category": "slots", "namespace": "com.casino.game" }
+}

@@ -3,7 +3,13 @@
   "started_at": "2026-04-01T08:43:48.636Z",
   "session_ids": [
     "ses_2b7fe4376ffe1hC0BMsAMDbfqK",
-    "ses_2b7c83245ffedWvZm13xz7YDlT"
+    "ses_2b7c83245ffedWvZm13xz7YDlT",
+    "ses_2b1ca505effevfIl9NLYFueUjn",
+    "ses_2b1975d5fffeZFg4GOnva0qCL5",
+    "ses_2b1911540fferQKEOXHmJ28skp",
+    "ses_2b18fa4faffey8RVyle4o1A9Jf",
+    "ses_2b15c0eb6ffeUB92NtYeHG5OXt",
+    "ses_2b155d5a2ffeF4tc8xulEx2P8K"
   ],
   "plan_name": "operator-refactor",
   "agent": "atlas",
@@ -16,6 +22,15 @@
       "agent": "Sisyphus-Junior",
       "category": "quick",
       "updated_at": "2026-04-01T08:46:07.771Z"
+    },
+    "final-wave:f1": {
+      "task_key": "final-wave:f1",
+      "task_label": "F1",
+      "task_title": "TypeScript compilation check",
+      "session_id": "ses_2b155d5a2ffeF4tc8xulEx2P8K",
+      "agent": "Sisyphus-Junior",
+      "category": "quick",
+      "updated_at": "2026-04-02T14:57:03.543Z"
     }
   }
 }

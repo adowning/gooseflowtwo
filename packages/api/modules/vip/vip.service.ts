@@ -9,10 +9,10 @@ import {
 	eq,
 	inArray,
 } from '../../db';
-import {
-	type VipLevel,
-	type VipRank,
-	type VipRewardLog,
+import type {
+	VipLevel,
+	VipRank,
+	VipRewardLog,
 } from '@cashflow/core/db/tables/types';
 import {
 	vipRanks,
@@ -90,7 +90,7 @@ class VipService {
 		}
 		return VipService.instance;
 	}
-	async open() {}
+	async open() { }
 
 	private getFlattenedLevels(
 		ranks: VipRank[]
@@ -566,7 +566,7 @@ class VipService {
 			).catch((err) =>
 				logger.error(
 					'\x1b[38;5;208m[VIP]\x1b[0m Level-up log error: ' +
-						(err instanceof Error ? err.message : err)
+					(err instanceof Error ? err.message : err)
 				)
 			);
 		}
@@ -649,9 +649,9 @@ class VipService {
 			const progress = newXp - currentConfig.level.xp;
 			logger.debug(
 				'currentConfig and nextConfig ' +
-					currentConfig.level.xp +
-					' ' +
-					nextConfig.level.xp
+				currentConfig.level.xp +
+				' ' +
+				nextConfig.level.xp
 			);
 			logger.debug(
 				'newXp and progress and range ' + newXp + ' ' + progress + ' ' + range

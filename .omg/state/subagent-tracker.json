@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-04-01T12:29:53.320Z",
+  "agents": {
+    "oh-my-gemini/worker-1": {
+      "id": "oh-my-gemini/worker-1",
+      "type": "worker",
+      "teamName": "oh-my-gemini",
+      "status": "completed",
+      "startedAt": "2026-04-01T12:29:16.175Z",
+      "updatedAt": "2026-04-01T12:29:16.202Z",
+      "completedAt": "2026-04-01T12:29:16.202Z",
+      "summary": "Worker worker-1 completed task for team oh-my-gemini"
+    },
+    "oh-my-gemini/worker-2": {
+      "id": "oh-my-gemini/worker-2",
+      "type": "worker",
+      "teamName": "oh-my-gemini",
+      "status": "running",
+      "startedAt": "2026-04-01T12:29:16.663Z",
+      "updatedAt": "2026-04-01T12:29:53.238Z"
+    },
+    "oh-my-gemini/worker-3": {
+      "id": "oh-my-gemini/worker-3",
+      "type": "worker",
+      "teamName": "oh-my-gemini",
+      "status": "completed",
+      "startedAt": "2026-04-01T12:29:17.073Z",
+      "updatedAt": "2026-04-01T12:29:53.302Z",
+      "completedAt": "2026-04-01T12:29:53.302Z",
+      "summary": "Worker worker-3 completed task for team oh-my-gemini"
+    },
+    "oh-my-gemini/worker-4": {
+      "id": "oh-my-gemini/worker-4",
+      "type": "worker",
+      "teamName": "oh-my-gemini",
+      "status": "completed",
+      "startedAt": "2026-04-01T12:29:53.271Z",
+      "updatedAt": "2026-04-01T12:29:53.320Z",
+      "completedAt": "2026-04-01T12:29:53.320Z",
+      "summary": "Worker worker-4 completed task for team oh-my-gemini"
+    }
+  }
+}

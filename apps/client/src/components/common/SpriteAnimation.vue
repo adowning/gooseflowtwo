@@ -120,7 +120,7 @@ const containerStyle = computed<CSSProperties>(() => {
 
 const innerStyle = computed<CSSProperties>(() => {
   if (!currentFrame.value || !props.spritesheetUrl) return {};
-  
+
   const frame = currentFrame.value.frame;
   const isRotated = currentFrame.value.rotated;
   const sss = currentFrame.value.spriteSourceSize;
@@ -311,8 +311,10 @@ defineExpose({
 <style scoped>
 .sprite-animation {
   display: inline-block;
-  overflow: hidden; /* Important to clip the spritesheet */
-  image-rendering: pixelated; /* Good for pixel art sprites */
+  overflow: hidden;
+  /* Important to clip the spritesheet */
+  image-rendering: pixelated;
+  /* Good for pixel art sprites */
   /* image-rendering: -moz-crisp-edges;
 image-rendering: -webkit-optimize-contrast;
 -ms-interpolation-mode: nearest-neighbor; */

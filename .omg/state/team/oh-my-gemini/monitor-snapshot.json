@@ -1,0 +1,146 @@
+{
+  "runId": "215059c1-e162-46e2-8697-48da4b8be48d",
+  "teamName": "oh-my-gemini",
+  "handleId": "tmux-963a74c5-6935-4e76-bf96-cf2b412c3687",
+  "backend": "tmux",
+  "status": "completed",
+  "updatedAt": "2026-04-01T12:29:53.360Z",
+  "workers": [
+    {
+      "workerId": "worker-1",
+      "status": "done",
+      "lastHeartbeatAt": "2026-04-01T12:29:16.199Z",
+      "details": "pane_id=%40, command=node, pane=active | heartbeat=dead | done_signal=completed,summary=Worker worker-1 completed task for team oh-my-gemini | heartbeat=dead | done_signal=completed,summary=Worker worker-1 completed task for team oh-my-gemini"
+    },
+    {
+      "workerId": "worker-2",
+      "status": "done",
+      "lastHeartbeatAt": "2026-04-01T12:29:53.259Z",
+      "details": "pane_id=%43, command=env, pane=inactive, exit=0 | heartbeat=dead | done_signal=completed,summary=Worker worker-2 completed task for team oh-my-gemini | heartbeat=dead | done_signal=completed,summary=Worker worker-2 completed task for team oh-my-gemini"
+    },
+    {
+      "workerId": "worker-3",
+      "status": "done",
+      "lastHeartbeatAt": "2026-04-01T12:29:53.297Z",
+      "details": "pane_id=%42, command=env, pane=inactive, exit=0 | heartbeat=dead | done_signal=completed,summary=Worker worker-3 completed task for team oh-my-gemini | heartbeat=dead | done_signal=completed,summary=Worker worker-3 completed task for team oh-my-gemini"
+    },
+    {
+      "workerId": "worker-4",
+      "status": "done",
+      "lastHeartbeatAt": "2026-04-01T12:29:53.319Z",
+      "details": "pane_id=%41, command=env, pane=inactive, exit=0 | heartbeat=dead | done_signal=completed,summary=Worker worker-4 completed task for team oh-my-gemini | heartbeat=dead | done_signal=completed,summary=Worker worker-4 completed task for team oh-my-gemini"
+    }
+  ],
+  "summary": "tmux session \"oh-my-gemini-1775046592863\" completed (4/4 workers finished).",
+  "runtime": {
+    "sessionName": "oh-my-gemini-1775046592863",
+    "commandTemplate": "node '/home/ash/.bun/install/global/node_modules/oh-my-gemini-sisyphus/dist/cli/index.js' worker run --team 'oh-my-gemini' --worker 'worker-1'",
+    "workers": 4,
+    "stateRoot": "/home/ash/Documents/gooseflowtwo/.omg/state",
+    "deliveryAcks": [
+      {
+        "workerId": "worker-1",
+        "acknowledged": true,
+        "observedSignal": "done",
+        "observedAt": "2026-04-01T12:29:16.198Z"
+      },
+      {
+        "workerId": "worker-2",
+        "acknowledged": true,
+        "observedSignal": "done",
+        "observedAt": "2026-04-01T12:29:53.258Z"
+      },
+      {
+        "workerId": "worker-3",
+        "acknowledged": true,
+        "observedSignal": "done",
+        "observedAt": "2026-04-01T12:29:53.296Z"
+      },
+      {
+        "workerId": "worker-4",
+        "acknowledged": true,
+        "observedSignal": "done",
+        "observedAt": "2026-04-01T12:29:53.318Z"
+      }
+    ],
+    "workerCliSelection": {
+      "worker-1": "omg",
+      "worker-2": "omg",
+      "worker-3": "omg",
+      "worker-4": "omg"
+    },
+    "taskAuditLogPath": "/home/ash/Documents/gooseflowtwo/.omg/state/team/oh-my-gemini/events/task-lifecycle.ndjson",
+    "verifyBaselinePassed": true,
+    "verifyBaselineSource": "tmux-runtime",
+    "sessionExists": true,
+    "paneCount": 4,
+    "workerStatusCounts": {
+      "running": 0,
+      "done": 4,
+      "failed": 0,
+      "unknown": 0
+    },
+    "paneHealth": {
+      "checkedAt": "2026-04-01T12:29:53.360Z",
+      "staleHeartbeatWorkers": 0,
+      "acknowledgedWorkers": 4,
+      "missingDeliveryAckWorkers": [],
+      "healthy": true
+    },
+    "runInput": {
+      "version": 1,
+      "task": "proceed to next phase: T013-T016",
+      "cwd": "/home/ash/Documents/gooseflowtwo",
+      "backend": "tmux",
+      "workers": 4,
+      "maxFixLoop": 3
+    },
+    "successChecklist": {
+      "runtimeStatus": "completed",
+      "treatRunningAsSuccess": false,
+      "verifyGate": {
+        "passed": true,
+        "reason": "verify baseline passed"
+      },
+      "roleContract": {
+        "passed": true,
+        "summary": "role output contract not applicable: selected subagent assignments absent",
+        "issues": [],
+        "applicable": false,
+        "assignmentCount": 0,
+        "outputCount": 0
+      },
+      "prdContract": {
+        "passed": true,
+        "summary": "prd acceptance contract not applicable: runtime.prd is missing",
+        "issues": [],
+        "applicable": false,
+        "storyCount": 0
+      },
+      "taskCounts": {
+        "total": 0,
+        "required": 0,
+        "failed": 0,
+        "incompleteRequired": 0,
+        "activeNonTerminal": 0
+      },
+      "taskAudit": {
+        "total": 0,
+        "byAction": {
+          "claim": 0,
+          "transition": 0,
+          "release": 0
+        },
+        "byTask": {},
+        "byReasonCode": {}
+      },
+      "health": {
+        "healthy": true,
+        "deadWorkers": [],
+        "nonReportingWorkers": [],
+        "watchdogExpired": false
+      },
+      "legacyBypassAudit": []
+    }
+  }
+}
