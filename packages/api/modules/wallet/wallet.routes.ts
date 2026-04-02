@@ -1,7 +1,7 @@
 import { HOUSE_ID, type WithdrawalMethod } from '@cashflow/core/db';
 import { ORPCError } from '@orpc/server';
 import z from 'zod';
-import { authed } from '../../libs/context';
+import { authed, publicProcedure } from '../../libs/context';
 import { logger } from '../../utils/logger';
 import { luckyReelsService } from '../vip/lucky-reels.service';
 import { walletService } from './wallet.service';
@@ -36,6 +36,14 @@ const RequestWithdrawalSchema = z.object({
 
 const ProcessDepositSchema = z.object({
 	depositId: z.string().min(1, 'Deposit ID is required'),
+});
+
+const CashAppWebhookSchema = z.object({
+	raw: z.object({
+		raw: z.object({
+			text: z.string(),
+		}),
+	}),
 });
 
 const processDeposit = authed
@@ -147,15 +155,13 @@ const getMyHistory = authed.handler(async ({ context }) => {
 const getBalance = authed.handler(async ({ context }) => {
 	logger.debug(context.userContext.user.id);
 	if (!context.userContext.user.id)
-		throw new ORPCError('NO_User_Context', {
+		throw new ORPCError('NO_USER_CONTEXT', {
 			message: 'User Context not found',
 		});
 
-	const balance = await walletService.getBalance(context.userContext.user.id);
-	if (balance === 0) return 0;
-	if (!balance)
-		throw new ORPCError('NOT_FOUND', { message: 'Wallet not found' });
-	return balance;
+	// getBalance now returns Wallet or throws - standardized return type
+	const wallet = await walletService.getBalance(context.userContext.user.id);
+	return wallet.creditBalance;
 });
 
 const listDeposits = authed
@@ -186,6 +192,54 @@ const getDepositMethods = authed.handler(async () => {
 	return walletDepositsService.getDepositMethods();
 });
 
+const cashAppWebhook = publicProcedure
+	.input(CashAppWebhookSchema)
+	.handler(async ({ input }) => {
+		const text = input.raw.raw.text;
+		const textLines = text.split('\n');
+
+		let nextLineFrom = false;
+		let nextLineAmount = false;
+		let cashtagName: string | undefined;
+		let amountCents: number | undefined;
+
+		textLines.forEach((line: string) => {
+			if (nextLineFrom) {
+				cashtagName = line;
+				nextLineFrom = false;
+			}
+			if (line.includes('From')) {
+				nextLineFrom = true;
+			}
+			if (nextLineAmount) {
+				const amount = line.replace(/[^0-9.]/g, '');
+				amountCents = Number.parseFloat(amount) * 100;
+				nextLineAmount = false;
+			}
+			if (line.includes('You received')) {
+				nextLineAmount = true;
+			}
+		});
+
+		if (!cashtagName || !amountCents) {
+			throw new ORPCError('BAD_REQUEST', {
+				message: 'Missing cashtag or amountCents',
+			});
+		}
+
+		const success = await walletService.confirmCashAppDeposit(
+			cashtagName,
+			amountCents
+		);
+		if (!success) {
+			throw new ORPCError('NOT_FOUND', {
+				message: 'Deposit not found or already processed',
+			});
+		}
+
+		return { success: true };
+	});
+
 export const walletRouter = {
 	processDeposit,
 	initiateDeposit,
@@ -197,4 +251,5 @@ export const walletRouter = {
 	cancelPendingDeposit,
 	cancelPendingWithdrawal,
 	getDepositMethods,
+	cashAppWebhook,
 };
