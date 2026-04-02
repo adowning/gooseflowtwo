@@ -159,9 +159,11 @@ const getBalance = authed.handler(async ({ context }) => {
 			message: 'User Context not found',
 		});
 
-	// getBalance now returns Wallet or throws - standardized return type
-	const wallet = await walletService.getBalance(context.userContext.user.id);
-	return wallet.creditBalance;
+	const balance = await walletService.getBalance(context.userContext.user.id);
+	if (balance === 0) return 0;
+	if (!balance)
+		throw new ORPCError('NOT_FOUND', { message: 'Wallet not found' });
+	return balance;
 });
 
 const listDeposits = authed
